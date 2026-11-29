@@ -67,7 +67,11 @@ Rien de tout cela n'est encore publié (dernière version publiée : 1.2.0). Pro
    avec les noms malgaches ; thèmes : histoire de Madagascar, géographie de Madagascar, Afrique et océan Indien, monde.
    Sources : `docs/sources-madagascar.md` (ADR 0087). ✅ Tranche 1 (géographie) : Madagascar sur une carte (CE1),
    animaux et plantes (CE2), relief-fleuves-climat (CM1), Afrique et océan Indien (CM2), régions-population-voisins (3e,
-   24 régions) ; « la France sur une carte » et « la France et l'outre-mer » retirées. ⏳ Tranche 2 (histoire). Plan :
+   24 régions) ; « la France sur une carte » et « la France et l'outre-mer » retirées. ✅ Tranche 2 (histoire) :
+   peuplement et royaumes (5e), royaume au XIXe (4e), symboles de la République (3e), colonisation-1947-indépendance
+   (1re), économie (1re), Républiques depuis 1960 (Tle), empires d'Afrique (2de), UA-SADC-océan Indien (Tle) ; 8 leçons
+   françaises retirées ; métropolisation sans la France. ⏳ Exemples d'Antananarivo (chiffres à sourcer) ; relecture
+   par un enseignant malgache. Plan d'origine :
    - **Remplacer** (même classe) : `france-carte` (CE1) → Madagascar sur une carte ; `france-outre-mer` (3e) → les
      régions de Madagascar et ses voisins ; `laicite-republique` (3e) → les symboles et institutions de la République
      de Madagascar ; `moyen-age` (5e) → peuplement de Madagascar et premiers royaumes ; `republique-xixe` (4e) → le

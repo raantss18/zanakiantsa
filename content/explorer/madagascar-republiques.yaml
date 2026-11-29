@@ -1,0 +1,100 @@
+id: madagascar-republiques
+titre: "Les Républiques de Madagascar depuis 1960"
+niveau: Terminale
+prerequis: [madagascar-colonisation]
+programme: { source: mg, texte: "Choix d'Antsa (2026-11-29) : les Républiques successives de Madagascar et leurs Constitutions, à la place de la Ve République française." }
+activite: quiz
+parametres: {}
+idee: "Depuis 1960, Madagascar a connu quatre Républiques : la Ire (Constitution de 1959), la IIe (1975), la IIIe (1992) et la IVe (2010), chacune avec sa Constitution."
+phrases:
+  consigne: "Lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Pense aux référendums : 1975, 1992, 2010 ; chacun ouvre une nouvelle République."
+  exemple: "Exemple : la IIIe République commence avec le référendum du 19 août 1992."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "De quand date la Constitution de la Ire République ?"
+    nom: "Du 29 avril 1959"
+    explication: "La Constitution de la Ire République date du 29 avril 1959 ; Madagascar devient indépendant l'année suivante."
+    pieges:
+      - { texte: "De 1975", pourquoi: "1975 est le début de la IIe République." }
+      - { texte: "De 2010", pourquoi: "2010 est le début de la IVe République." }
+  - texte: "Quel référendum ouvre la IIe République ?"
+    nom: "Celui du 21 décembre 1975"
+    explication: "Le référendum du 21 décembre 1975 adopte la Constitution de la IIe République, proclamée le 30 décembre 1975."
+    pieges:
+      - { texte: "Celui de 1992", pourquoi: "Le référendum de 1992 ouvre la IIIe République." }
+      - { texte: "Celui de 2010", pourquoi: "Le référendum de 2010 ouvre la IVe République." }
+  - texte: "Quel référendum ouvre la IIIe République ?"
+    nom: "Celui du 19 août 1992"
+    explication: "Le référendum du 19 août 1992 adopte la Constitution de la IIIe République."
+    pieges:
+      - { texte: "Celui de 1975", pourquoi: "Le référendum de 1975 ouvre la IIe République." }
+      - { texte: "Celui de 2010", pourquoi: "Le référendum de 2010 ouvre la IVe République." }
+  - texte: "Avec quel score le « oui » l'emporte-t-il au référendum du 17 novembre 2010 ?"
+    nom: "Environ 74 %"
+    explication: "Au référendum du 17 novembre 2010, le « oui » obtient 74,19 % : c'est le début de la IVe République."
+    pieges:
+      - { texte: "Environ 25 %", pourquoi: "Avec 25 %, le « oui » aurait perdu : il a obtenu 74,19 %." }
+      - { texte: "100 %", pourquoi: "Le « oui » a obtenu 74,19 %, pas la totalité des voix." }
+  - texte: "Quelle était la devise de la Constitution de 1992 ?"
+    nom: "« Tanindrazana – Fahafahana – Fahamarinana »"
+    explication: "La devise de 1992 était « Tanindrazana – Fahafahana – Fahamarinana » (Patrie, Liberté, Justice) ; celle de 2010 est « Fitiavana – Tanindrazana – Fandrosoana »."
+    pieges:
+      - { texte: "« Fitiavana – Tanindrazana – Fandrosoana »", pourquoi: "C'est la devise de la Constitution de 2010." }
+      - { texte: "« Liberté, Égalité, Fraternité »", pourquoi: "C'est la devise de la France." }
+  - texte: "Que se passe-t-il entre Madagascar et la SADC de 2009 à 2014 ?"
+    nom: "Madagascar est suspendu, puis réadmis en 2014"
+    explication: "Après la crise politique de 2009, la SADC suspend Madagascar le 30 mars 2009 et le réadmet le 30 janvier 2014."
+    pieges:
+      - { texte: "Madagascar quitte l'Afrique", pourquoi: "Une île ne quitte pas son continent : Madagascar a été suspendu de la SADC puis réadmis." }
+      - { texte: "Madagascar crée la SADC", pourquoi: "La SADC existait déjà ; Madagascar l'a rejointe en 2005." }
+
+en:
+  titre: "The Republics of Madagascar since 1960"
+  idee: "Since 1960 Madagascar has had four Republics: the First (1959 Constitution), the Second (1975), the Third (1992) and the Fourth (2010), each with its own Constitution."
+  phrases:
+    consigne: "Read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Think of the referendums: 1975, 1992, 2010; each opens a new Republic."
+    exemple: "Example: the Third Republic began with the referendum of 19 August 1992."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "When was the Constitution of the First Republic adopted?"
+      nom: "On 29 April 1959"
+      explication: "The Constitution of the First Republic dates from 29 April 1959; Madagascar became independent the following year."
+      pieges:
+        - { texte: "In 1975", pourquoi: "1975 is the start of the Second Republic." }
+        - { texte: "In 2010", pourquoi: "2010 is the start of the Fourth Republic." }
+    - texte: "Which referendum opened the Second Republic?"
+      nom: "The one of 21 December 1975"
+      explication: "The referendum of 21 December 1975 adopted the Constitution of the Second Republic, proclaimed on 30 December 1975."
+      pieges:
+        - { texte: "The 1992 one", pourquoi: "The 1992 referendum opened the Third Republic." }
+        - { texte: "The 2010 one", pourquoi: "The 2010 referendum opened the Fourth Republic." }
+    - texte: "Which referendum opened the Third Republic?"
+      nom: "The one of 19 August 1992"
+      explication: "The referendum of 19 August 1992 adopted the Constitution of the Third Republic."
+      pieges:
+        - { texte: "The 1975 one", pourquoi: "The 1975 referendum opened the Second Republic." }
+        - { texte: "The 2010 one", pourquoi: "The 2010 referendum opened the Fourth Republic." }
+    - texte: "With what share did “yes” win the referendum of 17 November 2010?"
+      nom: "About 74%"
+      explication: "At the referendum of 17 November 2010, “yes” won 74.19%: it was the start of the Fourth Republic."
+      pieges:
+        - { texte: "About 25%", pourquoi: "With 25%, “yes” would have lost: it won 74.19%." }
+        - { texte: "100%", pourquoi: "“Yes” won 74.19%, not every vote." }
+    - texte: "What was the motto of the 1992 Constitution?"
+      nom: "“Tanindrazana – Fahafahana – Fahamarinana”"
+      explication: "The 1992 motto was “Tanindrazana – Fahafahana – Fahamarinana” (Homeland, Liberty, Justice); the 2010 one is “Fitiavana – Tanindrazana – Fandrosoana”."
+      pieges:
+        - { texte: "“Fitiavana – Tanindrazana – Fandrosoana”", pourquoi: "That is the motto of the 2010 Constitution." }
+        - { texte: "“Liberté, Égalité, Fraternité”", pourquoi: "That is the motto of France." }
+    - texte: "What happened between Madagascar and SADC from 2009 to 2014?"
+      nom: "Madagascar was suspended, then readmitted in 2014"
+      explication: "After the 2009 political crisis, SADC suspended Madagascar on 30 March 2009 and readmitted it on 30 January 2014."
+      pieges:
+        - { texte: "Madagascar left Africa", pourquoi: "An island does not leave its continent: Madagascar was suspended from SADC then readmitted." }
+        - { texte: "Madagascar founded SADC", pourquoi: "SADC already existed; Madagascar joined it in 2005." }

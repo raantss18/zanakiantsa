@@ -1,0 +1,100 @@
+id: madagascar-economie
+titre: "L'économie de Madagascar"
+niveau: 1re
+prerequis: [revolution-industrielle]
+programme: { source: mg, texte: "Choix d'Antsa (2026-11-29) : les ressources et les productions de Madagascar, à la place de l'industrialisation de la France." }
+activite: quiz
+parametres: {}
+idee: "Le riz est l'aliment de base. Madagascar est le premier producteur mondial de vanille et le premier exportateur de girofle ; Ambatovy est sa plus grande mine. Sa monnaie est l'ariary."
+phrases:
+  consigne: "Lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Pense à ce que l'île cultive (riz, vanille, girofle), à ce qu'elle extrait (nickel, cobalt) et à sa monnaie."
+  exemple: "Exemple : Madagascar est le premier producteur mondial de vanille."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Quel est l'aliment de base à Madagascar ?"
+    nom: "Le riz"
+    explication: "Le riz est l'aliment de base des Malgaches ; le pays doit pourtant en importer une partie."
+    pieges:
+      - { texte: "Le blé", pourquoi: "Le blé est la base du pain en Europe ; à Madagascar, c'est le riz." }
+      - { texte: "Le maïs", pourquoi: "On cultive du maïs, mais l'aliment de base est le riz." }
+  - texte: "De quelle production Madagascar est-il le premier producteur mondial ?"
+    nom: "La vanille"
+    explication: "Madagascar est le premier producteur mondial de vanille ; ses exportations ont atteint environ 4 300 tonnes en 2024."
+    pieges:
+      - { texte: "Le pétrole", pourquoi: "Madagascar n'est pas un grand producteur de pétrole." }
+      - { texte: "Le café", pourquoi: "Ce n'est pas le café : c'est la vanille." }
+  - texte: "Pour le girofle, quelle est la place de Madagascar ?"
+    nom: "Premier exportateur mondial, mais pas premier producteur"
+    explication: "Depuis 2022, Madagascar est le premier exportateur mondial de girofle ; le premier producteur est l'Indonésie."
+    pieges:
+      - { texte: "Premier producteur et premier exportateur", pourquoi: "Le premier producteur de girofle est l'Indonésie ; Madagascar est le premier exportateur." }
+      - { texte: "Il n'en produit pas", pourquoi: "Madagascar produit beaucoup de girofle : il en est le premier exportateur mondial." }
+  - texte: "Que produit la mine d'Ambatovy, la plus grande du pays ?"
+    nom: "Du nickel et du cobalt"
+    explication: "La mine d'Ambatovy, près de Moramanga et de Toamasina, produit du nickel et du cobalt."
+    pieges:
+      - { texte: "De l'or seulement", pourquoi: "Ambatovy produit du nickel et du cobalt." }
+      - { texte: "Du charbon", pourquoi: "Ambatovy produit du nickel et du cobalt, pas du charbon." }
+  - texte: "Quelle monnaie a remplacé le franc malgache en 2005 ?"
+    nom: "L'ariary"
+    explication: "L'ariary a remplacé le franc malgache le 1er janvier 2005 (5 francs malgaches pour 1 ariary) ; il est émis par la Banky Foiben'i Madagasikara."
+    pieges:
+      - { texte: "L'euro", pourquoi: "L'euro est la monnaie de nombreux pays d'Europe." }
+      - { texte: "Le dollar", pourquoi: "Le dollar est la monnaie des États-Unis, entre autres." }
+  - texte: "Pourquoi la nature de Madagascar est-elle aussi une richesse économique ?"
+    nom: "Parce que ses espèces uniques attirent visiteurs et chercheurs, et doivent être protégées"
+    explication: "82 % des plantes et 90 % des vertébrés de l'île sont endémiques : c'est un patrimoine unique, fragile, à protéger."
+    pieges:
+      - { texte: "Parce qu'on peut couper toutes les forêts", pourquoi: "Couper les forêts détruit des espèces qui n'existent nulle part ailleurs." }
+      - { texte: "Parce qu'elle ressemble à celle de l'Europe", pourquoi: "Au contraire : la plupart de ses espèces n'existent nulle part ailleurs." }
+
+en:
+  titre: "The economy of Madagascar"
+  idee: "Rice is the staple food. Madagascar is the world's leading vanilla producer and leading clove exporter; Ambatovy is its biggest mine. Its currency is the ariary."
+  phrases:
+    consigne: "Read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Think of what the island grows (rice, vanilla, cloves), what it mines (nickel, cobalt) and its currency."
+    exemple: "Example: Madagascar is the world's leading vanilla producer."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "What is the staple food in Madagascar?"
+      nom: "Rice"
+      explication: "Rice is the staple food of the Malagasy; yet the country has to import some of it."
+      pieges:
+        - { texte: "Wheat", pourquoi: "Wheat is the basis of bread in Europe; in Madagascar it is rice." }
+        - { texte: "Maize", pourquoi: "Maize is grown, but the staple food is rice." }
+    - texte: "Which crop is Madagascar the world's leading producer of?"
+      nom: "Vanilla"
+      explication: "Madagascar is the world's leading vanilla producer; its exports reached about 4,300 tonnes in 2024."
+      pieges:
+        - { texte: "Oil", pourquoi: "Madagascar is not a big oil producer." }
+        - { texte: "Coffee", pourquoi: "Not coffee: vanilla." }
+    - texte: "What is Madagascar's place for cloves?"
+      nom: "World's leading exporter, but not leading producer"
+      explication: "Since 2022 Madagascar has been the world's leading clove exporter; the leading producer is Indonesia."
+      pieges:
+        - { texte: "Leading producer and exporter", pourquoi: "The leading clove producer is Indonesia; Madagascar is the leading exporter." }
+        - { texte: "It produces none", pourquoi: "Madagascar produces a lot of cloves: it is the world's leading exporter." }
+    - texte: "What does the Ambatovy mine, the country's biggest, produce?"
+      nom: "Nickel and cobalt"
+      explication: "The Ambatovy mine, near Moramanga and Toamasina, produces nickel and cobalt."
+      pieges:
+        - { texte: "Only gold", pourquoi: "Ambatovy produces nickel and cobalt." }
+        - { texte: "Coal", pourquoi: "Ambatovy produces nickel and cobalt, not coal." }
+    - texte: "Which currency replaced the Malagasy franc in 2005?"
+      nom: "The ariary"
+      explication: "The ariary replaced the Malagasy franc on 1 January 2005 (5 Malagasy francs for 1 ariary); it is issued by the Banky Foiben'i Madagasikara."
+      pieges:
+        - { texte: "The euro", pourquoi: "The euro is the currency of many European countries." }
+        - { texte: "The dollar", pourquoi: "The dollar is the currency of the United States, among others." }
+    - texte: "Why is Madagascar's nature also an economic asset?"
+      nom: "Because its unique species attract visitors and scientists, and must be protected"
+      explication: "82% of the island's plants and 90% of its vertebrates are endemic: a unique, fragile heritage to protect."
+      pieges:
+        - { texte: "Because all the forests can be cut down", pourquoi: "Cutting down forests destroys species found nowhere else." }
+        - { texte: "Because it looks like Europe's", pourquoi: "On the contrary: most of its species exist nowhere else." }
