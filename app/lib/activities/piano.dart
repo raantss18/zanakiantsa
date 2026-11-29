@@ -106,12 +106,26 @@ class _PianoActivityState extends State<PianoActivity> {
           ),
           actions: [
             TextButton(
-              style: TextButton.styleFrom(minimumSize: const Size(120, 56)),
+              style: TextButton.styleFrom(
+                minimumSize: const Size(140, 56),
+                textStyle: const TextStyle(
+                  fontFamily: 'Andika',
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               onPressed: () => Navigator.pop(c, false),
               child: Text(t('Non merci')),
             ),
             FilledButton(
-              style: FilledButton.styleFrom(minimumSize: const Size(120, 56)),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(140, 56),
+                textStyle: const TextStyle(
+                  fontFamily: 'Andika',
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               onPressed: () => Navigator.pop(c, true),
               child: Text(t('Continuer')),
             ),
@@ -130,7 +144,13 @@ class _PianoActivityState extends State<PianoActivity> {
     setState(() {
       _mic = PianoMicrophone.notes().listen(
         (m) {
-          if (_playing || DateTime.now().isBefore(_quietUntil)) return;
+          // Ni pendant que l'app parle ou joue (bruitage de réussite compris : a.busy), ni juste après.
+          if (_playing ||
+              a.busy ||
+              a.app.voice.talking ||
+              DateTime.now().isBefore(_quietUntil)) {
+            return;
+          }
           _key(m, fromMic: true);
         },
         onError: (Object _) {

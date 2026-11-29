@@ -62,4 +62,55 @@ void main() {
     expect(nearestNote(261.63).$1, 60);
     expect(nearestNote(452).$2, closeTo(46.6, 1));
   });
+
+  // Cas vu sur la Pad 7 d'Antsa (2026-11-29) : le fa joué juste après le mi n'était pas reconnu.
+  List<int> detect(Float64List s) {
+    final d = NoteDetector();
+    final out = <int>[];
+    for (var i = 0; i + 1024 <= s.length; i += 1024) {
+      if (d.add(Float64List.sublistView(s, i, i + 1024)) case final n?) out.add(n);
+    }
+    return out;
+  }
+
+  /// Notes enchaînées comme au piano : chacune commence avant que la précédente se soit tue (résonance mêlée), avec un
+  /// bruit de pièce.
+  Float64List legato(List<String> notes, {double gap = 0.45, double noise = 0.01, int seed = 1}) {
+    final r = Random(seed);
+    final step = (gap * 22050).round();
+    final out = Float64List(step * notes.length + 30000 + 4096);
+    for (final (k, n) in notes.indexed) {
+      final s = pianoSamples(parseNote(n));
+      for (var i = 0; i < s.length; i++) {
+        out[4096 + k * step + i] += s[i];
+      }
+    }
+    for (var i = 0; i < out.length; i++) {
+      out[i] += (r.nextDouble() * 2 - 1) * noise;
+    }
+    return out;
+  }
+
+  test('mi puis fa liés : le fa est reconnu', () {
+    expect(detect(legato(['mi4', 'fa4'])), [parseNote('mi4'), parseNote('fa4')]);
+  });
+
+  test('la position de do jouée liée, puis redescendue', () {
+    final notes = ['do4', 'ré4', 'mi4', 'fa4', 'sol4', 'fa4', 'mi4', 'ré4', 'do4'];
+    expect(detect(legato(notes)), [for (final n in notes) parseNote(n)]);
+  });
+
+  test('la même note jouée deux fois compte deux fois', () {
+    expect(detect(legato(['fa4', 'fa4'], gap: 0.6)), [parseNote('fa4'), parseNote('fa4')]);
+  });
+
+  test('plus vite, et avec plus de bruit', () {
+    final notes = ['do4', 'mi4', 'sol4', 'mi4', 'do4'];
+    expect(detect(legato(notes, gap: 0.3, noise: 0.03, seed: 7)), [for (final n in notes) parseNote(n)]);
+  });
+
+  test('main gauche : do3 à sol3 liés', () {
+    final notes = ['do3', 'ré3', 'mi3', 'fa3', 'sol3'];
+    expect(detect(legato(notes)), [for (final n in notes) parseNote(n)]);
+  });
 }

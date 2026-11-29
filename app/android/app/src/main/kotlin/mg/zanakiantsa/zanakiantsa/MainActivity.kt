@@ -70,7 +70,9 @@ class MainActivity : FlutterActivity() {
                 val rate = 22050
                 val min = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
                 val rec = try {
-                    AudioRecord(MediaRecorder.AudioSource.MIC, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, 8192))
+                    // VOICE_RECOGNITION : sans réglage automatique du volume, mieux pour mesurer des notes (le volume d'une
+                    // attaque reste visible).
+                    AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, 8192))
                 } catch (e: SecurityException) {
                     events.error("permission", "micro refusé", null)
                     return

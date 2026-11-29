@@ -8,6 +8,7 @@ const enActivites = <String, String>{
   'Jouer sur mon vrai piano': 'Play on my real piano',
   'Écouter ton vrai piano': 'Listen to your real piano',
   'Non merci': 'No thanks',
+  'Continuer': 'Keep going',
   'Pour entendre les notes de ton piano, l\'appli a besoin du micro. Le son reste dans l\'appareil : il n\'est ni enregistré ni envoyé. Demande à un adulte.': 'To hear your piano’s notes, the app needs the microphone. The sound stays on the device: it is never recorded or sent. Ask a grown-up.',
   'Une note sur la portée, en clé de fa': 'A note on the staff, bass clef',
   // core/fractions.dart

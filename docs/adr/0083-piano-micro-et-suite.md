@@ -13,3 +13,10 @@
 - **Vérifié** : `test/pitch_test.dart` (do3 à do6 retrouvés sur le son de piano de l'app, rien dans le bruit, une note
   par attaque) ; `test/piano_test.dart`. **Reste à tester** : un vrai piano devant la tablette (accordage, bruit,
   pianos droits) ; deux mains ensemble, accords, gammes et le niveau au-dessus restent à écrire.
+- **Revu après l'essai sur la Pad 7 d'Antsa (2026-11-29)** : l'app entendait sa propre voix (fausses notes) et ne
+  reconnaissait pas un fa joué juste après le mi. Corrigé : micro coupé pendant que la voix parle ou qu'un son de l'app
+  joue ; micro Android sans réglage automatique du volume (`VOICE_RECOGNITION`) ; note donnée quand une hauteur est
+  stable sur deux paquets (attaque ou notes liées), une seule fois par attaque, note répétée comptée en fin d'attaque ;
+  bruit de pièce suivi (plus faible volume des 2 dernières secondes, plafonné) ; rien sous 90 Hz (erreurs d'octave).
+  `test/pitch_test.dart` rejoue ces cas (mi puis fa liés, position de do aller-retour, note répétée, jeu rapide dans
+  le bruit, main gauche). Micro vérifié sur la Pad 7 : permission accordée par Antsa, do reconnu.

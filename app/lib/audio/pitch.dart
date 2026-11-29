@@ -15,6 +15,7 @@ double? yinPitch(
   Float64List x,
   int sampleRate, {
   double threshold = 0.15,
+  double fallback = 0.35,
   double minHz = 60,
   double maxHz = 1400,
 }) {
@@ -38,19 +39,27 @@ double? yinPitch(
     running += d[tau];
     cmnd[tau] = running == 0 ? 1 : d[tau] * tau / running;
   }
+  double at(int tau) {
+    // Interpolation parabolique autour du minimum.
+    final a = cmnd[tau - 1], b = cmnd[tau], c = cmnd[tau + 1];
+    final den = a - 2 * b + c;
+    final shift = den == 0 ? 0.0 : (a - c) / (2 * den);
+    return sampleRate / (tau + shift);
+  }
+
+  var best = minTau;
   for (var tau = minTau; tau < maxTau; tau++) {
     if (cmnd[tau] < threshold) {
       while (tau + 1 < maxTau && cmnd[tau + 1] < cmnd[tau]) {
         tau++;
       }
-      // Interpolation parabolique autour du minimum.
-      final a = cmnd[tau - 1], b = cmnd[tau], c = cmnd[tau + 1];
-      final den = a - 2 * b + c;
-      final shift = den == 0 ? 0.0 : (a - c) / (2 * den);
-      return sampleRate / (tau + shift);
+      return at(tau);
     }
+    if (cmnd[tau] < cmnd[best]) best = tau;
   }
-  return null;
+  // Pas de creux sous le seuil (piano réel : bruit, partiels décalés) : le plus profond, s'il est assez net (étape 4 de
+  // YIN : meilleur minimum quand aucun ne passe le seuil).
+  return cmnd[best] < fallback ? at(best) : null;
 }
 
 /// Note MIDI la plus proche d'une fréquence, et l'écart en cents.
@@ -60,8 +69,12 @@ double? yinPitch(
   return (m, (exact - m) * 100);
 }
 
-/// Repère les notes jouées dans le flux du micro : une attaque (le volume monte d'un coup), puis la hauteur lue dans le
-/// paquet suivant, une fois le choc du marteau passé (~46 ms). Une note n'est donnée qu'une fois par attaque.
+/// Repère les notes jouées dans le flux du micro (ADR 0083, revu après l'essai sur la Pad 7 d'Antsa le 2026-11-29 : le
+/// fa joué juste après le mi n'était pas reconnu). Une note nouvelle est donnée :
+/// - à une attaque (le volume monte nettement au-dessus des paquets d'avant) : la hauteur est cherchée dans les trois
+///   paquets suivants, le temps que le choc du marteau passe ; une même note rejouée compte donc à nouveau ;
+/// - ou quand une autre hauteur, stable sur deux paquets, remplace la note qui sonnait (notes liées : la précédente
+///   résonne encore et le volume ne monte presque pas).
 class NoteDetector {
   NoteDetector({this.sampleRate = 22050, this.maxCents = 50});
   final int sampleRate;
@@ -69,8 +82,12 @@ class NoteDetector {
   /// Écart toléré avec une vraie note (un piano mal accordé reste reconnu jusqu'à un quart de ton).
   final double maxCents;
 
-  double _noise = 0.005, _last = 0;
-  bool _armed = false;
+  final double _noise = 0.003;
+  double _prev = 0, _prev2 = 0;
+  int _armed = 0, _count = 0, _sinceEmit = 99;
+  bool _attackUsed = true;
+  int? _current, _candidate;
+  final _history = <double>[];
 
   /// Un paquet d'échantillons (-1…1) ; renvoie la note jouée s'il y en a une nouvelle.
   int? add(Float64List x) {
@@ -79,21 +96,63 @@ class NoteDetector {
       e += v * v;
     }
     final rms = sqrt(e / x.length);
-    int? note;
-    if (_armed) {
-      _armed = false;
-      final hz = yinPitch(x, sampleRate);
-      if (hz != null) {
-        final (m, cents) = nearestNote(hz);
-        if (cents.abs() <= maxCents) note = m;
+    // Bruit de la pièce : le plus faible volume des ~2 dernières secondes (avant, il ne suivait pas un bruit continu
+    // et la fin d'une note, noyée dans ce bruit, donnait une fausse note grave).
+    final noise = _history.isEmpty ? _noise : _history.reduce(min);
+    // Plafonné : pendant un long passage lié, le volume ne retombe jamais et ce « bruit » montait jusqu'à cacher les notes.
+    final gate = max(0.008, min(noise, 0.015) * 2.0);
+    _history.add(rms);
+    if (_history.length > 43) _history.removeAt(0);
+    _sinceEmit++;
+    int? out;
+    if (rms < gate) {
+      // Silence : la prochaine note, même identique, sera nouvelle.
+      _current = _candidate = null;
+      _armed = _count = 0;
+    } else {
+      // Attaque : le volume bondit au-dessus des deux paquets d'avant (une seule par note : pas pendant les 140 ms qui
+      // suivent une note donnée, le temps que l'attaque finisse de monter).
+      if (_sinceEmit >= 3 &&
+          rms > 1.4 * min(_prev, _prev2) + gate * 0.5 &&
+          rms > 1.25 * _prev) {
+        _armed = 4;
+        _attackUsed = false;
       }
-    } else if (rms > max(0.02, _noise * 4) && rms > _last * 1.8) {
-      _armed = true; // attaque : la hauteur se lit au paquet suivant
+      // Hauteur lue seulement quand le son est franc : pas dans la fin d'une note qui s'éteint dans le bruit.
+      int? m;
+      if (rms > gate * 1.6) {
+        // Pas sous 90 Hz : les leçons ne descendent pas sous do3 (131 Hz), et une fausse note deux octaves trop grave
+        // apparaissait dans la fin d'une note noyée dans le bruit.
+        final hz = yinPitch(x, sampleRate, minHz: 90);
+        if (hz != null) {
+          final (n, cents) = nearestNote(hz);
+          if (cents.abs() <= maxCents) m = n;
+        }
+      }
+      if (m == null) {
+        _candidate = null;
+        _count = 0;
+      } else {
+        _count = m == _candidate ? _count + 1 : 1;
+        _candidate = m;
+        // Stable sur deux paquets (le paquet de l'attaque mêle souvent deux notes) ; puis nouvelle si la hauteur a changé,
+        // ou si c'est la même note frappée à nouveau.
+        // Même note frappée à nouveau : donnée seulement à la fin de la fenêtre d'attaque, si aucune autre hauteur n'est
+        // apparue (sinon la note d'avant, qui résonne encore, était comptée deux fois).
+        final changed = m != _current;
+        final repeated = !changed && _armed == 1 && !_attackUsed;
+        if (_count >= 2 && (changed || repeated)) {
+          out = m;
+          _current = m;
+          _attackUsed = true;
+          _sinceEmit = 0;
+        }
+      }
+      if (_armed > 0) _armed--;
     }
-    // Le bruit de fond suit lentement les moments calmes.
-    if (rms < _noise * 3) _noise = 0.95 * _noise + 0.05 * rms;
-    _last = rms;
-    return note;
+    _prev2 = _prev;
+    _prev = rms;
+    return out;
   }
 }
 

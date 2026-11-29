@@ -104,7 +104,24 @@ class Voice {
     final done = _phrase = Completer<void>();
     // Les notations de maths dites en mots, dans la langue réglée pour cette phrase (ADR 0067).
     final said = spoken(text, _current.startsWith('en') ? 'en' : 'fr');
-    await bounded(Future.any([_tts.speak(said), done.future]), speechBudget(said));
+    await _whileTalking(bounded(Future.any([_tts.speak(said), done.future]), speechBudget(said)));
+  }
+
+  int _talking = 0;
+  DateTime _talkEnd = DateTime(0);
+
+  /// La voix parle (ou vient de finir) : le micro du piano ne doit pas prendre sa voix pour des notes (vu sur la Pad 7
+  /// d'Antsa le 2026-11-29 : « Oui ! C'est un do » faisait entendre une fausse note).
+  bool get talking => _talking > 0 || DateTime.now().difference(_talkEnd) < const Duration(milliseconds: 400);
+
+  Future<void> _whileTalking(Future<void> f) async {
+    _talking++;
+    try {
+      await f;
+    } finally {
+      _talking--;
+      _talkEnd = DateTime.now();
+    }
   }
 
   /// Langue réglée pour la phrase en cours (voir [_useLang]).
@@ -156,8 +173,10 @@ class Voice {
     await _duck(true);
     final tag = lang == null ? _base : (lang == 'en' ? 'en-GB' : 'fr-FR');
     if (this.lang == 'fr' && lang != 'en' && id != null && _recorded.contains(id)) {
-      await bounded(_player.play(AssetSource('audio/voix/$id.ogg')), _command);
-      await bounded(_player.onPlayerComplete.first, speechBudget(text));
+      await _whileTalking(() async {
+        await bounded(_player.play(AssetSource('audio/voix/$id.ogg')), _command);
+        await bounded(_player.onPlayerComplete.first, speechBudget(text));
+      }());
     } else if (await _useLang(tag) && turn == _turn) {
       await _speak(text);
     }
