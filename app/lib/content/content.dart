@@ -7,6 +7,7 @@ import 'dart:math';
 import 'package:flutter/services.dart';
 
 import '../core/fractions.dart';
+import '../core/piano.dart';
 import '../l10n/l10n.dart';
 import '../core/progress.dart';
 
@@ -118,6 +119,7 @@ class Skill {
         'choisir' || 'dessin' || 'planetes' || 'corps' || 'solide' || 'probleme' || 'quiz' => '${q.n}',
         'ecouter' || 'lettre' || 'syllabes' || 'tracer' => '${q.n}/${q.b}',
         'motif' || 'echecs' || 'programmer' || 'blocs' => '${q.a}',
+        'piano' => '${q.n}/${q.b}',
         _ => '${q.n}/${q.a}/${q.b}',
       };
 
@@ -135,6 +137,7 @@ class Skill {
         'ecouter' => {'mot': ((localWords ?? params['mots']) as List)[q.b] as String, 'rep': '${q.n + 1}'},
         'batonnets' when params['mode'] == 'casser' => {'reste': '${q.n - q.b}'},
         'heure' => {'heure': clockText(q.n, q.b)},
+        'piano' => pianoVars(params['mode'] as String, (params['cibles'] as List)[q.n] as String, english: english),
         'suite' => {'pas': stepWords[q.b.abs()] ?? '${q.b.abs()}'},
         'fraction' => fractionVars(q, params['mode'] as String),
         'multibase' => {'centaines': _count(q.a, 'centaine', 'hundred'), 'dizaines': _count(q.b, 'dizaine', 'ten'), 'unites': _count(q.n % 10, 'unité', 'one')},
@@ -182,6 +185,9 @@ class Skill {
         return Question(n: r.nextInt((params['solides'] as List).length), a: r.nextInt(1 << 30));
       case 'choisir' || 'dessin' || 'planetes' || 'corps' || 'probleme' || 'quiz':
         return Question(n: r.nextInt(items.length), a: r.nextInt(1 << 30));
+      case 'piano':
+        // Trouver : le clavier commence à do3, fa3 ou la3 (question.b) ; ailleurs, toujours au do du milieu.
+        return Question(n: r.nextInt((params['cibles'] as List).length), a: r.nextInt(1 << 30), b: params['mode'] == 'trouver' ? r.nextInt(3) : 0);
       case 'ecouter':
         return Question(n: r.nextInt(2), a: r.nextInt(1 << 30), b: r.nextInt(2));
       case 'echecs':

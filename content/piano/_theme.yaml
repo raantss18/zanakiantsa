@@ -1,0 +1,39 @@
+id: piano
+titre: Le piano — pas à pas
+nom: "Le piano"
+noms: {moyens: "Piano", grands: "Piano"}
+# Pour le site vitrine, une phrase pour les parents (tool/build_site.py).
+resume: "Un clavier à l'écran : trouver les notes, la position de do, les premiers airs, puis lire la portée, dans l'ordre des méthodes classiques."
+icone: "1f3b9"
+ages: [5, 18]
+# Le piano ne s'apprend pas à l'école (ADR 0069) : tout débutant commence au clavier ; « Je sais déjà » saute ce qu'il
+# connaît. Les classes au-dessus s'ouvrent quand tout ce qui est en dessous est acquis (ADR 0081).
+hors_ecole: true
+# Progression : docs/piano.md (ADR 0082), dans l'ordre de la Méthode Rose de Ernest Van de Velde (1862–1951) — ordre des
+# notions seulement, aucun texte, dessin ni arrangement repris. Airs traditionnels du domaine public, mis en notes par l'app.
+sources:
+  vandevelde: "https://bibliotheques.paris.fr/doc/SYRACUSE/943598"
+  progression: "https://1piano1blog.com/la-methode-rose-de-ernest-van-de-velde/"
+ordre: [clavier-do, clavier-notes, position-do, air-clair-lune, air-frere-jacques, lire-cle-sol]
+
+# Animation de méthode, jouée à la première ouverture du jour (ADR 0033).
+intro:
+  - texte: "Sur le piano, cherche les deux touches noires : le do est juste à gauche."
+    images: ["1f3b9"]
+  - texte: "Le pouce sur do, puis un doigt par touche : do, ré, mi, fa, sol."
+    images: ["270b", "1f3b5"]
+  - texte: "Écoute le modèle, puis joue. Je t'attends."
+    images: ["1f442", "1f3b6"]
+
+en:
+  titre: "Piano, step by step"
+  nom: "Piano"
+  noms: {moyens: "Piano", grands: "Piano"}
+  resume: "An on-screen keyboard: find the notes, the C position, first tunes, then read the staff, in the order of classic methods."
+  intro:
+    - texte: "On the piano, look for the two black keys: C is just to their left."
+      images: ["1f3b9"]
+    - texte: "Thumb on C, then one finger per key: C, D, E, F, G."
+      images: ["270b", "1f3b5"]
+    - texte: "Listen to the model, then play. I'll wait for you."
+      images: ["1f442", "1f3b6"]

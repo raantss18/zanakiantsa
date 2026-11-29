@@ -288,7 +288,7 @@ void main() {
                 .map((i) => i.theme)
                 .toList(),
         ];
-    const domains = ['lire', 'compter', 'anglais', 'nature', 'explorer', 'code', 'echecs', 'dessin'];
+    const domains = ['lire', 'compter', 'anglais', 'nature', 'explorer', 'code', 'echecs', 'piano', 'dessin'];
 
     test('5e : chaque matière en proportion de ses heures, jamais deux fois le même jour', () {
       final plan = days(classForAge(12), domains, 130);

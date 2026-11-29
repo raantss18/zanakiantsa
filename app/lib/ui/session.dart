@@ -16,6 +16,7 @@ import '../activities/quiz.dart';
 import '../activities/choose.dart';
 import '../activities/letters.dart';
 import '../activities/listen.dart';
+import '../activities/piano.dart';
 import '../activities/motif.dart';
 import '../activities/numbers.dart';
 import '../activities/composer.dart';
@@ -911,6 +912,7 @@ class _SessionPageState extends State<SessionPage> {
                           'choisir' => ChooseActivity(key: ObjectKey(a), attempt: a),
                           'motif' => MotifActivity(key: ObjectKey(a), attempt: a),
                           'ecouter' => ListenActivity(key: ObjectKey(a), attempt: a),
+                          'piano' => PianoActivity(key: ObjectKey(a), attempt: a),
                           'echecs' => ChessActivity(key: ObjectKey(a), attempt: a),
                           'probleme' => ProblemActivity(key: ObjectKey(a), attempt: a),
                           'batonnets' when a.skill.params['mode'] == 'casser' => BreakTenActivity(key: ObjectKey(a), attempt: a),

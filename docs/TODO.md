@@ -9,7 +9,10 @@
   (ADR 0081, choix d'Antsa « dessus après sa classe »). À 10 ans, plus d'aigu/grave de maternelle. Vérifié : tests,
   émulateur (GS : MS et GS ouvertes, CP fermé « Bientôt »).
 - 🔄 Piano (choix : clavier à l'écran + vrai piano au micro), ordre de la Méthode Rose puis un niveau au-dessus :
-  progression écrite dans `docs/piano.md`.
+  progression écrite dans `docs/piano.md`. ✅ Tranche 1 (ADR 0082) : domaine Piano, clavier à l'écran, son synthétisé,
+  6 leçons (trouver le do, do-ré-mi-fa-sol, position de do, Au clair de la lune, Frère Jacques, lire en clé de sol) ;
+  vérifié sur l'émulateur (bonne touche → étoile). ⏳ Rythmes, main gauche et clé de fa, position de sol, deux mains,
+  dièses, croches, accords, gammes, niveau au-dessus ; écoute du vrai piano au micro.
 - ⏳ Trois approches par tranche d'âge (≤ 7, 8–11, 12+) pour les domaines hors école (piano, échecs, code, dessin).
 - ⏳ Carte de progression ; révision espacée plus intelligente ; bilan hebdomadaire pour les parents (choix d'Antsa).
 

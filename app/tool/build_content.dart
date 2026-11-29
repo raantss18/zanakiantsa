@@ -47,6 +47,8 @@ const activities = {
   'fraction': {'mode', 'denominateurs'},
   // ADR 0057 (questions écrites, collège)
   'quiz': <String>{},
+  // ADR 0082 (piano)
+  'piano': {'mode', 'cibles'},
 };
 const sceneTargets = {
   'planetes': {'mercure', 'venus', 'terre', 'mars', 'jupiter', 'saturne', 'uranus', 'neptune'},
@@ -58,6 +60,9 @@ const withItems = {'choisir', 'dessin', 'planetes', 'corps', 'syllabes', 'proble
 const letterModes = {'nom', 'casse', 'cursive', 'initiale', 'syllabe'};
 const dimensions = {'hauteur', 'intensite', 'duree', 'tempo'};
 const pieces = {'r', 'b', 'q', 'k', 'n', 'p'};
+/// ADR 0082 : modes de l'activité piano, et airs connus de `lib/core/piano.dart` (melodies).
+const pianoModes = {'trouver', 'suite', 'lire', 'air'};
+const pianoMelodies = {'clair-de-la-lune', 'frere-jacques'};
 const chessModes = {'etoiles', 'prise', 'echec', 'mat'};
 const requiredPhrases = {'consigne', 'question', 'indice', 'exemple', 'demonstration', 'bravo'};
 final placeholder = RegExp(r'\{(\w+)\}');
@@ -270,6 +275,17 @@ Map<String, dynamic> buildTheme(Directory dir) {
         if (!chessModes.contains(mode)) fail(where, 'echecs : mode ${chessModes.join('|')}');
         if (mode == 'mat' && !{'r', 'q'}.contains(params['piece'])) fail(where, 'echecs : mat avec r ou q seulement');
         if (mode == 'echec' && {'k', 'p'}.contains(params['piece'])) fail(where, 'echecs : échec avec r, b, q ou n');
+      }
+      if (act == 'piano') {
+        if (!pianoModes.contains(params['mode'])) fail(where, 'piano : mode ${pianoModes.join('|')}');
+        final cibles = params['cibles'] as List? ?? const [];
+        if (cibles.isEmpty) fail(where, 'piano : au moins une cible');
+        for (final c in cibles) {
+          final ok = params['mode'] == 'air'
+              ? RegExp('^(${pianoMelodies.join('|')})(:[12])?\$').hasMatch('$c')
+              : '$c'.split(' ').every((n) => RegExp(r'^(do|ré|re|mi|fa|sol|la|si)([#♯b♭]?)(-?\d)$').hasMatch(n));
+          if (!ok) fail(where, 'piano : cible « $c » (notes comme do4 ré4, ou un air connu)');
+        }
       }
       if (act == 'motif' && !RegExp(r'^(AB|ABB|AAB|ABC|AB\+)$').hasMatch('${params['base']}')) {
         fail(where, 'motif : base AB, ABB, AAB, ABC ou AB+ (évolutif)');

@@ -12,6 +12,7 @@ const dayGroups = [
   ['lire', 'nature', 'echecs'],
   ['lire', 'motifs', 'sons'],
   ['anglais', 'code', 'explorer'],
+  ['lire', 'piano', 'compter'],
 ];
 
 /// À partir du CM1 (ADR 0069, demande d'Antsa du 2026-11-08 : « compter, lire ne marche pas pour un grand enfant ») : la
@@ -31,10 +32,10 @@ const dayGroups = [
 /// suites (« Algèbre » et « Organisation et gestion de données » du programme de maths du cycle 3, leçons jusqu'à la 6e)
 /// prennent une demi-heure des heures de maths (supposé : le programme ne dit pas combien d'heures leur donner).
 const dayWeights = <String, Map<String, int>>{
-  'cm': {'lire': 16, 'compter': 9, 'motifs': 1, 'anglais': 3, 'nature': 4, 'explorer': 5, 'dessin': 2, 'sons': 2, 'code': 2, 'echecs': 2},
-  '6e': {'lire': 9, 'compter': 8, 'motifs': 1, 'anglais': 8, 'nature': 6, 'explorer': 6, 'dessin': 2, 'code': 2, 'echecs': 2},
-  'cycle4': {'lire': 9, 'compter': 7, 'anglais': 6, 'nature': 6, 'explorer': 6, 'code': 3, 'echecs': 2},
-  'lycee': {'lire': 8, 'compter': 8, 'anglais': 6, 'nature': 9, 'explorer': 6, 'code': 3, 'echecs': 2},
+  'cm': {'lire': 16, 'compter': 9, 'motifs': 1, 'anglais': 3, 'nature': 4, 'explorer': 5, 'dessin': 2, 'sons': 2, 'code': 2, 'echecs': 2, 'piano': 2},
+  '6e': {'lire': 9, 'compter': 8, 'motifs': 1, 'anglais': 8, 'nature': 6, 'explorer': 6, 'dessin': 2, 'code': 2, 'echecs': 2, 'piano': 2},
+  'cycle4': {'lire': 9, 'compter': 7, 'anglais': 6, 'nature': 6, 'explorer': 6, 'code': 3, 'echecs': 2, 'piano': 2},
+  'lycee': {'lire': 8, 'compter': 8, 'anglais': 6, 'nature': 9, 'explorer': 6, 'code': 3, 'echecs': 2, 'piano': 2},
 };
 
 /// La grille d'une classe (rang dans `schoolLevels`) ; null avant le CM1 : le tour de 4 jours ([dayGroups]) s'applique.

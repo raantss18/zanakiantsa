@@ -1,6 +1,9 @@
 /// Traductions anglaises des phrases écrites par le code des activités (explications d'erreurs, analyse des parties…),
 /// ADR 0064. La clé est le texte français exact ; les valeurs variables s'écrivent {nom}.
 const enActivites = <String, String>{
+  // Piano (ADR 0082)
+  'Une note sur la portée, en clé de sol': 'A note on the staff, treble clef',
+  'Écouter le modèle': 'Listen to the model',
   // core/fractions.dart
   'En bas, on écrit le nombre total de parts ; en haut, les parts coloriées.': 'At the bottom, we write how many parts there are in all; at the top, the coloured parts.',
   'Ça, ce sont les parts blanches. On compte les parts coloriées.': 'Those are the white parts. We count the coloured parts.',
