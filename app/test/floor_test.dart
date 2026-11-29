@@ -27,17 +27,18 @@ void main() {
   topicBand = 'grands'; // 12 ans (ADR 0066) : l'entrée des domaines hors école en dépend
   final all = topics();
   final classe = classForAge(12); // 5e
-  final floor = floorForClass(classe); // CM2
+  final floor = floorForClass(classe); // 6e
 
-  test('le plancher : deux classes sous la sienne', () {
+  test('le plancher : une classe sous la sienne (ADR 0081)', () {
     expect(schoolLevels[classe], '5e');
-    expect(schoolLevels[floor], 'CM2');
+    expect(schoolLevels[floor], '6e');
+    expect(schoolLevels[floorForClass(levelRank('CM1'))], 'CE2');
     expect(floorForClass(classForAge(5)), 0);
   });
 
   // Les domaines proposés à 12 ans (les autres sont cachés, voir plus bas).
   for (final t in all.where((t) => !t.ageless && t.skills.any((s) => s.ref.level >= floor))) {
-    test('${t.id} : à 12 ans, rien sous le CM2 dans les séances, le diagnostic ou le défi', () {
+    test('${t.id} : à 12 ans, rien sous la 6e dans les séances, le diagnostic ou le défi', () {
       final p = progressFor(t, classe);
       final level = {for (final s in t.skills) s.id: s.ref.level};
       final r = Random(3);
@@ -69,14 +70,17 @@ void main() {
 
   test('à 12 ans, la journée ne propose ni les sons ni les suites de maternelle', () {
     final shown = [for (final t in all) if (t.ageless || t.skills.any((s) => s.ref.level >= floor)) t.id];
-    // « Les sons » va jusqu'au CM2 (éducation musicale) : proposé à 12 ans, mais sans ses leçons de maternelle (voir plus
-    // haut, rien sous le CM2) ; à 13 ans, plus du tout.
-    expect(shown, contains('sons'));
-    expect(all.firstWhere((t) => t.id == 'sons').skills.any((s) => s.ref.level >= floorForClass(classForAge(13))), isFalse);
-    // « Les suites » va jusqu'à la 6e (programme du cycle 3) : proposé à 12 ans, sans ses leçons de maternelle ; à 14 ans,
+    // « Les sons » va jusqu'au CM2 (éducation musicale) : à 11 ans (6e), encore proposé sans ses leçons de maternelle ;
+    // à 12 ans, plus du tout (ADR 0081 : une seule classe sous la sienne).
+    expect(shown, isNot(contains('sons')));
+    expect(all.firstWhere((t) => t.id == 'sons').skills.any((s) => s.ref.level >= floorForClass(classForAge(11))), isTrue);
+    // À 10 ans (CM1), plus d'aigu et de grave de maternelle (demande d'Antsa du 2026-11-29).
+    final sons = all.firstWhere((t) => t.id == 'sons');
+    expect(progressFor(sons, classForAge(10)).inRange('aigu-grave'), isFalse);
+    // « Les suites » va jusqu'à la 6e (programme du cycle 3) : proposé à 12 ans, sans ses leçons de maternelle ; à 13 ans,
     // plus du tout.
     expect(shown, contains('motifs'));
-    expect(all.firstWhere((t) => t.id == 'motifs').skills.any((s) => s.ref.level >= floorForClass(classForAge(14))), isFalse);
+    expect(all.firstWhere((t) => t.id == 'motifs').skills.any((s) => s.ref.level >= floorForClass(classForAge(13))), isFalse);
     expect(shown, contains('dessin'), reason: 'le dessin libre est pour tous les âges');
     final tops = {for (final t in all) t.id: t.skills.map((s) => s.ref.level).reduce(max)};
     for (var d = 0; d < 14; d++) {
@@ -144,7 +148,7 @@ void main() {
       expect(first.id, 'sequence-instructions');
       expect(first.level, '6e');
       expect(p.checkable(prerequisitesToCheck(first.ref, [for (final s in code.skills) s.ref])), isEmpty);
-      expect(code.levelsFor(classe), (floor: levelRank('6e'), start: levelRank('6e'), ceiling: levelRank('3e')));
+      expect(code.levelsFor(classe), (floor: levelRank('6e'), start: levelRank('6e'), ceiling: levelRank('5e')));
     });
 
     test('code, 15 ans débutant : aussi le début des programmes écrits, pas la 3e', () {
@@ -225,34 +229,45 @@ void main() {
     }
   });
 
-  // Demande d'Antsa du 2026-11-12 : « si l'enfant est en 6e, les cours qu'il doit pouvoir voir sont CM1 à 4e ».
-  group('la fenêtre de sa classe : deux en dessous, deux au-dessus', () {
+  // ADR 0081 (demande d'Antsa du 2026-11-29) : « pour la classe de CM1, à partir d'une classe antérieure, et si l'enfant
+  // est avancé, ça se débloque au fur et à mesure » ; au-dessus, classe par classe, quand tout ce qui est en dessous est acquis.
+  group('la fenêtre de sa classe : une en dessous, puis classe par classe', () {
     final sixieme = levelRank('6e');
-    test('en 6e : du CM1 à la 4e', () {
-      expect(schoolLevels[floorForClass(sixieme)], 'CM1');
-      expect(schoolLevels[ceilingForClass(sixieme)], '4e');
+    test('en 6e : du CM2 à la 6e au départ', () {
+      expect(schoolLevels[floorForClass(sixieme)], 'CM2');
+      expect(schoolLevels[ceilingForClass(sixieme)], '6e');
     });
     for (final t in all.where((t) => !t.ageless)) {
-      test('${t.id} : en 6e, rien après la 4e, même quand tout le reste est acquis', () {
+      test('${t.id} : en 6e, la classe suivante ne s\'ouvre que quand tout ce qui est en dessous est acquis', () {
         final l = t.levelsFor(sixieme);
         final level = {for (final s in t.skills) s.id: s.ref.level};
-        // Tout ce qui est sous le plafond est réussi au test de départ : il ne reste rien à apprendre dans la fenêtre.
+        final refs = [for (final s in t.skills) s.ref];
+        // Rien d'acquis : la leçon à apprendre n'est jamais au-dessus de sa classe, rien au-dessus n'est ouvert.
+        final fresh = Progress(refs, const [], startLevel: l.start, floor: l.floor, ceiling: l.ceiling);
+        if (fresh.newSkill case final id?) expect(level[id]!, lessThanOrEqualTo(l.ceiling), reason: id);
+        for (final s in t.skills.where((s) => s.ref.level > l.ceiling)) {
+          expect(fresh.choosable(s.id, sixieme), isFalse, reason: s.id);
+        }
+        // Tout jusqu'à sa classe réussi : la classe suivante (et elle seule) s'ouvre.
         final placed = {for (final s in t.skills) if (s.ref.level <= l.ceiling) s.id};
-        final p = Progress([for (final s in t.skills) s.ref], const [],
-            startLevel: l.start, floor: l.floor, ceiling: l.ceiling, placed: placed);
-        expect(p.newSkill, isNull);
+        final p = Progress(refs, const [], startLevel: l.start, floor: l.floor, ceiling: l.ceiling, placed: placed);
+        final above = [for (final s in t.skills) if (s.ref.level > l.ceiling) s.ref.level];
+        if (above.isEmpty) {
+          expect(p.ceiling, l.ceiling);
+          expect(p.newSkill, isNull);
+          return;
+        }
+        final next = above.reduce(min);
+        expect(p.ceiling, next);
+        expect(level[p.newSkill!], next);
+        for (final s in t.skills) {
+          expect(p.choosable(s.id, sixieme), s.ref.level >= l.floor && s.ref.level <= next, reason: s.id);
+        }
         for (var d = 0; d < 20; d++) {
           for (final id in p.plan(DateTime(2026, 11, 1 + d))) {
-            expect(level[id]!, lessThanOrEqualTo(l.ceiling), reason: id);
+            expect(level[id]!, lessThanOrEqualTo(next), reason: id);
           }
         }
-        for (final s in t.skills.where((s) => s.ref.level > l.ceiling)) {
-          expect(p.inRange(s.id), isFalse, reason: s.id);
-          expect(p.choosable(s.id, sixieme), isFalse, reason: s.id);
-        }
-        // Sans rien d'acquis non plus : la leçon à apprendre n'est jamais au-dessus du plafond.
-        final fresh = Progress([for (final s in t.skills) s.ref], const [], startLevel: l.start, floor: l.floor, ceiling: l.ceiling);
-        if (fresh.newSkill case final id?) expect(level[id]!, lessThanOrEqualTo(l.ceiling), reason: id);
       });
     }
   });

@@ -3,6 +3,16 @@
 > Une seule liste, tenue à jour à chaque tâche. Statuts : ✅ fait · 🔄 en cours · ⏳ à faire · ❓ décision d'Antsa.
 > Une tâche n'est ✅ qu'après tests + essai réel sur les tablettes (`CLAUDE.md`).
 
+## 🔄 2026-11-29 — Innover : niveaux, âges, piano, carte, révision, bilan (demande d'Antsa)
+
+- ✅ Leçons ouvertes : la classe d'en dessous et la sienne, puis au-dessus classe par classe quand tout est acquis
+  (ADR 0081, choix d'Antsa « dessus après sa classe »). À 10 ans, plus d'aigu/grave de maternelle. Vérifié : tests,
+  émulateur (GS : MS et GS ouvertes, CP fermé « Bientôt »).
+- 🔄 Piano (choix : clavier à l'écran + vrai piano au micro), ordre de la Méthode Rose puis un niveau au-dessus :
+  progression écrite dans `docs/piano.md`.
+- ⏳ Trois approches par tranche d'âge (≤ 7, 8–11, 12+) pour les domaines hors école (piano, échecs, code, dessin).
+- ⏳ Carte de progression ; révision espacée plus intelligente ; bilan hebdomadaire pour les parents (choix d'Antsa).
+
 ## 🔄 2026-11-21 — Alerte Play Protect sur une tablette (signalée par Antsa)
 
 - ✅ Cause trouvée : les APK étaient signés avec la clé debug Android (`CN=Android Debug`). Permissions saines.

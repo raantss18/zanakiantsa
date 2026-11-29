@@ -33,14 +33,14 @@ int startLevelForClass(int classe) => max(0, classe - 1);
 
 int startLevelForAge(int age) => startLevelForClass(classForAge(age));
 
-/// Plancher d'une classe (ADR 0065, demande d'Antsa du 2026-11-08 : « à douze ans on ne compte plus les voitures ni les
-/// syllabes ») : une notion à deux classes ou plus sous celle de l'enfant n'est plus jamais proposée — ni en diagnostic, ni
-/// en révision, ni en entraînement, ni au défi. Elle est tenue pour acquise.
-int floorForClass(int classe) => max(0, classe - 2);
+/// Plancher d'une classe (ADR 0081, demande d'Antsa du 2026-11-29 : « pour la classe de CM1, à partir d'une classe
+/// antérieure ») : une notion à deux classes ou plus sous celle de l'enfant n'est plus jamais proposée — ni en diagnostic, ni
+/// en révision, ni en entraînement, ni au défi. Elle est tenue pour acquise. Un CM1 voit le CE2 et le CM1.
+int floorForClass(int classe) => max(0, classe - 1);
 
-/// Plafond d'une classe (demande d'Antsa du 2026-11-12 : « si l'enfant est en 6e, les cours qu'il doit pouvoir voir sont
-/// CM1 à 4e ») : rien au-delà de deux classes au-dessus de la sienne n'est montré ni proposé.
-int ceilingForClass(int classe) => classe + 2;
+/// Plafond de départ d'une classe (ADR 0081) : sa classe. Au-dessus, les classes s'ouvrent une à une, quand tout ce qui
+/// est en dessous est acquis dans le domaine (« si l'enfant est avancé, ça se débloque au fur et à mesure »), sans limite.
+int ceilingForClass(int classe) => classe;
 
 /// Le point de départ dans un domaine : jamais au-delà de ce que ce domaine propose de plus avancé. Sans cela, pour un
 /// grand, toutes ses compétences compteraient comme acquises et il n'y aurait plus rien à y apprendre.
@@ -72,7 +72,8 @@ const placementPerSkill = 2, placementSkills = 6;
 
 class Progress {
   Progress(this.skills, List<Answer> journal,
-      {this.sessionsDone = 0, this.startLevel = 0, this.floor = 0, this.ceiling = 99, this.placed = const {}}) {
+      {this.sessionsDone = 0, this.startLevel = 0, this.floor = 0, int ceiling = 99, this.placed = const {}})
+      : _baseCeiling = ceiling {
     for (final a in journal) {
       _bySkill.putIfAbsent(a.skill, () => []).add(a);
     }
@@ -92,8 +93,27 @@ class Progress {
 
   int _level(String id) => skills.firstWhere((s) => s.id == id, orElse: () => SkillRef(id, const [], level: 99)).level;
 
-  /// Plafond : les compétences plus hautes ne sont ni montrées ni proposées (voir [ceilingForClass]).
-  final int ceiling;
+  final int _baseCeiling;
+
+  /// Plafond (ADR 0081) : sa classe au départ ([ceilingForClass]), puis une classe de plus chaque fois que tout ce qui est
+  /// en dessous est acquis dans ce domaine. Les compétences plus hautes ne sont pas proposées ; seule la classe juste
+  /// au-dessus se montre, fermée, pour qu'il voie ce qui l'attend.
+  late final int ceiling = _climb();
+
+  int _climb() {
+    var c = _baseCeiling;
+    while (skills.any((s) => s.level > c) && skills.where((s) => s.level <= c).every((s) => mastered(s.id))) {
+      c = skills.where((s) => s.level > c).map((s) => s.level).reduce(min);
+    }
+    return c;
+  }
+
+  /// Montrée dans la liste des leçons : sa fenêtre, plus la classe suivante, fermée.
+  bool visible(String id) {
+    if (belowFloor(id)) return false;
+    final above = [for (final s in skills) if (s.level > ceiling) s.level];
+    return _level(id) <= ceiling || (above.isNotEmpty && _level(id) == above.reduce(min));
+  }
 
   /// Trop facile pour la classe de l'enfant : jamais proposée.
   bool belowFloor(String id) => _level(id) < floor;
@@ -101,7 +121,7 @@ class Progress {
   /// Trop loin au-dessus de sa classe : ni montrée, ni proposée.
   bool aboveCeiling(String id) => _level(id) > ceiling;
 
-  /// Dans la fenêtre de sa classe (deux classes en dessous à deux au-dessus) : la seule partie du domaine qu'il voit.
+  /// Dans la fenêtre de sa classe (la classe d'en dessous, la sienne, et ce qu'il a ouvert au-dessus).
   bool inRange(String id) => !belowFloor(id) && !aboveCeiling(id);
 
   /// Les prérequis à vérifier au diagnostic : ceux qui ne sont pas sous le plancher.
@@ -197,14 +217,9 @@ class Progress {
   List<String> focusPlan(String id, Random r) =>
       [for (var i = 0; i < questionsPerSession; i++) (i % 3 == 2 ? practice(r, not: id) : null) ?? id];
 
-  /// Peut-on choisir cette leçon ? Jusqu'à la classe de l'enfant, oui ; au-dessus, quand toutes les leçons de sa classe et
-  /// d'en dessous sont acquises dans ce domaine (« un élève avancé peut monter quand il a fini son niveau »).
-  bool choosable(String id, int classe) {
-    final l = _level(id);
-    if (l < floor || l > ceiling) return false;
-    if (l <= classe) return true;
-    return skills.where((s) => s.level <= classe).every((s) => mastered(s.id));
-  }
+  /// Peut-on choisir cette leçon ? Dans sa fenêtre, oui : sa classe et celle d'en dessous, puis chaque classe au-dessus
+  /// une fois tout ce qui est en dessous acquis dans ce domaine ([ceiling], ADR 0081).
+  bool choosable(String id, int classe) => inRange(id);
 
   /// Après une question restée difficile (pas trouvée, ou trouvée au troisième essai) : une question proche de la même
   /// notion revient deux questions plus loin (ADR 0071), le temps de penser à autre chose puis d'essayer ce qu'on vient de

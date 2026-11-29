@@ -284,7 +284,8 @@ class LessonPicker extends StatelessWidget {
     final tp = app.topic(topic);
     final p = app.progressOf(tp);
     final classe = app.schoolClass;
-    final shown = [for (final s in tp.skills) if (p.inRange(s.id)) s];
+    // Sa fenêtre, plus la classe juste au-dessus, fermée : il voit ce qui s'ouvrira (ADR 0081).
+    final shown = [for (final s in tp.skills) if (p.visible(s.id)) s];
     final levels = {for (final s in shown) s.level}.toList()..sort((a, b) => levelRank(a).compareTo(levelRank(b)));
     return Scaffold(
       body: UniverseBackground(
@@ -312,7 +313,7 @@ class LessonPicker extends StatelessWidget {
   Widget _row(BuildContext context, AppState app, Skill s, Progress p, int classe) {
     final open = p.choosable(s.id, classe);
     final (icon, state) = !open
-        ? ('1f512', t('Après ta classe : finis d\'abord les leçons de ta classe.'))
+        ? ('1f512', t('Bientôt : finis d\'abord les leçons d\'en dessous.'))
         : p.earned(s.id)
             ? ('2705', t('Acquise'))
             : p.skipped(s.id)
