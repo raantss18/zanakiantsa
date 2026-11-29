@@ -1,0 +1,140 @@
+id: madagascar-carte
+titre: "Madagascar sur une carte"
+niveau: CE1
+prerequis: [paysages-proches-lointains]
+programme: { source: mg, texte: "Choix d'Antsa (2026-11-29) : se repérer sur la carte de Madagascar, à la place de la carte de France (même place dans la progression)." }
+activite: quiz
+parametres: {}
+idee: "Madagascar est une grande île de l'océan Indien, au sud-est de l'Afrique. Sa capitale est Antananarivo, au centre de l'île."
+phrases:
+  consigne: "Écoute ou lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Pense à la carte de Madagascar : le nord en haut, la capitale au milieu, la mer tout autour."
+  exemple: "Exemple : sur la carte, Antananarivo est marquée par un point au centre de l'île : c'est la capitale."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Quelle est la capitale de Madagascar ?"
+    figure: { type: carte, vue: madagascar, points: [{ lon: 47.52, lat: -18.91, texte: "?" }] }
+    nom: "Antananarivo"
+    explication: "Antananarivo est la capitale de Madagascar, au centre de l'île, sur les Hautes Terres."
+    pieges:
+      - { texte: "Toamasina", pourquoi: "Toamasina est un grand port de la côte est, mais la capitale est Antananarivo." }
+      - { texte: "Mahajanga", pourquoi: "Mahajanga est une ville de la côte ouest, mais la capitale est Antananarivo." }
+  - texte: "Madagascar est-il une île ?"
+    figure: { type: carte, vue: ocean-indien, pays: [MDG] }
+    nom: "Oui : une île, entourée d'eau de tous les côtés."
+    explication: "Madagascar est une île : la mer l'entoure de tous les côtés. C'est même l'une des plus grandes îles du monde."
+    pieges:
+      - { texte: "Non : c'est un morceau de l'Afrique.", pourquoi: "Madagascar est près de l'Afrique, mais la mer l'en sépare : c'est une île." }
+      - { texte: "Non : c'est un continent.", pourquoi: "Un continent est bien plus grand : Madagascar est une île, près du continent africain." }
+  - texte: "Près de quel continent se trouve Madagascar ?"
+    figure: { type: carte, pays: [MDG] }
+    nom: "L'Afrique"
+    explication: "Madagascar est une île au sud-est de l'Afrique, de l'autre côté du canal du Mozambique."
+    pieges:
+      - { texte: "L'Europe", pourquoi: "L'Europe est très loin au nord ; Madagascar est près de l'Afrique." }
+      - { texte: "L'Amérique", pourquoi: "L'Amérique est de l'autre côté de l'océan Atlantique ; Madagascar est près de l'Afrique." }
+  - texte: "Comment s'appelle la mer entre Madagascar et l'Afrique ?"
+    figure: { type: carte, vue: ocean-indien, pays: [MDG], textes: [{ lon: 41.5, lat: -18, texte: "?" }] }
+    nom: "Le canal du Mozambique"
+    explication: "Le canal du Mozambique sépare Madagascar de l'Afrique ; il mesure environ 400 km de large."
+    pieges:
+      - { texte: "La mer Méditerranée", pourquoi: "La Méditerranée est au nord de l'Afrique, entre l'Afrique et l'Europe." }
+      - { texte: "La mer Rouge", pourquoi: "La mer Rouge est entre l'Afrique et l'Arabie, bien plus au nord." }
+  - texte: "Quel grand port se trouve sur la côte est de Madagascar ?"
+    figure: { type: carte, vue: madagascar, points: [{ lon: 49.40, lat: -18.15, texte: "?" }] }
+    nom: "Toamasina"
+    explication: "Toamasina est le grand port de la côte est, au bord de l'océan Indien."
+    pieges:
+      - { texte: "Antsirabe", pourquoi: "Antsirabe est sur les Hautes Terres, loin de la mer." }
+      - { texte: "Fianarantsoa", pourquoi: "Fianarantsoa est sur les Hautes Terres, au sud d'Antananarivo, pas au bord de la mer." }
+  - texte: "Quelle ville se trouve tout au nord de Madagascar ?"
+    figure: { type: carte, vue: madagascar, points: [{ lon: 49.29, lat: -12.28, texte: "?" }] }
+    nom: "Antsiranana"
+    explication: "Antsiranana est tout au nord de l'île ; c'est le chef-lieu de la région Diana."
+    pieges:
+      - { texte: "Toliara", pourquoi: "Toliara est au sud-ouest de l'île." }
+      - { texte: "Antananarivo", pourquoi: "Antananarivo est au centre de l'île." }
+  - texte: "Quelle ville se trouve au sud-ouest de Madagascar, au bord du canal du Mozambique ?"
+    figure: { type: carte, vue: madagascar, points: [{ lon: 43.67, lat: -23.35, texte: "?" }] }
+    nom: "Toliara"
+    explication: "Toliara est au sud-ouest, au bord du canal du Mozambique ; c'est le chef-lieu de la région Atsimo-Andrefana."
+    pieges:
+      - { texte: "Antsiranana", pourquoi: "Antsiranana est tout au nord de l'île." }
+      - { texte: "Toamasina", pourquoi: "Toamasina est sur la côte est, au bord de l'océan Indien." }
+  - texte: "Sur la carte, où est le nord ?"
+    image: 1f9ed
+    nom: "En haut"
+    explication: "Sur la plupart des cartes, le nord est en haut : Antsiranana, tout au nord de Madagascar, est en haut de la carte."
+    pieges:
+      - { texte: "En bas", pourquoi: "En bas, c'est le sud : Toliara et le sud de l'île." }
+      - { texte: "À droite", pourquoi: "À droite, c'est l'est : la côte de Toamasina." }
+
+en:
+  titre: "Madagascar on a map"
+  idee: "Madagascar is a big island in the Indian Ocean, south-east of Africa. Its capital is Antananarivo, in the middle of the island."
+  phrases:
+    consigne: "Listen to or read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Think of the map of Madagascar: north at the top, the capital in the middle, the sea all around."
+    exemple: "Example: on the map, Antananarivo is marked with a dot in the middle of the island: it is the capital."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "What is the capital of Madagascar?"
+      figure: { type: carte, vue: madagascar, points: [{ lon: 47.52, lat: -18.91, texte: "?" }] }
+      nom: "Antananarivo"
+      explication: "Antananarivo is the capital of Madagascar, in the middle of the island, on the Highlands."
+      pieges:
+        - { texte: "Toamasina", pourquoi: "Toamasina is a big port on the east coast, but the capital is Antananarivo." }
+        - { texte: "Mahajanga", pourquoi: "Mahajanga is a town on the west coast, but the capital is Antananarivo." }
+    - texte: "Is Madagascar an island?"
+      figure: { type: carte, vue: ocean-indien, pays: [MDG] }
+      nom: "Yes: an island, with water all around it."
+      explication: "Madagascar is an island: the sea is all around it. It is even one of the biggest islands in the world."
+      pieges:
+        - { texte: "No: it is a piece of Africa.", pourquoi: "Madagascar is near Africa, but the sea separates them: it is an island." }
+        - { texte: "No: it is a continent.", pourquoi: "A continent is much bigger: Madagascar is an island near the African continent." }
+    - texte: "Which continent is Madagascar near?"
+      figure: { type: carte, pays: [MDG] }
+      nom: "Africa"
+      explication: "Madagascar is an island south-east of Africa, across the Mozambique Channel."
+      pieges:
+        - { texte: "Europe", pourquoi: "Europe is far to the north; Madagascar is near Africa." }
+        - { texte: "America", pourquoi: "America is on the other side of the Atlantic Ocean; Madagascar is near Africa." }
+    - texte: "What is the sea between Madagascar and Africa called?"
+      figure: { type: carte, vue: ocean-indien, pays: [MDG], textes: [{ lon: 41.5, lat: -18, texte: "?" }] }
+      nom: "The Mozambique Channel"
+      explication: "The Mozambique Channel separates Madagascar from Africa; it is about 400 km wide."
+      pieges:
+        - { texte: "The Mediterranean Sea", pourquoi: "The Mediterranean is north of Africa, between Africa and Europe." }
+        - { texte: "The Red Sea", pourquoi: "The Red Sea is between Africa and Arabia, much further north." }
+    - texte: "Which big port is on the east coast of Madagascar?"
+      figure: { type: carte, vue: madagascar, points: [{ lon: 49.40, lat: -18.15, texte: "?" }] }
+      nom: "Toamasina"
+      explication: "Toamasina is the big port of the east coast, on the Indian Ocean."
+      pieges:
+        - { texte: "Antsirabe", pourquoi: "Antsirabe is on the Highlands, far from the sea." }
+        - { texte: "Fianarantsoa", pourquoi: "Fianarantsoa is on the Highlands, south of Antananarivo, not by the sea." }
+    - texte: "Which town is at the very north of Madagascar?"
+      figure: { type: carte, vue: madagascar, points: [{ lon: 49.29, lat: -12.28, texte: "?" }] }
+      nom: "Antsiranana"
+      explication: "Antsiranana is at the very north of the island; it is the capital of the Diana region."
+      pieges:
+        - { texte: "Toliara", pourquoi: "Toliara is in the south-west of the island." }
+        - { texte: "Antananarivo", pourquoi: "Antananarivo is in the middle of the island." }
+    - texte: "Which town is in the south-west of Madagascar, by the Mozambique Channel?"
+      figure: { type: carte, vue: madagascar, points: [{ lon: 43.67, lat: -23.35, texte: "?" }] }
+      nom: "Toliara"
+      explication: "Toliara is in the south-west, by the Mozambique Channel; it is the capital of the Atsimo-Andrefana region."
+      pieges:
+        - { texte: "Antsiranana", pourquoi: "Antsiranana is at the very north of the island." }
+        - { texte: "Toamasina", pourquoi: "Toamasina is on the east coast, by the Indian Ocean." }
+    - texte: "On the map, where is north?"
+      image: 1f9ed
+      nom: "At the top"
+      explication: "On most maps north is at the top: Antsiranana, at the very north of Madagascar, is at the top of the map."
+      pieges:
+        - { texte: "At the bottom", pourquoi: "At the bottom is south: Toliara and the south of the island." }
+        - { texte: "On the right", pourquoi: "On the right is east: the coast of Toamasina." }

@@ -1,0 +1,120 @@
+id: madagascar-relief-climat
+titre: "Relief, fleuves et climat de Madagascar"
+niveau: CM1
+prerequis: [madagascar-carte]
+programme: { source: mg, texte: "Choix d'Antsa (2026-11-29) : les grands repères géographiques de Madagascar (relief, fleuves, lacs, climat)." }
+activite: quiz
+parametres: {}
+idee: "Madagascar est la 4e plus grande île du monde. Au centre, les Hautes Terres ; le Maromokotro, au nord, est le point le plus haut. Il pleut surtout de novembre à avril."
+phrases:
+  consigne: "Écoute ou lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Pense à la carte du relief : les Hautes Terres au centre, les côtes autour ; et aux deux saisons, la pluie et la sèche."
+  exemple: "Exemple : le Maromokotro, dans le massif du Tsaratanana, culmine à 2 876 m : c'est le plus haut sommet de Madagascar."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Quel est le plus haut sommet de Madagascar ?"
+    figure: { type: carte, vue: madagascar, points: [{ lon: 48.95, lat: -14.0, texte: "?" }] }
+    nom: "Le Maromokotro"
+    explication: "Le Maromokotro, dans le massif du Tsaratanana, au nord, culmine à 2 876 m."
+    pieges:
+      - { texte: "Le Kilimandjaro", pourquoi: "Le Kilimandjaro est le plus haut sommet d'Afrique, en Tanzanie, pas à Madagascar." }
+      - { texte: "Le mont Blanc", pourquoi: "Le mont Blanc est dans les Alpes, en Europe." }
+  - texte: "Quelle place Madagascar occupe-t-il parmi les plus grandes îles du monde ?"
+    figure: { type: carte, pays: [MDG] }
+    nom: "La 4e"
+    explication: "Avec 591 896 km², Madagascar est la 4e île du monde, après le Groenland, la Nouvelle-Guinée et Bornéo."
+    pieges:
+      - { texte: "La 1re", pourquoi: "La plus grande île du monde est le Groenland ; Madagascar est 4e." }
+      - { texte: "La 20e", pourquoi: "Madagascar est bien plus grand : c'est la 4e île du monde." }
+  - texte: "Quel est le plus long fleuve de Madagascar ?"
+    nom: "Le Mangoky"
+    explication: "Le Mangoky, à l'ouest, mesure environ 564 km : c'est le plus long fleuve de l'île."
+    pieges:
+      - { texte: "Le Nil", pourquoi: "Le Nil est le plus long fleuve d'Afrique, mais il coule en Égypte et au Soudan, pas à Madagascar." }
+      - { texte: "La Seine", pourquoi: "La Seine coule en France, en Europe." }
+  - texte: "Quel est le plus grand lac de Madagascar ?"
+    nom: "Le lac Alaotra"
+    explication: "Le lac Alaotra, au nord-est d'Antananarivo, est le plus grand lac du pays, d'environ 900 km²."
+    pieges:
+      - { texte: "Le lac Victoria", pourquoi: "Le lac Victoria est le plus grand lac d'Afrique, sur le continent, pas à Madagascar." }
+      - { texte: "Le lac Léman", pourquoi: "Le lac Léman est en Europe, entre la Suisse et la France." }
+  - texte: "Pendant quels mois tombe la plus grande partie de la pluie à Madagascar ?"
+    image: 1f327
+    nom: "De novembre à avril"
+    explication: "La saison des pluies va de novembre à avril ; la saison sèche, de mai à octobre."
+    pieges:
+      - { texte: "De mai à octobre", pourquoi: "De mai à octobre, c'est la saison sèche." }
+      - { texte: "Toute l'année pareil", pourquoi: "Madagascar a deux saisons bien différentes : une saison des pluies et une saison sèche." }
+  - texte: "Quelle côte de Madagascar est la plus touchée par les cyclones ?"
+    image: 1f32c
+    nom: "La côte est"
+    explication: "Les cyclones arrivent surtout par l'océan Indien et frappent la côte est, de janvier à mars."
+    pieges:
+      - { texte: "La côte ouest", pourquoi: "La côte ouest, au bord du canal du Mozambique, est moins souvent touchée que la côte est." }
+      - { texte: "Aucune : il n'y a pas de cyclones.", pourquoi: "Madagascar connaît des cyclones presque chaque année, surtout sur la côte est." }
+  - texte: "Comment appelle-t-on la région du centre de l'île, en altitude, où se trouve Antananarivo ?"
+    nom: "Les Hautes Terres"
+    explication: "Les Hautes Terres occupent le centre de l'île, en altitude ; Antananarivo, Antsirabe et Fianarantsoa s'y trouvent."
+    pieges:
+      - { texte: "Le désert", pourquoi: "Le centre de Madagascar n'est pas un désert : c'est un plateau en altitude." }
+      - { texte: "La côte", pourquoi: "La côte est au bord de la mer ; le centre de l'île est en altitude." }
+
+en:
+  titre: "Relief, rivers and climate of Madagascar"
+  idee: "Madagascar is the world's 4th largest island. In the centre are the Highlands; Maromokotro, in the north, is the highest point. Most rain falls from November to April."
+  phrases:
+    consigne: "Listen to or read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Think of the relief map: the Highlands in the centre, the coasts around; and of the two seasons, rainy and dry."
+    exemple: "Example: Maromokotro, in the Tsaratanana massif, reaches 2,876 m: it is the highest peak in Madagascar."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "What is the highest peak in Madagascar?"
+      figure: { type: carte, vue: madagascar, points: [{ lon: 48.95, lat: -14.0, texte: "?" }] }
+      nom: "Maromokotro"
+      explication: "Maromokotro, in the Tsaratanana massif in the north, reaches 2,876 m."
+      pieges:
+        - { texte: "Kilimanjaro", pourquoi: "Kilimanjaro is Africa's highest peak, in Tanzania, not in Madagascar." }
+        - { texte: "Mont Blanc", pourquoi: "Mont Blanc is in the Alps, in Europe." }
+    - texte: "Where does Madagascar rank among the world's biggest islands?"
+      figure: { type: carte, pays: [MDG] }
+      nom: "4th"
+      explication: "With 591,896 km², Madagascar is the world's 4th largest island, after Greenland, New Guinea and Borneo."
+      pieges:
+        - { texte: "1st", pourquoi: "The biggest island in the world is Greenland; Madagascar is 4th." }
+        - { texte: "20th", pourquoi: "Madagascar is much bigger: it is the world's 4th largest island." }
+    - texte: "What is the longest river in Madagascar?"
+      nom: "The Mangoky"
+      explication: "The Mangoky, in the west, is about 564 km long: it is the island's longest river."
+      pieges:
+        - { texte: "The Nile", pourquoi: "The Nile is Africa's longest river, but it flows through Egypt and Sudan, not Madagascar." }
+        - { texte: "The Seine", pourquoi: "The Seine flows in France, in Europe." }
+    - texte: "What is the biggest lake in Madagascar?"
+      nom: "Lake Alaotra"
+      explication: "Lake Alaotra, north-east of Antananarivo, is the country's biggest lake, about 900 km²."
+      pieges:
+        - { texte: "Lake Victoria", pourquoi: "Lake Victoria is Africa's biggest lake, on the mainland, not in Madagascar." }
+        - { texte: "Lake Geneva", pourquoi: "Lake Geneva is in Europe, between Switzerland and France." }
+    - texte: "In which months does most of the rain fall in Madagascar?"
+      image: 1f327
+      nom: "From November to April"
+      explication: "The rainy season runs from November to April; the dry season from May to October."
+      pieges:
+        - { texte: "From May to October", pourquoi: "From May to October is the dry season." }
+        - { texte: "The same all year", pourquoi: "Madagascar has two very different seasons: a rainy one and a dry one." }
+    - texte: "Which coast of Madagascar is hit most by cyclones?"
+      image: 1f32c
+      nom: "The east coast"
+      explication: "Cyclones come mostly from the Indian Ocean and hit the east coast, from January to March."
+      pieges:
+        - { texte: "The west coast", pourquoi: "The west coast, on the Mozambique Channel, is hit less often than the east coast." }
+        - { texte: "None: there are no cyclones.", pourquoi: "Madagascar has cyclones almost every year, mostly on the east coast." }
+    - texte: "What is the high central area of the island, where Antananarivo is, called?"
+      nom: "The Highlands"
+      explication: "The Highlands cover the centre of the island, at altitude; Antananarivo, Antsirabe and Fianarantsoa are there."
+      pieges:
+        - { texte: "The desert", pourquoi: "The centre of Madagascar is not a desert: it is a high plateau." }
+        - { texte: "The coast", pourquoi: "The coast is by the sea; the centre of the island is high up." }

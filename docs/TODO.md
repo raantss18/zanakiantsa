@@ -65,7 +65,9 @@ Rien de tout cela n'est encore publié (dernière version publiée : 1.2.0). Pro
 0. 🔄 **Histoire-géographie** (demande d'Antsa du 2026-11-29) : histoire et géographie **de Madagascar, de l'Afrique,
    de l'océan Indien et du monde** plutôt que de la France. Choix d'Antsa : garder l'ordre par classe ; en français
    avec les noms malgaches ; thèmes : histoire de Madagascar, géographie de Madagascar, Afrique et océan Indien, monde.
-   Recherche des faits avec sources en cours. Plan :
+   Sources : `docs/sources-madagascar.md` (ADR 0087). ✅ Tranche 1 (géographie) : Madagascar sur une carte (CE1),
+   animaux et plantes (CE2), relief-fleuves-climat (CM1), Afrique et océan Indien (CM2), régions-population-voisins (3e,
+   24 régions) ; « la France sur une carte » et « la France et l'outre-mer » retirées. ⏳ Tranche 2 (histoire). Plan :
    - **Remplacer** (même classe) : `france-carte` (CE1) → Madagascar sur une carte ; `france-outre-mer` (3e) → les
      régions de Madagascar et ses voisins ; `laicite-republique` (3e) → les symboles et institutions de la République
      de Madagascar ; `moyen-age` (5e) → peuplement de Madagascar et premiers royaumes ; `republique-xixe` (4e) → le

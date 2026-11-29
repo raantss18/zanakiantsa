@@ -1,0 +1,132 @@
+id: afrique-ocean-indien
+titre: "L'Afrique et l'océan Indien"
+niveau: CM2
+prerequis: [continents-oceans, madagascar-carte]
+programme: { source: mg, texte: "Choix d'Antsa (2026-11-29) : les grands repères de l'Afrique et des îles de l'océan Indien, voisines de Madagascar." }
+activite: quiz
+parametres: {}
+idee: "L'Union africaine compte 55 pays. L'Afrique a le Nil, plus long fleuve, et le Sahara, plus grand désert chaud. Madagascar a pour voisines les Comores, Maurice, les Seychelles et La Réunion."
+phrases:
+  consigne: "Écoute ou lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Pense à la carte de l'Afrique : le Sahara au nord, le Nil à l'est, et les îles autour de Madagascar."
+  exemple: "Exemple : le Nil, environ 6 650 km, est le plus long fleuve d'Afrique."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Combien de pays sont membres de l'Union africaine ?"
+    nom: "55"
+    explication: "L'Union africaine compte 55 États membres ; son siège est à Addis-Abeba, en Éthiopie."
+    pieges:
+      - { texte: "12", pourquoi: "C'est bien plus : l'Union africaine compte 55 États." }
+      - { texte: "200", pourquoi: "Il y a moins de 200 pays dans le monde entier ; l'Union africaine en compte 55." }
+  - texte: "Quel est le plus long fleuve d'Afrique ?"
+    nom: "Le Nil"
+    explication: "Le Nil, environ 6 650 km, est le plus long fleuve d'Afrique ; il se jette dans la mer Méditerranée."
+    pieges:
+      - { texte: "Le Mangoky", pourquoi: "Le Mangoky est le plus long fleuve de Madagascar, bien plus court que le Nil." }
+      - { texte: "L'Amazone", pourquoi: "L'Amazone coule en Amérique du Sud." }
+  - texte: "Quel est le plus grand désert chaud du monde, au nord de l'Afrique ?"
+    figure: { type: carte, textes: [{ lon: 10, lat: 23, texte: "?" }] }
+    nom: "Le Sahara"
+    explication: "Le Sahara, au nord de l'Afrique, est le plus grand désert chaud du monde : environ 8,6 millions de km²."
+    pieges:
+      - { texte: "Le Kalahari", pourquoi: "Le Kalahari est un désert du sud de l'Afrique ; le plus grand désert chaud est le Sahara, au nord." }
+      - { texte: "L'Antarctique", pourquoi: "L'Antarctique est un désert froid, au pôle Sud." }
+  - texte: "Quel est le plus haut sommet d'Afrique ?"
+    nom: "Le Kilimandjaro"
+    explication: "Le Kilimandjaro, en Tanzanie, culmine à 5 895 m : c'est le plus haut sommet d'Afrique."
+    pieges:
+      - { texte: "Le Maromokotro", pourquoi: "Le Maromokotro, 2 876 m, est le plus haut sommet de Madagascar, pas de l'Afrique." }
+      - { texte: "L'Everest", pourquoi: "L'Everest est en Asie : c'est le plus haut sommet du monde." }
+  - texte: "Quel est le plus grand pays d'Afrique ?"
+    figure: { type: carte, pays: [DZA] }
+    nom: "L'Algérie"
+    explication: "L'Algérie, au nord de l'Afrique, est le plus grand pays du continent."
+    pieges:
+      - { texte: "Madagascar", pourquoi: "Madagascar est une grande île, mais l'Algérie est bien plus grande." }
+      - { texte: "L'Égypte", pourquoi: "L'Égypte est grande, mais l'Algérie l'est davantage." }
+  - texte: "Quel archipel, entre Madagascar et l'Afrique, est indépendant depuis 1975 ?"
+    figure: { type: carte, vue: ocean-indien, points: [{ lon: 43.3, lat: -11.7 }] }
+    nom: "Les Comores"
+    explication: "Les Comores sont indépendantes depuis le 6 juillet 1975 ; Mayotte, l'une des îles de l'archipel, est restée française."
+    pieges:
+      - { texte: "Les Seychelles", pourquoi: "Les Seychelles sont au nord-est de Madagascar, au milieu de l'océan Indien." }
+      - { texte: "Maurice", pourquoi: "Maurice est à l'est de Madagascar, indépendante depuis 1968." }
+  - texte: "Quelle île, à l'est de Madagascar, est indépendante depuis le 12 mars 1968 ?"
+    figure: { type: carte, vue: ocean-indien, points: [{ lon: 57.55, lat: -20.25 }] }
+    nom: "Maurice"
+    explication: "Maurice, à l'est de Madagascar, est indépendante depuis le 12 mars 1968."
+    pieges:
+      - { texte: "La Réunion", pourquoi: "La Réunion, voisine de Maurice, est un département français depuis 1946." }
+      - { texte: "Zanzibar", pourquoi: "Zanzibar est une île de Tanzanie, près de la côte africaine." }
+  - texte: "Quelle organisation réunit Madagascar et les îles voisines de l'océan Indien ?"
+    nom: "La Commission de l'océan Indien"
+    explication: "La Commission de l'océan Indien réunit les Comores, la France (pour La Réunion), Madagascar, Maurice et les Seychelles ; son siège est à Maurice."
+    pieges:
+      - { texte: "L'Union européenne", pourquoi: "L'Union européenne réunit des pays d'Europe." }
+      - { texte: "L'ONU seule", pourquoi: "L'ONU réunit presque tous les pays du monde ; la Commission de l'océan Indien réunit les îles de la région." }
+
+en:
+  titre: "Africa and the Indian Ocean"
+  idee: "The African Union has 55 countries. Africa has the Nile, the longest river, and the Sahara, the biggest hot desert. Madagascar's neighbours are the Comoros, Mauritius, the Seychelles and Réunion."
+  phrases:
+    consigne: "Listen to or read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Think of the map of Africa: the Sahara in the north, the Nile in the east, and the islands around Madagascar."
+    exemple: "Example: the Nile, about 6,650 km, is Africa's longest river."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "How many countries are members of the African Union?"
+      nom: "55"
+      explication: "The African Union has 55 member states; its headquarters are in Addis Ababa, Ethiopia."
+      pieges:
+        - { texte: "12", pourquoi: "It is many more: the African Union has 55 states." }
+        - { texte: "200", pourquoi: "There are fewer than 200 countries in the whole world; the African Union has 55." }
+    - texte: "What is Africa's longest river?"
+      nom: "The Nile"
+      explication: "The Nile, about 6,650 km, is Africa's longest river; it flows into the Mediterranean Sea."
+      pieges:
+        - { texte: "The Mangoky", pourquoi: "The Mangoky is Madagascar's longest river, much shorter than the Nile." }
+        - { texte: "The Amazon", pourquoi: "The Amazon flows in South America." }
+    - texte: "What is the world's biggest hot desert, in northern Africa?"
+      figure: { type: carte, textes: [{ lon: 10, lat: 23, texte: "?" }] }
+      nom: "The Sahara"
+      explication: "The Sahara, in northern Africa, is the world's biggest hot desert: about 8.6 million km²."
+      pieges:
+        - { texte: "The Kalahari", pourquoi: "The Kalahari is a desert in southern Africa; the biggest hot desert is the Sahara, in the north." }
+        - { texte: "Antarctica", pourquoi: "Antarctica is a cold desert, at the South Pole." }
+    - texte: "What is Africa's highest peak?"
+      nom: "Kilimanjaro"
+      explication: "Kilimanjaro, in Tanzania, reaches 5,895 m: it is Africa's highest peak."
+      pieges:
+        - { texte: "Maromokotro", pourquoi: "Maromokotro, 2,876 m, is Madagascar's highest peak, not Africa's." }
+        - { texte: "Everest", pourquoi: "Everest is in Asia: it is the world's highest peak." }
+    - texte: "What is Africa's biggest country?"
+      figure: { type: carte, pays: [DZA] }
+      nom: "Algeria"
+      explication: "Algeria, in northern Africa, is the continent's biggest country."
+      pieges:
+        - { texte: "Madagascar", pourquoi: "Madagascar is a big island, but Algeria is much bigger." }
+        - { texte: "Egypt", pourquoi: "Egypt is big, but Algeria is bigger." }
+    - texte: "Which archipelago, between Madagascar and Africa, has been independent since 1975?"
+      figure: { type: carte, vue: ocean-indien, points: [{ lon: 43.3, lat: -11.7 }] }
+      nom: "The Comoros"
+      explication: "The Comoros have been independent since 6 July 1975; Mayotte, one of the islands, stayed French."
+      pieges:
+        - { texte: "The Seychelles", pourquoi: "The Seychelles are north-east of Madagascar, in the middle of the Indian Ocean." }
+        - { texte: "Mauritius", pourquoi: "Mauritius is east of Madagascar, independent since 1968." }
+    - texte: "Which island, east of Madagascar, has been independent since 12 March 1968?"
+      figure: { type: carte, vue: ocean-indien, points: [{ lon: 57.55, lat: -20.25 }] }
+      nom: "Mauritius"
+      explication: "Mauritius, east of Madagascar, has been independent since 12 March 1968."
+      pieges:
+        - { texte: "Réunion", pourquoi: "Réunion, Mauritius's neighbour, has been a French department since 1946." }
+        - { texte: "Zanzibar", pourquoi: "Zanzibar is an island of Tanzania, near the African coast." }
+    - texte: "Which organisation brings together Madagascar and the nearby islands of the Indian Ocean?"
+      nom: "The Indian Ocean Commission"
+      explication: "The Indian Ocean Commission brings together the Comoros, France (for Réunion), Madagascar, Mauritius and the Seychelles; its seat is in Mauritius."
+      pieges:
+        - { texte: "The European Union", pourquoi: "The European Union brings together countries of Europe." }
+        - { texte: "The UN alone", pourquoi: "The UN brings together almost every country in the world; the Indian Ocean Commission brings together the region's islands." }

@@ -1,0 +1,114 @@
+id: madagascar-nature
+titre: "Les animaux et les plantes de Madagascar"
+niveau: CE2
+prerequis: [madagascar-carte]
+programme: { source: mg, texte: "Choix d'Antsa (2026-11-29) : la nature de Madagascar, ses espèces qu'on ne trouve nulle part ailleurs et leur protection." }
+activite: quiz
+parametres: {}
+idee: "Beaucoup d'animaux et de plantes de Madagascar n'existent nulle part ailleurs : on dit qu'ils sont endémiques. Les lémuriens et plusieurs baobabs en font partie."
+phrases:
+  consigne: "Écoute ou lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Pense aux lémuriens et aux baobabs : ils vivent à Madagascar, et souvent seulement là."
+  exemple: "Exemple : le lémurien vit seulement à Madagascar. On dit qu'il est endémique de Madagascar."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Que veut dire « endémique de Madagascar » ?"
+    nom: "Qu'on ne le trouve nulle part ailleurs dans la nature."
+    explication: "Une espèce endémique de Madagascar vit seulement là, dans la nature. C'est le cas de 9 vertébrés sur 10 de l'île."
+    pieges:
+      - { texte: "Qu'il est très dangereux.", pourquoi: "Endémique ne parle pas de danger : cela veut dire qu'il vit seulement là." }
+      - { texte: "Qu'il vit dans la mer.", pourquoi: "Endémique veut dire qu'il vit seulement dans ce pays, sur terre ou dans l'eau." }
+  - texte: "Quels animaux de Madagascar sont tous endémiques ?"
+    nom: "Les lémuriens"
+    explication: "Toutes les espèces de lémuriens, plus d'une centaine, vivent seulement à Madagascar."
+    pieges:
+      - { texte: "Les lions", pourquoi: "Il n'y a pas de lions à Madagascar ; ils vivent sur le continent africain." }
+      - { texte: "Les kangourous", pourquoi: "Les kangourous vivent en Australie." }
+  - texte: "Quel est le plus grand lémurien vivant ?"
+    nom: "L'indri"
+    explication: "L'indri est le plus grand lémurien vivant : il pèse 7 à 8 kg. Il est en danger critique d'extinction."
+    pieges:
+      - { texte: "Le maki catta", pourquoi: "Le maki catta, à la queue rayée noir et blanc, est plus petit que l'indri." }
+      - { texte: "Le fosa", pourquoi: "Le fosa n'est pas un lémurien : c'est un prédateur qui les chasse." }
+  - texte: "Quel est le plus grand prédateur mammifère de Madagascar ?"
+    nom: "Le fosa"
+    explication: "Le fosa est le plus grand mammifère carnivore de l'île ; il chasse notamment les lémuriens."
+    pieges:
+      - { texte: "Le tigre", pourquoi: "Il n'y a pas de tigres à Madagascar ; ils vivent en Asie." }
+      - { texte: "L'aye-aye", pourquoi: "L'aye-aye est un petit lémurien qui mange surtout des larves et des fruits." }
+  - texte: "Combien d'espèces de baobabs ne poussent qu'à Madagascar ?"
+    image: 1f333
+    nom: "6 sur les 8 espèces du monde"
+    explication: "Il existe 8 espèces de baobabs dans le monde : 6 ne poussent qu'à Madagascar."
+    pieges:
+      - { texte: "Aucune", pourquoi: "Au contraire : 6 des 8 espèces de baobabs ne poussent qu'à Madagascar." }
+      - { texte: "1 sur 8", pourquoi: "C'est bien plus : 6 des 8 espèces de baobabs ne poussent qu'à Madagascar." }
+  - texte: "Quel site de Madagascar est inscrit au patrimoine mondial de l'UNESCO depuis 1990 ?"
+    nom: "Les Tsingy de Bemaraha"
+    explication: "Les Tsingy de Bemaraha sont au patrimoine mondial depuis 1990 ; en 2023, le site a été agrandi à d'autres forêts sèches de l'ouest."
+    pieges:
+      - { texte: "La tour Eiffel", pourquoi: "La tour Eiffel est à Paris, en France." }
+      - { texte: "Le Kilimandjaro", pourquoi: "Le Kilimandjaro est une montagne de Tanzanie, sur le continent africain." }
+  - texte: "Pourquoi faut-il protéger les lémuriens ?"
+    nom: "Parce que presque toutes leurs espèces sont menacées de disparaître."
+    explication: "Selon l'UICN, 98 % des espèces de lémuriens sont menacées : si elles disparaissent de Madagascar, elles disparaissent du monde."
+    pieges:
+      - { texte: "Parce qu'ils sont dangereux pour les gens.", pourquoi: "Les lémuriens ne sont pas dangereux ; c'est eux qui sont en danger." }
+      - { texte: "Parce qu'ils sont trop nombreux.", pourquoi: "C'est l'inverse : la plupart des espèces sont menacées." }
+
+en:
+  titre: "The animals and plants of Madagascar"
+  idee: "Many animals and plants of Madagascar live nowhere else: we say they are endemic. Lemurs and several baobabs are among them."
+  phrases:
+    consigne: "Listen to or read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Think of lemurs and baobabs: they live in Madagascar, and often only there."
+    exemple: "Example: lemurs live only in Madagascar. We say they are endemic to Madagascar."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "What does “endemic to Madagascar” mean?"
+      nom: "That it is found nowhere else in the wild."
+      explication: "An endemic species of Madagascar lives only there in the wild. That is true of 9 out of 10 vertebrates on the island."
+      pieges:
+        - { texte: "That it is very dangerous.", pourquoi: "Endemic is not about danger: it means it lives only there." }
+        - { texte: "That it lives in the sea.", pourquoi: "Endemic means it lives only in that country, on land or in water." }
+    - texte: "Which animals of Madagascar are all endemic?"
+      nom: "Lemurs"
+      explication: "All lemur species, more than a hundred, live only in Madagascar."
+      pieges:
+        - { texte: "Lions", pourquoi: "There are no lions in Madagascar; they live on the African continent." }
+        - { texte: "Kangaroos", pourquoi: "Kangaroos live in Australia." }
+    - texte: "What is the biggest living lemur?"
+      nom: "The indri"
+      explication: "The indri is the biggest living lemur: it weighs 7 to 8 kg. It is critically endangered."
+      pieges:
+        - { texte: "The ring-tailed lemur", pourquoi: "The ring-tailed lemur, with its black and white striped tail, is smaller than the indri." }
+        - { texte: "The fossa", pourquoi: "The fossa is not a lemur: it is a predator that hunts them." }
+    - texte: "What is the biggest mammal predator of Madagascar?"
+      nom: "The fossa"
+      explication: "The fossa is the biggest meat-eating mammal on the island; it hunts lemurs among others."
+      pieges:
+        - { texte: "The tiger", pourquoi: "There are no tigers in Madagascar; they live in Asia." }
+        - { texte: "The aye-aye", pourquoi: "The aye-aye is a small lemur that mostly eats grubs and fruit." }
+    - texte: "How many baobab species grow only in Madagascar?"
+      image: 1f333
+      nom: "6 of the world's 8 species"
+      explication: "There are 8 baobab species in the world: 6 grow only in Madagascar."
+      pieges:
+        - { texte: "None", pourquoi: "On the contrary: 6 of the 8 baobab species grow only in Madagascar." }
+        - { texte: "1 of 8", pourquoi: "It is many more: 6 of the 8 baobab species grow only in Madagascar." }
+    - texte: "Which place in Madagascar has been a UNESCO World Heritage Site since 1990?"
+      nom: "The Tsingy de Bemaraha"
+      explication: "The Tsingy de Bemaraha have been World Heritage since 1990; in 2023 the site was extended to other dry forests of the west."
+      pieges:
+        - { texte: "The Eiffel Tower", pourquoi: "The Eiffel Tower is in Paris, France." }
+        - { texte: "Kilimanjaro", pourquoi: "Kilimanjaro is a mountain in Tanzania, on the African continent." }
+    - texte: "Why must lemurs be protected?"
+      nom: "Because nearly all their species are threatened with extinction."
+      explication: "According to the IUCN, 98% of lemur species are threatened: if they disappear from Madagascar, they disappear from the world."
+      pieges:
+        - { texte: "Because they are dangerous to people.", pourquoi: "Lemurs are not dangerous; they are the ones in danger." }
+        - { texte: "Because there are too many of them.", pourquoi: "It is the opposite: most species are threatened." }

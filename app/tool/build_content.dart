@@ -197,7 +197,7 @@ const figureTypes = {
 };
 
 /// Vues de `lib/activities/carte.dart` (MapFigure.views).
-const mapViews = {'monde', 'france', 'europe', 'caraibes', 'ocean-indien', 'suez', 'ormuz', 'asie-sud-est'};
+const mapViews = {'monde', 'madagascar', 'france', 'europe', 'caraibes', 'ocean-indien', 'suez', 'ormuz', 'asie-sud-est'};
 
 final errors = <String>[];
 void fail(String where, String msg) => errors.add('$where : $msg');

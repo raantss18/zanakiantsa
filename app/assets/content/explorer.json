@@ -64,6 +64,7 @@
     ]
   },
   "sources": {
+    "mg": "https://github.com/raantss18/zanakiantsa/blob/main/docs/sources-madagascar.md",
     "c1": "https://eduscol.education.gouv.fr/sites/default/files/document/programme-cycle-1-consolide-127565.pdf",
     "cycle2": "https://www.education.gouv.fr/sites/default/files/document/Annexe%204%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20du%20cycle%202-403821.pdf",
     "nasa": "https://science.nasa.gov/solar-system/planets/",
@@ -2230,498 +2231,673 @@
       }
     },
     {
-      "id": "france-carte",
-      "titre": "La France sur une carte",
+      "id": "madagascar-carte",
+      "titre": "Madagascar sur une carte",
       "niveau": "CE1",
       "prerequis": [
         "paysages-proches-lointains"
       ],
       "programme": {
-        "source": "c2qm",
-        "texte": "Lire des plans, se repérer sur des cartes : éléments constitutifs d’une carte (titre, échelle, orientation, légende). Repérer la position de sa région, de la France, de l’Europe et des autres continents. Une carte thématique simple des villes en France."
+        "source": "mg",
+        "texte": "Choix d'Antsa (2026-11-29) : se repérer sur la carte de Madagascar, à la place de la carte de France (même place dans la progression)."
       },
       "activite": "quiz",
       "parametres": {},
-      "idee": "Une carte a un titre, une légende et une orientation : le nord est souvent en haut. La France métropolitaine est en Europe ; sa capitale est Paris.",
+      "idee": "Madagascar est une grande île de l'océan Indien, au sud-est de l'Afrique. Sa capitale est Antananarivo, au centre de l'île.",
       "phrases": {
         "consigne": "Écoute ou lis la question, puis touche la bonne réponse.",
         "question": "{texte}",
-        "indice": "Pense à la carte de France de la classe : le titre, la légende, le nord en haut.",
-        "exemple": "Exemple : sur la carte de France, Paris est marquée par un gros point, parce que c'est la plus grande ville et la capitale.",
+        "indice": "Pense à la carte de Madagascar : le nord en haut, la capitale au milieu, la mer tout autour.",
+        "exemple": "Exemple : sur la carte, Antananarivo est marquée par un point au centre de l'île : c'est la capitale.",
         "demonstration": "{explication}",
         "bravo": "Oui ! {explication}"
       },
       "items": [
         {
-          "texte": "Quelle est la capitale de la France ?",
+          "texte": "Quelle est la capitale de Madagascar ?",
           "figure": {
             "type": "carte",
-            "vue": "france",
+            "vue": "madagascar",
             "points": [
               {
-                "lon": 2.35,
-                "lat": 48.86,
+                "lon": 47.52,
+                "lat": -18.91,
                 "texte": "?"
               }
             ]
           },
-          "nom": "Paris",
-          "explication": "Paris est la capitale de la France : le président de la République et le gouvernement y travaillent.",
+          "nom": "Antananarivo",
+          "explication": "Antananarivo est la capitale de Madagascar, au centre de l'île, sur les Hautes Terres.",
           "pieges": [
             {
-              "texte": "Lyon",
-              "pourquoi": "Lyon est une grande ville de France, mais la capitale est Paris."
+              "texte": "Toamasina",
+              "pourquoi": "Toamasina est un grand port de la côte est, mais la capitale est Antananarivo."
             },
             {
-              "texte": "Marseille",
-              "pourquoi": "Marseille est une grande ville au bord de la Méditerranée, mais la capitale est Paris."
+              "texte": "Mahajanga",
+              "pourquoi": "Mahajanga est une ville de la côte ouest, mais la capitale est Antananarivo."
             }
           ]
         },
         {
-          "texte": "Sur quel continent se trouve la France métropolitaine ?",
+          "texte": "Madagascar est-il une île ?",
           "figure": {
             "type": "carte",
-            "vue": "europe",
+            "vue": "ocean-indien",
             "pays": [
-              "FRA"
+              "MDG"
             ]
           },
-          "nom": "L'Europe",
-          "explication": "La France métropolitaine, celle de l'hexagone et de la Corse, est en Europe.",
+          "nom": "Oui : une île, entourée d'eau de tous les côtés.",
+          "explication": "Madagascar est une île : la mer l'entoure de tous les côtés. C'est même l'une des plus grandes îles du monde.",
           "pieges": [
             {
-              "texte": "L'Afrique",
-              "pourquoi": "L'Afrique est au sud, de l'autre côté de la mer Méditerranée."
+              "texte": "Non : c'est un morceau de l'Afrique.",
+              "pourquoi": "Madagascar est près de l'Afrique, mais la mer l'en sépare : c'est une île."
+            },
+            {
+              "texte": "Non : c'est un continent.",
+              "pourquoi": "Un continent est bien plus grand : Madagascar est une île, près du continent africain."
+            }
+          ]
+        },
+        {
+          "texte": "Près de quel continent se trouve Madagascar ?",
+          "figure": {
+            "type": "carte",
+            "pays": [
+              "MDG"
+            ]
+          },
+          "nom": "L'Afrique",
+          "explication": "Madagascar est une île au sud-est de l'Afrique, de l'autre côté du canal du Mozambique.",
+          "pieges": [
+            {
+              "texte": "L'Europe",
+              "pourquoi": "L'Europe est très loin au nord ; Madagascar est près de l'Afrique."
             },
             {
               "texte": "L'Amérique",
-              "pourquoi": "La Guyane, en Amérique du Sud, est française, mais la France métropolitaine est en Europe."
+              "pourquoi": "L'Amérique est de l'autre côté de l'océan Atlantique ; Madagascar est près de l'Afrique."
             }
           ]
         },
         {
-          "texte": "Sur une carte, à quoi sert la légende ?",
-          "nom": "À expliquer ce que veulent dire les couleurs et les symboles.",
-          "explication": "La légende explique les couleurs et les symboles de la carte : un point pour une ville, un trait bleu pour un fleuve…",
-          "pieges": [
-            {
-              "texte": "À dire ce que montre la carte.",
-              "pourquoi": "C'est le rôle du titre."
-            },
-            {
-              "texte": "À montrer où est le nord.",
-              "pourquoi": "C'est le rôle de l'orientation, souvent une flèche marquée N."
-            }
-          ]
-        },
-        {
-          "texte": "Sur la plupart des cartes, où se trouve le nord ?",
-          "image": "1f9ed",
-          "nom": "En haut",
-          "explication": "Sur la plupart des cartes, le nord est en haut, le sud en bas, l'est à droite et l'ouest à gauche.",
-          "pieges": [
-            {
-              "texte": "En bas",
-              "pourquoi": "En bas, c'est le sud."
-            },
-            {
-              "texte": "À droite",
-              "pourquoi": "À droite, c'est l'est."
-            }
-          ]
-        },
-        {
-          "texte": "Sur une carte des villes de France, comment montre-t-on souvent une ville ?",
-          "nom": "Par un point, plus gros pour une grande ville.",
-          "explication": "Une ville est souvent un point : plus la ville est grande, plus le point est gros. La légende le dit.",
-          "pieges": [
-            {
-              "texte": "Par un trait bleu.",
-              "pourquoi": "Un trait bleu montre souvent un fleuve ou une rivière."
-            },
-            {
-              "texte": "Par une flèche.",
-              "pourquoi": "Une flèche sert souvent à montrer le nord."
-            }
-          ]
-        },
-        {
-          "texte": "Quelles mers et quel océan bordent la France métropolitaine ?",
+          "texte": "Comment s'appelle la mer entre Madagascar et l'Afrique ?",
           "figure": {
             "type": "carte",
-            "vue": "france",
-            "textes": [
-              {
-                "lon": -1.6,
-                "lat": 50.1,
-                "texte": "?"
-              },
-              {
-                "lon": 2.6,
-                "lat": 51.75,
-                "texte": "?"
-              },
-              {
-                "lon": -4.4,
-                "lat": 45.8,
-                "texte": "?"
-              },
-              {
-                "lon": 5.2,
-                "lat": 42.3,
-                "texte": "?"
-              }
-            ]
-          },
-          "nom": "La Manche, la mer du Nord, l'océan Atlantique et la mer Méditerranée.",
-          "explication": "La France métropolitaine a des côtes au nord (Manche, mer du Nord), à l'ouest (Atlantique) et au sud (Méditerranée).",
-          "pieges": [
-            {
-              "texte": "Seulement la mer Méditerranée.",
-              "pourquoi": "La Méditerranée borde le sud ; la Manche, la mer du Nord et l'Atlantique bordent le nord et l'ouest."
-            },
-            {
-              "texte": "L'océan Pacifique.",
-              "pourquoi": "La France métropolitaine ne touche pas le Pacifique ; seuls des territoires d'outre-mer, comme la Polynésie française, s'y trouvent."
-            }
-          ]
-        },
-        {
-          "texte": "Quel est le plus long fleuve de France ?",
-          "figure": {
-            "type": "carte",
-            "vue": "france",
-            "fleuves": [
-              "Loire",
-              "Seine",
-              "Rhône",
-              "Garonne"
-            ]
-          },
-          "nom": "La Loire",
-          "explication": "La Loire est le plus long fleuve de France : elle se jette dans l'océan Atlantique.",
-          "pieges": [
-            {
-              "texte": "La Seine",
-              "pourquoi": "La Seine traverse Paris, mais elle est moins longue que la Loire."
-            },
-            {
-              "texte": "Le Rhône",
-              "pourquoi": "Le Rhône naît en Suisse ; sa partie française est moins longue que la Loire."
-            }
-          ]
-        },
-        {
-          "texte": "Quelle est la plus haute montagne de France ?",
-          "image": "1f3d4",
-          "nom": "Le mont Blanc, dans les Alpes.",
-          "explication": "Le mont Blanc, dans les Alpes, est le plus haut sommet de France.",
-          "pieges": [
-            {
-              "texte": "Le puy de Dôme, dans le Massif central.",
-              "pourquoi": "C'est un ancien volcan du Massif central, bien moins haut que le mont Blanc."
-            },
-            {
-              "texte": "Le Vignemale, dans les Pyrénées.",
-              "pourquoi": "C'est le plus haut sommet des Pyrénées françaises, mais il est moins haut que le mont Blanc."
-            }
-          ]
-        },
-        {
-          "texte": "Quel pays a une frontière avec la France métropolitaine ?",
-          "figure": {
-            "type": "carte",
-            "vue": "france",
+            "vue": "ocean-indien",
             "pays": [
-              "FRA"
-            ]
-          },
-          "nom": "L'Espagne",
-          "explication": "L'Espagne est au sud-ouest de la France ; les Pyrénées marquent la frontière.",
-          "pieges": [
-            {
-              "texte": "Le Japon",
-              "pourquoi": "Le Japon est en Asie, très loin de la France."
-            },
-            {
-              "texte": "L'Australie",
-              "pourquoi": "L'Australie est en Océanie, de l'autre côté de la Terre."
-            }
-          ]
-        },
-        {
-          "texte": "Dans quelle mer se trouve l'île de Corse ?",
-          "figure": {
-            "type": "carte",
-            "vue": "france",
-            "points": [
-              {
-                "lon": 9.1,
-                "lat": 42.15
-              }
+              "MDG"
             ],
             "textes": [
               {
-                "lon": 6.6,
-                "lat": 42.6,
+                "lon": 41.5,
+                "lat": -18,
                 "texte": "?"
               }
             ]
           },
-          "nom": "La mer Méditerranée",
-          "explication": "La Corse est une île française de la mer Méditerranée, au sud-est de la France métropolitaine.",
+          "nom": "Le canal du Mozambique",
+          "explication": "Le canal du Mozambique sépare Madagascar de l'Afrique ; il mesure environ 400 km de large.",
           "pieges": [
             {
-              "texte": "La Manche",
-              "pourquoi": "La Manche sépare la France du Royaume-Uni, au nord-ouest."
+              "texte": "La mer Méditerranée",
+              "pourquoi": "La Méditerranée est au nord de l'Afrique, entre l'Afrique et l'Europe."
             },
             {
-              "texte": "La mer du Nord",
-              "pourquoi": "La mer du Nord est au nord ; la Corse est au sud-est, en Méditerranée."
+              "texte": "La mer Rouge",
+              "pourquoi": "La mer Rouge est entre l'Afrique et l'Arabie, bien plus au nord."
+            }
+          ]
+        },
+        {
+          "texte": "Quel grand port se trouve sur la côte est de Madagascar ?",
+          "figure": {
+            "type": "carte",
+            "vue": "madagascar",
+            "points": [
+              {
+                "lon": 49.4,
+                "lat": -18.15,
+                "texte": "?"
+              }
+            ]
+          },
+          "nom": "Toamasina",
+          "explication": "Toamasina est le grand port de la côte est, au bord de l'océan Indien.",
+          "pieges": [
+            {
+              "texte": "Antsirabe",
+              "pourquoi": "Antsirabe est sur les Hautes Terres, loin de la mer."
+            },
+            {
+              "texte": "Fianarantsoa",
+              "pourquoi": "Fianarantsoa est sur les Hautes Terres, au sud d'Antananarivo, pas au bord de la mer."
+            }
+          ]
+        },
+        {
+          "texte": "Quelle ville se trouve tout au nord de Madagascar ?",
+          "figure": {
+            "type": "carte",
+            "vue": "madagascar",
+            "points": [
+              {
+                "lon": 49.29,
+                "lat": -12.28,
+                "texte": "?"
+              }
+            ]
+          },
+          "nom": "Antsiranana",
+          "explication": "Antsiranana est tout au nord de l'île ; c'est le chef-lieu de la région Diana.",
+          "pieges": [
+            {
+              "texte": "Toliara",
+              "pourquoi": "Toliara est au sud-ouest de l'île."
+            },
+            {
+              "texte": "Antananarivo",
+              "pourquoi": "Antananarivo est au centre de l'île."
+            }
+          ]
+        },
+        {
+          "texte": "Quelle ville se trouve au sud-ouest de Madagascar, au bord du canal du Mozambique ?",
+          "figure": {
+            "type": "carte",
+            "vue": "madagascar",
+            "points": [
+              {
+                "lon": 43.67,
+                "lat": -23.35,
+                "texte": "?"
+              }
+            ]
+          },
+          "nom": "Toliara",
+          "explication": "Toliara est au sud-ouest, au bord du canal du Mozambique ; c'est le chef-lieu de la région Atsimo-Andrefana.",
+          "pieges": [
+            {
+              "texte": "Antsiranana",
+              "pourquoi": "Antsiranana est tout au nord de l'île."
+            },
+            {
+              "texte": "Toamasina",
+              "pourquoi": "Toamasina est sur la côte est, au bord de l'océan Indien."
+            }
+          ]
+        },
+        {
+          "texte": "Sur la carte, où est le nord ?",
+          "image": "1f9ed",
+          "nom": "En haut",
+          "explication": "Sur la plupart des cartes, le nord est en haut : Antsiranana, tout au nord de Madagascar, est en haut de la carte.",
+          "pieges": [
+            {
+              "texte": "En bas",
+              "pourquoi": "En bas, c'est le sud : Toliara et le sud de l'île."
+            },
+            {
+              "texte": "À droite",
+              "pourquoi": "À droite, c'est l'est : la côte de Toamasina."
             }
           ]
         }
       ],
       "en": {
-        "titre": "France on a map",
-        "idee": "A map has a title, a key and an orientation: north is often at the top. Metropolitan France is in Europe; its capital is Paris.",
+        "titre": "Madagascar on a map",
+        "idee": "Madagascar is a big island in the Indian Ocean, south-east of Africa. Its capital is Antananarivo, in the middle of the island.",
         "phrases": {
           "consigne": "Listen to or read the question, then touch the right answer.",
           "question": "{texte}",
-          "indice": "Think of the map of France in the classroom: the title, the key, north at the top.",
-          "exemple": "Example: on the map of France, Paris is marked with a big dot, because it's the largest city and the capital.",
+          "indice": "Think of the map of Madagascar: north at the top, the capital in the middle, the sea all around.",
+          "exemple": "Example: on the map, Antananarivo is marked with a dot in the middle of the island: it is the capital.",
           "demonstration": "{explication}",
           "bravo": "Yes! {explication}"
         },
         "items": [
           {
-            "texte": "What is the capital of France?",
+            "texte": "What is the capital of Madagascar?",
             "figure": {
               "type": "carte",
-              "vue": "france",
+              "vue": "madagascar",
               "points": [
                 {
-                  "lon": 2.35,
-                  "lat": 48.86,
+                  "lon": 47.52,
+                  "lat": -18.91,
                   "texte": "?"
                 }
               ]
             },
-            "nom": "Paris",
-            "explication": "Paris is the capital of France: the President of the Republic and the government work there.",
+            "nom": "Antananarivo",
+            "explication": "Antananarivo is the capital of Madagascar, in the middle of the island, on the Highlands.",
             "pieges": [
               {
-                "texte": "Lyon",
-                "pourquoi": "Lyon is a big city in France, but the capital is Paris."
+                "texte": "Toamasina",
+                "pourquoi": "Toamasina is a big port on the east coast, but the capital is Antananarivo."
               },
               {
-                "texte": "Marseille",
-                "pourquoi": "Marseille is a big city on the Mediterranean, but the capital is Paris."
+                "texte": "Mahajanga",
+                "pourquoi": "Mahajanga is a town on the west coast, but the capital is Antananarivo."
               }
             ]
           },
           {
-            "texte": "Which continent is metropolitan France on?",
+            "texte": "Is Madagascar an island?",
             "figure": {
               "type": "carte",
-              "vue": "europe",
+              "vue": "ocean-indien",
               "pays": [
-                "FRA"
+                "MDG"
               ]
             },
-            "nom": "Europe",
-            "explication": "Metropolitan France, the mainland and Corsica, is in Europe.",
+            "nom": "Yes: an island, with water all around it.",
+            "explication": "Madagascar is an island: the sea is all around it. It is even one of the biggest islands in the world.",
             "pieges": [
               {
-                "texte": "Africa",
-                "pourquoi": "Africa is to the south, across the Mediterranean Sea."
+                "texte": "No: it is a piece of Africa.",
+                "pourquoi": "Madagascar is near Africa, but the sea separates them: it is an island."
+              },
+              {
+                "texte": "No: it is a continent.",
+                "pourquoi": "A continent is much bigger: Madagascar is an island near the African continent."
+              }
+            ]
+          },
+          {
+            "texte": "Which continent is Madagascar near?",
+            "figure": {
+              "type": "carte",
+              "pays": [
+                "MDG"
+              ]
+            },
+            "nom": "Africa",
+            "explication": "Madagascar is an island south-east of Africa, across the Mozambique Channel.",
+            "pieges": [
+              {
+                "texte": "Europe",
+                "pourquoi": "Europe is far to the north; Madagascar is near Africa."
               },
               {
                 "texte": "America",
-                "pourquoi": "French Guiana, in South America, is French, but metropolitan France is in Europe."
+                "pourquoi": "America is on the other side of the Atlantic Ocean; Madagascar is near Africa."
               }
             ]
           },
           {
-            "texte": "On a map, what is the key for?",
-            "nom": "To explain what the colours and symbols mean.",
-            "explication": "The key explains the map's colours and symbols: a dot for a town, a blue line for a river…",
-            "pieges": [
-              {
-                "texte": "To say what the map shows.",
-                "pourquoi": "That's the job of the title."
-              },
-              {
-                "texte": "To show where north is.",
-                "pourquoi": "That's the job of the orientation, often an arrow marked N."
-              }
-            ]
-          },
-          {
-            "texte": "On most maps, where is north?",
-            "image": "1f9ed",
-            "nom": "At the top",
-            "explication": "On most maps, north is at the top, south at the bottom, east on the right and west on the left.",
-            "pieges": [
-              {
-                "texte": "At the bottom",
-                "pourquoi": "At the bottom is south."
-              },
-              {
-                "texte": "On the right",
-                "pourquoi": "On the right is east."
-              }
-            ]
-          },
-          {
-            "texte": "On a map of the towns of France, how is a town often shown?",
-            "nom": "With a dot, bigger for a big town.",
-            "explication": "A town is often a dot: the bigger the town, the bigger the dot. The key says so.",
-            "pieges": [
-              {
-                "texte": "With a blue line.",
-                "pourquoi": "A blue line often shows a river."
-              },
-              {
-                "texte": "With an arrow.",
-                "pourquoi": "An arrow is often used to show north."
-              }
-            ]
-          },
-          {
-            "texte": "Which seas and which ocean border metropolitan France?",
+            "texte": "What is the sea between Madagascar and Africa called?",
             "figure": {
               "type": "carte",
-              "vue": "france",
-              "textes": [
-                {
-                  "lon": -1.6,
-                  "lat": 50.1,
-                  "texte": "?"
-                },
-                {
-                  "lon": 2.6,
-                  "lat": 51.75,
-                  "texte": "?"
-                },
-                {
-                  "lon": -4.4,
-                  "lat": 45.8,
-                  "texte": "?"
-                },
-                {
-                  "lon": 5.2,
-                  "lat": 42.3,
-                  "texte": "?"
-                }
-              ]
-            },
-            "nom": "The English Channel, the North Sea, the Atlantic Ocean and the Mediterranean Sea.",
-            "explication": "Metropolitan France has coasts in the north (Channel, North Sea), the west (Atlantic) and the south (Mediterranean).",
-            "pieges": [
-              {
-                "texte": "Only the Mediterranean Sea.",
-                "pourquoi": "The Mediterranean borders the south; the Channel, the North Sea and the Atlantic border the north and west."
-              },
-              {
-                "texte": "The Pacific Ocean.",
-                "pourquoi": "Metropolitan France doesn't touch the Pacific; only overseas territories, such as French Polynesia, are there."
-              }
-            ]
-          },
-          {
-            "texte": "What is the longest river in France?",
-            "figure": {
-              "type": "carte",
-              "vue": "france",
-              "fleuves": [
-                "Loire",
-                "Seine",
-                "Rhône",
-                "Garonne"
-              ]
-            },
-            "nom": "The Loire",
-            "explication": "The Loire is the longest river in France: it flows into the Atlantic Ocean.",
-            "pieges": [
-              {
-                "texte": "The Seine",
-                "pourquoi": "The Seine flows through Paris, but it's shorter than the Loire."
-              },
-              {
-                "texte": "The Rhône",
-                "pourquoi": "The Rhône rises in Switzerland; its French part is shorter than the Loire."
-              }
-            ]
-          },
-          {
-            "texte": "What is the highest mountain in France?",
-            "image": "1f3d4",
-            "nom": "Mont Blanc, in the Alps.",
-            "explication": "Mont Blanc, in the Alps, is the highest peak in France.",
-            "pieges": [
-              {
-                "texte": "The Puy de Dôme, in the Massif Central.",
-                "pourquoi": "It's an old volcano in the Massif Central, much lower than Mont Blanc."
-              },
-              {
-                "texte": "The Vignemale, in the Pyrenees.",
-                "pourquoi": "It's the highest peak of the French Pyrenees, but it's lower than Mont Blanc."
-              }
-            ]
-          },
-          {
-            "texte": "Which country shares a border with metropolitan France?",
-            "figure": {
-              "type": "carte",
-              "vue": "france",
+              "vue": "ocean-indien",
               "pays": [
-                "FRA"
-              ]
-            },
-            "nom": "Spain",
-            "explication": "Spain is to the south-west of France; the Pyrenees mark the border.",
-            "pieges": [
-              {
-                "texte": "Japan",
-                "pourquoi": "Japan is in Asia, very far from France."
-              },
-              {
-                "texte": "Australia",
-                "pourquoi": "Australia is in Oceania, on the other side of the Earth."
-              }
-            ]
-          },
-          {
-            "texte": "Which sea is the island of Corsica in?",
-            "figure": {
-              "type": "carte",
-              "vue": "france",
-              "points": [
-                {
-                  "lon": 9.1,
-                  "lat": 42.15
-                }
+                "MDG"
               ],
               "textes": [
                 {
-                  "lon": 6.6,
-                  "lat": 42.6,
+                  "lon": 41.5,
+                  "lat": -18,
                   "texte": "?"
                 }
               ]
             },
-            "nom": "The Mediterranean Sea",
-            "explication": "Corsica is a French island in the Mediterranean Sea, to the south-east of metropolitan France.",
+            "nom": "The Mozambique Channel",
+            "explication": "The Mozambique Channel separates Madagascar from Africa; it is about 400 km wide.",
             "pieges": [
               {
-                "texte": "The English Channel",
-                "pourquoi": "The Channel separates France from the United Kingdom, to the north-west."
+                "texte": "The Mediterranean Sea",
+                "pourquoi": "The Mediterranean is north of Africa, between Africa and Europe."
               },
               {
-                "texte": "The North Sea",
-                "pourquoi": "The North Sea is to the north; Corsica is to the south-east, in the Mediterranean."
+                "texte": "The Red Sea",
+                "pourquoi": "The Red Sea is between Africa and Arabia, much further north."
+              }
+            ]
+          },
+          {
+            "texte": "Which big port is on the east coast of Madagascar?",
+            "figure": {
+              "type": "carte",
+              "vue": "madagascar",
+              "points": [
+                {
+                  "lon": 49.4,
+                  "lat": -18.15,
+                  "texte": "?"
+                }
+              ]
+            },
+            "nom": "Toamasina",
+            "explication": "Toamasina is the big port of the east coast, on the Indian Ocean.",
+            "pieges": [
+              {
+                "texte": "Antsirabe",
+                "pourquoi": "Antsirabe is on the Highlands, far from the sea."
+              },
+              {
+                "texte": "Fianarantsoa",
+                "pourquoi": "Fianarantsoa is on the Highlands, south of Antananarivo, not by the sea."
+              }
+            ]
+          },
+          {
+            "texte": "Which town is at the very north of Madagascar?",
+            "figure": {
+              "type": "carte",
+              "vue": "madagascar",
+              "points": [
+                {
+                  "lon": 49.29,
+                  "lat": -12.28,
+                  "texte": "?"
+                }
+              ]
+            },
+            "nom": "Antsiranana",
+            "explication": "Antsiranana is at the very north of the island; it is the capital of the Diana region.",
+            "pieges": [
+              {
+                "texte": "Toliara",
+                "pourquoi": "Toliara is in the south-west of the island."
+              },
+              {
+                "texte": "Antananarivo",
+                "pourquoi": "Antananarivo is in the middle of the island."
+              }
+            ]
+          },
+          {
+            "texte": "Which town is in the south-west of Madagascar, by the Mozambique Channel?",
+            "figure": {
+              "type": "carte",
+              "vue": "madagascar",
+              "points": [
+                {
+                  "lon": 43.67,
+                  "lat": -23.35,
+                  "texte": "?"
+                }
+              ]
+            },
+            "nom": "Toliara",
+            "explication": "Toliara is in the south-west, by the Mozambique Channel; it is the capital of the Atsimo-Andrefana region.",
+            "pieges": [
+              {
+                "texte": "Antsiranana",
+                "pourquoi": "Antsiranana is at the very north of the island."
+              },
+              {
+                "texte": "Toamasina",
+                "pourquoi": "Toamasina is on the east coast, by the Indian Ocean."
+              }
+            ]
+          },
+          {
+            "texte": "On the map, where is north?",
+            "image": "1f9ed",
+            "nom": "At the top",
+            "explication": "On most maps north is at the top: Antsiranana, at the very north of Madagascar, is at the top of the map.",
+            "pieges": [
+              {
+                "texte": "At the bottom",
+                "pourquoi": "At the bottom is south: Toliara and the south of the island."
+              },
+              {
+                "texte": "On the right",
+                "pourquoi": "On the right is east: the coast of Toamasina."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "madagascar-nature",
+      "titre": "Les animaux et les plantes de Madagascar",
+      "niveau": "CE2",
+      "prerequis": [
+        "madagascar-carte"
+      ],
+      "programme": {
+        "source": "mg",
+        "texte": "Choix d'Antsa (2026-11-29) : la nature de Madagascar, ses espèces qu'on ne trouve nulle part ailleurs et leur protection."
+      },
+      "activite": "quiz",
+      "parametres": {},
+      "idee": "Beaucoup d'animaux et de plantes de Madagascar n'existent nulle part ailleurs : on dit qu'ils sont endémiques. Les lémuriens et plusieurs baobabs en font partie.",
+      "phrases": {
+        "consigne": "Écoute ou lis la question, puis touche la bonne réponse.",
+        "question": "{texte}",
+        "indice": "Pense aux lémuriens et aux baobabs : ils vivent à Madagascar, et souvent seulement là.",
+        "exemple": "Exemple : le lémurien vit seulement à Madagascar. On dit qu'il est endémique de Madagascar.",
+        "demonstration": "{explication}",
+        "bravo": "Oui ! {explication}"
+      },
+      "items": [
+        {
+          "texte": "Que veut dire « endémique de Madagascar » ?",
+          "nom": "Qu'on ne le trouve nulle part ailleurs dans la nature.",
+          "explication": "Une espèce endémique de Madagascar vit seulement là, dans la nature. C'est le cas de 9 vertébrés sur 10 de l'île.",
+          "pieges": [
+            {
+              "texte": "Qu'il est très dangereux.",
+              "pourquoi": "Endémique ne parle pas de danger : cela veut dire qu'il vit seulement là."
+            },
+            {
+              "texte": "Qu'il vit dans la mer.",
+              "pourquoi": "Endémique veut dire qu'il vit seulement dans ce pays, sur terre ou dans l'eau."
+            }
+          ]
+        },
+        {
+          "texte": "Quels animaux de Madagascar sont tous endémiques ?",
+          "nom": "Les lémuriens",
+          "explication": "Toutes les espèces de lémuriens, plus d'une centaine, vivent seulement à Madagascar.",
+          "pieges": [
+            {
+              "texte": "Les lions",
+              "pourquoi": "Il n'y a pas de lions à Madagascar ; ils vivent sur le continent africain."
+            },
+            {
+              "texte": "Les kangourous",
+              "pourquoi": "Les kangourous vivent en Australie."
+            }
+          ]
+        },
+        {
+          "texte": "Quel est le plus grand lémurien vivant ?",
+          "nom": "L'indri",
+          "explication": "L'indri est le plus grand lémurien vivant : il pèse 7 à 8 kg. Il est en danger critique d'extinction.",
+          "pieges": [
+            {
+              "texte": "Le maki catta",
+              "pourquoi": "Le maki catta, à la queue rayée noir et blanc, est plus petit que l'indri."
+            },
+            {
+              "texte": "Le fosa",
+              "pourquoi": "Le fosa n'est pas un lémurien : c'est un prédateur qui les chasse."
+            }
+          ]
+        },
+        {
+          "texte": "Quel est le plus grand prédateur mammifère de Madagascar ?",
+          "nom": "Le fosa",
+          "explication": "Le fosa est le plus grand mammifère carnivore de l'île ; il chasse notamment les lémuriens.",
+          "pieges": [
+            {
+              "texte": "Le tigre",
+              "pourquoi": "Il n'y a pas de tigres à Madagascar ; ils vivent en Asie."
+            },
+            {
+              "texte": "L'aye-aye",
+              "pourquoi": "L'aye-aye est un petit lémurien qui mange surtout des larves et des fruits."
+            }
+          ]
+        },
+        {
+          "texte": "Combien d'espèces de baobabs ne poussent qu'à Madagascar ?",
+          "image": "1f333",
+          "nom": "6 sur les 8 espèces du monde",
+          "explication": "Il existe 8 espèces de baobabs dans le monde : 6 ne poussent qu'à Madagascar.",
+          "pieges": [
+            {
+              "texte": "Aucune",
+              "pourquoi": "Au contraire : 6 des 8 espèces de baobabs ne poussent qu'à Madagascar."
+            },
+            {
+              "texte": "1 sur 8",
+              "pourquoi": "C'est bien plus : 6 des 8 espèces de baobabs ne poussent qu'à Madagascar."
+            }
+          ]
+        },
+        {
+          "texte": "Quel site de Madagascar est inscrit au patrimoine mondial de l'UNESCO depuis 1990 ?",
+          "nom": "Les Tsingy de Bemaraha",
+          "explication": "Les Tsingy de Bemaraha sont au patrimoine mondial depuis 1990 ; en 2023, le site a été agrandi à d'autres forêts sèches de l'ouest.",
+          "pieges": [
+            {
+              "texte": "La tour Eiffel",
+              "pourquoi": "La tour Eiffel est à Paris, en France."
+            },
+            {
+              "texte": "Le Kilimandjaro",
+              "pourquoi": "Le Kilimandjaro est une montagne de Tanzanie, sur le continent africain."
+            }
+          ]
+        },
+        {
+          "texte": "Pourquoi faut-il protéger les lémuriens ?",
+          "nom": "Parce que presque toutes leurs espèces sont menacées de disparaître.",
+          "explication": "Selon l'UICN, 98 % des espèces de lémuriens sont menacées : si elles disparaissent de Madagascar, elles disparaissent du monde.",
+          "pieges": [
+            {
+              "texte": "Parce qu'ils sont dangereux pour les gens.",
+              "pourquoi": "Les lémuriens ne sont pas dangereux ; c'est eux qui sont en danger."
+            },
+            {
+              "texte": "Parce qu'ils sont trop nombreux.",
+              "pourquoi": "C'est l'inverse : la plupart des espèces sont menacées."
+            }
+          ]
+        }
+      ],
+      "en": {
+        "titre": "The animals and plants of Madagascar",
+        "idee": "Many animals and plants of Madagascar live nowhere else: we say they are endemic. Lemurs and several baobabs are among them.",
+        "phrases": {
+          "consigne": "Listen to or read the question, then touch the right answer.",
+          "question": "{texte}",
+          "indice": "Think of lemurs and baobabs: they live in Madagascar, and often only there.",
+          "exemple": "Example: lemurs live only in Madagascar. We say they are endemic to Madagascar.",
+          "demonstration": "{explication}",
+          "bravo": "Yes! {explication}"
+        },
+        "items": [
+          {
+            "texte": "What does “endemic to Madagascar” mean?",
+            "nom": "That it is found nowhere else in the wild.",
+            "explication": "An endemic species of Madagascar lives only there in the wild. That is true of 9 out of 10 vertebrates on the island.",
+            "pieges": [
+              {
+                "texte": "That it is very dangerous.",
+                "pourquoi": "Endemic is not about danger: it means it lives only there."
+              },
+              {
+                "texte": "That it lives in the sea.",
+                "pourquoi": "Endemic means it lives only in that country, on land or in water."
+              }
+            ]
+          },
+          {
+            "texte": "Which animals of Madagascar are all endemic?",
+            "nom": "Lemurs",
+            "explication": "All lemur species, more than a hundred, live only in Madagascar.",
+            "pieges": [
+              {
+                "texte": "Lions",
+                "pourquoi": "There are no lions in Madagascar; they live on the African continent."
+              },
+              {
+                "texte": "Kangaroos",
+                "pourquoi": "Kangaroos live in Australia."
+              }
+            ]
+          },
+          {
+            "texte": "What is the biggest living lemur?",
+            "nom": "The indri",
+            "explication": "The indri is the biggest living lemur: it weighs 7 to 8 kg. It is critically endangered.",
+            "pieges": [
+              {
+                "texte": "The ring-tailed lemur",
+                "pourquoi": "The ring-tailed lemur, with its black and white striped tail, is smaller than the indri."
+              },
+              {
+                "texte": "The fossa",
+                "pourquoi": "The fossa is not a lemur: it is a predator that hunts them."
+              }
+            ]
+          },
+          {
+            "texte": "What is the biggest mammal predator of Madagascar?",
+            "nom": "The fossa",
+            "explication": "The fossa is the biggest meat-eating mammal on the island; it hunts lemurs among others.",
+            "pieges": [
+              {
+                "texte": "The tiger",
+                "pourquoi": "There are no tigers in Madagascar; they live in Asia."
+              },
+              {
+                "texte": "The aye-aye",
+                "pourquoi": "The aye-aye is a small lemur that mostly eats grubs and fruit."
+              }
+            ]
+          },
+          {
+            "texte": "How many baobab species grow only in Madagascar?",
+            "image": "1f333",
+            "nom": "6 of the world's 8 species",
+            "explication": "There are 8 baobab species in the world: 6 grow only in Madagascar.",
+            "pieges": [
+              {
+                "texte": "None",
+                "pourquoi": "On the contrary: 6 of the 8 baobab species grow only in Madagascar."
+              },
+              {
+                "texte": "1 of 8",
+                "pourquoi": "It is many more: 6 of the 8 baobab species grow only in Madagascar."
+              }
+            ]
+          },
+          {
+            "texte": "Which place in Madagascar has been a UNESCO World Heritage Site since 1990?",
+            "nom": "The Tsingy de Bemaraha",
+            "explication": "The Tsingy de Bemaraha have been World Heritage since 1990; in 2023 the site was extended to other dry forests of the west.",
+            "pieges": [
+              {
+                "texte": "The Eiffel Tower",
+                "pourquoi": "The Eiffel Tower is in Paris, France."
+              },
+              {
+                "texte": "Kilimanjaro",
+                "pourquoi": "Kilimanjaro is a mountain in Tanzania, on the African continent."
+              }
+            ]
+          },
+          {
+            "texte": "Why must lemurs be protected?",
+            "nom": "Because nearly all their species are threatened with extinction.",
+            "explication": "According to the IUCN, 98% of lemur species are threatened: if they disappear from Madagascar, they disappear from the world.",
+            "pieges": [
+              {
+                "texte": "Because they are dangerous to people.",
+                "pourquoi": "Lemurs are not dangerous; they are the ones in danger."
+              },
+              {
+                "texte": "Because there are too many of them.",
+                "pourquoi": "It is the opposite: most species are threatened."
               }
             ]
           }
@@ -4133,6 +4309,645 @@
               {
                 "texte": "America.",
                 "pourquoi": "America is across the Atlantic. One French region, French Guiana, is there, but not mainland France."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "madagascar-relief-climat",
+      "titre": "Relief, fleuves et climat de Madagascar",
+      "niveau": "CM1",
+      "prerequis": [
+        "madagascar-carte"
+      ],
+      "programme": {
+        "source": "mg",
+        "texte": "Choix d'Antsa (2026-11-29) : les grands repères géographiques de Madagascar (relief, fleuves, lacs, climat)."
+      },
+      "activite": "quiz",
+      "parametres": {},
+      "idee": "Madagascar est la 4e plus grande île du monde. Au centre, les Hautes Terres ; le Maromokotro, au nord, est le point le plus haut. Il pleut surtout de novembre à avril.",
+      "phrases": {
+        "consigne": "Écoute ou lis la question, puis touche la bonne réponse.",
+        "question": "{texte}",
+        "indice": "Pense à la carte du relief : les Hautes Terres au centre, les côtes autour ; et aux deux saisons, la pluie et la sèche.",
+        "exemple": "Exemple : le Maromokotro, dans le massif du Tsaratanana, culmine à 2 876 m : c'est le plus haut sommet de Madagascar.",
+        "demonstration": "{explication}",
+        "bravo": "Oui ! {explication}"
+      },
+      "items": [
+        {
+          "texte": "Quel est le plus haut sommet de Madagascar ?",
+          "figure": {
+            "type": "carte",
+            "vue": "madagascar",
+            "points": [
+              {
+                "lon": 48.95,
+                "lat": -14.0,
+                "texte": "?"
+              }
+            ]
+          },
+          "nom": "Le Maromokotro",
+          "explication": "Le Maromokotro, dans le massif du Tsaratanana, au nord, culmine à 2 876 m.",
+          "pieges": [
+            {
+              "texte": "Le Kilimandjaro",
+              "pourquoi": "Le Kilimandjaro est le plus haut sommet d'Afrique, en Tanzanie, pas à Madagascar."
+            },
+            {
+              "texte": "Le mont Blanc",
+              "pourquoi": "Le mont Blanc est dans les Alpes, en Europe."
+            }
+          ]
+        },
+        {
+          "texte": "Quelle place Madagascar occupe-t-il parmi les plus grandes îles du monde ?",
+          "figure": {
+            "type": "carte",
+            "pays": [
+              "MDG"
+            ]
+          },
+          "nom": "La 4e",
+          "explication": "Avec 591 896 km², Madagascar est la 4e île du monde, après le Groenland, la Nouvelle-Guinée et Bornéo.",
+          "pieges": [
+            {
+              "texte": "La 1re",
+              "pourquoi": "La plus grande île du monde est le Groenland ; Madagascar est 4e."
+            },
+            {
+              "texte": "La 20e",
+              "pourquoi": "Madagascar est bien plus grand : c'est la 4e île du monde."
+            }
+          ]
+        },
+        {
+          "texte": "Quel est le plus long fleuve de Madagascar ?",
+          "nom": "Le Mangoky",
+          "explication": "Le Mangoky, à l'ouest, mesure environ 564 km : c'est le plus long fleuve de l'île.",
+          "pieges": [
+            {
+              "texte": "Le Nil",
+              "pourquoi": "Le Nil est le plus long fleuve d'Afrique, mais il coule en Égypte et au Soudan, pas à Madagascar."
+            },
+            {
+              "texte": "La Seine",
+              "pourquoi": "La Seine coule en France, en Europe."
+            }
+          ]
+        },
+        {
+          "texte": "Quel est le plus grand lac de Madagascar ?",
+          "nom": "Le lac Alaotra",
+          "explication": "Le lac Alaotra, au nord-est d'Antananarivo, est le plus grand lac du pays, d'environ 900 km².",
+          "pieges": [
+            {
+              "texte": "Le lac Victoria",
+              "pourquoi": "Le lac Victoria est le plus grand lac d'Afrique, sur le continent, pas à Madagascar."
+            },
+            {
+              "texte": "Le lac Léman",
+              "pourquoi": "Le lac Léman est en Europe, entre la Suisse et la France."
+            }
+          ]
+        },
+        {
+          "texte": "Pendant quels mois tombe la plus grande partie de la pluie à Madagascar ?",
+          "image": "1f327",
+          "nom": "De novembre à avril",
+          "explication": "La saison des pluies va de novembre à avril ; la saison sèche, de mai à octobre.",
+          "pieges": [
+            {
+              "texte": "De mai à octobre",
+              "pourquoi": "De mai à octobre, c'est la saison sèche."
+            },
+            {
+              "texte": "Toute l'année pareil",
+              "pourquoi": "Madagascar a deux saisons bien différentes : une saison des pluies et une saison sèche."
+            }
+          ]
+        },
+        {
+          "texte": "Quelle côte de Madagascar est la plus touchée par les cyclones ?",
+          "image": "1f32c",
+          "nom": "La côte est",
+          "explication": "Les cyclones arrivent surtout par l'océan Indien et frappent la côte est, de janvier à mars.",
+          "pieges": [
+            {
+              "texte": "La côte ouest",
+              "pourquoi": "La côte ouest, au bord du canal du Mozambique, est moins souvent touchée que la côte est."
+            },
+            {
+              "texte": "Aucune : il n'y a pas de cyclones.",
+              "pourquoi": "Madagascar connaît des cyclones presque chaque année, surtout sur la côte est."
+            }
+          ]
+        },
+        {
+          "texte": "Comment appelle-t-on la région du centre de l'île, en altitude, où se trouve Antananarivo ?",
+          "nom": "Les Hautes Terres",
+          "explication": "Les Hautes Terres occupent le centre de l'île, en altitude ; Antananarivo, Antsirabe et Fianarantsoa s'y trouvent.",
+          "pieges": [
+            {
+              "texte": "Le désert",
+              "pourquoi": "Le centre de Madagascar n'est pas un désert : c'est un plateau en altitude."
+            },
+            {
+              "texte": "La côte",
+              "pourquoi": "La côte est au bord de la mer ; le centre de l'île est en altitude."
+            }
+          ]
+        }
+      ],
+      "en": {
+        "titre": "Relief, rivers and climate of Madagascar",
+        "idee": "Madagascar is the world's 4th largest island. In the centre are the Highlands; Maromokotro, in the north, is the highest point. Most rain falls from November to April.",
+        "phrases": {
+          "consigne": "Listen to or read the question, then touch the right answer.",
+          "question": "{texte}",
+          "indice": "Think of the relief map: the Highlands in the centre, the coasts around; and of the two seasons, rainy and dry.",
+          "exemple": "Example: Maromokotro, in the Tsaratanana massif, reaches 2,876 m: it is the highest peak in Madagascar.",
+          "demonstration": "{explication}",
+          "bravo": "Yes! {explication}"
+        },
+        "items": [
+          {
+            "texte": "What is the highest peak in Madagascar?",
+            "figure": {
+              "type": "carte",
+              "vue": "madagascar",
+              "points": [
+                {
+                  "lon": 48.95,
+                  "lat": -14.0,
+                  "texte": "?"
+                }
+              ]
+            },
+            "nom": "Maromokotro",
+            "explication": "Maromokotro, in the Tsaratanana massif in the north, reaches 2,876 m.",
+            "pieges": [
+              {
+                "texte": "Kilimanjaro",
+                "pourquoi": "Kilimanjaro is Africa's highest peak, in Tanzania, not in Madagascar."
+              },
+              {
+                "texte": "Mont Blanc",
+                "pourquoi": "Mont Blanc is in the Alps, in Europe."
+              }
+            ]
+          },
+          {
+            "texte": "Where does Madagascar rank among the world's biggest islands?",
+            "figure": {
+              "type": "carte",
+              "pays": [
+                "MDG"
+              ]
+            },
+            "nom": "4th",
+            "explication": "With 591,896 km², Madagascar is the world's 4th largest island, after Greenland, New Guinea and Borneo.",
+            "pieges": [
+              {
+                "texte": "1st",
+                "pourquoi": "The biggest island in the world is Greenland; Madagascar is 4th."
+              },
+              {
+                "texte": "20th",
+                "pourquoi": "Madagascar is much bigger: it is the world's 4th largest island."
+              }
+            ]
+          },
+          {
+            "texte": "What is the longest river in Madagascar?",
+            "nom": "The Mangoky",
+            "explication": "The Mangoky, in the west, is about 564 km long: it is the island's longest river.",
+            "pieges": [
+              {
+                "texte": "The Nile",
+                "pourquoi": "The Nile is Africa's longest river, but it flows through Egypt and Sudan, not Madagascar."
+              },
+              {
+                "texte": "The Seine",
+                "pourquoi": "The Seine flows in France, in Europe."
+              }
+            ]
+          },
+          {
+            "texte": "What is the biggest lake in Madagascar?",
+            "nom": "Lake Alaotra",
+            "explication": "Lake Alaotra, north-east of Antananarivo, is the country's biggest lake, about 900 km².",
+            "pieges": [
+              {
+                "texte": "Lake Victoria",
+                "pourquoi": "Lake Victoria is Africa's biggest lake, on the mainland, not in Madagascar."
+              },
+              {
+                "texte": "Lake Geneva",
+                "pourquoi": "Lake Geneva is in Europe, between Switzerland and France."
+              }
+            ]
+          },
+          {
+            "texte": "In which months does most of the rain fall in Madagascar?",
+            "image": "1f327",
+            "nom": "From November to April",
+            "explication": "The rainy season runs from November to April; the dry season from May to October.",
+            "pieges": [
+              {
+                "texte": "From May to October",
+                "pourquoi": "From May to October is the dry season."
+              },
+              {
+                "texte": "The same all year",
+                "pourquoi": "Madagascar has two very different seasons: a rainy one and a dry one."
+              }
+            ]
+          },
+          {
+            "texte": "Which coast of Madagascar is hit most by cyclones?",
+            "image": "1f32c",
+            "nom": "The east coast",
+            "explication": "Cyclones come mostly from the Indian Ocean and hit the east coast, from January to March.",
+            "pieges": [
+              {
+                "texte": "The west coast",
+                "pourquoi": "The west coast, on the Mozambique Channel, is hit less often than the east coast."
+              },
+              {
+                "texte": "None: there are no cyclones.",
+                "pourquoi": "Madagascar has cyclones almost every year, mostly on the east coast."
+              }
+            ]
+          },
+          {
+            "texte": "What is the high central area of the island, where Antananarivo is, called?",
+            "nom": "The Highlands",
+            "explication": "The Highlands cover the centre of the island, at altitude; Antananarivo, Antsirabe and Fianarantsoa are there.",
+            "pieges": [
+              {
+                "texte": "The desert",
+                "pourquoi": "The centre of Madagascar is not a desert: it is a high plateau."
+              },
+              {
+                "texte": "The coast",
+                "pourquoi": "The coast is by the sea; the centre of the island is high up."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "afrique-ocean-indien",
+      "titre": "L'Afrique et l'océan Indien",
+      "niveau": "CM2",
+      "prerequis": [
+        "continents-oceans",
+        "madagascar-carte"
+      ],
+      "programme": {
+        "source": "mg",
+        "texte": "Choix d'Antsa (2026-11-29) : les grands repères de l'Afrique et des îles de l'océan Indien, voisines de Madagascar."
+      },
+      "activite": "quiz",
+      "parametres": {},
+      "idee": "L'Union africaine compte 55 pays. L'Afrique a le Nil, plus long fleuve, et le Sahara, plus grand désert chaud. Madagascar a pour voisines les Comores, Maurice, les Seychelles et La Réunion.",
+      "phrases": {
+        "consigne": "Écoute ou lis la question, puis touche la bonne réponse.",
+        "question": "{texte}",
+        "indice": "Pense à la carte de l'Afrique : le Sahara au nord, le Nil à l'est, et les îles autour de Madagascar.",
+        "exemple": "Exemple : le Nil, environ 6 650 km, est le plus long fleuve d'Afrique.",
+        "demonstration": "{explication}",
+        "bravo": "Oui ! {explication}"
+      },
+      "items": [
+        {
+          "texte": "Combien de pays sont membres de l'Union africaine ?",
+          "nom": "55",
+          "explication": "L'Union africaine compte 55 États membres ; son siège est à Addis-Abeba, en Éthiopie.",
+          "pieges": [
+            {
+              "texte": "12",
+              "pourquoi": "C'est bien plus : l'Union africaine compte 55 États."
+            },
+            {
+              "texte": "200",
+              "pourquoi": "Il y a moins de 200 pays dans le monde entier ; l'Union africaine en compte 55."
+            }
+          ]
+        },
+        {
+          "texte": "Quel est le plus long fleuve d'Afrique ?",
+          "nom": "Le Nil",
+          "explication": "Le Nil, environ 6 650 km, est le plus long fleuve d'Afrique ; il se jette dans la mer Méditerranée.",
+          "pieges": [
+            {
+              "texte": "Le Mangoky",
+              "pourquoi": "Le Mangoky est le plus long fleuve de Madagascar, bien plus court que le Nil."
+            },
+            {
+              "texte": "L'Amazone",
+              "pourquoi": "L'Amazone coule en Amérique du Sud."
+            }
+          ]
+        },
+        {
+          "texte": "Quel est le plus grand désert chaud du monde, au nord de l'Afrique ?",
+          "figure": {
+            "type": "carte",
+            "textes": [
+              {
+                "lon": 10,
+                "lat": 23,
+                "texte": "?"
+              }
+            ]
+          },
+          "nom": "Le Sahara",
+          "explication": "Le Sahara, au nord de l'Afrique, est le plus grand désert chaud du monde : environ 8,6 millions de km².",
+          "pieges": [
+            {
+              "texte": "Le Kalahari",
+              "pourquoi": "Le Kalahari est un désert du sud de l'Afrique ; le plus grand désert chaud est le Sahara, au nord."
+            },
+            {
+              "texte": "L'Antarctique",
+              "pourquoi": "L'Antarctique est un désert froid, au pôle Sud."
+            }
+          ]
+        },
+        {
+          "texte": "Quel est le plus haut sommet d'Afrique ?",
+          "nom": "Le Kilimandjaro",
+          "explication": "Le Kilimandjaro, en Tanzanie, culmine à 5 895 m : c'est le plus haut sommet d'Afrique.",
+          "pieges": [
+            {
+              "texte": "Le Maromokotro",
+              "pourquoi": "Le Maromokotro, 2 876 m, est le plus haut sommet de Madagascar, pas de l'Afrique."
+            },
+            {
+              "texte": "L'Everest",
+              "pourquoi": "L'Everest est en Asie : c'est le plus haut sommet du monde."
+            }
+          ]
+        },
+        {
+          "texte": "Quel est le plus grand pays d'Afrique ?",
+          "figure": {
+            "type": "carte",
+            "pays": [
+              "DZA"
+            ]
+          },
+          "nom": "L'Algérie",
+          "explication": "L'Algérie, au nord de l'Afrique, est le plus grand pays du continent.",
+          "pieges": [
+            {
+              "texte": "Madagascar",
+              "pourquoi": "Madagascar est une grande île, mais l'Algérie est bien plus grande."
+            },
+            {
+              "texte": "L'Égypte",
+              "pourquoi": "L'Égypte est grande, mais l'Algérie l'est davantage."
+            }
+          ]
+        },
+        {
+          "texte": "Quel archipel, entre Madagascar et l'Afrique, est indépendant depuis 1975 ?",
+          "figure": {
+            "type": "carte",
+            "vue": "ocean-indien",
+            "points": [
+              {
+                "lon": 43.3,
+                "lat": -11.7
+              }
+            ]
+          },
+          "nom": "Les Comores",
+          "explication": "Les Comores sont indépendantes depuis le 6 juillet 1975 ; Mayotte, l'une des îles de l'archipel, est restée française.",
+          "pieges": [
+            {
+              "texte": "Les Seychelles",
+              "pourquoi": "Les Seychelles sont au nord-est de Madagascar, au milieu de l'océan Indien."
+            },
+            {
+              "texte": "Maurice",
+              "pourquoi": "Maurice est à l'est de Madagascar, indépendante depuis 1968."
+            }
+          ]
+        },
+        {
+          "texte": "Quelle île, à l'est de Madagascar, est indépendante depuis le 12 mars 1968 ?",
+          "figure": {
+            "type": "carte",
+            "vue": "ocean-indien",
+            "points": [
+              {
+                "lon": 57.55,
+                "lat": -20.25
+              }
+            ]
+          },
+          "nom": "Maurice",
+          "explication": "Maurice, à l'est de Madagascar, est indépendante depuis le 12 mars 1968.",
+          "pieges": [
+            {
+              "texte": "La Réunion",
+              "pourquoi": "La Réunion, voisine de Maurice, est un département français depuis 1946."
+            },
+            {
+              "texte": "Zanzibar",
+              "pourquoi": "Zanzibar est une île de Tanzanie, près de la côte africaine."
+            }
+          ]
+        },
+        {
+          "texte": "Quelle organisation réunit Madagascar et les îles voisines de l'océan Indien ?",
+          "nom": "La Commission de l'océan Indien",
+          "explication": "La Commission de l'océan Indien réunit les Comores, la France (pour La Réunion), Madagascar, Maurice et les Seychelles ; son siège est à Maurice.",
+          "pieges": [
+            {
+              "texte": "L'Union européenne",
+              "pourquoi": "L'Union européenne réunit des pays d'Europe."
+            },
+            {
+              "texte": "L'ONU seule",
+              "pourquoi": "L'ONU réunit presque tous les pays du monde ; la Commission de l'océan Indien réunit les îles de la région."
+            }
+          ]
+        }
+      ],
+      "en": {
+        "titre": "Africa and the Indian Ocean",
+        "idee": "The African Union has 55 countries. Africa has the Nile, the longest river, and the Sahara, the biggest hot desert. Madagascar's neighbours are the Comoros, Mauritius, the Seychelles and Réunion.",
+        "phrases": {
+          "consigne": "Listen to or read the question, then touch the right answer.",
+          "question": "{texte}",
+          "indice": "Think of the map of Africa: the Sahara in the north, the Nile in the east, and the islands around Madagascar.",
+          "exemple": "Example: the Nile, about 6,650 km, is Africa's longest river.",
+          "demonstration": "{explication}",
+          "bravo": "Yes! {explication}"
+        },
+        "items": [
+          {
+            "texte": "How many countries are members of the African Union?",
+            "nom": "55",
+            "explication": "The African Union has 55 member states; its headquarters are in Addis Ababa, Ethiopia.",
+            "pieges": [
+              {
+                "texte": "12",
+                "pourquoi": "It is many more: the African Union has 55 states."
+              },
+              {
+                "texte": "200",
+                "pourquoi": "There are fewer than 200 countries in the whole world; the African Union has 55."
+              }
+            ]
+          },
+          {
+            "texte": "What is Africa's longest river?",
+            "nom": "The Nile",
+            "explication": "The Nile, about 6,650 km, is Africa's longest river; it flows into the Mediterranean Sea.",
+            "pieges": [
+              {
+                "texte": "The Mangoky",
+                "pourquoi": "The Mangoky is Madagascar's longest river, much shorter than the Nile."
+              },
+              {
+                "texte": "The Amazon",
+                "pourquoi": "The Amazon flows in South America."
+              }
+            ]
+          },
+          {
+            "texte": "What is the world's biggest hot desert, in northern Africa?",
+            "figure": {
+              "type": "carte",
+              "textes": [
+                {
+                  "lon": 10,
+                  "lat": 23,
+                  "texte": "?"
+                }
+              ]
+            },
+            "nom": "The Sahara",
+            "explication": "The Sahara, in northern Africa, is the world's biggest hot desert: about 8.6 million km².",
+            "pieges": [
+              {
+                "texte": "The Kalahari",
+                "pourquoi": "The Kalahari is a desert in southern Africa; the biggest hot desert is the Sahara, in the north."
+              },
+              {
+                "texte": "Antarctica",
+                "pourquoi": "Antarctica is a cold desert, at the South Pole."
+              }
+            ]
+          },
+          {
+            "texte": "What is Africa's highest peak?",
+            "nom": "Kilimanjaro",
+            "explication": "Kilimanjaro, in Tanzania, reaches 5,895 m: it is Africa's highest peak.",
+            "pieges": [
+              {
+                "texte": "Maromokotro",
+                "pourquoi": "Maromokotro, 2,876 m, is Madagascar's highest peak, not Africa's."
+              },
+              {
+                "texte": "Everest",
+                "pourquoi": "Everest is in Asia: it is the world's highest peak."
+              }
+            ]
+          },
+          {
+            "texte": "What is Africa's biggest country?",
+            "figure": {
+              "type": "carte",
+              "pays": [
+                "DZA"
+              ]
+            },
+            "nom": "Algeria",
+            "explication": "Algeria, in northern Africa, is the continent's biggest country.",
+            "pieges": [
+              {
+                "texte": "Madagascar",
+                "pourquoi": "Madagascar is a big island, but Algeria is much bigger."
+              },
+              {
+                "texte": "Egypt",
+                "pourquoi": "Egypt is big, but Algeria is bigger."
+              }
+            ]
+          },
+          {
+            "texte": "Which archipelago, between Madagascar and Africa, has been independent since 1975?",
+            "figure": {
+              "type": "carte",
+              "vue": "ocean-indien",
+              "points": [
+                {
+                  "lon": 43.3,
+                  "lat": -11.7
+                }
+              ]
+            },
+            "nom": "The Comoros",
+            "explication": "The Comoros have been independent since 6 July 1975; Mayotte, one of the islands, stayed French.",
+            "pieges": [
+              {
+                "texte": "The Seychelles",
+                "pourquoi": "The Seychelles are north-east of Madagascar, in the middle of the Indian Ocean."
+              },
+              {
+                "texte": "Mauritius",
+                "pourquoi": "Mauritius is east of Madagascar, independent since 1968."
+              }
+            ]
+          },
+          {
+            "texte": "Which island, east of Madagascar, has been independent since 12 March 1968?",
+            "figure": {
+              "type": "carte",
+              "vue": "ocean-indien",
+              "points": [
+                {
+                  "lon": 57.55,
+                  "lat": -20.25
+                }
+              ]
+            },
+            "nom": "Mauritius",
+            "explication": "Mauritius, east of Madagascar, has been independent since 12 March 1968.",
+            "pieges": [
+              {
+                "texte": "Réunion",
+                "pourquoi": "Réunion, Mauritius's neighbour, has been a French department since 1946."
+              },
+              {
+                "texte": "Zanzibar",
+                "pourquoi": "Zanzibar is an island of Tanzania, near the African coast."
+              }
+            ]
+          },
+          {
+            "texte": "Which organisation brings together Madagascar and the nearby islands of the Indian Ocean?",
+            "nom": "The Indian Ocean Commission",
+            "explication": "The Indian Ocean Commission brings together the Comoros, France (for Réunion), Madagascar, Mauritius and the Seychelles; its seat is in Mauritius.",
+            "pieges": [
+              {
+                "texte": "The European Union",
+                "pourquoi": "The European Union brings together countries of Europe."
+              },
+              {
+                "texte": "The UN alone",
+                "pourquoi": "The UN brings together almost every country in the world; the Indian Ocean Commission brings together the region's islands."
               }
             ]
           }
@@ -8427,418 +9242,332 @@
       }
     },
     {
-      "id": "france-outre-mer",
-      "titre": "La France, ses régions et l'outre-mer",
+      "id": "madagascar-regions",
+      "titre": "Madagascar : régions, population et voisins",
       "niveau": "3e",
       "prerequis": [
         "continents-oceans"
       ],
       "programme": {
-        "source": "c4",
-        "texte": "Les territoires ultra-marins français : une problématique spécifique."
+        "source": "mg",
+        "texte": "Choix d'Antsa (2026-11-29) : l'organisation du territoire de Madagascar, sa population, son économie et sa place dans l'océan Indien, à la place de « la France et l'outre-mer »."
       },
       "activite": "quiz",
       "parametres": {},
-      "idee": "La France compte 18 régions : 13 en métropole et 5 en outre-mer (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte). Elle a 101 départements.",
+      "idee": "Madagascar compte 24 régions depuis 2023 (6 anciennes provinces). Au recensement de 2018, il avait environ 25,7 millions d'habitants. C'est le premier producteur mondial de vanille.",
       "phrases": {
         "consigne": "Lis la question, puis touche la bonne réponse.",
         "question": "{texte}",
-        "indice": "Les 5 régions d'outre-mer : Guadeloupe et Martinique aux Antilles, Guyane en Amérique du Sud, La Réunion et Mayotte dans l'océan Indien.",
-        "exemple": "Exemple : La Réunion est une île de l'océan Indien, à l'est de Madagascar. C'est une région et un département français.",
+        "indice": "Pense au découpage du territoire (provinces, régions), au dernier recensement et aux grandes productions de l'île.",
+        "exemple": "Exemple : la région Analamanga a pour chef-lieu Antananarivo, la capitale.",
         "demonstration": "{explication}",
         "bravo": "Oui ! {explication}"
       },
       "items": [
         {
-          "texte": "Combien de régions compte la France ?",
-          "nom": "18 régions.",
-          "explication": "La France compte 18 régions : 13 en France métropolitaine et 5 en outre-mer.",
-          "pieges": [
-            {
-              "texte": "13 régions.",
-              "pourquoi": "13, ce sont seulement les régions de métropole : il faut ajouter les 5 régions d'outre-mer."
-            },
-            {
-              "texte": "22 régions.",
-              "pourquoi": "C'était le nombre de régions de métropole avant la réforme de 2016."
-            }
-          ]
-        },
-        {
-          "texte": "Combien la France compte-t-elle de départements ?",
-          "nom": "101 départements.",
-          "explication": "96 départements en métropole et 5 en outre-mer : 101 en tout.",
-          "pieges": [
-            {
-              "texte": "96 départements.",
-              "pourquoi": "96, c'est la métropole seule ; il faut ajouter les 5 d'outre-mer."
-            },
-            {
-              "texte": "18 départements.",
-              "pourquoi": "18, c'est le nombre de régions."
-            }
-          ]
-        },
-        {
-          "texte": "Sur quel continent se trouve la Guyane ?",
+          "texte": "Combien Madagascar compte-t-il de régions depuis 2023 ?",
           "figure": {
             "type": "carte",
+            "vue": "madagascar",
+            "pays": [
+              "MDG"
+            ]
+          },
+          "nom": "24",
+          "explication": "22 régions en 2004, 23 en 2021 (Vatovavy et Fitovinany séparées), 24 depuis la création d'Ambatosoa par la loi de 2023.",
+          "pieges": [
+            {
+              "texte": "6",
+              "pourquoi": "6, c'est le nombre des anciennes provinces ; il y a aujourd'hui 24 régions."
+            },
+            {
+              "texte": "22",
+              "pourquoi": "22, c'était en 2004 ; deux régions ont été créées depuis : il y en a 24."
+            }
+          ]
+        },
+        {
+          "texte": "Quelle région a été créée par la loi de 2023, avec Maroantsetra pour chef-lieu ?",
+          "figure": {
+            "type": "carte",
+            "vue": "madagascar",
             "points": [
               {
-                "lon": -53,
-                "lat": 4
+                "lon": 49.74,
+                "lat": -15.43
               }
             ]
           },
-          "nom": "L'Amérique du Sud.",
-          "explication": "La Guyane est en Amérique du Sud, entre le Brésil et le Suriname. Elle est couverte en grande partie par la forêt amazonienne.",
+          "nom": "Ambatosoa",
+          "explication": "Ambatosoa, détachée d'Analanjirofo (districts de Maroantsetra et Mananara-Nord), a été créée en 2023 et inaugurée en 2025.",
           "pieges": [
             {
-              "texte": "L'Afrique.",
-              "pourquoi": "La Guinée est en Afrique, mais la Guyane est en Amérique du Sud."
+              "texte": "Analamanga",
+              "pourquoi": "Analamanga est la région de la capitale, Antananarivo."
             },
             {
-              "texte": "L'Europe.",
-              "pourquoi": "La Guyane fait partie de la France, mais elle n'est pas sur le continent européen."
+              "texte": "Diana",
+              "pourquoi": "Diana est la région d'Antsiranana, tout au nord."
             }
           ]
         },
         {
-          "texte": "Dans quel océan se trouve Mayotte ?",
+          "texte": "Combien de provinces Madagascar comptait-il avant les régions ?",
+          "nom": "6",
+          "explication": "Madagascar comptait 6 provinces (faritany) : Antananarivo, Antsiranana, Fianarantsoa, Mahajanga, Toamasina et Toliara.",
+          "pieges": [
+            {
+              "texte": "24",
+              "pourquoi": "24, c'est le nombre de régions aujourd'hui ; il y avait 6 provinces."
+            },
+            {
+              "texte": "101",
+              "pourquoi": "101, c'est le nombre de départements… en France !"
+            }
+          ]
+        },
+        {
+          "texte": "De quelle région Antananarivo est-elle le chef-lieu ?",
           "figure": {
             "type": "carte",
-            "vue": "ocean-indien",
+            "vue": "madagascar",
             "points": [
               {
-                "lon": 45.15,
-                "lat": -12.8
+                "lon": 47.52,
+                "lat": -18.91
               }
             ]
           },
-          "nom": "L'océan Indien.",
-          "explication": "Mayotte est dans l'océan Indien, entre Madagascar et la côte de l'Afrique, dans l'archipel des Comores.",
+          "nom": "Analamanga",
+          "explication": "Antananarivo, la capitale, est le chef-lieu de la région Analamanga.",
           "pieges": [
             {
-              "texte": "L'océan Atlantique.",
-              "pourquoi": "Ce sont la Guadeloupe et la Martinique qui sont du côté de l'Atlantique, aux Antilles."
+              "texte": "Atsinanana",
+              "pourquoi": "Atsinanana est la région de Toamasina, sur la côte est."
             },
             {
-              "texte": "La mer Méditerranée.",
-              "pourquoi": "En Méditerranée, la grande île française est la Corse, en métropole."
+              "texte": "Boeny",
+              "pourquoi": "Boeny est la région de Mahajanga, sur la côte ouest."
             }
           ]
         },
         {
-          "texte": "Où se trouvent la Guadeloupe et la Martinique ?",
-          "figure": {
-            "type": "carte",
-            "vue": "caraibes",
-            "points": [
-              {
-                "lon": -61.55,
-                "lat": 16.25
-              },
-              {
-                "lon": -61.0,
-                "lat": 14.65
-              }
-            ]
-          },
-          "nom": "Aux Antilles, dans la mer des Caraïbes.",
-          "explication": "Ces deux îles françaises font partie des Antilles, entre l'océan Atlantique et la mer des Caraïbes.",
+          "texte": "Combien Madagascar comptait-il d'habitants au recensement de 2018 (RGPH-3) ?",
+          "nom": "Environ 25,7 millions",
+          "explication": "Le recensement de 2018 a compté 25 674 196 habitants, soit environ 43 habitants par km².",
           "pieges": [
             {
-              "texte": "Dans l'océan Indien.",
-              "pourquoi": "Dans l'océan Indien, ce sont La Réunion et Mayotte."
+              "texte": "Environ 2,5 millions",
+              "pourquoi": "C'est dix fois trop peu : 25,7 millions d'habitants en 2018."
             },
             {
-              "texte": "Près de la Bretagne.",
-              "pourquoi": "Elles sont de l'autre côté de l'Atlantique, à des milliers de kilomètres."
+              "texte": "Environ 250 millions",
+              "pourquoi": "C'est dix fois trop : 25,7 millions d'habitants en 2018."
             }
           ]
         },
         {
-          "texte": "Quelle activité spatiale se trouve à Kourou, en Guyane ?",
-          "nom": "Un centre de lancement de fusées.",
-          "explication": "Le centre spatial guyanais, à Kourou, sert à lancer des fusées européennes.",
+          "texte": "De quelle épice Madagascar est-il le premier producteur mondial ?",
+          "nom": "La vanille",
+          "explication": "Madagascar est le premier producteur mondial de vanille ; il est aussi le premier exportateur mondial de girofle.",
           "pieges": [
             {
-              "texte": "Une station de ski.",
-              "pourquoi": "La Guyane a un climat équatorial, chaud et humide."
+              "texte": "Le poivre",
+              "pourquoi": "Ce n'est pas le poivre : Madagascar est le premier producteur mondial de vanille."
             },
             {
-              "texte": "Aucune, c'est seulement de la forêt.",
-              "pourquoi": "La forêt couvre une grande partie de la Guyane, mais Kourou accueille un centre spatial."
+              "texte": "Le cacao",
+              "pourquoi": "Ce n'est pas le cacao : Madagascar est le premier producteur mondial de vanille."
             }
           ]
         },
         {
-          "texte": "Pourquoi l'outre-mer donne-t-il à la France l'un des plus grands espaces maritimes du monde ?",
-          "figure": {
-            "type": "carte",
-            "points": [
-              {
-                "lon": -53,
-                "lat": 4
-              },
-              {
-                "lon": -61.3,
-                "lat": 15.5
-              },
-              {
-                "lon": -56.2,
-                "lat": 46.8
-              },
-              {
-                "lon": 55.5,
-                "lat": -21.1
-              },
-              {
-                "lon": 45.15,
-                "lat": -12.8
-              },
-              {
-                "lon": 69.4,
-                "lat": -49.3
-              },
-              {
-                "lon": 165.6,
-                "lat": -21.3
-              },
-              {
-                "lon": -149.4,
-                "lat": -17.6
-              }
-            ]
-          },
-          "nom": "Parce que ses îles et territoires sont répartis sur tous les océans.",
-          "explication": "Autour de chaque île, la France a des droits sur une large zone de mer : avec ses territoires dans plusieurs océans, l'ensemble est immense.",
+          "texte": "Depuis quand l'ariary est-il la monnaie de Madagascar ?",
+          "nom": "Depuis le 1er janvier 2005",
+          "explication": "L'ariary a remplacé le franc malgache le 1er janvier 2005 : 5 francs malgaches valaient 1 ariary.",
           "pieges": [
             {
-              "texte": "Parce que la métropole a beaucoup de côtes.",
-              "pourquoi": "Les côtes de la métropole comptent, mais c'est surtout l'outre-mer qui fait la taille de cet espace."
+              "texte": "Depuis 1960",
+              "pourquoi": "En 1960, à l'indépendance, la monnaie était le franc malgache ; l'ariary date de 2005."
             },
             {
-              "texte": "Parce que la France possède tous les océans.",
-              "pourquoi": "Aucun pays ne possède les océans : la France a des droits sur des zones autour de ses territoires."
+              "texte": "Depuis 2020",
+              "pourquoi": "C'est plus ancien : l'ariary a remplacé le franc malgache en 2005."
             }
           ]
         },
         {
-          "texte": "Pourquoi parle-t-on de « problématique spécifique » pour les territoires d'outre-mer ?",
-          "nom": "Parce qu'ils sont éloignés de la métropole et ont leur propre milieu et leurs propres défis.",
-          "explication": "Distance, insularité, climat tropical, risques naturels, coût des transports : ces territoires demandent des aménagements adaptés.",
+          "texte": "Quelle organisation régionale d'Afrique australe Madagascar a-t-il rejointe en 2005 ?",
+          "nom": "La SADC (Communauté de développement d'Afrique australe)",
+          "explication": "Madagascar est membre de la SADC, qui réunit 16 États d'Afrique australe, depuis 2005.",
           "pieges": [
             {
-              "texte": "Parce qu'ils ne font pas partie de la France.",
-              "pourquoi": "Les régions d'outre-mer font pleinement partie de la France."
+              "texte": "L'Union européenne",
+              "pourquoi": "L'Union européenne réunit des pays d'Europe."
             },
             {
-              "texte": "Parce qu'ils ont tous le même climat que Paris.",
-              "pourquoi": "La plupart ont un climat tropical, très différent de celui de Paris."
+              "texte": "La Ligue arabe",
+              "pourquoi": "La Ligue arabe réunit des pays arabes d'Afrique du Nord et du Moyen-Orient."
             }
           ]
         }
       ],
       "en": {
-        "titre": "France, its regions and overseas",
-        "idee": "France has 18 regions: 13 in mainland France and 5 overseas (Guadeloupe, Martinique, French Guiana, Réunion, Mayotte). It has 101 departments.",
+        "titre": "Madagascar: regions, population and neighbours",
+        "idee": "Madagascar has had 24 regions since 2023 (6 former provinces). At the 2018 census it had about 25.7 million inhabitants. It is the world's leading vanilla producer.",
         "phrases": {
           "consigne": "Read the question, then touch the right answer.",
           "question": "{texte}",
-          "indice": "The 5 overseas regions: Guadeloupe and Martinique in the West Indies, French Guiana in South America, Réunion and Mayotte in the Indian Ocean.",
-          "exemple": "Example: Réunion is an island in the Indian Ocean, east of Madagascar. It's a French region and department.",
+          "indice": "Think of how the territory is divided (provinces, regions), the last census and the island's main products.",
+          "exemple": "Example: the Analamanga region has Antananarivo, the capital, as its main town.",
           "demonstration": "{explication}",
           "bravo": "Yes! {explication}"
         },
         "items": [
           {
-            "texte": "How many regions does France have?",
-            "nom": "18 regions.",
-            "explication": "France has 18 regions: 13 in mainland France and 5 overseas.",
-            "pieges": [
-              {
-                "texte": "13 regions.",
-                "pourquoi": "13 is only the mainland regions: add the 5 overseas regions."
-              },
-              {
-                "texte": "22 regions.",
-                "pourquoi": "That was the number of mainland regions before the 2016 reform."
-              }
-            ]
-          },
-          {
-            "texte": "How many departments does France have?",
-            "nom": "101 departments.",
-            "explication": "96 departments in mainland France and 5 overseas: 101 in all.",
-            "pieges": [
-              {
-                "texte": "96 departments.",
-                "pourquoi": "96 is mainland France alone; add the 5 overseas ones."
-              },
-              {
-                "texte": "18 departments.",
-                "pourquoi": "18 is the number of regions."
-              }
-            ]
-          },
-          {
-            "texte": "Which continent is French Guiana on?",
+            "texte": "How many regions has Madagascar had since 2023?",
             "figure": {
               "type": "carte",
+              "vue": "madagascar",
+              "pays": [
+                "MDG"
+              ]
+            },
+            "nom": "24",
+            "explication": "22 regions in 2004, 23 in 2021 (Vatovavy and Fitovinany split), 24 since Ambatosoa was created by a 2023 law.",
+            "pieges": [
+              {
+                "texte": "6",
+                "pourquoi": "6 is the number of former provinces; there are now 24 regions."
+              },
+              {
+                "texte": "22",
+                "pourquoi": "22 was in 2004; two regions have been created since: there are 24."
+              }
+            ]
+          },
+          {
+            "texte": "Which region was created by the 2023 law, with Maroantsetra as its main town?",
+            "figure": {
+              "type": "carte",
+              "vue": "madagascar",
               "points": [
                 {
-                  "lon": -53,
-                  "lat": 4
+                  "lon": 49.74,
+                  "lat": -15.43
                 }
               ]
             },
-            "nom": "South America.",
-            "explication": "French Guiana is in South America, between Brazil and Suriname. Much of it is covered by the Amazon rainforest.",
+            "nom": "Ambatosoa",
+            "explication": "Ambatosoa, taken from Analanjirofo (Maroantsetra and Mananara-Nord districts), was created in 2023 and inaugurated in 2025.",
             "pieges": [
               {
-                "texte": "Africa.",
-                "pourquoi": "Guinea is in Africa, but French Guiana is in South America."
+                "texte": "Analamanga",
+                "pourquoi": "Analamanga is the region of the capital, Antananarivo."
               },
               {
-                "texte": "Europe.",
-                "pourquoi": "French Guiana is part of France, but it isn't on the European continent."
+                "texte": "Diana",
+                "pourquoi": "Diana is the region of Antsiranana, at the very north."
               }
             ]
           },
           {
-            "texte": "Which ocean is Mayotte in?",
+            "texte": "How many provinces did Madagascar have before the regions?",
+            "nom": "6",
+            "explication": "Madagascar had 6 provinces (faritany): Antananarivo, Antsiranana, Fianarantsoa, Mahajanga, Toamasina and Toliara.",
+            "pieges": [
+              {
+                "texte": "24",
+                "pourquoi": "24 is the number of regions today; there were 6 provinces."
+              },
+              {
+                "texte": "101",
+                "pourquoi": "101 is the number of departments… in France!"
+              }
+            ]
+          },
+          {
+            "texte": "Which region is Antananarivo the main town of?",
             "figure": {
               "type": "carte",
-              "vue": "ocean-indien",
+              "vue": "madagascar",
               "points": [
                 {
-                  "lon": 45.15,
-                  "lat": -12.8
+                  "lon": 47.52,
+                  "lat": -18.91
                 }
               ]
             },
-            "nom": "The Indian Ocean.",
-            "explication": "Mayotte is in the Indian Ocean, between Madagascar and the African coast, in the Comoros archipelago.",
+            "nom": "Analamanga",
+            "explication": "Antananarivo, the capital, is the main town of the Analamanga region.",
             "pieges": [
               {
-                "texte": "The Atlantic Ocean.",
-                "pourquoi": "It's Guadeloupe and Martinique that are on the Atlantic side, in the West Indies."
+                "texte": "Atsinanana",
+                "pourquoi": "Atsinanana is the region of Toamasina, on the east coast."
               },
               {
-                "texte": "The Mediterranean Sea.",
-                "pourquoi": "In the Mediterranean, the big French island is Corsica, in mainland France."
+                "texte": "Boeny",
+                "pourquoi": "Boeny is the region of Mahajanga, on the west coast."
               }
             ]
           },
           {
-            "texte": "Where are Guadeloupe and Martinique?",
-            "figure": {
-              "type": "carte",
-              "vue": "caraibes",
-              "points": [
-                {
-                  "lon": -61.55,
-                  "lat": 16.25
-                },
-                {
-                  "lon": -61.0,
-                  "lat": 14.65
-                }
-              ]
-            },
-            "nom": "In the West Indies, in the Caribbean Sea.",
-            "explication": "These two French islands are part of the West Indies, between the Atlantic Ocean and the Caribbean Sea.",
+            "texte": "How many inhabitants did Madagascar have at the 2018 census (RGPH-3)?",
+            "nom": "About 25.7 million",
+            "explication": "The 2018 census counted 25,674,196 inhabitants, about 43 people per km².",
             "pieges": [
               {
-                "texte": "In the Indian Ocean.",
-                "pourquoi": "In the Indian Ocean, it's Réunion and Mayotte."
+                "texte": "About 2.5 million",
+                "pourquoi": "That is ten times too few: 25.7 million inhabitants in 2018."
               },
               {
-                "texte": "Near Brittany.",
-                "pourquoi": "They are on the other side of the Atlantic, thousands of kilometres away."
+                "texte": "About 250 million",
+                "pourquoi": "That is ten times too many: 25.7 million inhabitants in 2018."
               }
             ]
           },
           {
-            "texte": "What space activity is at Kourou, in French Guiana?",
-            "nom": "A rocket launch centre.",
-            "explication": "The Guiana Space Centre, at Kourou, is used to launch European rockets.",
+            "texte": "Which spice is Madagascar the world's leading producer of?",
+            "nom": "Vanilla",
+            "explication": "Madagascar is the world's leading vanilla producer; it is also the world's leading clove exporter.",
             "pieges": [
               {
-                "texte": "A ski resort.",
-                "pourquoi": "French Guiana has an equatorial climate, hot and humid."
+                "texte": "Pepper",
+                "pourquoi": "Not pepper: Madagascar is the world's leading vanilla producer."
               },
               {
-                "texte": "None, it's only forest.",
-                "pourquoi": "Forest covers much of French Guiana, but Kourou has a space centre."
+                "texte": "Cocoa",
+                "pourquoi": "Not cocoa: Madagascar is the world's leading vanilla producer."
               }
             ]
           },
           {
-            "texte": "Why do its overseas lands give France one of the biggest sea areas in the world?",
-            "figure": {
-              "type": "carte",
-              "points": [
-                {
-                  "lon": -53,
-                  "lat": 4
-                },
-                {
-                  "lon": -61.3,
-                  "lat": 15.5
-                },
-                {
-                  "lon": -56.2,
-                  "lat": 46.8
-                },
-                {
-                  "lon": 55.5,
-                  "lat": -21.1
-                },
-                {
-                  "lon": 45.15,
-                  "lat": -12.8
-                },
-                {
-                  "lon": 69.4,
-                  "lat": -49.3
-                },
-                {
-                  "lon": 165.6,
-                  "lat": -21.3
-                },
-                {
-                  "lon": -149.4,
-                  "lat": -17.6
-                }
-              ]
-            },
-            "nom": "Because its islands and territories are spread across every ocean.",
-            "explication": "Around each island, France has rights over a wide area of sea: with territories in several oceans, the total is huge.",
+            "texte": "Since when has the ariary been Madagascar's currency?",
+            "nom": "Since 1 January 2005",
+            "explication": "The ariary replaced the Malagasy franc on 1 January 2005: 5 Malagasy francs were worth 1 ariary.",
             "pieges": [
               {
-                "texte": "Because mainland France has a lot of coastline.",
-                "pourquoi": "Mainland coasts count, but it's mostly the overseas lands that make this area so big."
+                "texte": "Since 1960",
+                "pourquoi": "In 1960, at independence, the currency was the Malagasy franc; the ariary dates from 2005."
               },
               {
-                "texte": "Because France owns all the oceans.",
-                "pourquoi": "No country owns the oceans: France has rights over areas around its territories."
+                "texte": "Since 2020",
+                "pourquoi": "It is older: the ariary replaced the Malagasy franc in 2005."
               }
             ]
           },
           {
-            "texte": "Why do we speak of « specific challenges » for overseas territories?",
-            "nom": "Because they are far from mainland France and have their own environment and challenges.",
-            "explication": "Distance, being islands, tropical climate, natural hazards, transport costs: these territories need suitable planning.",
+            "texte": "Which Southern African regional organisation did Madagascar join in 2005?",
+            "nom": "SADC (Southern African Development Community)",
+            "explication": "Madagascar has been a member of SADC, which brings together 16 Southern African states, since 2005.",
             "pieges": [
               {
-                "texte": "Because they aren't part of France.",
-                "pourquoi": "The overseas regions are fully part of France."
+                "texte": "The European Union",
+                "pourquoi": "The European Union brings together countries of Europe."
               },
               {
-                "texte": "Because they all have the same climate as Paris.",
-                "pourquoi": "Most have a tropical climate, very different from Paris."
+                "texte": "The Arab League",
+                "pourquoi": "The Arab League brings together Arab countries of North Africa and the Middle East."
               }
             ]
           }
@@ -9970,7 +10699,7 @@
       "titre": "Sociétés et environnements : risques, ressources, durabilité",
       "niveau": "2de",
       "prerequis": [
-        "france-outre-mer"
+        "madagascar-regions"
       ],
       "programme": {
         "source": "hg2de",

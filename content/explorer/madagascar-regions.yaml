@@ -1,0 +1,130 @@
+id: madagascar-regions
+titre: "Madagascar : régions, population et voisins"
+niveau: 3e
+prerequis: [continents-oceans]
+programme: { source: mg, texte: "Choix d'Antsa (2026-11-29) : l'organisation du territoire de Madagascar, sa population, son économie et sa place dans l'océan Indien, à la place de « la France et l'outre-mer »." }
+activite: quiz
+parametres: {}
+idee: "Madagascar compte 24 régions depuis 2023 (6 anciennes provinces). Au recensement de 2018, il avait environ 25,7 millions d'habitants. C'est le premier producteur mondial de vanille."
+phrases:
+  consigne: "Lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Pense au découpage du territoire (provinces, régions), au dernier recensement et aux grandes productions de l'île."
+  exemple: "Exemple : la région Analamanga a pour chef-lieu Antananarivo, la capitale."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Combien Madagascar compte-t-il de régions depuis 2023 ?"
+    figure: { type: carte, vue: madagascar, pays: [MDG] }
+    nom: "24"
+    explication: "22 régions en 2004, 23 en 2021 (Vatovavy et Fitovinany séparées), 24 depuis la création d'Ambatosoa par la loi de 2023."
+    pieges:
+      - { texte: "6", pourquoi: "6, c'est le nombre des anciennes provinces ; il y a aujourd'hui 24 régions." }
+      - { texte: "22", pourquoi: "22, c'était en 2004 ; deux régions ont été créées depuis : il y en a 24." }
+  - texte: "Quelle région a été créée par la loi de 2023, avec Maroantsetra pour chef-lieu ?"
+    figure: { type: carte, vue: madagascar, points: [{ lon: 49.74, lat: -15.43 }] }
+    nom: "Ambatosoa"
+    explication: "Ambatosoa, détachée d'Analanjirofo (districts de Maroantsetra et Mananara-Nord), a été créée en 2023 et inaugurée en 2025."
+    pieges:
+      - { texte: "Analamanga", pourquoi: "Analamanga est la région de la capitale, Antananarivo." }
+      - { texte: "Diana", pourquoi: "Diana est la région d'Antsiranana, tout au nord." }
+  - texte: "Combien de provinces Madagascar comptait-il avant les régions ?"
+    nom: "6"
+    explication: "Madagascar comptait 6 provinces (faritany) : Antananarivo, Antsiranana, Fianarantsoa, Mahajanga, Toamasina et Toliara."
+    pieges:
+      - { texte: "24", pourquoi: "24, c'est le nombre de régions aujourd'hui ; il y avait 6 provinces." }
+      - { texte: "101", pourquoi: "101, c'est le nombre de départements… en France !" }
+  - texte: "De quelle région Antananarivo est-elle le chef-lieu ?"
+    figure: { type: carte, vue: madagascar, points: [{ lon: 47.52, lat: -18.91 }] }
+    nom: "Analamanga"
+    explication: "Antananarivo, la capitale, est le chef-lieu de la région Analamanga."
+    pieges:
+      - { texte: "Atsinanana", pourquoi: "Atsinanana est la région de Toamasina, sur la côte est." }
+      - { texte: "Boeny", pourquoi: "Boeny est la région de Mahajanga, sur la côte ouest." }
+  - texte: "Combien Madagascar comptait-il d'habitants au recensement de 2018 (RGPH-3) ?"
+    nom: "Environ 25,7 millions"
+    explication: "Le recensement de 2018 a compté 25 674 196 habitants, soit environ 43 habitants par km²."
+    pieges:
+      - { texte: "Environ 2,5 millions", pourquoi: "C'est dix fois trop peu : 25,7 millions d'habitants en 2018." }
+      - { texte: "Environ 250 millions", pourquoi: "C'est dix fois trop : 25,7 millions d'habitants en 2018." }
+  - texte: "De quelle épice Madagascar est-il le premier producteur mondial ?"
+    nom: "La vanille"
+    explication: "Madagascar est le premier producteur mondial de vanille ; il est aussi le premier exportateur mondial de girofle."
+    pieges:
+      - { texte: "Le poivre", pourquoi: "Ce n'est pas le poivre : Madagascar est le premier producteur mondial de vanille." }
+      - { texte: "Le cacao", pourquoi: "Ce n'est pas le cacao : Madagascar est le premier producteur mondial de vanille." }
+  - texte: "Depuis quand l'ariary est-il la monnaie de Madagascar ?"
+    nom: "Depuis le 1er janvier 2005"
+    explication: "L'ariary a remplacé le franc malgache le 1er janvier 2005 : 5 francs malgaches valaient 1 ariary."
+    pieges:
+      - { texte: "Depuis 1960", pourquoi: "En 1960, à l'indépendance, la monnaie était le franc malgache ; l'ariary date de 2005." }
+      - { texte: "Depuis 2020", pourquoi: "C'est plus ancien : l'ariary a remplacé le franc malgache en 2005." }
+  - texte: "Quelle organisation régionale d'Afrique australe Madagascar a-t-il rejointe en 2005 ?"
+    nom: "La SADC (Communauté de développement d'Afrique australe)"
+    explication: "Madagascar est membre de la SADC, qui réunit 16 États d'Afrique australe, depuis 2005."
+    pieges:
+      - { texte: "L'Union européenne", pourquoi: "L'Union européenne réunit des pays d'Europe." }
+      - { texte: "La Ligue arabe", pourquoi: "La Ligue arabe réunit des pays arabes d'Afrique du Nord et du Moyen-Orient." }
+
+en:
+  titre: "Madagascar: regions, population and neighbours"
+  idee: "Madagascar has had 24 regions since 2023 (6 former provinces). At the 2018 census it had about 25.7 million inhabitants. It is the world's leading vanilla producer."
+  phrases:
+    consigne: "Read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Think of how the territory is divided (provinces, regions), the last census and the island's main products."
+    exemple: "Example: the Analamanga region has Antananarivo, the capital, as its main town."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "How many regions has Madagascar had since 2023?"
+      figure: { type: carte, vue: madagascar, pays: [MDG] }
+      nom: "24"
+      explication: "22 regions in 2004, 23 in 2021 (Vatovavy and Fitovinany split), 24 since Ambatosoa was created by a 2023 law."
+      pieges:
+        - { texte: "6", pourquoi: "6 is the number of former provinces; there are now 24 regions." }
+        - { texte: "22", pourquoi: "22 was in 2004; two regions have been created since: there are 24." }
+    - texte: "Which region was created by the 2023 law, with Maroantsetra as its main town?"
+      figure: { type: carte, vue: madagascar, points: [{ lon: 49.74, lat: -15.43 }] }
+      nom: "Ambatosoa"
+      explication: "Ambatosoa, taken from Analanjirofo (Maroantsetra and Mananara-Nord districts), was created in 2023 and inaugurated in 2025."
+      pieges:
+        - { texte: "Analamanga", pourquoi: "Analamanga is the region of the capital, Antananarivo." }
+        - { texte: "Diana", pourquoi: "Diana is the region of Antsiranana, at the very north." }
+    - texte: "How many provinces did Madagascar have before the regions?"
+      nom: "6"
+      explication: "Madagascar had 6 provinces (faritany): Antananarivo, Antsiranana, Fianarantsoa, Mahajanga, Toamasina and Toliara."
+      pieges:
+        - { texte: "24", pourquoi: "24 is the number of regions today; there were 6 provinces." }
+        - { texte: "101", pourquoi: "101 is the number of departments… in France!" }
+    - texte: "Which region is Antananarivo the main town of?"
+      figure: { type: carte, vue: madagascar, points: [{ lon: 47.52, lat: -18.91 }] }
+      nom: "Analamanga"
+      explication: "Antananarivo, the capital, is the main town of the Analamanga region."
+      pieges:
+        - { texte: "Atsinanana", pourquoi: "Atsinanana is the region of Toamasina, on the east coast." }
+        - { texte: "Boeny", pourquoi: "Boeny is the region of Mahajanga, on the west coast." }
+    - texte: "How many inhabitants did Madagascar have at the 2018 census (RGPH-3)?"
+      nom: "About 25.7 million"
+      explication: "The 2018 census counted 25,674,196 inhabitants, about 43 people per km²."
+      pieges:
+        - { texte: "About 2.5 million", pourquoi: "That is ten times too few: 25.7 million inhabitants in 2018." }
+        - { texte: "About 250 million", pourquoi: "That is ten times too many: 25.7 million inhabitants in 2018." }
+    - texte: "Which spice is Madagascar the world's leading producer of?"
+      nom: "Vanilla"
+      explication: "Madagascar is the world's leading vanilla producer; it is also the world's leading clove exporter."
+      pieges:
+        - { texte: "Pepper", pourquoi: "Not pepper: Madagascar is the world's leading vanilla producer." }
+        - { texte: "Cocoa", pourquoi: "Not cocoa: Madagascar is the world's leading vanilla producer." }
+    - texte: "Since when has the ariary been Madagascar's currency?"
+      nom: "Since 1 January 2005"
+      explication: "The ariary replaced the Malagasy franc on 1 January 2005: 5 Malagasy francs were worth 1 ariary."
+      pieges:
+        - { texte: "Since 1960", pourquoi: "In 1960, at independence, the currency was the Malagasy franc; the ariary dates from 2005." }
+        - { texte: "Since 2020", pourquoi: "It is older: the ariary replaced the Malagasy franc in 2005." }
+    - texte: "Which Southern African regional organisation did Madagascar join in 2005?"
+      nom: "SADC (Southern African Development Community)"
+      explication: "Madagascar has been a member of SADC, which brings together 16 Southern African states, since 2005."
+      pieges:
+        - { texte: "The European Union", pourquoi: "The European Union brings together countries of Europe." }
+        - { texte: "The Arab League", pourquoi: "The Arab League brings together Arab countries of North Africa and the Middle East." }

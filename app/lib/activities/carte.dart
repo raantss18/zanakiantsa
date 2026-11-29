@@ -10,7 +10,7 @@ import 'figure.dart';
 /// `tool/cartes.py` dans `assets/carte/`). Le monde est en projection Equal Earth, qui garde les surfaces : comparer la
 /// taille des océans et des continents a un sens. Les zooms sont en projection plate corrigée de la latitude.
 ///
-/// Champs : `vue` (monde, france, europe, caraibes, ocean-indien, suez, ormuz, asie-sud-est) ; `pays` [codes ADM0_A3]
+/// Champs : `vue` (monde, madagascar, france, europe, caraibes, ocean-indien, suez, ormuz, asie-sud-est) ; `pays` [codes ADM0_A3]
 /// mis en avant (orange hachuré, contour épais : jamais la couleur seule) ; `points` [{lon, lat, texte}] (point cerclé) ;
 /// `textes` [{lon, lat, texte}] ; `fleuves` [noms] ; `equateur` (texte écrit sur la ligne). Aucune étiquette ne doit donner la réponse.
 class MapFigure extends StatefulWidget {
@@ -20,6 +20,7 @@ class MapFigure extends StatefulWidget {
   static const views = {
     'monde': null,
     'france': [-5.6, 41.0, 10.2, 52.2],
+    'madagascar': [42.0, -26.2, 51.2, -11.5],
     'europe': [-25.0, 33.0, 45.0, 71.0],
     'caraibes': [-86.0, 4.0, -50.0, 24.0],
     'ocean-indien': [25.0, -32.0, 80.0, 12.0],
