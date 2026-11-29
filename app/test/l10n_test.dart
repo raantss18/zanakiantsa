@@ -16,6 +16,7 @@ const translatedFiles = [
   'lib/ui/topic_hub.dart',
   'lib/ui/piano_songs.dart',
   'lib/ui/piano_improv.dart',
+  'lib/ui/progress_map.dart',
   'lib/ui/all_topics.dart',
   'lib/ui/album.dart',
   'lib/ui/topic_intro.dart',

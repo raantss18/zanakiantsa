@@ -443,4 +443,12 @@ const en = <String, String>{
   'Terminer': 'Finish',
   'Bravo : {n} notes, presque toutes dans les notes conseillées. Ça sonne !': 'Well done: {n} notes, nearly all from the suggested ones. It sounds great!',
   '{n} notes. Essaie de rester sur les touches bleues : écoute comme ça sonne mieux.': '{n} notes. Try to stay on the blue keys: hear how much better it sounds.',
+  // Carte de progression (ADR 0089)
+  'Ma carte': 'My map',
+  'Le chemin de tes leçons, classe par classe : vois où tu en es et ce qui t\'attend.': 'The path of your lessons, year by year: see where you are and what comes next.',
+  'Ma carte : {topic}': 'My map: {topic}',
+  '{done} étapes sur {total} : continue le chemin !': '{done} steps out of {total}: keep going along the path!',
+  'Tu es ici': 'You are here',
+  'À découvrir': 'To discover',
+  'Bientôt': 'Soon',
 };

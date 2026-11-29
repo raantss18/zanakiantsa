@@ -99,7 +99,8 @@
    deux mains (notes tenues, quintes, basse d'Alberti) ; nuances, legato, staccato ; niveau au-dessus (esprit Czerny
    op. 599, Petit livre d'Anna Magdalena, Burgmüller op. 100).
 4. ⏳ **Approches par âge** pour échecs, code et dessin (≤ 7, 8–11, 12+ : jeu et voix / défis courts / théorie).
-5. ⏳ **Carte de progression** : un chemin visuel des notions de sa classe et de ce qui s'ouvre au-dessus.
+5. ✅ **Carte de progression** (ADR 0089) : « Ma carte » dans chaque domaine, chemin classe par classe, « Tu es ici »,
+   classe suivante en pointillé ; toucher une étape lance la leçon. Vérifié sur l'émulateur.
 6. ✅ **Révision espacée plus intelligente** (ADR 0088) : du premier coup → boîte suivante ; après plusieurs essais →
    même boîte ; oubli → deux boîtes en arrière ; 6e boîte à 32 jours. « À revoir » existait déjà sur l'accueil.
 7. ✅ **Bilan hebdomadaire parents** : déjà en place (ADR 0061, 0071) — jours joués, minutes, notions acquises, à aider

@@ -11,6 +11,7 @@ import 'adaptive.dart';
 import 'chess_play.dart';
 import 'session.dart';
 import 'piano_improv.dart';
+import 'progress_map.dart';
 import 'piano_songs.dart';
 import 'studio.dart';
 import 'studio_challenges.dart';
@@ -89,6 +90,9 @@ class _TopicHubState extends State<TopicHub> {
                         : tf('Reprendre où tu t\'es arrêté : question {n} sur {total}.', {'n': resume!.index + 1, 'total': resume!.plan.length}),
                     () => _go(SessionPage(topic: widget.topic, resume: resume)),
                   ),
+                  // La carte de progression (ADR 0089) : le chemin des leçons, classe par classe.
+                  hubCard('1f5fa', t('Ma carte'), t('Le chemin de tes leçons, classe par classe : vois où tu en es et ce qui t\'attend.'),
+                      () => _go(ProgressMapPage(topic: widget.topic))),
                   // Choisir sa leçon (ADR 0065) : diagnostic et cours compris.
                   hubCard('1f9ed', t('Choisir ma leçon'), t('Toutes les leçons de ce domaine : choisis celle que tu veux faire.'),
                       () => _go(LessonPicker(topic: widget.topic))),
