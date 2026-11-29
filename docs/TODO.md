@@ -62,9 +62,23 @@ Rien de tout cela n'est encore publié (dernière version publiée : 1.2.0). Pro
 
 ### À faire, par priorité
 
-0. ⏳ **Histoire-géographie** (demande d'Antsa du 2026-11-29) : du contenu d'histoire et de géographie **malgaches et
-   internationales** plutôt que françaises. À préparer avec des sources (programmes de Madagascar, références
-   publiques), puis remplacer ou compléter les leçons françaises.
+0. 🔄 **Histoire-géographie** (demande d'Antsa du 2026-11-29) : histoire et géographie **de Madagascar, de l'Afrique,
+   de l'océan Indien et du monde** plutôt que de la France. Choix d'Antsa : garder l'ordre par classe ; en français
+   avec les noms malgaches ; thèmes : histoire de Madagascar, géographie de Madagascar, Afrique et océan Indien, monde.
+   Recherche des faits avec sources en cours. Plan :
+   - **Remplacer** (même classe) : `france-carte` (CE1) → Madagascar sur une carte ; `france-outre-mer` (3e) → les
+     régions de Madagascar et ses voisins ; `laicite-republique` (3e) → les symboles et institutions de la République
+     de Madagascar ; `moyen-age` (5e) → peuplement de Madagascar et premiers royaumes ; `republique-xixe` (4e) → le
+     royaume de Madagascar au XIXe siècle ; `etat-moderne` (2de) → royaumes et empires d'Afrique ; `troisieme-republique`
+     (1re) → la colonisation de Madagascar (1896-1960) ; `industrialisation-france` (1re) → l'économie de Madagascar ;
+     `cinquieme-republique` (Tle) → les Républiques de Madagascar depuis 1960 ; `construction-europeenne` (Tle) →
+     Union africaine, SADC, Commission de l'océan Indien.
+   - **Adapter** (exemples malgaches) : `habiter-metropole` (Antananarivo), `metropolisation`.
+   - **Ajouter** : relief, climat et fleuves de Madagascar ; faune et flore endémiques ; l'Afrique (pays, fleuves,
+     déserts) ; l'océan Indien et ses îles ; 1947 et l'indépendance de 1960 ; cartes de Madagascar (contours Natural
+     Earth déjà dans l'app).
+   - **Garder** (déjà mondiales) : continents et océans, grandes périodes, guerres mondiales, urbanisation, mondialisation,
+     mers et océans, Renaissance, ouverture atlantique, régimes totalitaires, monde bipolaire.
 
 1. ⏳ **Publier** la prochaine version (après l'accord d'Antsa) : niveaux, piano, micro, site.
 2. ⏳ **Piano, entraînement** (comme la partie contre le robot aux échecs) :
