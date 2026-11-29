@@ -154,6 +154,50 @@
       }
     },
     {
+      "id": "rythme-noire-blanche",
+      "titre": "La noire et la blanche",
+      "niveau": "GS",
+      "prerequis": [
+        "clavier-do"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "1er degré : études rythmiques."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "rythme",
+        "cibles": [
+          "1 1 2 1",
+          "2 1 1 2",
+          "1 1 1 1",
+          "2 2 1",
+          "1 2 1 1"
+        ]
+      },
+      "idee": "Une noire dure un temps. Une blanche dure deux temps : on attend deux fois plus longtemps avant la note suivante.",
+      "phrases": {
+        "consigne": "Frappe le rythme sur une touche, à ta vitesse : une note par figure.",
+        "question": "Frappe : {mot}.",
+        "indice": "Compte dans ta tête : une noire, « un » ; une blanche, « un, deux ».",
+        "exemple": "Écoute le modèle : la blanche dure deux fois plus longtemps que la noire.",
+        "demonstration": "Écoute bien : {rep}. Puis frappe-le.",
+        "bravo": "Bravo ! Le rythme est juste."
+      },
+      "en": {
+        "titre": "Quarter and half notes",
+        "idee": "A quarter note lasts one beat. A half note lasts two beats: you wait twice as long before the next note.",
+        "phrases": {
+          "consigne": "Tap the rhythm on any key, at your own speed: one note per figure.",
+          "question": "Tap: {mot}.",
+          "indice": "Count in your head: a quarter note, “one”; a half note, “one, two”.",
+          "exemple": "Listen to the model: the half note lasts twice as long as the quarter note.",
+          "demonstration": "Listen carefully: {rep}. Then tap it.",
+          "bravo": "Well done! The rhythm is right."
+        }
+      }
+    },
+    {
       "id": "position-do",
       "titre": "La position de do",
       "niveau": "GS",
@@ -322,6 +366,401 @@
           "exemple": "Look where the note is: on a line or between two lines, and count from E, the bottom line.",
           "demonstration": "It was {rep}. Play it.",
           "bravo": "Yes! It's {rep}."
+        }
+      }
+    },
+    {
+      "id": "main-gauche-do",
+      "titre": "La main gauche en position de do",
+      "niveau": "CP",
+      "prerequis": [
+        "position-do"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "1er degré : la main gauche, position de do grave."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "suite",
+        "cibles": [
+          "do3 ré3 mi3 fa3 sol3",
+          "sol3 fa3 mi3 ré3 do3",
+          "do3 mi3 sol3",
+          "sol3 mi3 do3",
+          "do3 ré3 mi3 ré3 do3"
+        ]
+      },
+      "idee": "La main gauche joue plus grave, à gauche du clavier. Attention : son petit doigt (5) est sur do et son pouce (1) sur sol.",
+      "phrases": {
+        "consigne": "Main gauche : joue les notes dans l'ordre, une touche par doigt.",
+        "question": "Main gauche : {mot}.",
+        "indice": "Petit doigt sur do, pouce sur sol : à la main gauche, les numéros vont dans l'autre sens.",
+        "exemple": "Écoute le modèle : c'est plus grave, à gauche du clavier.",
+        "demonstration": "Écoute : {rep}. Puis à toi, main gauche.",
+        "bravo": "Bravo ! Ta main gauche a joué {rep}."
+      },
+      "en": {
+        "titre": "The left hand in the C position",
+        "idee": "The left hand plays lower, on the left of the keyboard. Careful: its little finger (5) is on C and its thumb (1) on G.",
+        "phrases": {
+          "consigne": "Left hand: play the notes in order, one key per finger.",
+          "question": "Left hand: {mot}.",
+          "indice": "Little finger on C, thumb on G: on the left hand, the numbers go the other way.",
+          "exemple": "Listen to the model: it's lower, on the left of the keyboard.",
+          "demonstration": "Listen: {rep}. Then your turn, left hand.",
+          "bravo": "Well done! Your left hand played {rep}."
+        }
+      }
+    },
+    {
+      "id": "air-main-gauche",
+      "titre": "Un air à la main gauche",
+      "niveau": "CP",
+      "prerequis": [
+        "main-gauche-do"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "2e degré : chansons en position de do, main gauche."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "air",
+        "cibles": [
+          "clair-de-la-lune:1@do3",
+          "clair-de-la-lune:2@do3",
+          "clair-de-la-lune@do3"
+        ]
+      },
+      "idee": "Le même air, une octave plus bas : la main gauche joue do, ré, mi avec les doigts 5, 4, 3.",
+      "phrases": {
+        "consigne": "Écoute l'air, puis joue-le à la main gauche. Je t'attends.",
+        "question": "Main gauche : joue {mot}.",
+        "indice": "Ta main gauche reste en position de do grave : petit doigt sur do.",
+        "exemple": "Écoute le modèle : chaque note s'allume quand elle sonne.",
+        "demonstration": "Écoute : {rep}. Puis rejoue-le.",
+        "bravo": "Bravo ! Tu as joué {mot} à la main gauche !"
+      },
+      "en": {
+        "titre": "A tune with the left hand",
+        "idee": "The same tune, one octave lower: the left hand plays C, D, E with fingers 5, 4, 3.",
+        "phrases": {
+          "consigne": "Listen to the tune, then play it with your left hand. I'll wait for you.",
+          "question": "Left hand: play {mot}.",
+          "indice": "Your left hand stays in the low C position: little finger on C.",
+          "exemple": "Listen to the model: each note lights up as it sounds.",
+          "demonstration": "Listen: {rep}. Then play it again.",
+          "bravo": "Well done! You played {mot} with your left hand!"
+        }
+      }
+    },
+    {
+      "id": "position-sol",
+      "titre": "La position de sol",
+      "niveau": "CP",
+      "prerequis": [
+        "air-frere-jacques"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "1er degré : la position de sol."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "suite",
+        "cibles": [
+          "sol4 la4 si4 do5 ré5",
+          "ré5 do5 si4 la4 sol4",
+          "sol4 si4 ré5",
+          "sol4 la4 si4 la4 sol4",
+          "si4 do5 ré5 do5 si4"
+        ]
+      },
+      "idee": "On déplace la main : le pouce passe sur sol. Les cinq doigts jouent sol, la, si, do, ré.",
+      "phrases": {
+        "consigne": "Main droite en position de sol : joue les notes dans l'ordre.",
+        "question": "Joue : {mot}.",
+        "indice": "Pouce sur sol, petit doigt sur ré : ta main a glissé de quatre touches vers la droite.",
+        "exemple": "Écoute le modèle : la main a changé de place.",
+        "demonstration": "Écoute : {rep}. Puis à toi.",
+        "bravo": "Bravo ! Tu as joué {rep} en position de sol."
+      },
+      "en": {
+        "titre": "The G position",
+        "idee": "The hand moves: the thumb goes on G. The five fingers play G, A, B, C, D.",
+        "phrases": {
+          "consigne": "Right hand in the G position: play the notes in order.",
+          "question": "Play: {mot}.",
+          "indice": "Thumb on G, little finger on D: your hand has slid four keys to the right.",
+          "exemple": "Listen to the model: the hand has moved.",
+          "demonstration": "Listen: {rep}. Then your turn.",
+          "bravo": "Well done! You played {rep} in the G position."
+        }
+      }
+    },
+    {
+      "id": "air-position-sol",
+      "titre": "Frère Jacques en position de sol",
+      "niveau": "CP",
+      "prerequis": [
+        "position-sol"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "2e degré : chansons en position de sol."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "air",
+        "cibles": [
+          "frere-jacques:1@sol4",
+          "frere-jacques:2@sol4",
+          "frere-jacques@sol4"
+        ]
+      },
+      "idee": "Un air connu peut commencer sur une autre note : Frère Jacques commence ici sur sol. C'est le même air, plus aigu.",
+      "phrases": {
+        "consigne": "Écoute l'air, puis joue-le en position de sol. Je t'attends.",
+        "question": "En position de sol : joue {mot}.",
+        "indice": "Pouce sur sol : l'air commence sur ton pouce, comme en position de do.",
+        "exemple": "Écoute le modèle : chaque note s'allume quand elle sonne.",
+        "demonstration": "Écoute : {rep}. Puis rejoue-le.",
+        "bravo": "Bravo ! Tu as joué {mot} en position de sol !"
+      },
+      "en": {
+        "titre": "Brother John in the G position",
+        "idee": "A known tune can start on another note: here it starts on G. It's the same tune, higher.",
+        "phrases": {
+          "consigne": "Listen to the tune, then play it in the G position. I'll wait for you.",
+          "question": "In the G position: play {mot}.",
+          "indice": "Thumb on G: the tune starts on your thumb, as in the C position.",
+          "exemple": "Listen to the model: each note lights up as it sounds.",
+          "demonstration": "Listen: {rep}. Then play it again.",
+          "bravo": "Well done! You played {mot} in the G position!"
+        }
+      }
+    },
+    {
+      "id": "rythme-ronde",
+      "titre": "La ronde et la blanche pointée",
+      "niveau": "CP",
+      "prerequis": [
+        "rythme-noire-blanche"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "1er degré : études rythmiques (ronde, blanche pointée)."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "rythme",
+        "cibles": [
+          "4 1 1 2",
+          "2 4 1",
+          "3 1 2 2",
+          "1 1 3 1",
+          "4 2 1 1"
+        ]
+      },
+      "idee": "Une ronde dure quatre temps. Le point ajoute la moitié : une blanche pointée dure trois temps.",
+      "phrases": {
+        "consigne": "Frappe le rythme sur une touche, à ta vitesse : une note par figure.",
+        "question": "Frappe : {mot}.",
+        "indice": "Compte : ronde, « un, deux, trois, quatre » ; blanche pointée, « un, deux, trois ».",
+        "exemple": "Écoute le modèle : la ronde est la plus longue de toutes.",
+        "demonstration": "Écoute bien : {rep}. Puis frappe-le.",
+        "bravo": "Bravo ! Le rythme est juste."
+      },
+      "en": {
+        "titre": "Whole notes and dotted half notes",
+        "idee": "A whole note lasts four beats. The dot adds half: a dotted half note lasts three beats.",
+        "phrases": {
+          "consigne": "Tap the rhythm on any key, at your own speed: one note per figure.",
+          "question": "Tap: {mot}.",
+          "indice": "Count: whole note, “one, two, three, four”; dotted half, “one, two, three”.",
+          "exemple": "Listen to the model: the whole note is the longest of all.",
+          "demonstration": "Listen carefully: {rep}. Then tap it.",
+          "bravo": "Well done! The rhythm is right."
+        }
+      }
+    },
+    {
+      "id": "lire-cle-sol-2",
+      "titre": "Lire de sol à ré",
+      "niveau": "CE1",
+      "prerequis": [
+        "lire-cle-sol",
+        "position-sol"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "2e degré : lecture en clé de sol, position de sol."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "lire",
+        "cibles": [
+          "sol4",
+          "la4",
+          "si4",
+          "do5",
+          "ré5"
+        ]
+      },
+      "idee": "La clé de sol commence sur la 2e ligne : c'est le sol. Au-dessus : la entre deux lignes, si sur la 3e ligne, do, puis ré sur la 4e.",
+      "phrases": {
+        "consigne": "Lis la note sur la portée, puis joue-la.",
+        "question": "Quelle note est sur la portée ? Joue-la.",
+        "indice": "Repère le sol, sur la 2e ligne, là où la clé s'enroule. Puis monte d'un cran à chaque note : la, si, do, ré.",
+        "exemple": "Regarde où est la note, puis compte depuis le sol, sur la 2e ligne.",
+        "demonstration": "C'était un {rep}. Joue-le.",
+        "bravo": "Oui ! C'est un {rep}."
+      },
+      "en": {
+        "titre": "Reading from G to D",
+        "idee": "The treble clef curls round the 2nd line: that's G. Above it: A between two lines, B on the 3rd line, C, then D on the 4th.",
+        "phrases": {
+          "consigne": "Read the note on the staff, then play it.",
+          "question": "Which note is on the staff? Play it.",
+          "indice": "Find G on the 2nd line, where the clef curls. Then go up one step for each note: A, B, C, D.",
+          "exemple": "Look where the note is, then count from G, on the 2nd line.",
+          "demonstration": "It was {rep}. Play it.",
+          "bravo": "Yes! It's {rep}."
+        }
+      }
+    },
+    {
+      "id": "lire-cle-fa",
+      "titre": "Lire en clé de fa",
+      "niveau": "CE1",
+      "prerequis": [
+        "lire-cle-sol",
+        "main-gauche-do"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "1er et 2e degrés : la clé de fa pour la main gauche."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "lire",
+        "cle": "fa",
+        "cibles": [
+          "do3",
+          "ré3",
+          "mi3",
+          "fa3",
+          "sol3"
+        ]
+      },
+      "idee": "La clé de fa sert à la main gauche. Ses deux points entourent la ligne du fa, la 4e ligne. Le sol est sur la ligne du bas.",
+      "phrases": {
+        "consigne": "Lis la note en clé de fa, puis joue-la.",
+        "question": "Quelle note est sur la portée ? Joue-la.",
+        "indice": "Repère le fa, entre les deux points de la clé. Descends : mi, ré, do ; monte : sol est tout en bas, sur la 1re ligne.",
+        "exemple": "Regarde où est la note, puis compte depuis le fa, entre les deux points de la clé.",
+        "demonstration": "C'était un {rep}. Joue-le.",
+        "bravo": "Oui ! C'est un {rep}."
+      },
+      "en": {
+        "titre": "Reading the bass clef",
+        "idee": "The bass clef is for the left hand. Its two dots surround the F line, the 4th line. G is on the bottom line.",
+        "phrases": {
+          "consigne": "Read the note in bass clef, then play it.",
+          "question": "Which note is on the staff? Play it.",
+          "indice": "Find F, between the clef's two dots. Go down: E, D, C; G is right at the bottom, on the 1st line.",
+          "exemple": "Look where the note is, then count from F, between the clef's two dots.",
+          "demonstration": "It was {rep}. Play it.",
+          "bravo": "Yes! It's {rep}."
+        }
+      }
+    },
+    {
+      "id": "dieses",
+      "titre": "Les dièses",
+      "niveau": "CE1",
+      "prerequis": [
+        "position-sol"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "3e degré : les dièses."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "trouver",
+        "cibles": [
+          "fa#4",
+          "do#4",
+          "sol#4",
+          "ré#4",
+          "la#4"
+        ]
+      },
+      "idee": "Un dièse (♯) monte la note d'un demi-ton : on joue la touche noire juste à droite. Fa dièse est la noire à droite du fa.",
+      "phrases": {
+        "consigne": "Touche la note avec son dièse.",
+        "question": "Touche un {mot}.",
+        "indice": "Trouve d'abord la note sans dièse, puis prends la touche noire juste à sa droite.",
+        "exemple": "Regarde : la note, puis la touche noire juste à droite, c'est la note dièse.",
+        "demonstration": "Le voici : le {rep}, la touche noire à droite de la note.",
+        "bravo": "Oui ! C'est un {rep}."
+      },
+      "en": {
+        "titre": "Sharps",
+        "idee": "A sharp (♯) raises a note by a half step: play the black key just to the right. F sharp is the black key right of F.",
+        "phrases": {
+          "consigne": "Touch the note with its sharp.",
+          "question": "Touch {mot}.",
+          "indice": "First find the note without the sharp, then take the black key just to its right.",
+          "exemple": "Look: the note, then the black key just to the right, that's the sharp note.",
+          "demonstration": "Here it is: {rep}, the black key right of the note.",
+          "bravo": "Yes! That's {rep}."
+        }
+      }
+    },
+    {
+      "id": "rythme-croches",
+      "titre": "Les croches",
+      "niveau": "CE1",
+      "prerequis": [
+        "rythme-ronde"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "4e degré : les croches."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "rythme",
+        "cibles": [
+          "0.5 0.5 1 0.5 0.5 1",
+          "1 0.5 0.5 1 1",
+          "0.5 0.5 0.5 0.5 2 1",
+          "2 0.5 0.5 1 1",
+          "1 1 0.5 0.5 1"
+        ]
+      },
+      "idee": "Une croche dure un demi-temps : deux croches tiennent dans une noire. On les frappe deux fois plus vite.",
+      "phrases": {
+        "consigne": "Frappe le rythme sur une touche, à ta vitesse : une note par figure.",
+        "question": "Frappe : {mot}.",
+        "indice": "Dis « ti-ti » pour deux croches et « ta » pour une noire : ti-ti dure autant que ta.",
+        "exemple": "Écoute le modèle : deux croches vont aussi vite qu'une noire.",
+        "demonstration": "Écoute bien : {rep}. Puis frappe-le.",
+        "bravo": "Bravo ! Le rythme est juste."
+      },
+      "en": {
+        "titre": "Eighth notes",
+        "idee": "An eighth note lasts half a beat: two eighth notes fit in one quarter note. You tap them twice as fast.",
+        "phrases": {
+          "consigne": "Tap the rhythm on any key, at your own speed: one note per figure.",
+          "question": "Tap: {mot}.",
+          "indice": "Say “ti-ti” for two eighth notes and “ta” for a quarter note: ti-ti lasts as long as ta.",
+          "exemple": "Listen to the model: two eighth notes take as long as one quarter note.",
+          "demonstration": "Listen carefully: {rep}. Then tap it.",
+          "bravo": "Well done! The rhythm is right."
         }
       }
     }

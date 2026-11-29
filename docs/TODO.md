@@ -11,8 +11,14 @@
 - 🔄 Piano (choix : clavier à l'écran + vrai piano au micro), ordre de la Méthode Rose puis un niveau au-dessus :
   progression écrite dans `docs/piano.md`. ✅ Tranche 1 (ADR 0082) : domaine Piano, clavier à l'écran, son synthétisé,
   6 leçons (trouver le do, do-ré-mi-fa-sol, position de do, Au clair de la lune, Frère Jacques, lire en clé de sol) ;
-  vérifié sur l'émulateur (bonne touche → étoile). ⏳ Rythmes, main gauche et clé de fa, position de sol, deux mains,
-  dièses, croches, accords, gammes, niveau au-dessus ; écoute du vrai piano au micro.
+  vérifié sur l'émulateur (bonne touche → étoile). ✅ Tranche 2 (ADR 0083) : 16 leçons (rythmes noire/blanche,
+  ronde/blanche pointée, croches ; main gauche ; position de sol ; clé de fa ; lire de sol à ré ; dièses) ; bouton
+  « Jouer sur mon vrai piano » (micro, YIN, rien d'enregistré, explication pour le parent avant la permission).
+  Vérifié : tests, émulateur, **Xiaomi Pad 7 d'Antsa** (mise à jour 1.1.3 → version de travail sans désinstaller,
+  progression gardée ; Piano ouvert, « Trouver le do » réussi). ⏳ Micro sur un vrai piano (Antsa doit accepter la
+  permission sur la tablette) ; deux mains ensemble, accords, gammes, niveau au-dessus.
+- ✅ Site : textes fixes mis à jour (piano, micro sans enregistrement, ouverture des classes) ; en ligne à la prochaine
+  version, avec le domaine Piano que le site lit dans la version publiée (demande d'Antsa du 2026-11-29).
 - ⏳ Trois approches par tranche d'âge (≤ 7, 8–11, 12+) pour les domaines hors école (piano, échecs, code, dessin).
 - ⏳ Carte de progression ; révision espacée plus intelligente ; bilan hebdomadaire pour les parents (choix d'Antsa).
 

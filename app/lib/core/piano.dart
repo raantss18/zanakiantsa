@@ -141,13 +141,20 @@ const melodyPhrases = {
 };
 
 /// Les notes d'une cible d'air : « clair-de-la-lune » (tout l'air), « clair-de-la-lune:1 » (1re phrase), « …:2 ».
+/// Un air peut être joué dans une autre position : « clair-de-la-lune@sol4 » commence sur sol4 au lieu de do4 (position
+/// de sol), « …@do3 » à la main gauche, une octave plus bas.
 List<MelodyNote> melodyOf(String cible) {
-  final [id, ...part] = cible.split(':');
+  final [head, ...at] = cible.split('@');
+  final shift = at.isEmpty ? 0 : parseNote(at.first) - 60;
+  final [id, ...part] = head.split(':');
   final all = melodies[id]!;
-  if (part.isEmpty) return all;
-  final (from, to) = melodyPhrases[id]![int.parse(part.first) - 1];
-  return all.sublist(from, to);
+  final notes = part.isEmpty ? all : all.sublist(melodyPhrases[id]![int.parse(part.first) - 1].$1, melodyPhrases[id]![int.parse(part.first) - 1].$2);
+  return [for (final (m, d) in notes) (m + shift, d)];
 }
+
+/// Place d'une note sur la portée en clé de fa, comme [trebleStep] : sol2 sur la ligne du bas (0), do3 = 3, la3 = 8
+/// (ligne du haut), do4 = 10 (ligne supplémentaire au-dessus).
+int bassStep(int midi) => trebleStep(midi) + 12;
 
 /// Titres des airs.
 const melodyTitles = {
@@ -161,9 +168,12 @@ const melodyTitles = {
 /// - `lire` : une note montrée sur la portée, à la bonne hauteur ;
 /// - `air` : un air entier, dans l'ordre.
 class PianoTask {
-  PianoTask(this.mode, this.notes);
+  PianoTask(this.mode, this.notes, [List<double>? beats]) : beats = beats ?? [for (final _ in notes) 1.0];
   final String mode;
   final List<int> notes;
+
+  /// Durée de chaque note en temps (air et rythme).
+  final List<double> beats;
 
   /// Une touche jouée est-elle la bonne pour la note [i] ?
   bool accepts(int i, int midi) =>
@@ -172,10 +182,38 @@ class PianoTask {
 
 /// La tâche d'une cible du contenu (`parametres.cibles`) : des notes séparées par des espaces (« do4 ré4 mi4 »), ou
 /// l'identifiant d'un air (mode `air`).
-PianoTask pianoTask(String mode, String cible) => PianoTask(
-      mode,
-      mode == 'air' ? [for (final n in melodyOf(cible)) n.$1] : [for (final n in cible.split(' ')) parseNote(n)],
-    );
+/// Mode `rythme` : des durées en temps (« 1 1 2 » = noire, noire, blanche), frappées sur n'importe quelle touche.
+PianoTask pianoTask(String mode, String cible) => switch (mode) {
+      'air' => PianoTask(mode, [for (final n in melodyOf(cible)) n.$1], [for (final n in melodyOf(cible)) n.$2]),
+      'rythme' => PianoTask(mode, [for (final _ in cible.split(' ')) 60], [for (final d in cible.split(' ')) double.parse(d)]),
+      _ => PianoTask(mode, [for (final n in cible.split(' ')) parseNote(n)]),
+    };
+
+/// Noms des figures de note (durée en temps).
+final rhythmNames = <double, (String, String)>{
+  0.5: ('croche', 'eighth note'),
+  1.0: ('noire', 'quarter note'),
+  2.0: ('blanche', 'half note'),
+  3.0: ('blanche pointée', 'dotted half note'),
+  4.0: ('ronde', 'whole note'),
+};
+
+/// Rythme frappé juste ? [taps] : instants des frappes (en millisecondes) ; on compare chaque écart à la durée attendue,
+/// le tempo étant celui de l'enfant (pas de métronome imposé). La dernière note n'a pas d'écart mesurable. Tolérance
+/// ±35 % (choix de l'app, **Supposé** : à mesurer avec des enfants).
+bool rhythmOk(List<double> beats, List<int> taps, {double tolerance = 0.35}) {
+  if (taps.length != beats.length || taps.length < 2) return false;
+  final gaps = [for (var i = 0; i + 1 < taps.length; i++) (taps[i + 1] - taps[i]).toDouble()];
+  final expected = beats.sublist(0, gaps.length);
+  // Le tempo de l'enfant : la médiane des durées d'un temps (une moyenne laissait passer une blanche jouée comme une noire).
+  final perBeat = [for (var i = 0; i < gaps.length; i++) gaps[i] / expected[i]]..sort();
+  final beat = perBeat[perBeat.length ~/ 2];
+  if (beat < 120 || beat > 2000) return false;
+  for (var i = 0; i < gaps.length; i++) {
+    if ((gaps[i] / (expected[i] * beat) - 1).abs() > tolerance) return false;
+  }
+  return true;
+}
 
 /// Variables des phrases : `mot` (ce qu'on demande, jamais la réponse en mode `lire`) et `rep` (la réponse en mots).
 Map<String, String> pianoVars(String mode, String cible, {bool english = false}) {
@@ -184,12 +222,16 @@ Map<String, String> pianoVars(String mode, String cible, {bool english = false})
   return switch (mode) {
     'air' => {'mot': _airTitle(cible, english), 'rep': names},
     'lire' => {'mot': '', 'rep': names},
+    'rythme' => {
+        'mot': [for (final b in task.beats) english ? rhythmNames[b]!.$2 : rhythmNames[b]!.$1].join(', '),
+        'rep': [for (final b in task.beats) english ? rhythmNames[b]!.$2 : rhythmNames[b]!.$1].join(', '),
+      },
     _ => {'mot': names, 'rep': names},
   };
 }
 
 String _airTitle(String cible, bool english) {
-  final [id, ...part] = cible.split(':');
+  final [id, ...part] = cible.split('@').first.split(':');
   final title = english ? melodyTitles[id]!.$2 : melodyTitles[id]!.$1;
   if (part.isEmpty) return title;
   final which = part.first == '1' ? (english ? 'the beginning' : 'le début') : (english ? 'the end' : 'la fin');

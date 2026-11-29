@@ -110,4 +110,38 @@ void main() {
       expect(t.takeException(), isNull, reason: n);
     }
   });
+
+  test('clé de fa : sol2 ligne du bas, fa3 4e ligne, do4 au-dessus', () {
+    expect(bassStep(parseNote('sol2')), 0);
+    expect(bassStep(parseNote('fa3')), 6);
+    expect(bassStep(parseNote('la3')), 8);
+    expect(bassStep(parseNote('do4')), 10);
+  });
+
+  test('un air transposé garde ses intervalles et reste dans cinq doigts', () {
+    final sol = melodyOf('frere-jacques@sol4');
+    expect(sol.first.$1, parseNote('sol4'));
+    expect(sol.map((n) => n.$1).reduce((a, b) => a > b ? a : b), parseNote('ré5'));
+    expect(melodyOf('clair-de-la-lune:2@do3').first.$1, parseNote('do3'));
+    expect(pianoVars('air', 'clair-de-la-lune:1@do3')['mot'], 'le début de « Au clair de la lune »');
+  });
+
+  test('rythme : juste à toute vitesse, faux si une blanche est jouée comme une noire', () {
+    const beats = [1.0, 1.0, 2.0, 1.0];
+    expect(rhythmOk(beats, [0, 500, 1000, 2000]), isTrue);
+    expect(rhythmOk(beats, [0, 300, 610, 1190]), isTrue); // plus vite, toujours juste
+    expect(rhythmOk(beats, [0, 500, 1000, 1500]), isFalse); // blanche trop courte
+    expect(rhythmOk(beats, [0, 500, 1000]), isFalse); // une note manque
+    expect(rhythmOk(const [0.5, 0.5, 1, 1], [0, 250, 500, 1000]), isTrue);
+    expect(pianoVars('rythme', '1 1 2')['mot'], 'noire, noire, blanche');
+  });
+
+  testWidgets('les figures de note se dessinent', (t) async {
+    for (final b in [0.5, 1.0, 2.0, 3.0, 4.0]) {
+      await t.pumpWidget(MaterialApp(home: Center(child: SizedBox(width: 40, height: 70, child: CustomPaint(painter: NoteFigurePainter(b))))));
+      expect(t.takeException(), isNull);
+    }
+    await t.pumpWidget(MaterialApp(home: Center(child: SizedBox(width: 360, height: 190, child: CustomPaint(painter: StaffPainter(parseNote('do3'), bass: true))))));
+    expect(t.takeException(), isNull);
+  });
 }

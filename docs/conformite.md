@@ -92,6 +92,9 @@ pub, aucun achat, aucune télémétrie (journal local). Distribution : APK direc
 - **Règle** : `RECORD_AUDIO` et `CAMERA` demandés seulement au lancement de l'activité, avec une explication **pour le
   parent** (l'enfant de 5 ans ne lit pas) ; toute activité reste jouable sans (piano au toucher, choix d'image) ; aucun
   enregistrement audio ni photo conservé par défaut ; ni localisation, ni AD_ID, ni contacts.
+- **Appliqué** (2026-11-29, ADR 0083) : `RECORD_AUDIO` pour le piano, demandé seulement au premier « Jouer sur mon vrai
+  piano », après une explication pour le parent (« Non merci » : on continue au clavier). Le son est analysé en direct
+  (hauteur des notes) et jamais enregistré ni envoyé ; l'écoute s'arrête quand on quitte l'écran du piano.
 
 ## 6. ML Kit — ⚠ contredit « aucune donnée ne quitte l'appareil » [20][21]
 

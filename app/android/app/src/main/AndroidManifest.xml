@@ -2,6 +2,9 @@
     <!-- Réseau : les mises à jour (ADR 0011), le modèle d'écriture ML Kit (ADR 0009) et les vidéos YouTube (ADR 0068). -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Piano (ADR 0083) : écouter le vrai piano de l'enfant ; demandé seulement au premier « Jouer sur mon piano », le son
+         est analysé dans l'app, jamais enregistré ni envoyé. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <application
         android:label="Zanak'i Antsa"
         android:name="${applicationName}"

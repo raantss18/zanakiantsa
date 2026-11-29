@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 
 import '../audio/piano_sound.dart';
+import '../audio/pitch.dart';
 import '../content/content.dart';
 import '../core/piano.dart';
 import '../l10n/l10n.dart';
@@ -45,8 +47,10 @@ class _PianoActivityState extends State<PianoActivity> {
       (a.skill.params['cibles'] as List)[a.question.n] as String;
   late final PianoTask task = pianoTask(mode, cible);
   int done = 0, errors = 0;
+  final taps = <int>[];
   int? pressed, wrong, shown;
   bool _playing = false, _examplePlayed = false;
+  int _demoIndex = -1;
 
   bool get _small => topicBand == 'petits';
   bool get _big => topicBand == 'grands';
@@ -55,6 +59,9 @@ class _PianoActivityState extends State<PianoActivity> {
   void initState() {
     super.initState();
     a.addListener(_changed);
+    if (micWanted) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _toggleMic());
+    }
     a.show('question').then((_) {
       // Un air : l'app le joue une fois avant que l'enfant essaie (comme le professeur au piano).
       if (!a.example && mounted && mode == 'air') _demo();
@@ -64,7 +71,73 @@ class _PianoActivityState extends State<PianoActivity> {
   @override
   void dispose() {
     a.removeListener(_changed);
+    _mic?.cancel();
     super.dispose();
+  }
+
+  /// Écoute du vrai piano (ADR 0083) : gardée d'une question à l'autre tant que l'enfant ne l'arrête pas.
+  static bool micWanted = false;
+  StreamSubscription<int>? _mic;
+
+  /// Pendant que l'app joue elle-même un son, le micro l'entendrait : on ignore ce qu'il capte jusqu'à cet instant.
+  DateTime _quietUntil = DateTime(0);
+
+  void _hush([int ms = 700]) =>
+      _quietUntil = DateTime.now().add(Duration(milliseconds: ms));
+
+  Future<void> _toggleMic() async {
+    if (_mic != null) {
+      await _mic!.cancel();
+      micWanted = false;
+      if (mounted) setState(() => _mic = null);
+      return;
+    }
+    // Avant la fenêtre d'Android, une explication pour le parent (docs/conformite.md, section 5) ; « Non merci » : on
+    // continue au clavier, sans redemander.
+    if (!micWanted && mounted) {
+      final yes = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(t('Écouter ton vrai piano')),
+          content: Text(
+            t(
+              'Pour entendre les notes de ton piano, l\'appli a besoin du micro. Le son reste dans l\'appareil : il n\'est ni enregistré ni envoyé. Demande à un adulte.',
+            ),
+          ),
+          actions: [
+            TextButton(
+              style: TextButton.styleFrom(minimumSize: const Size(120, 56)),
+              onPressed: () => Navigator.pop(c, false),
+              child: Text(t('Non merci')),
+            ),
+            FilledButton(
+              style: FilledButton.styleFrom(minimumSize: const Size(120, 56)),
+              onPressed: () => Navigator.pop(c, true),
+              child: Text(t('Continuer')),
+            ),
+          ],
+        ),
+      );
+      if (yes != true) return;
+    }
+    if (!await PianoMicrophone.permission()) {
+      micWanted = false;
+      if (mounted) setState(() {});
+      return;
+    }
+    micWanted = true;
+    if (!mounted) return;
+    setState(() {
+      _mic = PianoMicrophone.notes().listen(
+        (m) {
+          if (_playing || DateTime.now().isBefore(_quietUntil)) return;
+          _key(m, fromMic: true);
+        },
+        onError: (Object _) {
+          if (mounted) setState(() => _mic = null);
+        },
+      );
+    });
   }
 
   void _changed() {
@@ -81,13 +154,15 @@ class _PianoActivityState extends State<PianoActivity> {
     if (_playing) return;
     _playing = true;
     try {
-      final beats = mode == 'air'
-          ? [for (final n in melodyOf(cible)) n.$2]
-          : [for (final _ in task.notes) 1.0];
+      final beats = task.beats;
       for (final (i, m) in task.notes.indexed) {
         if (!mounted) return;
-        setState(() => shown = m);
+        setState(() {
+          shown = m;
+          _demoIndex = i;
+        });
         a.speech.playWav(pianoWav(m));
+        _hush((task.beats[i] * 480).round() + 700);
         await Future<void>.delayed(
           Duration(milliseconds: (beats[i] * 480).round()),
         );
@@ -98,13 +173,38 @@ class _PianoActivityState extends State<PianoActivity> {
     }
   }
 
-  void _key(int m) {
-    a.speech.playWav(pianoWav(m));
+  void _key(int m, {bool fromMic = false}) {
+    // Une note venue du vrai piano ne rejoue pas de son ; sur un vrai piano, l'octave importe peu.
+    if (fromMic) {
+      final want = mode == 'rythme' || done >= task.notes.length
+          ? m
+          : task.notes[done];
+      if (m % 12 == want % 12) m = want;
+    } else {
+      a.speech.playWav(pianoWav(m));
+      _hush();
+    }
     setState(() => pressed = m);
     Future<void>.delayed(const Duration(milliseconds: 220), () {
       if (mounted && pressed == m) setState(() => pressed = null);
     });
     if (a.busy || a.finished || _playing || a.example && !a.exampleDone) return;
+    if (mode == 'rythme') {
+      // Rythme : n'importe quelle touche ; c'est l'écart entre les frappes qui compte.
+      taps.add(DateTime.now().millisecondsSinceEpoch);
+      setState(() => done++);
+      if (done == task.notes.length) {
+        final ok = rhythmOk(task.beats, taps);
+        if (!ok) {
+          setState(() {
+            done = 0;
+            taps.clear();
+          });
+        }
+        a.submit(ok);
+      }
+      return;
+    }
     if (task.accepts(done, m)) {
       setState(() {
         done++;
@@ -141,14 +241,20 @@ class _PianoActivityState extends State<PianoActivity> {
       builder: (_, k) {
         final wide = k.maxWidth >= 600;
         // Trouver une note : le clavier ne commence pas toujours au même endroit (question.b), la note est à chercher.
+        // Ailleurs, il part du do sous la note la plus grave (do3 pour la main gauche, do4 pour la droite) et va au moins
+        // jusqu'à la plus aiguë.
+        final lowest = task.notes.reduce(min), highest = task.notes.reduce(max);
         final low = mode == 'trouver'
-            ? const [60, 53, 57][a.question.b % 3]
-            : 60;
+            ? const [60, 53, 57][a.question.b % 3] + (lowest ~/ 12 - 5) * 12
+            : lowest - lowest % 12;
         final whites = mode == 'trouver' && wide ? 14 : 8;
         var high = low;
-        for (var n = 1; n < whites;) {
+        for (var n = 1; n < whites || high < highest;) {
           high++;
           if (!isBlack(high)) n++;
+        }
+        while (isBlack(high)) {
+          high++;
         }
         return PlayScroll(
           padding: const EdgeInsets.all(16),
@@ -157,14 +263,25 @@ class _PianoActivityState extends State<PianoActivity> {
               if (mode == 'lire')
                 Semantics(
                   image: true,
-                  label: t('Une note sur la portée, en clé de sol'),
+                  label: a.skill.params['cle'] == 'fa'
+                      ? t('Une note sur la portée, en clé de fa')
+                      : t('Une note sur la portée, en clé de sol'),
                   // Sur une carte blanche : les lignes du cahier ne doivent pas se mêler à la portée (vu sur l'émulateur).
                   child: Container(
                     width: min(k.maxWidth, 420),
                     height: 190,
                     padding: const EdgeInsets.symmetric(horizontal: 12),
-                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFF8A938D))),
-                    child: CustomPaint(painter: StaffPainter(task.notes.first)),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: const Color(0xFF8A938D)),
+                    ),
+                    child: CustomPaint(
+                      painter: StaffPainter(
+                        task.notes.first,
+                        bass: a.skill.params['cle'] == 'fa',
+                      ),
+                    ),
                   ),
                 )
               else
@@ -173,17 +290,32 @@ class _PianoActivityState extends State<PianoActivity> {
                   runSpacing: 8,
                   alignment: WrapAlignment.center,
                   children: [
-                    for (final (i, m) in task.notes.indexed)
-                      _NoteChip(
-                        label: noteName(m, english: english),
-                        color: _small ? noteColors[m % 12] : Colors.white,
-                        state: i < done
-                            ? _ChipState.done
-                            : (i == done && !a.finished
-                                  ? _ChipState.now
-                                  : _ChipState.next),
-                        big: mode == 'trouver',
-                      ),
+                    if (mode == 'rythme')
+                      for (final (i, b) in task.beats.indexed)
+                        _RhythmChip(
+                          beats: b,
+                          label: english
+                              ? rhythmNames[b]!.$2
+                              : rhythmNames[b]!.$1,
+                          state: i < done
+                              ? _ChipState.done
+                              : (i == done && !a.finished
+                                    ? _ChipState.now
+                                    : _ChipState.next),
+                          lit: shown != null && i == _demoIndex,
+                        )
+                    else
+                      for (final (i, m) in task.notes.indexed)
+                        _NoteChip(
+                          label: noteName(m, english: english),
+                          color: _small ? noteColors[m % 12] : Colors.white,
+                          state: i < done
+                              ? _ChipState.done
+                              : (i == done && !a.finished
+                                    ? _ChipState.now
+                                    : _ChipState.next),
+                          big: mode == 'trouver',
+                        ),
                   ],
                 ),
               const SizedBox(height: 20),
@@ -196,21 +328,53 @@ class _PianoActivityState extends State<PianoActivity> {
                 lit: {?shown, ?pressed},
                 wrong: wrong,
                 onKey: _key,
-                height: min(260, max(170, k.maxWidth * 0.36)),
+                height: min(220, max(160, k.maxWidth * 0.3)),
               ),
-              const SizedBox(height: 20),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size(220, 64),
-                  textStyle: const TextStyle(
-                    fontFamily: 'Andika',
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
+              const SizedBox(height: 16),
+              // Côte à côte : l'un sous l'autre, le second passait sous « J'ai compris » sur la tablette (vu à l'émulateur).
+              Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                alignment: WrapAlignment.center,
+                children: [
+                  FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(220, 64),
+                      textStyle: const TextStyle(
+                        fontFamily: 'Andika',
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    onPressed: _playing ? null : _demo,
+                    icon: const Icon(Icons.hearing_rounded, size: 32),
+                    label: Text(t('Écouter le modèle')),
                   ),
-                ),
-                onPressed: _playing ? null : _demo,
-                icon: const Icon(Icons.hearing_rounded, size: 32),
-                label: Text(t('Écouter le modèle')),
+                  // Le vrai piano : l'app écoute au micro et avance quand la bonne note sonne (jamais enregistré ni envoyé).
+                  OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(220, 56),
+                      backgroundColor: _mic != null
+                          ? const Color(0xFFE3F2E1)
+                          : Colors.white,
+                      textStyle: const TextStyle(
+                        fontFamily: 'Andika',
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    onPressed: _toggleMic,
+                    icon: Icon(
+                      _mic != null ? Icons.mic_rounded : Icons.piano_rounded,
+                      size: 28,
+                    ),
+                    label: Text(
+                      _mic != null
+                          ? t('J\'écoute ton piano… (arrêter)')
+                          : t('Jouer sur mon vrai piano'),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -405,8 +569,11 @@ class _Key extends StatelessWidget {
 
 /// Portée en clé de sol avec une note (une noire). La clé est dessinée par l'app, simplifiée.
 class StaffPainter extends CustomPainter {
-  StaffPainter(this.midi);
+  StaffPainter(this.midi, {this.bass = false});
   final int midi;
+
+  /// Clé de fa (main gauche) au lieu de la clé de sol.
+  final bool bass;
 
   @override
   void paint(Canvas c, Size size) {
@@ -422,8 +589,10 @@ class StaffPainter extends CustomPainter {
         line,
       );
     }
-    _clef(c, Offset(gap * 1.6, bottom - gap), gap);
-    final step = trebleStep(midi);
+    bass
+        ? _bassClef(c, Offset(gap * 1.4, bottom - 3 * gap), gap)
+        : _clef(c, Offset(gap * 1.6, bottom - gap), gap);
+    final step = bass ? bassStep(midi) : trebleStep(midi);
     final x = size.width * 0.62;
     final y = bottom - step * gap / 2;
     // Lignes supplémentaires (do4 en dessous, la5 au-dessus…).
@@ -534,6 +703,137 @@ class StaffPainter extends CustomPainter {
     c.drawPath(path, p);
   }
 
+  /// Clé de fa simplifiée : une boucle qui part de la 4e ligne (le fa) et descend, puis deux points autour de cette ligne.
+  void _bassClef(Canvas c, Offset faLine, double gap) {
+    final p = Paint()
+      ..color = ink
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = gap * 0.24
+      ..strokeCap = StrokeCap.round;
+    final x = faLine.dx, y = faLine.dy;
+    c.drawCircle(Offset(x, y), gap * 0.28, Paint()..color = ink);
+    c.drawPath(
+      Path()
+        ..moveTo(x, y)
+        ..cubicTo(
+          x - gap * 0.2,
+          y - gap * 1.1,
+          x + gap * 1.6,
+          y - gap * 1.3,
+          x + gap * 1.7,
+          y - gap * 0.1,
+        )
+        ..cubicTo(
+          x + gap * 1.8,
+          y + gap * 1.4,
+          x + gap * 0.6,
+          y + gap * 2.6,
+          x - gap * 0.4,
+          y + gap * 3.0,
+        ),
+      p,
+    );
+    final dot = Paint()..color = ink;
+    c.drawCircle(Offset(x + gap * 2.4, y - gap * 0.5), gap * 0.18, dot);
+    c.drawCircle(Offset(x + gap * 2.4, y + gap * 0.5), gap * 0.18, dot);
+  }
+
   @override
-  bool shouldRepaint(covariant StaffPainter old) => old.midi != midi;
+  bool shouldRepaint(covariant StaffPainter old) =>
+      old.midi != midi || old.bass != bass;
+}
+
+/// Une figure de note (ronde, blanche, noire, croche) dessinée, avec son nom écrit dessous ; elle grandit avec sa durée.
+class _RhythmChip extends StatelessWidget {
+  const _RhythmChip({
+    required this.beats,
+    required this.label,
+    required this.state,
+    this.lit = false,
+  });
+  final double beats;
+  final String label;
+  final _ChipState state;
+  final bool lit;
+
+  @override
+  Widget build(BuildContext context) => AnimatedContainer(
+    duration: const Duration(milliseconds: 150),
+    width: 64 + 22 * beats,
+    height: 120,
+    decoration: BoxDecoration(
+      color: lit
+          ? const Color(0xFFFFD54F)
+          : (state == _ChipState.done ? const Color(0xFFE3F2E1) : Colors.white),
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(
+        color: state == _ChipState.now ? ink : const Color(0xFF8A938D),
+        width: state == _ChipState.now ? 4 : 1.5,
+      ),
+    ),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        SizedBox(
+          width: 40,
+          height: 70,
+          child: CustomPaint(painter: NoteFigurePainter(beats)),
+        ),
+        FittedBox(
+          child: Text(
+            label,
+            style: const TextStyle(
+              fontFamily: 'Andika',
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: ink,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Dessin d'une figure de note : tête vide (ronde, blanche) ou pleine (noire, croche), hampe sauf pour la ronde,
+/// crochet pour la croche, point pour la blanche pointée.
+class NoteFigurePainter extends CustomPainter {
+  NoteFigurePainter(this.beats);
+  final double beats;
+
+  @override
+  void paint(Canvas c, Size size) {
+    final head = Offset(size.width * 0.4, size.height * 0.8);
+    final stroke = Paint()
+      ..color = ink
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3;
+    final filled = beats <= 1;
+    c.save();
+    c.translate(head.dx, head.dy);
+    c.rotate(-0.35);
+    c.drawOval(
+      Rect.fromCenter(center: Offset.zero, width: 22, height: 15),
+      filled ? (Paint()..color = ink) : stroke,
+    );
+    c.restore();
+    if (beats < 4) {
+      final x = head.dx + 10;
+      c.drawLine(Offset(x, head.dy - 2), Offset(x, 6), stroke);
+      if (beats == 0.5) {
+        c.drawPath(
+          Path()
+            ..moveTo(x, 6)
+            ..quadraticBezierTo(x + 14, 16, x + 10, 32),
+          stroke,
+        );
+      }
+    }
+    if (beats == 3) {
+      c.drawCircle(head + const Offset(19, 0), 3, Paint()..color = ink);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant NoteFigurePainter old) => old.beats != beats;
 }
