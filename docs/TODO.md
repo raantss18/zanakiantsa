@@ -5,7 +5,7 @@
 
 ## 🔄 2026-11-29 — Innover : niveaux, âges, piano, carte, révision, bilan (demandes d'Antsa)
 
-Rien de tout cela n'est encore publié (dernière version publiée : 1.2.0). Prochaine version = tout ce qui est ✅ ici.
+✅ **Publié en 1.2.1** (build 2037) le 2026-11-29 : tout ce qui est ✅ ici. Site vérifié (domaine Piano, textes du micro et des classes).
 
 ### Ce qu'Antsa a demandé (dans l'ordre)
 
@@ -86,7 +86,7 @@ Rien de tout cela n'est encore publié (dernière version publiée : 1.2.0). Pro
    - **Garder** (déjà mondiales) : continents et océans, grandes périodes, guerres mondiales, urbanisation, mondialisation,
      mers et océans, Renaissance, ouverture atlantique, régimes totalitaires, monde bipolaire.
 
-1. ⏳ **Publier** la prochaine version (après l'accord d'Antsa) : niveaux, piano, micro, site.
+1. ✅ Publié en 1.2.1 le 2026-11-29.
 2. ⏳ **Piano, entraînement** (comme la partie contre le robot aux échecs) :
    - « Mes partitions » : chansons du domaine public en plusieurs niveaux (main droite → deux mains → accords),
      portée qui défile, l'app attend la bonne note, puis jeu en mesure avec métronome, étoiles ;
