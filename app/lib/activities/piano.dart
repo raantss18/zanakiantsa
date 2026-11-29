@@ -142,21 +142,27 @@ class _PianoActivityState extends State<PianoActivity> {
     micWanted = true;
     if (!mounted) return;
     setState(() {
-      _mic = PianoMicrophone.notes().listen(
-        (m) {
-          // Ni pendant que l'app parle ou joue (bruitage de réussite compris : a.busy), ni juste après.
-          if (_playing ||
-              a.busy ||
-              a.app.voice.talking ||
-              DateTime.now().isBefore(_quietUntil)) {
-            return;
-          }
-          _key(m, fromMic: true);
-        },
-        onError: (Object _) {
-          if (mounted) setState(() => _mic = null);
-        },
-      );
+      // Le micro vérifie d'abord la note attendue (plus sûr qu'une note devinée au hasard).
+      _mic =
+          PianoMicrophone.notes(
+            expected: () => mode == 'rythme' || done >= task.notes.length
+                ? null
+                : task.notes[done],
+          ).listen(
+            (m) {
+              // Ni pendant que l'app parle ou joue (bruitage de réussite compris : a.busy), ni juste après.
+              if (_playing ||
+                  a.busy ||
+                  a.app.voice.talking ||
+                  DateTime.now().isBefore(_quietUntil)) {
+                return;
+              }
+              _key(m, fromMic: true);
+            },
+            onError: (Object _) {
+              if (mounted) setState(() => _mic = null);
+            },
+          );
     });
   }
 

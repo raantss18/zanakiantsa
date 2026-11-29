@@ -332,11 +332,14 @@ class Speech {
 
   bool get closed => _closed;
 
+  /// Muette sauf demande (« Réécouter », le haut-parleur de la bulle) : au piano.
+  bool quiet = false;
+
   Future<void> say(String text, {String? id, bool force = false}) =>
-      _closed ? Future.value() : _voice.say(text, id: id, force: force);
+      _closed || (quiet && !force) ? Future.value() : _voice.say(text, id: id, force: force);
 
   Future<void> sayMixed(String text, {bool force = false, String quoted = 'en'}) =>
-      _closed ? Future.value() : _voice.sayMixed(text, force: force, quoted: quoted);
+      _closed || (quiet && !force) ? Future.value() : _voice.sayMixed(text, force: force, quoted: quoted);
 
   Future<void> playWav(Uint8List wav) => _closed ? Future.value() : _voice.playWav(wav);
 

@@ -80,7 +80,9 @@ class Attempt extends ChangeNotifier {
   Timer? _helpTimer;
 
   /// La parole de cette question : coupée dès qu'on passe à la suivante ou qu'on quitte la séance.
-  late final Speech speech = app.voice.scope();
+  // Au piano, l'app se tait : la voix ne parle que si l'enfant touche le haut-parleur de la bulle (demande d'Antsa du
+  // 2026-11-29 ; le micro ne l'entend plus non plus).
+  late final Speech speech = app.voice.scope()..quiet = skill.activity == 'piano';
 
   int misses = 0;
   bool busy = false;
@@ -203,7 +205,7 @@ class Attempt extends ChangeNotifier {
         notifyListeners();
         await _record(correct: true, demonstrated: false);
         onCorrect();
-        app.voice.success(app.universe.id);
+        if (!speech.quiet) app.voice.success(app.universe.id);
         await Future<void>.delayed(sfxLength);
         await say('bravo');
         final enc = app.common.list('encouragements');
@@ -559,9 +561,10 @@ class _SessionPageState extends State<SessionPage> {
     }
   }
 
-  /// Trame sonore : pas pendant un exercice d'écoute, où les sons sont la question (ADR 0025).
+  /// Trame sonore : pas pendant un exercice d'écoute, où les sons sont la question (ADR 0025), ni au piano, où l'enfant
+  /// joue (demande d'Antsa du 2026-11-29 : « la musique arrêtée pendant qu'on apprend au piano »).
   void _music() {
-    if (over || attempt?.skill.activity == 'ecouter') {
+    if (over || attempt?.skill.activity == 'ecouter' || attempt?.skill.activity == 'piano') {
       app.voice.stopMusic();
     } else {
       app.voice.startMusic(app.universe.id);

@@ -113,4 +113,65 @@ void main() {
     final notes = ['do3', 'ré3', 'mi3', 'fa3', 'sol3'];
     expect(detect(legato(notes)), [for (final n in notes) parseNote(n)]);
   });
+
+  // Note attendue (2026-11-29, Pad 7 d'Antsa, piano d'un téléphone) : vérifier la note demandée plutôt que deviner.
+  List<int> detectWanting(Float64List s, int? Function() want) {
+    final d = NoteDetector(expected: want);
+    final out = <int>[];
+    for (var i = 0; i + 1024 <= s.length; i += 1024) {
+      if (d.add(Float64List.sublistView(s, i, i + 1024)) case final n?) out.add(n);
+    }
+    return out;
+  }
+
+  /// Un son de haut-parleur de téléphone : sans graves (fondamentale affaiblie), un peu saturé.
+  Float64List phone(String note, {int seed = 3}) {
+    final r = Random(seed);
+    final f = frequency(parseNote(note));
+    final out = Float64List(4096 + 22050);
+    for (var i = 0; i < 22050; i++) {
+      final t = i / 22050;
+      final env = exp(-3 * t) * min(1.0, t / 0.004);
+      final v = 0.15 * sin(2 * pi * f * t) + 0.5 * sin(4 * pi * f * t) + 0.3 * sin(6 * pi * f * t) + 0.15 * sin(8 * pi * f * t);
+      out[4096 + i] = (v * env * 1.6).clamp(-0.6, 0.6) * 0.1 + (r.nextDouble() * 2 - 1) * 0.004;
+    }
+    return out;
+  }
+
+  test('la note attendue est reconnue même par un haut-parleur de téléphone (fondamentale faible)', () {
+    for (final n in ['do4', 'ré4', 'mi4', 'fa4', 'sol4']) {
+      expect(detectWanting(phone(n), () => parseNote(n)), [parseNote(n)], reason: n);
+    }
+  });
+
+  test('une autre note jouée n\'est pas prise pour la note attendue', () {
+    // On attend do : sol, mi, fa et ré joués ne doivent pas donner do.
+    for (final n in ['sol4', 'mi4', 'fa4', 'ré4']) {
+      expect(detectWanting(legato([n]), () => parseNote('do4')), isNot(contains(parseNote('do4'))), reason: n);
+    }
+    // On attend fa : mi joué n'est pas fa.
+    expect(detectWanting(legato(['mi4']), () => parseNote('fa4')), [parseNote('mi4')]);
+  });
+
+  test('do-ré-mi-fa-sol liés, chaque note attendue à son tour', () {
+    final notes = ['do4', 'ré4', 'mi4', 'fa4', 'sol4'];
+    var k = 0;
+    final out = <int>[];
+    final d = NoteDetector(expected: () => k < notes.length ? parseNote(notes[k]) : null);
+    final s = legato(notes);
+    for (var i = 0; i + 1024 <= s.length; i += 1024) {
+      if (d.add(Float64List.sublistView(s, i, i + 1024)) case final n?) {
+        out.add(n);
+        if (k < notes.length && n == parseNote(notes[k])) k++;
+      }
+    }
+    expect(out, [for (final n in notes) parseNote(n)]);
+  });
+
+  test('un piano de téléphone très faible, loin de la tablette, est encore reconnu', () {
+    for (final n in ['do4', 'ré4', 'mi4', 'fa4', 'sol4']) {
+      final quiet = Float64List.fromList([for (final v in phone(n)) v * 0.35]);
+      expect(detectWanting(quiet, () => parseNote(n)), [parseNote(n)], reason: n);
+    }
+  });
 }
