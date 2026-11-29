@@ -48,6 +48,9 @@ Rien de tout cela n'est encore publié (dernière version publiée : 1.2.0). Pro
   et fléchée, notes jouées en vert ; paysage pendant le piano, clavier plus petit sur toute la largeur. Vérifié sur la
   Pad 7 (fenêtre flottante).
 
+- ✅ **Son du piano plus agréable et sans retard** (ADR 0086, signalé par Antsa) : moteur natif à faible latence, son
+  de corde frappée plus riche. Antsa : « Mieux, ça va ».
+
 ### À vérifier par Antsa (sur la Pad 7)
 
 - ⏳ Rejouer do-ré-mi-fa-sol avec « Jouer sur mon vrai piano » : plus de fausse note ? le fa reconnu ?

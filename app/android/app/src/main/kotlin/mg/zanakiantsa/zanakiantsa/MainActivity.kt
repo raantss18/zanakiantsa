@@ -38,13 +38,25 @@ class MainActivity : FlutterActivity() {
         recorder = null
     }
 
+    private val piano = PianoEngine()
+
     override fun onDestroy() {
+        piano.release()
         stopMic()
         super.onDestroy()
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // Piano à faible latence (ADR 0086).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zanakiantsa/piano").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "load" -> { piano.load(call.argument<Int>("midi")!!, call.argument<FloatArray>("pcm")!!); result.success(true) }
+                "play" -> { piano.play(call.argument<Int>("midi")!!); result.success(true) }
+                "stopAll" -> { piano.stopAll(); result.success(true) }
+                else -> result.notImplemented()
+            }
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zanakiantsa/micro").setMethodCallHandler { call, result ->
             when (call.method) {
                 "permission" -> {

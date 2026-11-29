@@ -73,16 +73,22 @@ void main() {
     return out;
   }
 
-  /// Notes enchaînées comme au piano : chacune commence avant que la précédente se soit tue (résonance mêlée), avec un
-  /// bruit de pièce.
+  /// Notes enchaînées comme au piano : chacune commence avant que la précédente se soit tue (résonance mêlée un court
+  /// instant), avec un bruit de pièce.
   Float64List legato(List<String> notes, {double gap = 0.45, double noise = 0.01, int seed = 1}) {
     final r = Random(seed);
     final step = (gap * 22050).round();
     final out = Float64List(step * notes.length + 30000 + 4096);
+    // Comme au piano sans pédale : le doigt quitte la touche 80 ms après la note suivante, l'étouffoir arrête la corde
+    // en 60 ms (la dernière note sonne jusqu'au bout).
+    final hold = step + (0.08 * 22050).round(), damp = (0.06 * 22050).round();
     for (final (k, n) in notes.indexed) {
       final s = pianoSamples(parseNote(n));
+      final last = k == notes.length - 1;
       for (var i = 0; i < s.length; i++) {
-        out[4096 + k * step + i] += s[i];
+        final g = last || i < hold ? 1.0 : (i < hold + damp ? 1 - (i - hold) / damp : 0.0);
+        if (g == 0) break;
+        out[4096 + k * step + i] += s[i] * g;
       }
     }
     for (var i = 0; i < out.length; i++) {

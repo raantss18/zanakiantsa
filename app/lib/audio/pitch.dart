@@ -84,6 +84,16 @@ double? pitchFromCurve(
       while (tau + 1 < maxTau && cmnd[tau + 1] < cmnd[tau]) {
         tau++;
       }
+      // Vérification d'octave : si le creux à la moitié de la période est presque aussi profond, c'est la note une octave
+      // plus haut (deux cordes qui battent rendent parfois le premier creux moins net).
+      final half = (tau / 2).round();
+      if (half - 1 >= minTau) {
+        var h = half - 1;
+        for (var u = half - 1; u <= half + 1; u++) {
+          if (cmnd[u] < cmnd[h]) h = u;
+        }
+        if (cmnd[h] < cmnd[tau] + 0.06 && cmnd[h] < threshold * 1.6) tau = h;
+      }
       lastClarity = cmnd[tau];
       lastBestHz = sampleRate / tau;
       return at(tau);
@@ -208,7 +218,9 @@ class NoteDetector {
         } else {
           final hz = pitchFromCurve(curve, sampleRate);
           seen = hz;
-          if (hz != null) {
+          // Sans note attendue reconnue, seule une note bien nette compte (une autre note jouée = une erreur) : le mélange
+          // de deux notes qui résonnent n'est pas une faute de l'enfant.
+          if (hz != null && (want == null || lastClarity < 0.1)) {
             final (n, cents) = nearestNote(hz);
             if (cents.abs() <= maxCents) m = n;
           }

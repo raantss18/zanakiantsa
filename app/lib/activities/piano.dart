@@ -59,6 +59,10 @@ class _PianoActivityState extends State<PianoActivity> {
   void initState() {
     super.initState();
     a.addListener(_changed);
+    // Les notes de l'exercice (et de tout le clavier montré) sont préparées dès l'ouverture : la première touche sonne
+    // tout de suite.
+    final lo = task.notes.reduce(min), hi = task.notes.reduce(max);
+    PianoSound.prepare(lo - lo % 12 - 7, max(hi, lo - lo % 12 + 24));
     if (micWanted) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _toggleMic());
     }
@@ -187,7 +191,7 @@ class _PianoActivityState extends State<PianoActivity> {
           shown = m;
           _demoIndex = i;
         });
-        a.speech.playWav(pianoWav(m));
+        PianoSound.play(m, a.speech.playWav);
         _hush((task.beats[i] * 480).round() + 700);
         await Future<void>.delayed(
           Duration(milliseconds: (beats[i] * 480).round()),
@@ -207,7 +211,7 @@ class _PianoActivityState extends State<PianoActivity> {
           : task.notes[done];
       if (m % 12 == want % 12) m = want;
     } else {
-      a.speech.playWav(pianoWav(m));
+      PianoSound.play(m, a.speech.playWav);
       _hush();
     }
     setState(() => pressed = m);
