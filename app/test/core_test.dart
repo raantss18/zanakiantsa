@@ -51,13 +51,21 @@ void main() {
       expect((c2.box, c2.due), (2, DateTime(2026, 11, 4)));
       expect(review(c2, false, t0).box, 1);
     });
-    test('la boîte 5 est un plafond', () {
+    test('la boîte 6 est un plafond (32 jours)', () {
       var c = review(null, true, t0);
       for (var i = 0; i < 10; i++) {
         c = review(c, true, t0);
       }
-      expect(c.box, 5);
-      expect(c.due, DateTime(2026, 11, 18));
+      expect(c.box, 6);
+      expect(c.due, DateTime(2026, 12, 4));
+    });
+    test('ADR 0088 : réussie après plusieurs essais, même boîte ; manquée, deux boîtes en arrière', () {
+      final box4 = ReviewCard(4, DateTime(2026));
+      expect(review(box4, true, t0, attempts: 3).box, 4);
+      expect(review(box4, true, t0, attempts: 3).due, DateTime(2026, 11, 10));
+      expect(review(box4, true, t0).box, 5);
+      expect(review(box4, false, t0).box, 2);
+      expect(review(ReviewCard(1, DateTime(2026)), false, t0).box, 1);
     });
     test('échéance atteinte le jour même', () {
       final c = review(null, true, t0);

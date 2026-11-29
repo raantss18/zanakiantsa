@@ -100,9 +100,10 @@
    op. 599, Petit livre d'Anna Magdalena, Burgmüller op. 100).
 4. ⏳ **Approches par âge** pour échecs, code et dessin (≤ 7, 8–11, 12+ : jeu et voix / défis courts / théorie).
 5. ⏳ **Carte de progression** : un chemin visuel des notions de sa classe et de ce qui s'ouvre au-dessus.
-6. ⏳ **Révision espacée plus intelligente** (les boîtes de Leitner existent, ADR 0007) : réussite au 3e essai ≠
-   réussite du premier coup, échec = une boîte en arrière, 2 minutes de révision par jour sur l'accueil.
-7. ⏳ **Bilan hebdomadaire parents** (le rapport des 7 jours existe) : page claire, acquis, blocages, temps passé.
+6. ✅ **Révision espacée plus intelligente** (ADR 0088) : du premier coup → boîte suivante ; après plusieurs essais →
+   même boîte ; oubli → deux boîtes en arrière ; 6e boîte à 32 jours. « À revoir » existait déjà sur l'accueil.
+7. ✅ **Bilan hebdomadaire parents** : déjà en place (ADR 0061, 0071) — jours joués, minutes, notions acquises, à aider
+   avec l'explication, progrès sur la semaine d'avant, un conseil.
 8. ⏳ Relecture de l'ordre du piano par un professeur ; essai avec des enfants.
 
 ## 🔄 2026-11-21 — Alerte Play Protect sur une tablette (signalée par Antsa)

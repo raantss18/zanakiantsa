@@ -34,8 +34,9 @@ void main() {
       final out = <int>[];
       void feed(Float64List s) {
         for (var i = 0; i + 1024 <= s.length; i += 1024) {
-          if (d.add(Float64List.sublistView(s, i, i + 1024)) case final n?)
+          if (d.add(Float64List.sublistView(s, i, i + 1024)) case final n?) {
             out.add(n);
+          }
         }
       }
 
