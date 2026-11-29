@@ -70,6 +70,10 @@
       proposer de ne pas limiter le temps ; plus de thèmes à explorer chaque jour.
     Contraintes d'Antsa : moyen pédagogique et visuel, ne rien casser, pas de fautes ni d'incohérence, poser des
     questions si nécessaire. Aujourd'hui : 3 tranches ≤ 7 / 8-11 / 12+ (ADR 0066) — à remplacer par 5-10 / 11-14 / 15+.
+    Choix d'Antsa : 5-10 garde les mondes enfantins ; 11-14 prend mission Mars, studio, tour du monde ; 15+ reçoit
+    3 nouveaux mondes technologiques (expédition, laboratoire, océan retirés) ; 5-10 : titres et accueil en cursive,
+    questions en script lisible ; temps : jusqu'à 3 h pour les 11-14, « Sans limite » proposé (pas imposé) aux 15+ ;
+    activités par jour : 3 (5-10), 4 (11-14), 6 (15+).
 
 0. 🔄 **Histoire-géographie** (demande d'Antsa du 2026-11-29) : histoire et géographie **de Madagascar, de l'Afrique,
    de l'océan Indien et du monde** plutôt que de la France. Choix d'Antsa : garder l'ordre par classe ; en français
