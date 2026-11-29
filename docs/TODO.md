@@ -62,7 +62,7 @@
 
 ### À faire, par priorité
 
-00. ⏳ **Une interface par tranche d'âge sur l'accueil** (demande d'Antsa du 2026-11-29) :
+00. ✅ **Une interface par tranche d'âge sur l'accueil** (ADR 0090, demande d'Antsa du 2026-11-29) :
     - **5 à 10 ans** : monde enfantin et studieux, écritures manuscrites, thèmes comme aujourd'hui (robots, poupées…) ;
     - **11 à 14 ans** : interface d'adolescent, plus attirante pour cet âge, moins de son, thèmes plus mûrs mais toujours
       pédagogiques ; temps de jeu réglable jusqu'à 3 h ;
@@ -74,6 +74,10 @@
     3 nouveaux mondes technologiques (expédition, laboratoire, océan retirés) ; 5-10 : titres et accueil en cursive,
     questions en script lisible ; temps : jusqu'à 3 h pour les 11-14, « Sans limite » proposé (pas imposé) aux 15+ ;
     activités par jour : 3 (5-10), 4 (11-14), 6 (15+).
+    ✅ Fait : tranches 5-10 / 11-14 / 15+, trois mondes technologiques pour les 15+ (labo de code, station orbitale,
+    centre de recherche), cursive de 5 à 10 ans, son par défaut selon l'âge, temps jusqu'à 3 h et « Sans limite »
+    proposé, 3/4/6 activités. Vérifié sur l'émulateur à 5, 11 et 16 ans. ⏳ Tablette ; « Reprendre » peut encore
+    montrer une leçon devenue trop facile après un changement d'âge (à masquer).
 
 0. 🔄 **Histoire-géographie** (demande d'Antsa du 2026-11-29) : histoire et géographie **de Madagascar, de l'Afrique,
    de l'océan Indien et du monde** plutôt que de la France. Choix d'Antsa : garder l'ordre par classe ; en français

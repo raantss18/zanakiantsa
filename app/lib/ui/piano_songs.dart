@@ -544,7 +544,7 @@ class _SongPlayPageState extends State<SongPlayPage> {
                             names: !big,
                             colors: small,
                             english: english,
-                            // Le guide : les touches à jouer maintenant (sauf à 12 ans et plus, qui lisent la partition).
+                            // Le guide : les touches à jouer maintenant (sauf à 15 ans et plus, qui lisent la partition).
                             guide: finished || big
                                 ? const {}
                                 : steps[i].all.difference(pressed),

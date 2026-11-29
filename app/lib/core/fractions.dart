@@ -123,7 +123,7 @@ String colorWhy(int colored, int wanted, int d) => colored < wanted
 
 /// Comparer deux fractions de numérateur 1 : plus on partage, plus les parts sont petites (c'est contre-intuitif, dit le
 /// programme, pour qui ne regarde que 3 < 6).
-String unitCompareWhy(int smallD, int bigD) => tf('{big}, c\'est plus petit que {small} : plus on partage, plus les parts sont petites.',
+String unitCompareWhy(int smallD, int bigD) => tf('{big}, c\'est plus petit qu\'{small} : plus on partage, plus les parts sont petites.',
     {'big': '${fracWords(1, bigD)[0].toUpperCase()}${fracWords(1, bigD).substring(1)}', 'small': fracWords(1, smallD)});
 
 String sameCompareWhy(int more, int less, int d) =>

@@ -14,8 +14,8 @@ import '../ui/theme.dart';
 /// Le piano (ADR 0082, `docs/piano.md`) : un clavier à l'écran ; l'enfant trouve une note, joue une suite, lit une note
 /// sur la portée ou joue un air. L'app attend la bonne note, comme les apps de piano qui écoutent l'élève.
 ///
-/// Selon l'âge (ADR 0066) : jusqu'à 7 ans, chaque touche a sa couleur **et** son nom écrit (jamais la couleur seule) ;
-/// de 8 à 11 ans, les noms seulement ; à partir de 12 ans, les noms seulement pendant le cours et la correction. En mode
+/// Selon l'âge (ADR 0066, 0090) : de 5 à 10 ans, chaque touche a sa couleur **et** son nom écrit (jamais la couleur
+/// seule) ; de 11 à 14 ans, les noms seulement ; à partir de 15 ans, les noms seulement pendant le cours et la correction. En mode
 /// `lire`, jamais de nom sur les touches : c'est la portée qu'on lit.
 class PianoActivity extends StatefulWidget {
   const PianoActivity({super.key, required this.attempt});
@@ -322,7 +322,7 @@ class _PianoActivityState extends State<PianoActivity> {
                 state: a.finished ? _ChipState.done : _ChipState.now,
                 big: true,
               )
-            : // La partition, le nom sous chaque note (ADR 0084) : à 12 ans et plus, les noms seulement pendant le cours et
+            : // La partition, le nom sous chaque note (ADR 0084) : à 15 ans et plus, les noms seulement pendant le cours et
               // la correction (on apprend à lire).
               Semantics(
                 image: true,

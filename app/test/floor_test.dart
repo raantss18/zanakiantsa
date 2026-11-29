@@ -8,6 +8,7 @@ import 'package:zanakiantsa/core/day.dart';
 import 'package:zanakiantsa/core/diagnostic.dart';
 import 'package:zanakiantsa/core/events.dart';
 import 'package:zanakiantsa/core/progress.dart';
+import 'package:zanakiantsa/ui/universe.dart';
 
 // ADR 0065. Signalé par Antsa le 2026-11-08 : un enfant de 12 ans devait « compter 4 voitures » (diagnostic d'une notion
 // de CM1 avec les jouets de son univers). À 12 ans, on ne compte plus les voitures ni les syllabes.
@@ -24,7 +25,7 @@ Progress progressFor(Topic t, int classe, [List<Answer> journal = const []]) {
 }
 
 void main() {
-  topicBand = 'grands'; // 12 ans (ADR 0066) : l'entrée des domaines hors école en dépend
+  topicBand = bandForAge(12).name; // 12 ans (ADR 0066, 0090) : l'entrée des domaines hors école en dépend
   final all = topics();
   final classe = classForAge(12); // 5e
   final floor = floorForClass(classe); // 6e
@@ -156,8 +157,8 @@ void main() {
     });
 
     test('code, 9 ans débutant : le robot depuis le début', () {
-      topicBand = 'moyens';
-      addTearDown(() => topicBand = 'grands');
+      topicBand = bandForAge(9).name; // 5 à 10 ans (ADR 0090)
+      addTearDown(() => topicBand = bandForAge(12).name);
       expect(code.skill(progressFor(code, classForAge(9)).newSkill!).level, 'GS');
     });
 

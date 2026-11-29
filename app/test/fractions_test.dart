@@ -67,7 +67,7 @@ void main() {
     });
 
     test('un cinquième est plus petit qu\'un tiers, malgré 3 < 5', () {
-      expect(unitCompareWhy(3, 5), startsWith('Un cinquième, c\'est plus petit que un tiers'));
+      expect(unitCompareWhy(3, 5), startsWith('Un cinquième, c\'est plus petit qu\'un tiers'));
     });
 
     test('au-delà de 1 : l\'entier, puis le reste', () {

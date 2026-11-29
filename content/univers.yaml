@@ -1,7 +1,7 @@
 # Univers (ADR 0014) : les mots que les phrases utilisent. Les couleurs et les dessins sont dans app/lib/ui/universe.dart.
 # objets : [singulier, pluriel, genre m/f] ; « de » devant voyelle devient « d' » à l'affichage ; le 1er sert aux petits nombres, le 2e aux grands. contenant : avec son article.
-# tranche (ADR 0066) : petits (jusqu'à 7 ans, mondes selon le genre, ADR 0014), moyens (8–11 ans) et grands (12 ans et
-# plus) : mondes mixtes, que l'enfant choisit librement.
+# tranche (ADR 0066, revue par l'ADR 0090) : petits (5 à 10 ans, mondes selon le genre, ADR 0014), moyens (11 à 14 ans)
+# et grands (15 ans et plus) : mondes mixtes, que l'enfant choisit librement.
 # histoire : un épisode gagné à chaque séance finie (le dernier reste ouvert), ≤ 70 caractères (ADR 0017).
 univers:
   robots:
@@ -203,110 +203,9 @@ univers:
         - "At the ball, everyone dances with Mia!"
         - "Every day, the castle has a new treasure for you!"
 
-  # ——— 8 à 11 ans : mondes d'aventure et de découverte, mixtes ———
-  expedition:
-    tranche: moyens
-    genre: mixte
-    prenom: "Kali"
-    nom: "L'expédition"
-    mascotte: "Kali l'exploratrice"
-    objets: [["carte", "cartes", f], ["coquillage", "coquillages", m]]
-    contenant: "le sac à dos"
-    intro: "Salut, je suis Kali. Chaque leçon nous fait avancer vers une terre inconnue. On part ?"
-    histoire:
-      - "Le sac est prêt, la boussole indique le nord. En route !"
-      - "Kali et toi traversez la forêt tropicale sans vous perdre."
-      - "Un perroquet vous guide jusqu'à une rivière cachée."
-      - "En pirogue, vous remontez la rivière jusqu'au volcan."
-      - "Du sommet, Kali dessine la carte de toute la vallée."
-      - "Sur une île déserte, vous trouvez un coquillage rare."
-      - "La carte est complète : une nouvelle région à explorer !"
-      - "Chaque jour, une nouvelle région attend tes découvertes."
-    en:
-      nom: "The expedition"
-      mascotte: "Kali the explorer"
-      objets: [["map", "maps"], ["shell", "shells"]]
-      contenant: "the rucksack"
-      intro: "Hi, I'm Kali. Every lesson takes us closer to an unknown land. Shall we go?"
-      histoire:
-        - "The bag is packed and the compass points north. Let's go!"
-        - "Kali and you cross the rainforest without getting lost."
-        - "A parrot leads you to a hidden river."
-        - "By canoe, you travel up the river to the volcano."
-        - "From the summit, Kali draws a map of the whole valley."
-        - "On a desert island, you find a rare shell."
-        - "The map is complete: a new region to explore!"
-        - "Every day, a new region is waiting for your discoveries."
-  laboratoire:
-    tranche: moyens
-    genre: mixte
-    prenom: "Ada"
-    nom: "Le laboratoire"
-    mascotte: "Ada la scientifique"
-    objets: [["éprouvette", "éprouvettes", f], ["aimant", "aimants", m]]
-    contenant: "le labo"
-    intro: "Bonjour, je suis Ada. Dans mon labo, chaque bonne réponse fait avancer une expérience !"
-    histoire:
-      - "Les blouses sont mises. Première expérience : réussie !"
-      - "Ada et toi observez une goutte d'eau au microscope."
-      - "Les aimants attirent les trombones, pas le bois. Noté !"
-      - "Le mélange change de couleur. Vous notez tout dans le cahier."
-      - "Votre circuit électrique allume enfin l'ampoule."
-      - "Ada te confie la clé de l'armoire des expériences."
-      - "Votre invention est présentée à la fête de la science !"
-      - "Chaque jour, une nouvelle expérience t'attend au labo."
-    en:
-      nom: "The lab"
-      mascotte: "Ada the scientist"
-      objets: [["test tube", "test tubes"], ["magnet", "magnets"]]
-      contenant: "the lab"
-      intro: "Hello, I'm Ada. In my lab, every right answer moves an experiment forward!"
-      histoire:
-        - "Lab coats on. First experiment: a success!"
-        - "Ada and you look at a drop of water under the microscope."
-        - "Magnets pull paper clips, not wood. Noted!"
-        - "The mixture changes colour. You write it all down."
-        - "Your electric circuit finally lights the bulb."
-        - "Ada gives you the key to the experiment cupboard."
-        - "Your invention is shown at the science fair!"
-        - "Every day, a new experiment is waiting for you in the lab."
-  ocean:
-    tranche: moyens
-    genre: mixte
-    prenom: "Maé"
-    nom: "L'océan"
-    mascotte: "Maé la plongeuse"
-    objets: [["poisson", "poissons", m], ["crabe", "crabes", m]]
-    contenant: "le bateau"
-    intro: "Salut, je suis Maé. On plonge ? Chaque leçon nous emmène un peu plus loin sous la mer."
-    histoire:
-      - "Masque, palmes, tuba : vous voilà sous l'eau !"
-      - "Un banc de poissons tourne autour de vous."
-      - "Maé te montre un récif de corail plein de couleurs."
-      - "Une pieuvre se cache dans un rocher. Bien vu !"
-      - "Un dauphin accompagne le bateau jusqu'au large."
-      - "Au loin, une baleine souffle un grand jet d'eau."
-      - "Vos photos du récif aident à le protéger. Bravo !"
-      - "Chaque jour, une nouvelle plongée t'attend."
-    en:
-      nom: "The ocean"
-      mascotte: "Maé the diver"
-      objets: [["fish", "fish"], ["crab", "crabs"]]
-      contenant: "the boat"
-      intro: "Hi, I'm Maé. Shall we dive? Every lesson takes us a bit further under the sea."
-      histoire:
-        - "Mask, flippers, snorkel: you're under water!"
-        - "A shoal of fish swims around you."
-        - "Maé shows you a coral reef full of colours."
-        - "An octopus hides in a rock. Well spotted!"
-        - "A dolphin follows the boat out to sea."
-        - "Far away, a whale blows a big spout of water."
-        - "Your photos of the reef help to protect it. Well done!"
-        - "Every day, a new dive is waiting for you."
-
-  # ——— 12 ans et plus : missions et projets, mixtes, ton d'ado ———
+  # ——— 11 à 14 ans : missions et projets, mixtes, ton d'ado ———
   mars:
-    tranche: grands
+    tranche: moyens
     genre: mixte
     prenom: "Véga"
     nom: "Mission Mars"
@@ -339,7 +238,7 @@ univers:
         - "The greenhouse grows its first Martian lettuces."
         - "Every day, a new stage of the mission."
   studio:
-    tranche: grands
+    tranche: moyens
     genre: mixte
     prenom: "Sam"
     nom: "Le studio"
@@ -372,7 +271,7 @@ univers:
         - "The project is out. The first reviews are good!"
         - "Every day, a new project in the studio."
   monde:
-    tranche: grands
+    tranche: moyens
     genre: mixte
     prenom: "Lou"
     nom: "Le tour du monde"
@@ -404,3 +303,104 @@ univers:
         - "In New York, the Statue of Liberty welcomes you."
         - "The travel journal is full of photos and maps."
         - "Every day, a new stop on the trip around the world."
+  # ——— 15 ans et plus : mondes technologiques et studieux, mixtes (ADR 0090). Histoires sans chiffres ni faits à
+  # vérifier : ce sont des récits de projet. ———
+  codelab:
+    tranche: grands
+    genre: mixte
+    prenom: "Noa"
+    nom: "Le labo de code"
+    mascotte: "Noa, au labo de code"
+    objets: [["module", "modules", m], ["idée", "idées", f]]
+    contenant: "le projet"
+    intro: "Salut, moi c'est Noa. Ici, chaque leçon ajoute une brique à notre application. On s'y met ?"
+    histoire:
+      - "Le projet est créé : un dossier vide et une idée."
+      - "Première fonction écrite. Elle marche du premier coup !"
+      - "Un bug repéré grâce à tes tests. Corrigé."
+      - "L'interface prend forme : boutons, couleurs, textes."
+      - "Les données sont rangées proprement. Tout se retrouve vite."
+      - "Le programme va plus vite après ton optimisation."
+      - "Version 1.0 publiée. Les premiers retours sont bons !"
+      - "Chaque jour, une nouvelle fonction au labo."
+    en:
+      nom: "The code lab"
+      mascotte: "Noa, at the code lab"
+      objets: [["module", "modules"], ["idea", "ideas"]]
+      contenant: "the project"
+      intro: "Hi, I'm Noa. Here every lesson adds a building block to our app. Shall we start?"
+      histoire:
+        - "The project is created: an empty folder and an idea."
+        - "First function written. It works first time!"
+        - "A bug spotted thanks to your tests. Fixed."
+        - "The interface takes shape: buttons, colours, text."
+        - "The data is neatly organised. Everything is quick to find."
+        - "The program runs faster after your optimisation."
+        - "Version 1.0 released. The first feedback is good!"
+        - "Every day, a new feature at the lab."
+  orbite:
+    tranche: grands
+    genre: mixte
+    prenom: "Iris"
+    nom: "La station orbitale"
+    mascotte: "Iris, astronaute"
+    objets: [["satellite", "satellites", m], ["fusée", "fusées", f]]
+    contenant: "la station"
+    intro: "Ici Iris, à bord de la station. Chaque leçon fait avancer nos expériences en orbite. On s'amarre ?"
+    histoire:
+      - "Amarrage réussi. Bienvenue à bord de la station."
+      - "Les panneaux solaires sont déployés : l'énergie arrive."
+      - "Première expérience lancée en apesanteur."
+      - "Un satellite est placé en orbite grâce à tes calculs."
+      - "Sortie dans l'espace : l'antenne est réparée."
+      - "Les mesures sur la Terre sont envoyées au sol."
+      - "Une nouvelle équipe arrive. La relève est assurée."
+      - "Chaque jour, une nouvelle mission en orbite."
+    en:
+      nom: "The orbital station"
+      mascotte: "Iris, astronaut"
+      objets: [["satellite", "satellites"], ["rocket", "rockets"]]
+      contenant: "the station"
+      intro: "Iris here, on board the station. Every lesson moves our experiments in orbit forward. Ready to dock?"
+      histoire:
+        - "Docking successful. Welcome aboard the station."
+        - "The solar panels are out: power is flowing."
+        - "First experiment started in zero gravity."
+        - "A satellite is placed in orbit thanks to your maths."
+        - "Spacewalk: the antenna is repaired."
+        - "Measurements of the Earth are sent to the ground."
+        - "A new crew arrives. The handover goes smoothly."
+        - "Every day, a new mission in orbit."
+  recherche:
+    tranche: grands
+    genre: mixte
+    prenom: "Lina"
+    nom: "Le centre de recherche"
+    mascotte: "Lina, chercheuse"
+    objets: [["éprouvette", "éprouvettes", f], ["échantillon", "échantillons", m]]
+    contenant: "le laboratoire"
+    intro: "Bonjour, je suis Lina. Au centre de recherche, chaque leçon fait avancer une découverte. On commence ?"
+    histoire:
+      - "Le laboratoire est prêt : blouse, lunettes, carnet."
+      - "Première hypothèse écrite. Maintenant, il faut la tester."
+      - "L'expérience est lancée. Chaque mesure est notée."
+      - "Des résultats surprenants : on recommence pour vérifier."
+      - "Le microscope révèle des détails jamais vus."
+      - "L'article est écrit, puis relu par d'autres chercheurs."
+      - "La découverte est publiée. Bravo à toute l'équipe !"
+      - "Chaque jour, une nouvelle question à explorer."
+    en:
+      nom: "The research centre"
+      mascotte: "Lina, researcher"
+      objets: [["test tube", "test tubes"], ["sample", "samples"]]
+      contenant: "the lab"
+      intro: "Hello, I'm Lina. At the research centre, every lesson moves a discovery forward. Shall we begin?"
+      histoire:
+        - "The lab is ready: coat, goggles, notebook."
+        - "First hypothesis written. Now we have to test it."
+        - "The experiment is running. Every measurement is noted."
+        - "Surprising results: we do it again to check."
+        - "The microscope reveals details never seen before."
+        - "The paper is written, then reviewed by other researchers."
+        - "The discovery is published. Well done, team!"
+        - "Every day, a new question to explore."

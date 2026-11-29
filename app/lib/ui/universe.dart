@@ -74,10 +74,11 @@ class Scene {
   final List<String> burst;
 }
 
-/// Tranche d'âge d'un monde (ADR 0066) : petits jusqu'à 7 ans, moyens de 8 à 11, grands à partir de 12.
+/// Tranche d'âge (ADR 0066, revue par l'ADR 0090, demande d'Antsa du 2026-11-29) : petits de 5 à 10 ans (mondes
+/// enfantins), moyens de 11 à 14 (adolescents), grands à partir de 15 ans (jeunes, mondes technologiques).
 enum Band { petits, moyens, grands }
 
-Band bandForAge(int age) => age <= 7 ? Band.petits : age <= 11 ? Band.moyens : Band.grands;
+Band bandForAge(int age) => age <= 10 ? Band.petits : age <= 14 ? Band.moyens : Band.grands;
 
 class Universe {
   const Universe({
@@ -212,59 +213,10 @@ const universes = <Universe>[
     stickers: ['1f478', '1f3f0', '1f451', '1f984', '1f48e', '1f3a0', '1f339', '1f438', '1f9a2', '1f381', '1f3b6', '1f4dc'],
     decor: ['1f3f0', '1f339', '1f984', '1f3b6', '1f48e', '1f3a0'],
   ),
-  // ——— 8 à 11 ans (ADR 0066) ———
-  Universe(
-    id: 'expedition',
-    band: Band.moyens,
-    scene: Scene('1f9ed', Motion.spin, ['1f5fa', '1f3d4', '2728']),
-    boy: null,
-    mascot: '1f9d7-200d-2640-fe0f',
-    objects: ['1f5fa', '1f41a'],
-    container: '1f392',
-    bg1: Color(0xFFE8F5E9),
-    bg2: Color(0xFFC8E6C9),
-    primary: Color(0xFF2E7D32),
-    onPrimary: Colors.white,
-    onCard: Color(0xFF2E7D32),
-    stickers: ['1f9ed', '1f5fa', '1f3d5', '1f3d4', '1f30b', '1f334', '1f98e', '1f99c', '1f40a', '1f3dd', '1f6f6', '1f392'],
-    decor: ['1f334', '1f3d4', '1f9ed', '1f30b', '1f6f6', '1f3d5'],
-  ),
-  Universe(
-    id: 'laboratoire',
-    band: Band.moyens,
-    scene: Scene('1f4a1', Motion.spin, ['2697', '1f9ec', '2728']),
-    boy: null,
-    mascot: '1f9d1-200d-1f52c',
-    objects: ['1f9ea', '1f9f2'],
-    container: '1f52c',
-    bg1: Color(0xFFE0F2F1),
-    bg2: Color(0xFFB2DFDB),
-    primary: Color(0xFF00695C),
-    onPrimary: Colors.white,
-    onCard: Color(0xFF00695C),
-    stickers: ['1f9d1-200d-1f52c', '1f9ea', '1f9f2', '1f52c', '1f4a1', '2697', '1f9ec', '1f9eb', '1f50b', '2699', '1f321', '1f4d0'],
-    decor: ['1f9ea', '2697', '1f9ec', '1f52c', '1f4a1', '1f4d0'],
-  ),
-  Universe(
-    id: 'ocean',
-    band: Band.moyens,
-    scene: Scene('1f42c', Motion.cross, ['1f30a', '1fae7', '2728']),
-    boy: null,
-    mascot: '1f93f',
-    objects: ['1f41f', '1f980'],
-    container: '1f6a2',
-    bg1: Color(0xFFE1F5FE),
-    bg2: Color(0xFFB3E5FC),
-    primary: Color(0xFF01579B),
-    onPrimary: Colors.white,
-    onCard: Color(0xFF01579B),
-    stickers: ['1f93f', '1f42c', '1f41f', '1f980', '1f419', '1fab8', '1f420', '1f421', '1f433', '1f30a', '1fae7', '1f6a2'],
-    decor: ['1f30a', '1fae7', '1f420', '1fab8', '1f41a', '1f419'],
-  ),
-  // ——— 12 ans et plus (ADR 0066) ———
+  // ——— 11 à 14 ans (ADR 0090 ; mondes des 12 ans et plus de l'ADR 0066) ———
   Universe(
     id: 'mars',
-    band: Band.grands,
+    band: Band.moyens,
     scene: Scene('1f680', Motion.rise, ['1f534', '2728', '1f30c']),
     boy: null,
     mascot: '1f469-200d-1f680',
@@ -281,7 +233,7 @@ const universes = <Universe>[
   ),
   Universe(
     id: 'studio',
-    band: Band.grands,
+    band: Band.moyens,
     scene: Scene('1f3b8', Motion.spin, ['1f3b5', '1f3b6', '2728']),
     boy: null,
     mascot: '1f3a7',
@@ -298,7 +250,7 @@ const universes = <Universe>[
   ),
   Universe(
     id: 'monde',
-    band: Band.grands,
+    band: Band.moyens,
     scene: Scene('2708', Motion.cross, ['1f30d', '1f4f8', '2728']),
     boy: null,
     mascot: '1f30d',
@@ -311,6 +263,58 @@ const universes = <Universe>[
     onCard: Color(0xFFBF360C),
     stickers: ['1f30d', '2708', '1f9f3', '1f4f7', '1f4d4', '1f5fc', '1f5fd', '1f3ef', '1f3db', '1f6e9', '1f686', '1f3ab'],
     decor: ['2708', '1f5fc', '1f5fd', '1f3ef', '1f30d', '1f686'],
+  ),
+  // ——— 15 ans et plus (ADR 0090) : mondes technologiques et studieux, de nuit ———
+  Universe(
+    id: 'codelab',
+    band: Band.grands,
+    scene: Scene('1f4bb', Motion.spin, ['1f4a1', '1f9e9', '2705']),
+    boy: null,
+    mascot: '1f4bb',
+    objects: ['1f9e9', '1f4a1'],
+    container: '1f9f0',
+    bg1: Color(0xFF0F1B2D),
+    bg2: Color(0xFF16283F),
+    primary: Color(0xFF4FC3F7),
+    onPrimary: Color(0xFF1B211D),
+    onCard: Color(0xFF01579B),
+    stickers: ['1f4bb', '1f9e9', '1f4a1', '1f50c', '1f50b', '1f4e1', '1f522', '1f50d', '2705', '1f916', '2699', '1f527'],
+    decor: ['1f4bb', '1f9e9', '1f50c', '1f522', '1f4a1', '2699'],
+    night: true,
+  ),
+  Universe(
+    id: 'orbite',
+    band: Band.grands,
+    scene: Scene('1f6f0', Motion.rise, ['2604', '1f30c', '2728']),
+    boy: null,
+    mascot: '1f9d1-200d-1f680',
+    objects: ['1f6f0', '1f680'],
+    container: '1f30c',
+    bg1: Color(0xFF0B1026),
+    bg2: Color(0xFF1B2247),
+    primary: Color(0xFFB388FF),
+    onPrimary: Color(0xFF1B211D),
+    onCard: Color(0xFF4527A0),
+    stickers: ['1f6f0', '1f680', '1f30c', '1fa90', '2604', '1f319', '1f30d', '1f52d', '1f4e1', '1f9d1-200d-1f680', '1f321', '1f50b'],
+    decor: ['1f6f0', '1fa90', '2604', '1f319', '1f30c', '1f52d'],
+    night: true,
+  ),
+  Universe(
+    id: 'recherche',
+    band: Band.grands,
+    scene: Scene('1f52c', Motion.drop, ['1f9ea', '1f9ec', '2728']),
+    boy: null,
+    mascot: '1f9d1-200d-1f52c',
+    objects: ['1f9ea', '1f9ec'],
+    container: '1f52c',
+    bg1: Color(0xFF0E2421),
+    bg2: Color(0xFF15352F),
+    primary: Color(0xFF64FFDA),
+    onPrimary: Color(0xFF1B211D),
+    onCard: Color(0xFF00695C),
+    stickers: ['1f9ea', '1f9ec', '1f52c', '1f52d', '1f321', '1f4a1', '1f50d', '1f4d0', '2705', '1f9e9', '1f4e1', '1f30d'],
+    decor: ['1f9ea', '1f9ec', '1f52c', '1f321', '1f50d', '1f4d0'],
+    night: true,
   ),
 ];
 

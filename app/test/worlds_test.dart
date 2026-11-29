@@ -6,21 +6,22 @@ import 'package:zanakiantsa/content/content.dart';
 import 'package:zanakiantsa/l10n/l10n.dart';
 import 'package:zanakiantsa/ui/universe.dart';
 
-// ADR 0066 (demande d'Antsa, 2026-11-08 : « adapte à la catégorie d'âge ») : à 12 ans, plus de poupées ni de Robi qui répare
-// son atelier ; des mondes mixtes pour les 8–11 ans et pour les 12 ans et plus.
+// ADR 0066 (demande d'Antsa, 2026-11-08 : « adapte à la catégorie d'âge »), revu par l'ADR 0090 (2026-11-29) : mondes
+// enfantins de 5 à 10 ans, mondes d'adolescent de 11 à 14, mondes technologiques à partir de 15 ans.
 void main() {
   test('tranches d\'âge', () {
-    expect([for (final a in [4, 5, 7, 8, 11, 12, 15, 40]) bandForAge(a)],
+    expect([for (final a in [4, 5, 10, 11, 14, 15, 17, 40]) bandForAge(a)],
         [Band.petits, Band.petits, Band.petits, Band.moyens, Band.moyens, Band.grands, Band.grands, Band.grands]);
   });
 
   test('les petits : trois mondes de leur genre ; ensuite, trois mondes mixtes de leur âge', () {
     expect(worldsFor(6, true).map((u) => u.id), ['robots', 'voitures', 'espace']);
     expect(worldsFor(6, false).map((u) => u.id), ['fees', 'mode', 'princesses']);
+    // Jusqu'à 10 ans, les mondes enfantins (ADR 0090).
+    expect(worldsFor(10, true).map((u) => u.id), ['robots', 'voitures', 'espace']);
     for (final boy in [true, false]) {
-      expect(worldsFor(9, boy).map((u) => u.id), ['expedition', 'laboratoire', 'ocean']);
       expect(worldsFor(12, boy).map((u) => u.id), ['mars', 'studio', 'monde']);
-      expect(worldsFor(16, boy).map((u) => u.id), ['mars', 'studio', 'monde']);
+      expect(worldsFor(16, boy).map((u) => u.id), ['codelab', 'orbite', 'recherche']);
     }
   });
 
@@ -49,8 +50,8 @@ void main() {
       return load(id).name;
     }
 
-    expect([name('lire', 6), name('lire', 9), name('lire', 17)], ['Lire et écrire', 'Le français', 'Français']);
-    expect([name('compter', 6), name('compter', 9), name('compter', 17)], ['Les nombres', 'Les maths', 'Mathématiques']);
+    expect([name('lire', 6), name('lire', 12), name('lire', 17)], ['Lire et écrire', 'Le français', 'Français']);
+    expect([name('compter', 6), name('compter', 12), name('compter', 17)], ['Les nombres', 'Les maths', 'Mathématiques']);
     expect(name('code', 17), 'Informatique');
     expect(name('echecs', 17), 'Les échecs', reason: 'les échecs gardent leur nom à tout âge');
     appLang = 'en';

@@ -212,6 +212,27 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
     ];
     final bottom = [_exploreButton(context, s, u), _bottomRow(context, s, u)];
     final count = plan.items.length;
+    // 4 ou 6 activités (11 ans et plus, ADR 0090) : des lignes compactes, sur deux colonnes quand c'est assez large, et
+    // la page défile. La mise en page des trois cartes ci-dessous ne change pas.
+    if (count > 3) {
+      final cols = k.maxWidth >= 600 ? 2 : 1;
+      return SingleChildScrollView(
+        child: Column(children: [
+          ...top,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+            child: LayoutBuilder(builder: (_, kk) {
+              final w = (kk.maxWidth - homeCardGap * (cols - 1)) / cols;
+              return Wrap(spacing: homeCardGap, runSpacing: homeCardGap, children: [
+                for (var n = 0; n < count; n++)
+                  SizedBox(width: w, height: homeCardMinRow, child: _card(s, plan, n, wide: false, compact: true)),
+              ]);
+            }),
+          ),
+          ...bottom,
+        ]),
+      );
+    }
     if (!layout.scrolls) {
       return Column(children: [
         ...top,
@@ -264,7 +285,8 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   /// Paysage : à gauche, l'en-tête, le texte d'accueil et les boutons ; à droite, les trois cartes l'une sous l'autre,
   /// chacune avec toute la hauteur dont elle a besoin (ce qui dépasse défile).
   Widget _landscape(BuildContext context, AppState s, Universe u, DayPlan plan, BoxConstraints k) {
-    final cardH = max(landscapeCardHeight(k.maxHeight), homeCardMinRow);
+    // Plus de trois activités (ADR 0090) : des cartes compactes, la colonne défile.
+    final cardH = plan.items.length > 3 ? homeCardMinRow : max(landscapeCardHeight(k.maxHeight), homeCardMinRow);
     final count = plan.items.length;
     _watchResume(s);
     return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -568,12 +590,21 @@ class DayCard extends StatelessWidget {
     final name = FittedBox(
       fit: BoxFit.scaleDown,
       alignment: wide ? Alignment.center : Alignment.centerLeft,
-      child: Text(topic.name, maxLines: 2, textAlign: wide ? TextAlign.center : TextAlign.start, style: TextStyle(fontFamily: 'Fredoka', fontSize: compact ? 25 : 29, fontWeight: FontWeight.w700, color: ink)),
+      child: Text(topic.name, maxLines: 2, textAlign: wide ? TextAlign.center : TextAlign.start, style: TextStyle(
+              fontFamily: titleFamily,
+              fontSize: (compact ? 25 : 29) * titleScale(),
+              fontWeight: titleFamily == 'PlaywriteFR' ? FontWeight.w400 : FontWeight.w700,
+              height: titleFamily == 'PlaywriteFR' ? 1.4 : null,
+              color: ink)),
     );
     final minutes = item.done.inMinutes;
     return Semantics(
       button: true,
-      label: tf('{name}, {minutes} minutes sur {target}', {'name': topic.name, 'minutes': minutes, 'target': item.target.inMinutes}) + (done ? t(', fini') : ''),
+      // Sans limite (ADR 0090) : le temps joué, sans « sur » ni « fini ».
+      label: (item.target.inDays >= 1
+              ? tf('{name}, {minutes} minutes', {'name': topic.name, 'minutes': minutes})
+              : tf('{name}, {minutes} minutes sur {target}', {'name': topic.name, 'minutes': minutes, 'target': item.target.inMinutes})) +
+          (done ? t(', fini') : ''),
       excludeSemantics: true,
       child: Material(
         color: surface,
@@ -703,7 +734,11 @@ class _Intro extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 if (e != null) EpisodeLabel(index: e, count: words.story.length),
-                Text(e == null ? words.intro : words.story[e], style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: ink, height: 1.2)),
+                // De 5 à 10 ans, l'histoire de l'accueil en cursive d'écolier (ADR 0090) ; la voix la lit aussi.
+                Text(e == null ? words.intro : words.story[e],
+                    style: titleFamily == 'PlaywriteFR'
+                        ? const TextStyle(fontFamily: 'PlaywriteFR', fontSize: 19, color: ink, height: 1.6)
+                        : const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: ink, height: 1.2)),
               ]),
             ),
           ]),

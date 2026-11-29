@@ -22,7 +22,7 @@ const enActivites = <String, String>{
   'Tu as colorié {n} parts sur {d}. Il en faut plus.': 'You have coloured {n} parts out of {d}. We need more.',
   'Tu as colorié {n} part sur {d}. Il en faut plus.': 'You have coloured {n} part out of {d}. We need more.',
   'Tu as colorié {n} parts sur {d}. C\'est trop.': 'You have coloured {n} parts out of {d}. That is too many.',
-  '{big}, c\'est plus petit que {small} : plus on partage, plus les parts sont petites.': '{big} is smaller than {small}: the more we share, the smaller the parts.',
+  '{big}, c\'est plus petit qu\'{small} : plus on partage, plus les parts sont petites.': '{big} is smaller than {small}: the more we share, the smaller the parts.',
   'Les parts ont la même taille : {more} parts, c\'est plus que {less} parts.': 'The parts are the same size: {more} parts is more than {less} parts.',
   'Tout au bout, c\'est la bande entière : {d} parts sur {d}.': 'Right at the end is the whole strip: {d} parts out of {d}.',
   'Ici, ça fait {n} parts depuis zéro. Il en faut {w}.': 'Here, that makes {n} parts from zero. We need {w}.',

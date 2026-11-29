@@ -374,11 +374,11 @@ class _ParentPageState extends State<ParentPage> {
               ]),
               const Divider(height: 32),
               Text(tf('{name} est', {'name': app.current.label}), style: notebookTitle),
-              // Les mondes suivent l'âge (ADR 0066) : selon le genre chez les petits, mixtes ensuite.
+              // Les mondes suivent l'âge (ADR 0066, 0090) : selon le genre de 5 à 10 ans, mixtes ensuite.
               Text(switch (app.band) {
                 Band.petits => t('Choisit les mondes proposés : robots, voitures, espace ; ou fées, poupées et mode, princesses.'),
-                Band.moyens => t('De 8 à 11 ans, les mondes sont les mêmes pour tous : l’expédition, le laboratoire, l’océan.'),
-                Band.grands => t('À partir de 12 ans, les mondes sont les mêmes pour tous : mission Mars, le studio, le tour du monde.'),
+                Band.moyens => t('De 11 à 14 ans, les mondes sont les mêmes pour tous : mission Mars, le studio, le tour du monde.'),
+                Band.grands => t('À partir de 15 ans, les mondes sont les mêmes pour tous : le labo de code, la station orbitale, le centre de recherche.'),
               }),
               const SizedBox(height: 8),
               Wrap(spacing: 8, children: [
@@ -397,16 +397,17 @@ class _ParentPageState extends State<ParentPage> {
               const Divider(height: 32),
               Text(t('Temps de jeu proposé par jour'), style: notebookTitle),
               Text(
-                t('Partagé en trois activités qui changent chaque jour, avec une pause proposée entre deux. Jusqu’au CE2, la lecture '
+                t('Partagé entre les activités du jour (trois jusqu’à 10 ans, quatre de 11 à 14 ans, six à partir de 15 ans), qui changent chaque jour, avec une pause proposée entre deux. Jusqu’au CE2, la lecture '
                 'revient presque chaque jour ; à partir du CM1, les matières reviennent selon les horaires officiels de sa classe '
                 '(français, maths, sciences, histoire-géographie, anglais, informatique), seulement celles où il reste à apprendre à son niveau. '
                 'Repère : l’OMS recommande au plus 1 h d’écran sédentaire par jour avant 5 ans, « moins, c’est mieux ».'),
               ),
               const SizedBox(height: 8),
               Wrap(spacing: 8, children: [
-                for (final m in dailyMinuteChoices)
+                // Selon l'âge (ADR 0090) : jusqu'à 3 h dès 11 ans ; « Sans limite » proposé à partir de 15 ans.
+                for (final m in minuteChoices(band: app.band.index))
                   ChoiceChip(
-                    label: Text(m < 60 ? '$m min' : '${m ~/ 60} h${m % 60 == 0 ? '' : ' ${m % 60}'}'),
+                    label: Text(m == unlimitedMinutes ? t('Sans limite') : m < 60 ? '$m min' : '${m ~/ 60} h${m % 60 == 0 ? '' : ' ${m % 60}'}'),
                     selected: app.dailyMinutes == m,
                     onSelected: (_) async {
                       await app.setDailyMinutes(m);
@@ -584,11 +585,11 @@ class _AgeAndClass extends StatelessWidget {
             ? tf('Les leçons vont pour l’instant jusqu’à la classe de {level} : {name} commence par les plus avancées. D’autres arrivent à chaque mise à jour.', {'level': t(schoolLevels[top]), 'name': name})
             : floorForClass(classe) > 0
                 ? tf('Les leçons commencent au niveau {start}. Celles sous le niveau {floor} ne sont plus proposées (trop faciles pour sa classe). Une fois sa classe finie, {name} peut monter plus haut.', {'start': t(start), 'floor': t(schoolLevels[floorForClass(classe)]), 'name': name})
-                : tf('Les leçons commencent au niveau {start}. Celles d’avant restent ouvertes, et « Je sais déjà » permet de sauter ce que {name} connaît.', {'start': t(start), 'name': name}),
+                : tf('Les leçons commencent au niveau {start}. Celles d’avant restent ouvertes, et « Je sais déjà » permet de sauter ce qui est déjà su.', {'start': t(start), 'name': name}),
       ),
       const SizedBox(height: 4),
       // ADR 0069 : le code et les échecs ne suivent pas la classe.
-      Text(t('Le code et les échecs ne dépendent pas de la classe : tout débutant commence au début, avec le cours avant toute question (à partir de 12 ans, le code commence par les programmes écrits du collège). « Je sais déjà » saute ce qui est connu.')),
+      Text(t('Le code et les échecs ne dépendent pas de la classe : tout débutant commence au début, avec le cours avant toute question (à partir de 11 ans, le code commence par les programmes écrits du collège). « Je sais déjà » saute ce qui est connu.')),
       const SizedBox(height: 4),
       Text(
         afterLastMiss(app.age) == AfterLastMiss.demonstration

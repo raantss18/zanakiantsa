@@ -184,11 +184,16 @@ class AppState extends ChangeNotifier {
     } catch (_) {}
     final known = await store.get('test_depart');
     placed = known == null || known.isEmpty ? {} : Set<String>.from(jsonDecode(known) as List);
-    voice
-      ..voiceOn = await store.get('voix') != 'non'
-      ..soundOn = await store.get('musique') != 'non';
     age = int.tryParse(await store.get('age') ?? '') ?? 5;
     topicBand = bandForAge(age).name; // noms des domaines selon l'âge (ADR 0066)
+    // Le son selon l'âge (ADR 0090), tant que personne n'a choisi : voix et musique de 5 à 10 ans ; voix sans musique
+    // de fond de 11 à 14 (« moins de son ») ; ni voix ni musique à partir de 15 ans (le haut-parleur de la bulle lit
+    // toujours sur demande). Un choix fait avec les boutons de l'app est gardé, quel que soit l'âge.
+    final savedVoice = await store.get('voix'), savedMusic = await store.get('musique');
+    final band = bandForAge(age);
+    voice
+      ..voiceOn = savedVoice == null ? band != Band.grands : savedVoice != 'non'
+      ..soundOn = savedMusic == null ? band == Band.petits : savedMusic != 'non';
     chosenClass = int.tryParse(await store.get('classe') ?? '');
     final g = await store.get('genre');
     boy = g == null ? null : g == 'garcon';
@@ -361,15 +366,16 @@ class AppState extends ChangeNotifier {
   }
 
   DayPlan dayPlan([DateTime? now]) => DayPlan.of(now ?? DateTime.now(), sessions,
-      minutes: dailyMinutes, tops: topLevels, classe: schoolClass, visible: dayDomains);
+      minutes: dailyMinutes, tops: topLevels, classe: schoolClass, visible: dayDomains, count: activitiesPerDay(band.index));
 
   /// Les domaines que la journée peut proposer (ADR 0065, « même les trois thèmes proposés doivent être adaptés au
   /// niveau de l'enfant ») : d'abord ceux où il a encore une leçon à apprendre à son niveau, les plus avancés d'abord ;
-  /// les autres domaines proposés (dessin, domaines finis) seulement s'il en manque pour faire trois.
+  /// les autres domaines proposés (dessin, domaines finis) seulement s'il en manque (3, 4 ou 6 selon l'âge, ADR 0090).
   List<String> get dayDomains => dayCandidates(
         [for (final t in shownTopics) t.id],
         learning: {for (final t in shownTopics) if (!t.ageless && progressOf(t).newSkill != null) t.id},
         tops: topLevels,
+        count: activitiesPerDay(band.index),
       );
 
   Future<void> logSession(SessionLog s) async {

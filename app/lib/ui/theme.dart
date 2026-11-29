@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../content/content.dart';
+
 import '../l10n/l10n.dart';
 import 'universe.dart';
 
@@ -378,6 +380,14 @@ abstract final class Brand {
 
 /// Titre « autocollant » des écrans de l'enfant : police Fredoka, lettres de couleurs alternées, contour blanc épais
 /// et ombre, comme le logo. Lisible sur tous les fonds d'univers (le contour blanc porte le contraste).
+/// La police des titres selon la tranche d'âge (ADR 0090, demande d'Antsa) : l'écriture cursive d'écolier de 5 à
+/// 10 ans (Playwrite FR, déjà dans l'app pour l'écriture), la ronde Fredoka de 11 à 14 ans, l'Andika sobre à partir de
+/// 15 ans. Les consignes et les questions restent en Andika, lisible par tous.
+String get titleFamily => switch (topicBand) { 'petits' => 'PlaywriteFR', 'grands' => 'Andika', _ => 'Fredoka' };
+
+/// La cursive est plus haute et plus large : même place qu'un titre en Fredoka.
+double titleScale() => topicBand == 'petits' ? 0.82 : 1.0;
+
 class PlayfulTitle extends StatelessWidget {
   const PlayfulTitle(this.text, {super.key, this.size = 30, this.maxLines = 1});
   final String text;
@@ -387,16 +397,25 @@ class PlayfulTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Espaces élargis : sans eux, le contour blanc des lettres comble les blancs entre les mots (« Quijoue »).
-    TextStyle base(Paint? fg) =>
-        TextStyle(fontFamily: 'Fredoka', fontWeight: FontWeight.w700, fontSize: size, height: 1.1, letterSpacing: size * 0.02, wordSpacing: size * 0.35, foreground: fg);
+    final cursive = titleFamily == 'PlaywriteFR', sober = titleFamily == 'Andika';
+    final sz = size * titleScale();
+    TextStyle base(Paint? fg) => TextStyle(
+        fontFamily: titleFamily,
+        fontWeight: cursive ? FontWeight.w400 : FontWeight.w700,
+        fontSize: sz,
+        height: cursive ? 1.5 : 1.1,
+        letterSpacing: cursive ? 0 : sz * 0.02,
+        wordSpacing: sz * (cursive ? 0.25 : 0.35),
+        foreground: fg);
     var n = 0;
+    // 15 ans et plus : une seule couleur, sobre ; avant, des lettres de toutes les couleurs (ADR 0090).
     final colored = [
       for (final ch in text.characters)
-        TextSpan(text: ch, style: TextStyle(color: ch.trim().isEmpty ? null : Brand.letters[n++ % Brand.letters.length])),
+        TextSpan(text: ch, style: TextStyle(color: ch.trim().isEmpty ? null : (sober ? ink : Brand.letters[n++ % Brand.letters.length]))),
     ];
     final stroke = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = size * 0.22
+      ..strokeWidth = sz * 0.22
       ..strokeJoin = StrokeJoin.round
       ..color = Colors.white;
     return Semantics(
@@ -406,10 +425,10 @@ class PlayfulTitle extends StatelessWidget {
       child: Stack(children: [
         // Ombre décalée, puis contour blanc, puis les lettres de couleur.
         Transform.translate(
-          offset: Offset(size * 0.05, size * 0.07),
+          offset: Offset(sz * 0.05, sz * 0.07),
           child: Text(text, maxLines: maxLines, overflow: TextOverflow.ellipsis, style: base(Paint()
             ..style = PaintingStyle.stroke
-            ..strokeWidth = size * 0.22
+            ..strokeWidth = sz * 0.22
             ..strokeJoin = StrokeJoin.round
             ..color = Brand.shadow)),
         ),

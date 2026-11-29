@@ -50,26 +50,26 @@ Map<String, int>? weightsFor(int classe) => switch (classe) {
 /// Les trois domaines du jour [day] selon des poids : chaque domaine revient en proportion de son poids, jamais deux fois
 /// le même jour, dans un ordre qui tourne (tourniquet pondéré à crédits, déterministe). [candidates] : les domaines que la
 /// journée peut proposer, dans l'ordre de préférence (voir [dayCandidates]) ; un domaine sans poids y compte pour 1.
-List<String> weightedDay(int day, Map<String, int> weights, List<String> candidates) {
+List<String> weightedDay(int day, Map<String, int> weights, List<String> candidates, {int count = 3}) {
   final pool = [for (final c in candidates) if ((weights[c] ?? 0) > 0) c];
   for (final c in candidates) {
-    if (pool.length >= 3) break;
+    if (pool.length >= count) break;
     if (!pool.contains(c)) pool.add(c);
   }
-  if (pool.length <= 3) return pool;
+  if (pool.length <= count) return pool;
   final w = {for (final c in pool) c: weights[c] ?? 1};
   final total = w.values.reduce((a, b) => a + b);
   final credit = {for (final c in pool) c: 0};
   var picked = <String>[];
   for (var d = 0; d <= day; d++) {
     for (final c in pool) {
-      credit[c] = credit[c]! + 3 * w[c]!;
+      credit[c] = credit[c]! + count * w[c]!;
     }
     picked = ([...pool]..sort((a, b) {
           final x = credit[b]!.compareTo(credit[a]!);
           return x != 0 ? x : pool.indexOf(a).compareTo(pool.indexOf(b));
         }))
-        .take(3)
+        .take(count)
         .toList();
     for (final c in picked) {
       credit[c] = credit[c]! - total;
@@ -81,6 +81,20 @@ List<String> weightedDay(int day, Map<String, int> weights, List<String> candida
 /// Minutes par jour proposées au parent ; 90 = demande d'Antsa (voir ADR 0018 pour les repères de santé).
 const dailyMinuteChoices = [30, 45, 60, 90];
 const defaultDailyMinutes = 90;
+
+/// « Sans limite » (ADR 0090) : pas de temps visé, pas de « journée finie » ; le temps joué reste compté pour le bilan.
+const unlimitedMinutes = 0;
+
+/// Les choix de temps proposés au parent selon la tranche d'âge (ADR 0090, choix d'Antsa) : jusqu'à 1 h 30 de 5 à
+/// 10 ans, jusqu'à 3 h de 11 à 14 ans, et à partir de 15 ans « Sans limite » est aussi proposé (jamais choisi d'office).
+List<int> minuteChoices({required int band}) => [
+      ...dailyMinuteChoices,
+      if (band >= 1) ...[120, 180],
+      if (band >= 2) unlimitedMinutes,
+    ];
+
+/// Activités proposées chaque jour selon la tranche d'âge (ADR 0090) : 3 de 5 à 10 ans, 4 de 11 à 14, 6 à partir de 15.
+int activitiesPerDay(int band) => const [3, 4, 6][band.clamp(0, 2)];
 
 /// Essais seulement : `--dart-define=DEV_DAY=1` montre la journée de demain. 0 en version publiée.
 const devDayShift = int.fromEnvironment('DEV_DAY');
@@ -103,9 +117,9 @@ List<String> adaptGroup(List<String> group, Map<String, int> tops, int classe) {
 
 /// Les domaines que la journée peut proposer (ADR 0065) : d'abord ceux de [shown] où l'enfant a encore une leçon à
 /// apprendre à son niveau ([learning]), les plus avancés d'abord ; les autres seulement s'il en manque pour faire trois.
-List<String> dayCandidates(List<String> shown, {required Set<String> learning, required Map<String, int> tops}) {
+List<String> dayCandidates(List<String> shown, {required Set<String> learning, required Map<String, int> tops, int count = 3}) {
   final learn = [for (final t in shown) if (learning.contains(t)) t]..sort((a, b) => (tops[b] ?? 0).compareTo(tops[a] ?? 0));
-  return learn.length >= 3 ? learn : [...learn, for (final t in shown) if (!learn.contains(t)) t];
+  return learn.length >= count ? learn : [...learn, for (final t in shown) if (!learn.contains(t)) t];
 }
 
 /// En anglais, seuls les domaines traduits existent (ADR 0064) : ceux de la journée qui manquent sont remplacés par les
@@ -142,14 +156,15 @@ class DayPlan {
   /// [sessions] : tout le journal des séances ; seules celles commencées aujourd'hui comptent.
   /// [tops] : le plus haut niveau de chaque domaine ; [classe] : celle de l'enfant (voir [adaptGroup]).
   factory DayPlan.of(DateTime now, List<SessionLog> sessions,
-      {int minutes = defaultDailyMinutes, Map<String, int> tops = const {}, int classe = 0, List<String>? visible}) {
+      {int minutes = defaultDailyMinutes, Map<String, int> tops = const {}, int classe = 0, List<String>? visible, int count = 3}) {
     final day = dayNumber(now) + devDayShift;
     final weights = weightsFor(classe);
     final group = weights != null && visible != null && visible.length >= 3
-        ? weightedDay(day, weights, visible)
+        ? weightedDay(day, weights, visible, count: count)
         : adaptGroup(onlyVisible(dayGroups[day % dayGroups.length], visible), tops, classe);
     final today = DateTime(now.year, now.month, now.day);
-    final target = Duration(minutes: minutes ~/ group.length);
+    // Sans limite : un jour entier visé, donc jamais « fini » ; l'accueil n'affiche alors que le temps joué.
+    final target = minutes == unlimitedMinutes ? const Duration(days: 1) : Duration(minutes: minutes ~/ group.length);
     Duration spent(String theme) => sessions
         .where((s) => s.theme == theme && !s.started.isBefore(today) && s.started.isBefore(today.add(const Duration(days: 1))))
         .fold(Duration.zero, (d, s) => d + s.length);
