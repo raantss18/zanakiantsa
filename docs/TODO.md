@@ -51,12 +51,20 @@ Rien de tout cela n'est encore publié (dernière version publiée : 1.2.0). Pro
 - ✅ **Son du piano plus agréable et sans retard** (ADR 0086, signalé par Antsa) : moteur natif à faible latence, son
   de corde frappée plus riche. Antsa : « Mieux, ça va ».
 
+- ✅ **Mes partitions** et **Improviser** (ADR 0085) : 4 airs en 3 niveaux (main droite, basse, accords), étoiles,
+  guide bleu ; boucle d'accompagnement et 4 étapes d'improvisation (pentatonique, gamme, notes de l'accord, blues).
+  Vérifié : tests, émulateur.
+
 ### À vérifier par Antsa (sur la Pad 7)
 
 - ⏳ Rejouer do-ré-mi-fa-sol avec « Jouer sur mon vrai piano » : plus de fausse note ? le fa reconnu ?
 - ⏳ Les leçons de rythme au doigt (tolérance ±35 % à régler si trop dur ou trop facile).
 
 ### À faire, par priorité
+
+0. ⏳ **Histoire-géographie** (demande d'Antsa du 2026-11-29) : du contenu d'histoire et de géographie **malgaches et
+   internationales** plutôt que françaises. À préparer avec des sources (programmes de Madagascar, références
+   publiques), puis remplacer ou compléter les leçons françaises.
 
 1. ⏳ **Publier** la prochaine version (après l'accord d'Antsa) : niveaux, piano, micro, site.
 2. ⏳ **Piano, entraînement** (comme la partie contre le robot aux échecs) :

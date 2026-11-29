@@ -534,6 +534,7 @@ class PianoKeyboard extends StatelessWidget {
     this.colors = false,
     this.english = false,
     this.lit = const {},
+    this.guide = const {},
     this.wrong,
     this.height = 220,
   });
@@ -541,6 +542,9 @@ class PianoKeyboard extends StatelessWidget {
   final ValueChanged<int> onKey;
   final bool names, colors, english;
   final Set<int> lit;
+
+  /// Touches à jouer maintenant, montrées en bleu doux (le guide des apps de piano) ; le nom reste écrit.
+  final Set<int> guide;
   final int? wrong;
   final double height;
 
@@ -555,7 +559,13 @@ class PianoKeyboard extends StatelessWidget {
         final w = k.maxWidth / whites.length;
         Color fill(int m, Color base) => m == wrong
             ? const Color(0xFFE57373)
-            : (lit.contains(m) ? const Color(0xFFFFD54F) : base);
+            : (lit.contains(m)
+                  ? const Color(0xFFFFD54F)
+                  : (guide.contains(m)
+                        ? (isBlack(m)
+                              ? const Color(0xFF1E4E8C)
+                              : const Color(0xFFBBDEFB))
+                        : base));
         return SizedBox(
           height: height,
           child: Stack(
@@ -888,7 +898,11 @@ class ScorePainter extends CustomPainter {
     this.lit = -1,
     this.rhythmOnly = false,
     this.finished = false,
+    this.above,
   });
+
+  /// Texte au-dessus de certaines notes (le nom de l'accord quand il change), null ailleurs.
+  final List<String?>? above;
   final List<int> notes;
   final List<double> beats;
   final int done, lit;
@@ -1049,6 +1063,24 @@ class ScorePainter extends CustomPainter {
           textDirection: TextDirection.ltr,
         )..layout();
         tp.paint(c, Offset(nx - gap * 2.2, y - tp.height / 2));
+      }
+      if (above != null && i < above!.length && above![i] != null) {
+        final tp = TextPainter(
+          text: TextSpan(
+            text: above![i],
+            style: TextStyle(
+              fontFamily: 'Andika',
+              fontSize: min(18, gap * 1.3),
+              fontWeight: FontWeight.w700,
+              color: const Color(0xFF6A1B9A),
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        tp.paint(
+          c,
+          Offset(nx - tp.width / 2, max(0, bottom - 4 * gap - gap * 3.2)),
+        );
       }
       // Le nom sous la note (couleur douce pour les petits, jamais la couleur seule : le nom est écrit).
       if (labels != null) {

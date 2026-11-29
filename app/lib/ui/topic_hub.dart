@@ -10,6 +10,8 @@ import '../l10n/l10n.dart';
 import 'adaptive.dart';
 import 'chess_play.dart';
 import 'session.dart';
+import 'piano_improv.dart';
+import 'piano_songs.dart';
 import 'studio.dart';
 import 'studio_challenges.dart';
 import 'theme.dart';
@@ -111,6 +113,13 @@ class _TopicHubState extends State<TopicHub> {
                   hubCard('1f46b', t('À deux'), t('Une partie avec quelqu\'un, sur la même tablette.'),
                       () => _go(const GamePage(mode: 'deux', level: 0, childWhite: true))),
                   hubCard('1f4dc', t('Mes parties'), t('Revoir mes parties coup par coup, avec des conseils.'), () => _go(const GamesPage())),
+                ],
+                // Entraînement du piano (ADR 0085), comme la partie contre le robot aux échecs.
+                if (widget.topic == 'piano') ...[
+                  hubCard('1f3b6', t('Mes partitions'), t('Des airs connus à jouer, de la main droite seule jusqu\'aux accords.'),
+                      () => _go(const SongsPage())),
+                  hubCard('1f3b5', t('Improviser'), t('L\'app joue la musique, tu inventes ta mélodie avec les notes en bleu.'),
+                      () => _go(const ImprovPage())),
                 ],
                 // Programmes libres (ADR 0076) : écrire ce qu'on veut, sans bonne réponse.
                 if (widget.topic == 'code') ...[
