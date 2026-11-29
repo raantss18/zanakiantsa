@@ -62,6 +62,15 @@
 
 ### À faire, par priorité
 
+00. ⏳ **Une interface par tranche d'âge sur l'accueil** (demande d'Antsa du 2026-11-29) :
+    - **5 à 10 ans** : monde enfantin et studieux, écritures manuscrites, thèmes comme aujourd'hui (robots, poupées…) ;
+    - **11 à 14 ans** : interface d'adolescent, plus attirante pour cet âge, moins de son, thèmes plus mûrs mais toujours
+      pédagogiques ; temps de jeu réglable jusqu'à 3 h ;
+    - **15 ans et plus** : interface de jeune, pas de lecture vocale si possible, thèmes plus technologiques et studieux ;
+      proposer de ne pas limiter le temps ; plus de thèmes à explorer chaque jour.
+    Contraintes d'Antsa : moyen pédagogique et visuel, ne rien casser, pas de fautes ni d'incohérence, poser des
+    questions si nécessaire. Aujourd'hui : 3 tranches ≤ 7 / 8-11 / 12+ (ADR 0066) — à remplacer par 5-10 / 11-14 / 15+.
+
 0. 🔄 **Histoire-géographie** (demande d'Antsa du 2026-11-29) : histoire et géographie **de Madagascar, de l'Afrique,
    de l'océan Indien et du monde** plutôt que de la France. Choix d'Antsa : garder l'ordre par classe ; en français
    avec les noms malgaches ; thèmes : histoire de Madagascar, géographie de Madagascar, Afrique et océan Indien, monde.
