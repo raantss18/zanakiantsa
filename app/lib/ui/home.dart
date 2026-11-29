@@ -61,6 +61,14 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   Widget? _resumeBar(BuildContext context, AppState s, Universe u) {
     final r = _resume;
     if (r == null || !s.ready) return null;
+    // Après un changement d'âge, une leçon commencée peut être devenue trop facile (sous le plancher, ADR 0081) ou d'un
+    // domaine plus proposé : on ne la propose plus (vu sur l'émulateur, ADR 0090).
+    if (r.index < r.plan.length) {
+      final id = r.plan[r.index];
+      // Une leçon retirée du contenu (ex. les leçons françaises d'histoire, ADR 0087) : plus rien à reprendre.
+      final topic = s.topics.where((t) => t.skills.any((k) => k.id == id)).firstOrNull;
+      if (topic == null || !s.progressOf(topic).inRange(id)) return null;
+    }
     final what = switch (r.kind) {
       SessionResume.lecon => s.topic(r.topic).name,
       SessionResume.revision => t('À revoir aujourd’hui'),

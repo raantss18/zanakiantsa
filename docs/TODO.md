@@ -76,8 +76,8 @@
     activités par jour : 3 (5-10), 4 (11-14), 6 (15+).
     ✅ Fait : tranches 5-10 / 11-14 / 15+, trois mondes technologiques pour les 15+ (labo de code, station orbitale,
     centre de recherche), cursive de 5 à 10 ans, son par défaut selon l'âge, temps jusqu'à 3 h et « Sans limite »
-    proposé, 3/4/6 activités. Vérifié sur l'émulateur à 5, 11 et 16 ans. ⏳ Tablette ; « Reprendre » peut encore
-    montrer une leçon devenue trop facile après un changement d'âge (à masquer).
+    proposé, 3/4/6 activités. Vérifié sur l'émulateur à 5, 11 et 16 ans. ⏳ Tablette. ✅ « Reprendre » se
+    cache si la leçon n'est plus dans le niveau de l'enfant ou n'existe plus (2026-11-30, 385 tests verts).
 
 0. 🔄 **Histoire-géographie** (demande d'Antsa du 2026-11-29) : histoire et géographie **de Madagascar, de l'Afrique,
    de l'océan Indien et du monde** plutôt que de la France. Choix d'Antsa : garder l'ordre par classe ; en français
