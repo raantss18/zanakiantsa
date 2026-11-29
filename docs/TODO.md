@@ -17,6 +17,11 @@
   Vérifié : tests, émulateur, **Xiaomi Pad 7 d'Antsa** (mise à jour 1.1.3 → version de travail sans désinstaller,
   progression gardée ; Piano ouvert, « Trouver le do » réussi). ⏳ Micro sur un vrai piano (Antsa doit accepter la
   permission sur la tablette) ; deux mains ensemble, accords, gammes, niveau au-dessus.
+- ✅ Micro corrigé après l'essai d'Antsa sur la Pad 7 (sa propre voix entendue, fa non reconnu) : ADR 0083 revu.
+- 🔄 Piano « de la base au plus avancé » (demande d'Antsa du 2026-11-29) : cours, exercices et entraînement comme aux
+  échecs ; accords, chansons et partitions, improvisation, très progressif. Plan dans `docs/piano.md` ; ⏳ à faire par
+  tranches : « Mes partitions », « Improviser », lecture deux portées, silences et mesures, oreille, accords, gammes,
+  deux mains, nuances, niveau au-dessus.
 - ✅ Site : textes fixes mis à jour (piano, micro sans enregistrement, ouverture des classes) ; en ligne à la prochaine
   version, avec le domaine Piano que le site lit dans la version publiée (demande d'Antsa du 2026-11-29).
 - ⏳ Trois approches par tranche d'âge (≤ 7, 8–11, 12+) pour les domaines hors école (piano, échecs, code, dessin).

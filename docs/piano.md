@@ -59,3 +59,41 @@ seule, puis ralenti).
   et conseillent d'approcher l'appareil d'un piano acoustique (https://help.flowkey.com/en/articles/651003-can-i-use-an-acoustic-piano-with-flowkey).
 - **Reste à tester** : précision sur un vrai piano et sur la tablette ; permission micro demandée seulement au premier
   « Jouer sur mon piano ».
+
+## Du tout début au plus avancé (demande d'Antsa du 2026-11-29)
+
+> « De la base au plus avancé possible, avec les accords, des chansons et des partitions, les improvisations, de façon très
+> progressive : cours, exercices et entraînement, comme dans les échecs. »
+
+Comme aux échecs, trois portes dans le domaine Piano :
+
+1. **Cours** (comme les leçons d'échecs) : une notion à la fois, idée + exemple joué, puis exercices (ce qui existe).
+2. **Exercices** : les questions de chaque leçon, révisées ensuite (boîtes de Leitner, ADR 0007).
+3. **Entraînement** (comme la partie contre le robot) :
+   - **Mes partitions** : un recueil d'airs du domaine public, chacun en plusieurs niveaux (main droite, puis main gauche
+     en notes tenues, puis deux mains, puis accompagnement en accords) ; l'app affiche la portée qui défile, attend la
+     bonne note (au toucher ou au micro), puis propose « en mesure » avec le métronome ; étoiles par justesse et rythme.
+   - **Improviser** : une boucle d'accompagnement jouée par l'app (do – fa – sol – do, puis d'autres grilles) ; l'enfant
+     joue ce qu'il veut sur les notes proposées (pentatonique, puis gamme, puis notes de l'accord) ; l'app colore les
+     notes qui « vont bien » et rejoue son improvisation.
+   - **Défi du jour piano** : 5 questions mêlées (lecture, rythme, accords, oreille).
+
+### Suite de la progression (après les étapes 1 à 12)
+
+| Bloc | Notions, dans l'ordre | Entraînement |
+| --- | --- | --- |
+| Lecture | lire do3–do5 sur deux portées ; notes supplémentaires ; lecture rapide (« flash ») | partitions niveau 1 |
+| Rythme | silences (soupir, demi-pause, pause) ; mesures 2/4, 3/4, 4/4 ; liaisons ; croches pointées ; triolets | taper au métronome |
+| Oreille | monter ou descendre ; même note ou pas ; reconnaître do-mi-sol ; intervalles (seconde à octave) | dictée de 3 notes |
+| Accords | quinte (do-sol) ; accord parfait majeur do-mi-sol ; mineur la-do-mi ; accords de do, fa, sol ; renversements ; septième | accompagner une chanson (I-IV-V) |
+| Gammes | do, sol, ré, fa, si♭ majeur ; passage du pouce ; la, mi, ré mineur ; arpèges | gamme au métronome |
+| Deux mains | notes tenues à gauche ; quintes à gauche ; basse d'Alberti ; mains alternées | partitions niveau 2-3 |
+| Nuances et style | p, f, crescendo ; legato, staccato ; tempo | morceaux « au-dessus » |
+| Improviser | pentatonique sur touches noires ; question-réponse ; sur do-fa-sol-do ; blues en do ; grilles mineures | boucles d'improvisation |
+| Au-dessus | études dans l'esprit de Czerny op. 599, menuets du Petit livre d'Anna Magdalena, Burgmüller op. 100 (simplifiés par l'app) | partitions niveau 4-5 |
+
+Selon l'âge, comme pour le reste (ADR 0066) : jusqu'à 7 ans, couleurs + noms, airs courts, voix, pas de solfège écrit
+avant la lecture ; 8–11 ans, défis courts et lecture progressive ; 12 ans et plus, théorie directe (degrés, I-IV-V),
+on peut sauter avec « Je sais déjà ».
+
+**Supposé** : cet ordre suit l'usage des méthodes classiques ; à faire relire par un professeur de piano.
