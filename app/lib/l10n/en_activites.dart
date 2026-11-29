@@ -4,6 +4,7 @@ const enActivites = <String, String>{
   // Piano (ADR 0082)
   'Une note sur la portée, en clé de sol': 'A note on the staff, treble clef',
   'Écouter le modèle': 'Listen to the model',
+  'La partition à jouer': 'The score to play',
   'J\'écoute ton piano… (arrêter)': 'Listening to your piano… (stop)',
   'Jouer sur mon vrai piano': 'Play on my real piano',
   'Écouter ton vrai piano': 'Listen to your real piano',

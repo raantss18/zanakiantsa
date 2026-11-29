@@ -266,6 +266,9 @@ class _PianoActivityState extends State<PianoActivity> {
     return LayoutBuilder(
       builder: (_, k) {
         final wide = k.maxWidth >= 600;
+        // L'écran (pas la zone de l'exercice, presque carrée quand la bulle est à côté) : vu sur la Pad 7.
+        final screen = MediaQuery.sizeOf(context);
+        final landscape = screen.width > screen.height;
         // Trouver une note : le clavier ne commence pas toujours au même endroit (question.b), la note est à chercher.
         // Ailleurs, il part du do sous la note la plus grave (do3 pour la main gauche, do4 pour la droite) et va au moins
         // jusqu'à la plus aiguë.
@@ -282,69 +285,155 @@ class _PianoActivityState extends State<PianoActivity> {
         while (isBlack(high)) {
           high++;
         }
+        Widget top() => mode == 'lire'
+            ? Semantics(
+                image: true,
+                label: a.skill.params['cle'] == 'fa'
+                    ? t('Une note sur la portée, en clé de fa')
+                    : t('Une note sur la portée, en clé de sol'),
+                // Sur une carte blanche : les lignes du cahier ne doivent pas se mêler à la portée (vu sur l'émulateur).
+                child: Container(
+                  width: min(k.maxWidth, 420),
+                  height: 190,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: const Color(0xFF8A938D)),
+                  ),
+                  child: CustomPaint(
+                    painter: StaffPainter(
+                      task.notes.first,
+                      bass: a.skill.params['cle'] == 'fa',
+                    ),
+                  ),
+                ),
+              )
+            : mode == 'trouver'
+            ? _NoteChip(
+                label: noteName(task.notes.first, english: english),
+                color: _small
+                    ? noteColors[task.notes.first % 12]
+                    : Colors.white,
+                state: a.finished ? _ChipState.done : _ChipState.now,
+                big: true,
+              )
+            : // La partition, le nom sous chaque note (ADR 0084) : à 12 ans et plus, les noms seulement pendant le cours et
+              // la correction (on apprend à lire).
+              Semantics(
+                image: true,
+                label: t('La partition à jouer'),
+                child: Container(
+                  width: double.infinity,
+                  height: landscape
+                      ? (k.maxHeight * 0.36).clamp(130.0, 210.0)
+                      : 210,
+                  padding: const EdgeInsets.fromLTRB(10, 8, 10, 6),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: const Color(0xFF8A938D)),
+                  ),
+                  child: CustomPaint(
+                    painter: ScorePainter(
+                      notes: task.notes,
+                      beats: task.beats,
+                      done: done,
+                      bass:
+                          a.skill.params['cle'] == 'fa' ||
+                          task.notes.reduce(max) < 60,
+                      rhythmOnly: mode == 'rythme',
+                      wrong: wrong != null,
+                      lit: shown == null ? -1 : _demoIndex,
+                      finished: a.solved,
+                      labels: mode == 'rythme'
+                          ? [
+                              for (final b in task.beats)
+                                english
+                                    ? rhythmNames[b]!.$2
+                                    : rhythmNames[b]!.$1,
+                            ]
+                          : (!_big || reveal
+                                ? [
+                                    for (final m in task.notes)
+                                      noteName(m, english: english),
+                                  ]
+                                : null),
+                      labelColors: _small && mode != 'rythme'
+                          ? [for (final m in task.notes) noteColors[m % 12]]
+                          : null,
+                    ),
+                  ),
+                ),
+              );
+        List<Widget> actions() => [
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              minimumSize: landscape
+                  ? const Size(150, 52)
+                  : const Size(220, 64),
+              textStyle: TextStyle(
+                fontFamily: 'Andika',
+                fontSize: landscape ? 16 : 22,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            onPressed: _playing ? null : _demo,
+            icon: const Icon(Icons.hearing_rounded, size: 32),
+            label: Text(t('Écouter le modèle')),
+          ),
+          // Le vrai piano : l'app écoute au micro et avance quand la bonne note sonne (jamais enregistré ni envoyé).
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(
+              minimumSize: landscape
+                  ? const Size(150, 52)
+                  : const Size(220, 56),
+              backgroundColor: _mic != null
+                  ? const Color(0xFFE3F2E1)
+                  : Colors.white,
+              textStyle: TextStyle(
+                fontFamily: 'Andika',
+                fontSize: landscape ? 16 : 20,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            onPressed: _toggleMic,
+            icon: Icon(
+              _mic != null ? Icons.mic_rounded : Icons.piano_rounded,
+              size: 28,
+            ),
+            label: Text(
+              _mic != null
+                  ? t('J\'écoute ton piano… (arrêter)')
+                  : t('Jouer sur mon vrai piano'),
+            ),
+          ),
+        ];
         return PlayScroll(
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              if (mode == 'lire')
-                Semantics(
-                  image: true,
-                  label: a.skill.params['cle'] == 'fa'
-                      ? t('Une note sur la portée, en clé de fa')
-                      : t('Une note sur la portée, en clé de sol'),
-                  // Sur une carte blanche : les lignes du cahier ne doivent pas se mêler à la portée (vu sur l'émulateur).
-                  child: Container(
-                    width: min(k.maxWidth, 420),
-                    height: 190,
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: const Color(0xFF8A938D)),
+              // En paysage, les deux boutons à droite de la partition : en dessous, ils sortaient de l'écran (vu sur la Pad 7).
+              if (landscape)
+                Row(
+                  children: [
+                    Expanded(child: top()),
+                    const SizedBox(width: 12),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (final w in actions())
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 4),
+                            child: w,
+                          ),
+                      ],
                     ),
-                    child: CustomPaint(
-                      painter: StaffPainter(
-                        task.notes.first,
-                        bass: a.skill.params['cle'] == 'fa',
-                      ),
-                    ),
-                  ),
+                  ],
                 )
               else
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  alignment: WrapAlignment.center,
-                  children: [
-                    if (mode == 'rythme')
-                      for (final (i, b) in task.beats.indexed)
-                        _RhythmChip(
-                          beats: b,
-                          label: english
-                              ? rhythmNames[b]!.$2
-                              : rhythmNames[b]!.$1,
-                          state: i < done
-                              ? _ChipState.done
-                              : (i == done && !a.finished
-                                    ? _ChipState.now
-                                    : _ChipState.next),
-                          lit: shown != null && i == _demoIndex,
-                        )
-                    else
-                      for (final (i, m) in task.notes.indexed)
-                        _NoteChip(
-                          label: noteName(m, english: english),
-                          color: _small ? noteColors[m % 12] : Colors.white,
-                          state: i < done
-                              ? _ChipState.done
-                              : (i == done && !a.finished
-                                    ? _ChipState.now
-                                    : _ChipState.next),
-                          big: mode == 'trouver',
-                        ),
-                  ],
-                ),
-              const SizedBox(height: 20),
+                top(),
+              SizedBox(height: landscape ? 10 : 20),
               PianoKeyboard(
                 low: low,
                 high: high,
@@ -354,54 +443,21 @@ class _PianoActivityState extends State<PianoActivity> {
                 lit: {?shown, ?pressed},
                 wrong: wrong,
                 onKey: _key,
-                height: min(220, max(160, k.maxWidth * 0.3)),
+                // En paysage, un clavier plus petit mais lisible, sur toute la largeur (demande d'Antsa).
+                height: landscape
+                    ? (k.maxHeight * 0.34).clamp(110.0, 190.0)
+                    : min(220, max(160, k.maxWidth * 0.3)),
               ),
-              const SizedBox(height: 16),
-              // Côte à côte : l'un sous l'autre, le second passait sous « J'ai compris » sur la tablette (vu à l'émulateur).
-              Wrap(
-                spacing: 12,
-                runSpacing: 12,
-                alignment: WrapAlignment.center,
-                children: [
-                  FilledButton.icon(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size(220, 64),
-                      textStyle: const TextStyle(
-                        fontFamily: 'Andika',
-                        fontSize: 22,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    onPressed: _playing ? null : _demo,
-                    icon: const Icon(Icons.hearing_rounded, size: 32),
-                    label: Text(t('Écouter le modèle')),
-                  ),
-                  // Le vrai piano : l'app écoute au micro et avance quand la bonne note sonne (jamais enregistré ni envoyé).
-                  OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(220, 56),
-                      backgroundColor: _mic != null
-                          ? const Color(0xFFE3F2E1)
-                          : Colors.white,
-                      textStyle: const TextStyle(
-                        fontFamily: 'Andika',
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    onPressed: _toggleMic,
-                    icon: Icon(
-                      _mic != null ? Icons.mic_rounded : Icons.piano_rounded,
-                      size: 28,
-                    ),
-                    label: Text(
-                      _mic != null
-                          ? t('J\'écoute ton piano… (arrêter)')
-                          : t('Jouer sur mon vrai piano'),
-                    ),
-                  ),
-                ],
-              ),
+              if (!landscape) ...[
+                const SizedBox(height: 16),
+                // Côte à côte : l'un sous l'autre, le second passait sous « J'ai compris » sur la tablette.
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.center,
+                  children: actions(),
+                ),
+              ],
             ],
           ),
         );
@@ -410,7 +466,7 @@ class _PianoActivityState extends State<PianoActivity> {
   }
 }
 
-enum _ChipState { done, now, next }
+enum _ChipState { done, now }
 
 class _NoteChip extends StatelessWidget {
   const _NoteChip({
@@ -616,8 +672,8 @@ class StaffPainter extends CustomPainter {
       );
     }
     bass
-        ? _bassClef(c, Offset(gap * 1.4, bottom - 3 * gap), gap)
-        : _clef(c, Offset(gap * 1.6, bottom - gap), gap);
+        ? drawBassClef(c, Offset(gap * 1.4, bottom - 3 * gap), gap)
+        : drawTrebleClef(c, Offset(gap * 1.6, bottom - gap), gap);
     final step = bass ? bassStep(midi) : trebleStep(midi);
     final x = size.width * 0.62;
     final y = bottom - step * gap / 2;
@@ -668,157 +724,9 @@ class StaffPainter extends CustomPainter {
     }
   }
 
-  /// Clé de sol simplifiée : une spirale autour de la ligne du sol, une tige et une boucle en bas.
-  void _clef(Canvas c, Offset solLine, double gap) {
-    final p = Paint()
-      ..color = ink
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = gap * 0.22
-      ..strokeCap = StrokeCap.round;
-    final x = solLine.dx, y = solLine.dy;
-    final path = Path()
-      ..moveTo(x + gap * 0.1, y + gap * 0.05)
-      ..cubicTo(
-        x - gap * 0.6,
-        y + gap * 0.1,
-        x - gap * 0.5,
-        y - gap * 0.9,
-        x + gap * 0.3,
-        y - gap * 0.8,
-      )
-      ..cubicTo(
-        x + gap * 1.2,
-        y - gap * 0.6,
-        x + gap * 1.0,
-        y + gap * 1.1,
-        x,
-        y + gap * 1.05,
-      )
-      ..cubicTo(
-        x - gap * 1.3,
-        y + gap * 1.0,
-        x - gap * 1.0,
-        y - gap * 1.3,
-        x + gap * 0.2,
-        y - gap * 2.6,
-      )
-      ..cubicTo(
-        x + gap * 1.0,
-        y - gap * 3.4,
-        x + gap * 0.9,
-        y - gap * 4.4,
-        x + gap * 0.4,
-        y - gap * 4.2,
-      )
-      ..cubicTo(
-        x - gap * 0.1,
-        y - gap * 4.0,
-        x - gap * 0.1,
-        y - gap * 2.0,
-        x + gap * 0.35,
-        y + gap * 2.0,
-      )
-      ..cubicTo(
-        x + gap * 0.4,
-        y + gap * 2.8,
-        x - gap * 0.5,
-        y + gap * 2.8,
-        x - gap * 0.45,
-        y + gap * 2.2,
-      );
-    c.drawPath(path, p);
-  }
-
-  /// Clé de fa simplifiée : une boucle qui part de la 4e ligne (le fa) et descend, puis deux points autour de cette ligne.
-  void _bassClef(Canvas c, Offset faLine, double gap) {
-    final p = Paint()
-      ..color = ink
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = gap * 0.24
-      ..strokeCap = StrokeCap.round;
-    final x = faLine.dx, y = faLine.dy;
-    c.drawCircle(Offset(x, y), gap * 0.28, Paint()..color = ink);
-    c.drawPath(
-      Path()
-        ..moveTo(x, y)
-        ..cubicTo(
-          x - gap * 0.2,
-          y - gap * 1.1,
-          x + gap * 1.6,
-          y - gap * 1.3,
-          x + gap * 1.7,
-          y - gap * 0.1,
-        )
-        ..cubicTo(
-          x + gap * 1.8,
-          y + gap * 1.4,
-          x + gap * 0.6,
-          y + gap * 2.6,
-          x - gap * 0.4,
-          y + gap * 3.0,
-        ),
-      p,
-    );
-    final dot = Paint()..color = ink;
-    c.drawCircle(Offset(x + gap * 2.4, y - gap * 0.5), gap * 0.18, dot);
-    c.drawCircle(Offset(x + gap * 2.4, y + gap * 0.5), gap * 0.18, dot);
-  }
-
   @override
   bool shouldRepaint(covariant StaffPainter old) =>
       old.midi != midi || old.bass != bass;
-}
-
-/// Une figure de note (ronde, blanche, noire, croche) dessinée, avec son nom écrit dessous ; elle grandit avec sa durée.
-class _RhythmChip extends StatelessWidget {
-  const _RhythmChip({
-    required this.beats,
-    required this.label,
-    required this.state,
-    this.lit = false,
-  });
-  final double beats;
-  final String label;
-  final _ChipState state;
-  final bool lit;
-
-  @override
-  Widget build(BuildContext context) => AnimatedContainer(
-    duration: const Duration(milliseconds: 150),
-    width: 64 + 22 * beats,
-    height: 120,
-    decoration: BoxDecoration(
-      color: lit
-          ? const Color(0xFFFFD54F)
-          : (state == _ChipState.done ? const Color(0xFFE3F2E1) : Colors.white),
-      borderRadius: BorderRadius.circular(14),
-      border: Border.all(
-        color: state == _ChipState.now ? ink : const Color(0xFF8A938D),
-        width: state == _ChipState.now ? 4 : 1.5,
-      ),
-    ),
-    child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        SizedBox(
-          width: 40,
-          height: 70,
-          child: CustomPaint(painter: NoteFigurePainter(beats)),
-        ),
-        FittedBox(
-          child: Text(
-            label,
-            style: const TextStyle(
-              fontFamily: 'Andika',
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-              color: ink,
-            ),
-          ),
-        ),
-      ],
-    ),
-  );
 }
 
 /// Dessin d'une figure de note : tête vide (ronde, blanche) ou pleine (noire, croche), hampe sauf pour la ronde,
@@ -862,4 +770,336 @@ class NoteFigurePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant NoteFigurePainter old) => old.beats != beats;
+}
+
+/// Clé de sol simplifiée : une spirale autour de la ligne du sol, une tige et une boucle en bas.
+void drawTrebleClef(Canvas c, Offset solLine, double gap) {
+  final p = Paint()
+    ..color = ink
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = gap * 0.22
+    ..strokeCap = StrokeCap.round;
+  final x = solLine.dx, y = solLine.dy;
+  final path = Path()
+    ..moveTo(x + gap * 0.1, y + gap * 0.05)
+    ..cubicTo(
+      x - gap * 0.6,
+      y + gap * 0.1,
+      x - gap * 0.5,
+      y - gap * 0.9,
+      x + gap * 0.3,
+      y - gap * 0.8,
+    )
+    ..cubicTo(
+      x + gap * 1.2,
+      y - gap * 0.6,
+      x + gap * 1.0,
+      y + gap * 1.1,
+      x,
+      y + gap * 1.05,
+    )
+    ..cubicTo(
+      x - gap * 1.3,
+      y + gap * 1.0,
+      x - gap * 1.0,
+      y - gap * 1.3,
+      x + gap * 0.2,
+      y - gap * 2.6,
+    )
+    ..cubicTo(
+      x + gap * 1.0,
+      y - gap * 3.4,
+      x + gap * 0.9,
+      y - gap * 4.4,
+      x + gap * 0.4,
+      y - gap * 4.2,
+    )
+    ..cubicTo(
+      x - gap * 0.1,
+      y - gap * 4.0,
+      x - gap * 0.1,
+      y - gap * 2.0,
+      x + gap * 0.35,
+      y + gap * 2.0,
+    )
+    ..cubicTo(
+      x + gap * 0.4,
+      y + gap * 2.8,
+      x - gap * 0.5,
+      y + gap * 2.8,
+      x - gap * 0.45,
+      y + gap * 2.2,
+    );
+  c.drawPath(path, p);
+}
+
+/// Clé de fa simplifiée : une boucle qui part de la 4e ligne (le fa) et descend, puis deux points autour de cette ligne.
+void drawBassClef(Canvas c, Offset faLine, double gap) {
+  final p = Paint()
+    ..color = ink
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = gap * 0.24
+    ..strokeCap = StrokeCap.round;
+  final x = faLine.dx, y = faLine.dy;
+  c.drawCircle(Offset(x, y), gap * 0.28, Paint()..color = ink);
+  c.drawPath(
+    Path()
+      ..moveTo(x, y)
+      ..cubicTo(
+        x - gap * 0.2,
+        y - gap * 1.1,
+        x + gap * 1.6,
+        y - gap * 1.3,
+        x + gap * 1.7,
+        y - gap * 0.1,
+      )
+      ..cubicTo(
+        x + gap * 1.8,
+        y + gap * 1.4,
+        x + gap * 0.6,
+        y + gap * 2.6,
+        x - gap * 0.4,
+        y + gap * 3.0,
+      ),
+    p,
+  );
+  final dot = Paint()..color = ink;
+  c.drawCircle(Offset(x + gap * 2.4, y - gap * 0.5), gap * 0.18, dot);
+  c.drawCircle(Offset(x + gap * 2.4, y + gap * 0.5), gap * 0.18, dot);
+}
+
+/// La partition d'un exercice (ADR 0084, demande d'Antsa du 2026-11-29 : « directement en partition avec la note en
+/// dessous ») : portée, clé, notes avec leur vraie durée, nom écrit sous chaque note ; la note à jouer est entourée et
+/// montrée par une flèche, les notes jouées deviennent vertes (et cochées), une erreur rouge. La portée défile pour
+/// garder la note à jouer en vue. [rhythmOnly] : une seule ligne (rythme frappé, la hauteur ne compte pas).
+class ScorePainter extends CustomPainter {
+  ScorePainter({
+    required this.notes,
+    required this.beats,
+    required this.done,
+    this.bass = false,
+    this.labels,
+    this.labelColors,
+    this.wrong = false,
+    this.lit = -1,
+    this.rhythmOnly = false,
+    this.finished = false,
+  });
+  final List<int> notes;
+  final List<double> beats;
+  final int done, lit;
+  final bool bass, wrong, rhythmOnly, finished;
+  final List<String>? labels;
+  final List<Color>? labelColors;
+
+  static const green = Color(0xFF2E7D32),
+      blue = Color(0xFF1565C0),
+      red = Color(0xFFC62828);
+
+  @override
+  void paint(Canvas c, Size size) {
+    final labelZone = labels == null ? 0.0 : min(46.0, size.height * 0.26);
+    final gap = min((size.height - labelZone) / 9, 22.0);
+    final bottom = (size.height - labelZone) / 2 + 2 * gap;
+    final line = Paint()
+      ..color = ink
+      ..strokeWidth = 1.6;
+    // Positions : chaque note prend une place selon sa durée, jamais trop serrée pour son nom.
+    final clefW = gap * 4.2;
+    final xs = <double>[];
+    var x = clefW + gap * 1.5;
+    for (final b in beats) {
+      xs.add(x);
+      x += max(gap * 3.4, b * gap * 2.4);
+    }
+    final total = x;
+    final current = min(done, notes.length - 1);
+    final scroll = total <= size.width
+        ? 0.0
+        : (xs[current] - size.width * 0.35).clamp(
+            0.0,
+            total - size.width + gap,
+          );
+    // Portée (ou ligne de rythme) et clé restent fixes ; les notes défilent dessous.
+    if (rhythmOnly) {
+      c.drawLine(
+        Offset(0, bottom - 2 * gap),
+        Offset(size.width, bottom - 2 * gap),
+        line,
+      );
+    } else {
+      for (var i = 0; i < 5; i++) {
+        c.drawLine(
+          Offset(0, bottom - i * gap),
+          Offset(size.width, bottom - i * gap),
+          line,
+        );
+      }
+    }
+    c.save();
+    c.clipRect(Rect.fromLTWH(clefW, 0, size.width - clefW, size.height));
+    c.translate(-scroll, 0);
+    for (final (i, m) in notes.indexed) {
+      final step = rhythmOnly ? 4 : (bass ? bassStep(m) : trebleStep(m));
+      final nx = xs[i], y = bottom - step * gap / 2;
+      final isDone = i < done || finished;
+      final isNow = i == done && !finished;
+      final color = isNow && wrong
+          ? red
+          : (isDone ? green : (isNow || i == lit ? blue : ink));
+      if (isNow || i == lit) {
+        c.drawCircle(
+          Offset(nx, y),
+          gap * 1.35,
+          Paint()..color = (wrong ? red : blue).withValues(alpha: 0.16),
+        );
+        // Flèche au-dessus de la portée.
+        final top = min(bottom - 5.2 * gap, y - gap * 2.4);
+        c.drawPath(
+          Path()
+            ..moveTo(nx - gap * 0.6, top - gap * 0.9)
+            ..lineTo(nx + gap * 0.6, top - gap * 0.9)
+            ..lineTo(nx, top)
+            ..close(),
+          Paint()..color = color,
+        );
+      }
+      final ledger = Paint()
+        ..color = ink
+        ..strokeWidth = 1.6;
+      if (!rhythmOnly) {
+        for (var s = -2; s >= step; s -= 2) {
+          c.drawLine(
+            Offset(nx - gap * 0.95, bottom - s * gap / 2),
+            Offset(nx + gap * 0.95, bottom - s * gap / 2),
+            ledger,
+          );
+        }
+        for (var s = 10; s <= step; s += 2) {
+          c.drawLine(
+            Offset(nx - gap * 0.95, bottom - s * gap / 2),
+            Offset(nx + gap * 0.95, bottom - s * gap / 2),
+            ledger,
+          );
+        }
+      }
+      final b = beats[i];
+      final head = Paint()..color = color;
+      c.save();
+      c.translate(nx, y);
+      c.rotate(-0.35);
+      final r = Rect.fromCenter(
+        center: Offset.zero,
+        width: gap * 1.4,
+        height: gap * 0.95,
+      );
+      if (b >= 2) {
+        c.drawOval(
+          r,
+          Paint()
+            ..color = color
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = gap * 0.2,
+        );
+      } else {
+        c.drawOval(r, head);
+      }
+      c.restore();
+      if (b < 4) {
+        final up = step < 4;
+        final sx = up ? nx + gap * 0.64 : nx - gap * 0.64;
+        final end = up ? y - gap * 3.3 : y + gap * 3.3;
+        c.drawLine(
+          Offset(sx, y),
+          Offset(sx, end),
+          Paint()
+            ..color = color
+            ..strokeWidth = gap * 0.13,
+        );
+        if (b == 0.5) {
+          c.drawPath(
+            Path()
+              ..moveTo(sx, end)
+              ..quadraticBezierTo(
+                sx + gap * 1.1,
+                end + (up ? 1 : -1) * gap * 0.9,
+                sx + gap * 0.7,
+                end + (up ? 1 : -1) * gap * 2,
+              ),
+            Paint()
+              ..color = color
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = gap * 0.18,
+          );
+        }
+      }
+      if (b == 3) {
+        c.drawCircle(Offset(nx + gap * 1.05, y - gap * 0.2), gap * 0.18, head);
+      }
+      if (!rhythmOnly && isBlack(m)) {
+        final tp = TextPainter(
+          text: TextSpan(
+            text: '♯',
+            style: TextStyle(fontSize: gap * 1.8, color: color),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        tp.paint(c, Offset(nx - gap * 2.2, y - tp.height / 2));
+      }
+      // Le nom sous la note (couleur douce pour les petits, jamais la couleur seule : le nom est écrit).
+      if (labels != null) {
+        final tp = TextPainter(
+          text: TextSpan(
+            text: isDone ? '${labels![i]} ✓' : labels![i],
+            style: TextStyle(
+              fontFamily: 'Andika',
+              fontSize: min(22, labelZone * 0.5),
+              fontWeight: FontWeight.w700,
+              color: isDone ? green : ink,
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        final box = Rect.fromCenter(
+          center: Offset(nx, size.height - labelZone / 2),
+          width: tp.width + 14,
+          height: tp.height + 6,
+        );
+        // Un nom à moitié sous la clé (la portée a défilé) : on ne le montre pas.
+        if (box.left - scroll < clefW) continue;
+        c.drawRRect(
+          RRect.fromRectAndRadius(box, const Radius.circular(8)),
+          Paint()
+            ..color =
+                labelColors?[i] ??
+                (isNow ? const Color(0xFFE3EEFB) : Colors.white),
+        );
+        if (isNow) {
+          c.drawRRect(
+            RRect.fromRectAndRadius(box, const Radius.circular(8)),
+            Paint()
+              ..color = color
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 2.5,
+          );
+        }
+        tp.paint(c, box.center - Offset(tp.width / 2, tp.height / 2));
+      }
+    }
+    c.restore();
+    if (!rhythmOnly) {
+      bass
+          ? drawBassClef(c, Offset(gap * 1.2, bottom - 3 * gap), gap)
+          : drawTrebleClef(c, Offset(gap * 1.5, bottom - gap), gap);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant ScorePainter old) =>
+      old.done != done ||
+      old.wrong != wrong ||
+      old.lit != lit ||
+      old.finished != finished ||
+      old.notes != notes ||
+      old.labels != labels;
 }

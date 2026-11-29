@@ -144,4 +144,43 @@ void main() {
     await t.pumpWidget(MaterialApp(home: Center(child: SizedBox(width: 360, height: 190, child: CustomPaint(painter: StaffPainter(parseNote('do3'), bass: true))))));
     expect(t.takeException(), isNull);
   });
+
+  testWidgets('la partition se dessine : airs, main gauche, rythme, en cours et finie, étroite et large', (t) async {
+    for (final cible in ['clair-de-la-lune', 'frere-jacques@sol4', 'clair-de-la-lune@do3']) {
+      final task = pianoTask('air', cible);
+      for (final w in [360.0, 1100.0]) {
+        for (final done in [0, 3, task.notes.length - 1]) {
+          await t.pumpWidget(MaterialApp(
+            home: Center(
+              child: SizedBox(
+                width: w,
+                height: 200,
+                child: CustomPaint(
+                  painter: ScorePainter(
+                    notes: task.notes,
+                    beats: task.beats,
+                    done: done,
+                    bass: task.notes.reduce((a, b) => a > b ? a : b) < 60,
+                    labels: [for (final m in task.notes) noteName(m)],
+                  ),
+                ),
+              ),
+            ),
+          ));
+          expect(t.takeException(), isNull, reason: '$cible $w $done');
+        }
+      }
+    }
+    final r = pianoTask('rythme', '0.5 0.5 1 2 3 4');
+    await t.pumpWidget(MaterialApp(
+      home: Center(
+        child: SizedBox(
+          width: 500,
+          height: 180,
+          child: CustomPaint(painter: ScorePainter(notes: r.notes, beats: r.beats, done: 2, rhythmOnly: true, labels: const ['a', 'b', 'c', 'd', 'e', 'f'], finished: true)),
+        ),
+      ),
+    ));
+    expect(t.takeException(), isNull);
+  });
 }

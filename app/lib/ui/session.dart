@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../activities/blocks.dart';
 import '../activities/calcul.dart';
@@ -561,9 +562,22 @@ class _SessionPageState extends State<SessionPage> {
     }
   }
 
+  /// Le piano en paysage (ADR 0084, demande d'Antsa : partition au-dessus, clavier plus petit mais lisible, sur toute la
+  /// largeur) ; tout le reste de l'app reste en portrait.
+  bool _landscape = false;
+  void _orientation() {
+    final piano = !over && attempt?.skill.activity == 'piano';
+    if (piano == _landscape) return;
+    _landscape = piano;
+    SystemChrome.setPreferredOrientations(
+      piano ? const [DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight] : const [DeviceOrientation.portraitUp],
+    );
+  }
+
   /// Trame sonore : pas pendant un exercice d'écoute, où les sons sont la question (ADR 0025), ni au piano, où l'enfant
   /// joue (demande d'Antsa du 2026-11-29 : « la musique arrêtée pendant qu'on apprend au piano »).
   void _music() {
+    _orientation();
     if (over || attempt?.skill.activity == 'ecouter' || attempt?.skill.activity == 'piano') {
       app.voice.stopMusic();
     } else {
@@ -794,6 +808,7 @@ class _SessionPageState extends State<SessionPage> {
   void dispose() {
     speech.close();
     app.voice.stopMusic();
+    if (_landscape) SystemChrome.setPreferredOrientations(const [DeviceOrientation.portraitUp]);
     attempt?.dispose();
     // Retour en cours de séance : le temps compte pour la journée, sans faire avancer l'histoire (ADR 0018).
     if (!over && (index > 0 || DateTime.now().difference(_started) > const Duration(seconds: 20))) {
@@ -817,7 +832,8 @@ class _SessionPageState extends State<SessionPage> {
         child: SafeArea(
           // Paysage (ADR 0052, 0054) : le texte passe dans une colonne à gauche et l'activité prend toute la hauteur.
           child: LayoutBuilder(builder: (context, k) {
-            final side = !over && activityBesideText(k.biggest);
+            // Au piano, pas de texte à côté : la partition et le clavier prennent toute la largeur (demande d'Antsa).
+            final side = !over && activityBesideText(k.biggest) && a.skill.activity != 'piano';
             // Pendant un exemple, le badge « Nouveau » et le bouton « J'ai compris » : sur la page, ou dans la colonne de
             // gauche quand l'échiquier a toute la hauteur.
             final badge = a.diagnostic

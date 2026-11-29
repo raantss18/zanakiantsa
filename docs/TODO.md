@@ -40,6 +40,14 @@ Rien de tout cela n'est encore publié (dernière version publiée : 1.2.0). Pro
   s'affichera seul à la publication.
 - ✅ **Pad 7 d'Antsa** : mise à jour 1.1.3 → version de travail sans désinstaller (progression gardée, nouvelle clé).
 
+- ✅ **Micro, suite des essais avec Antsa** (piano d'un téléphone) : le micro vérifie la note attendue (même faible,
+  sans graves, à une autre octave) ; une autre note ne compte que sur une vraie attaque. Antsa : « C'est bon ».
+- ✅ **Au piano, l'app se tait** (demande d'Antsa) : pas de musique de fond ; la voix parle seulement si l'on touche
+  le haut-parleur.
+- ✅ **Partition en paysage** (ADR 0084, demande d'Antsa) : vraie partition, nom sous chaque note, note à jouer entourée
+  et fléchée, notes jouées en vert ; paysage pendant le piano, clavier plus petit sur toute la largeur. Vérifié sur la
+  Pad 7 (fenêtre flottante).
+
 ### À vérifier par Antsa (sur la Pad 7)
 
 - ⏳ Rejouer do-ré-mi-fa-sol avec « Jouer sur mon vrai piano » : plus de fausse note ? le fa reconnu ?
