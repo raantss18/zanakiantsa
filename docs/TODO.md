@@ -3,29 +3,68 @@
 > Une seule liste, tenue à jour à chaque tâche. Statuts : ✅ fait · 🔄 en cours · ⏳ à faire · ❓ décision d'Antsa.
 > Une tâche n'est ✅ qu'après tests + essai réel sur les tablettes (`CLAUDE.md`).
 
-## 🔄 2026-11-29 — Innover : niveaux, âges, piano, carte, révision, bilan (demande d'Antsa)
+## 🔄 2026-11-29 — Innover : niveaux, âges, piano, carte, révision, bilan (demandes d'Antsa)
 
-- ✅ Leçons ouvertes : la classe d'en dessous et la sienne, puis au-dessus classe par classe quand tout est acquis
-  (ADR 0081, choix d'Antsa « dessus après sa classe »). À 10 ans, plus d'aigu/grave de maternelle. Vérifié : tests,
-  émulateur (GS : MS et GS ouvertes, CP fermé « Bientôt »).
-- 🔄 Piano (choix : clavier à l'écran + vrai piano au micro), ordre de la Méthode Rose puis un niveau au-dessus :
-  progression écrite dans `docs/piano.md`. ✅ Tranche 1 (ADR 0082) : domaine Piano, clavier à l'écran, son synthétisé,
-  6 leçons (trouver le do, do-ré-mi-fa-sol, position de do, Au clair de la lune, Frère Jacques, lire en clé de sol) ;
-  vérifié sur l'émulateur (bonne touche → étoile). ✅ Tranche 2 (ADR 0083) : 16 leçons (rythmes noire/blanche,
-  ronde/blanche pointée, croches ; main gauche ; position de sol ; clé de fa ; lire de sol à ré ; dièses) ; bouton
-  « Jouer sur mon vrai piano » (micro, YIN, rien d'enregistré, explication pour le parent avant la permission).
-  Vérifié : tests, émulateur, **Xiaomi Pad 7 d'Antsa** (mise à jour 1.1.3 → version de travail sans désinstaller,
-  progression gardée ; Piano ouvert, « Trouver le do » réussi). ⏳ Micro sur un vrai piano (Antsa doit accepter la
-  permission sur la tablette) ; deux mains ensemble, accords, gammes, niveau au-dessus.
-- ✅ Micro corrigé après l'essai d'Antsa sur la Pad 7 (sa propre voix entendue, fa non reconnu) : ADR 0083 revu.
-- 🔄 Piano « de la base au plus avancé » (demande d'Antsa du 2026-11-29) : cours, exercices et entraînement comme aux
-  échecs ; accords, chansons et partitions, improvisation, très progressif. Plan dans `docs/piano.md` ; ⏳ à faire par
-  tranches : « Mes partitions », « Improviser », lecture deux portées, silences et mesures, oreille, accords, gammes,
-  deux mains, nuances, niveau au-dessus.
-- ✅ Site : textes fixes mis à jour (piano, micro sans enregistrement, ouverture des classes) ; en ligne à la prochaine
-  version, avec le domaine Piano que le site lit dans la version publiée (demande d'Antsa du 2026-11-29).
-- ⏳ Trois approches par tranche d'âge (≤ 7, 8–11, 12+) pour les domaines hors école (piano, échecs, code, dessin).
-- ⏳ Carte de progression ; révision espacée plus intelligente ; bilan hebdomadaire pour les parents (choix d'Antsa).
+Rien de tout cela n'est encore publié (dernière version publiée : 1.2.0). Prochaine version = tout ce qui est ✅ ici.
+
+### Ce qu'Antsa a demandé (dans l'ordre)
+
+1. Leçons ouvertes : à partir de la classe d'en dessous et la sienne ; au-dessus, débloquées au fur et à mesure.
+2. Approches différentes selon l'âge (5 ans ≠ 12 ans) pour les domaines hors école.
+3. Plus d'aigu/grave pour un enfant de 10 ans.
+4. Cours de piano basé sur la Méthode Rose, puis un niveau au-dessus ; clavier à l'écran + vrai piano au micro.
+5. Innovations choisies : carte de progression, révision espacée intelligente, bilan hebdomadaire pour les parents.
+6. Mettre le site à jour.
+7. Tester sur la Xiaomi Pad 7 d'Antsa (débogage sans fil).
+8. Micro : l'app écoutait sa propre voix, le fa n'était pas reconnu → optimiser très efficacement.
+9. Piano « de la base au plus avancé » : accords, chansons, partitions, improvisation, très progressif ; cours,
+   exercices et entraînement comme aux échecs.
+10. Tout noter clairement ici.
+
+### Fait (✅) et vérifié
+
+- ✅ **Niveaux** (ADR 0081) : un CM1 voit le CE2 et le CM1 ; la classe au-dessus s'ouvre quand tout ce qui est en
+  dessous est acquis, puis la suivante ; « Choisir ma leçon » montre la classe suivante fermée (« Bientôt »).
+  Vérifié : tests ; émulateur (GS : MS et GS ouvertes, CP fermé).
+- ✅ **Aigu/grave à 10 ans** : disparaît avec la nouvelle règle (test `floor_test.dart`).
+- ✅ **Piano, 16 leçons** (ADR 0082, 0083) : trouver le do ; do-ré-mi-fa-sol ; noire et blanche ; position de do ;
+  Au clair de la lune ; Frère Jacques ; lire en clé de sol ; main gauche ; air à la main gauche ; position de sol ;
+  Frère Jacques en sol ; ronde et blanche pointée ; lire de sol à ré ; clé de fa ; dièses ; croches.
+  Clavier à l'écran, son de piano fabriqué par l'app ; selon l'âge, couleurs + noms (≤ 7 ans), noms (8–11), noms au
+  cours seulement (12+). Vérifié : tests ; émulateur ; Pad 7 (« Trouver le do » réussi).
+- ✅ **Micro du vrai piano** : bouton « Jouer sur mon vrai piano », explication pour le parent avant la permission,
+  rien d'enregistré ni envoyé. Corrigé après l'essai d'Antsa : la voix et les sons de l'app ne sont plus entendus,
+  notes liées (mi → fa) reconnues, une note par attaque, bruit de la pièce suivi. Vérifié : 9 tests de détection ;
+  Pad 7 : permission accordée par Antsa, do reconnu.
+- ✅ **Site** : textes fixes à jour (piano, micro sans enregistrement, ouverture des classes) ; le domaine Piano
+  s'affichera seul à la publication.
+- ✅ **Pad 7 d'Antsa** : mise à jour 1.1.3 → version de travail sans désinstaller (progression gardée, nouvelle clé).
+
+### À vérifier par Antsa (sur la Pad 7)
+
+- ⏳ Rejouer do-ré-mi-fa-sol avec « Jouer sur mon vrai piano » : plus de fausse note ? le fa reconnu ?
+- ⏳ Les leçons de rythme au doigt (tolérance ±35 % à régler si trop dur ou trop facile).
+
+### À faire, par priorité
+
+1. ⏳ **Publier** la prochaine version (après l'accord d'Antsa) : niveaux, piano, micro, site.
+2. ⏳ **Piano, entraînement** (comme la partie contre le robot aux échecs) :
+   - « Mes partitions » : chansons du domaine public en plusieurs niveaux (main droite → deux mains → accords),
+     portée qui défile, l'app attend la bonne note, puis jeu en mesure avec métronome, étoiles ;
+   - « Improviser » : boucle d'accompagnement (do – fa – sol – do, puis blues, grilles mineures), notes conseillées
+     colorées, l'app rejoue l'improvisation ;
+   - défi du jour piano (lecture, rythme, accords, oreille mêlés).
+3. ⏳ **Piano, suite des cours** (plan dans `docs/piano.md`) : lecture sur deux portées et lecture rapide ; silences,
+   mesures 2/4 3/4 4/4, liaisons, triolets ; oreille (monter/descendre, intervalles, dictée) ; accords (quinte,
+   majeur, mineur, do-fa-sol, renversements, septième) ; gammes majeures et mineures, passage du pouce, arpèges ;
+   deux mains (notes tenues, quintes, basse d'Alberti) ; nuances, legato, staccato ; niveau au-dessus (esprit Czerny
+   op. 599, Petit livre d'Anna Magdalena, Burgmüller op. 100).
+4. ⏳ **Approches par âge** pour échecs, code et dessin (≤ 7, 8–11, 12+ : jeu et voix / défis courts / théorie).
+5. ⏳ **Carte de progression** : un chemin visuel des notions de sa classe et de ce qui s'ouvre au-dessus.
+6. ⏳ **Révision espacée plus intelligente** (les boîtes de Leitner existent, ADR 0007) : réussite au 3e essai ≠
+   réussite du premier coup, échec = une boîte en arrière, 2 minutes de révision par jour sur l'accueil.
+7. ⏳ **Bilan hebdomadaire parents** (le rapport des 7 jours existe) : page claire, acquis, blocages, temps passé.
+8. ⏳ Relecture de l'ordre du piano par un professeur ; essai avec des enfants.
 
 ## 🔄 2026-11-21 — Alerte Play Protect sur une tablette (signalée par Antsa)
 
