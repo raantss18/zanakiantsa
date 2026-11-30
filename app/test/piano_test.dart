@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zanakiantsa/activities/piano.dart';
@@ -182,5 +185,102 @@ void main() {
       ),
     ));
     expect(t.takeException(), isNull);
+  });
+
+  // ADR 0091 : accords et deux mains.
+  test('accord : moments, notes de chaque moment, durées', () {
+    final t = pianoTask('accord', 'do3+do4 mi4:2 sol4+do4+mi4');
+    expect(t.steps, 3);
+    expect(t.stepNotes(0), [48, 60]);
+    expect(t.stepNotes(1), [64]);
+    expect(t.stepNotes(2), [60, 64, 67]);
+    expect(t.beats, [1, 1, 2, 1, 1, 1]);
+    expect(t.grandStaff, isTrue);
+    expect(pianoVars('accord', 'do4+mi4+sol4 la3+do4+mi4')['mot'], 'do-mi-sol, la-do-mi');
+    expect(() => pianoTask('accord', 'do4+do4'), throwsFormatException);
+    // Une note par moment ailleurs : les suites ne changent pas.
+    final s = pianoTask('suite', 'do4 ré4');
+    expect(s.steps, 2);
+    expect(s.stepNotes(1), [62]);
+  });
+
+  test('deux portées seulement quand la main gauche joue : un si3 sous un accord reste en clé de sol', () {
+    expect(pianoTask('accord', 'si3+ré4+sol4').grandStaff, isFalse);
+    expect(pianoTask('suite', 'do3 ré3').grandStaff, isFalse);
+    expect(pianoTask('suite', 'do3 do4').grandStaff, isTrue);
+  });
+
+  final content = jsonDecode(File('assets/content/piano.json').readAsStringSync()) as Map;
+  final skills = [for (final s in content['competences'] as List) Map<String, dynamic>.from(s as Map)];
+  test('les leçons d\'accords et à deux mains se jouent avec cinq doigts par main', () {
+    final lessons = skills.where((s) => s['parametres']['mode'] == 'accord').toList();
+    expect(lessons.length, greaterThanOrEqualTo(3));
+    for (final s in lessons) {
+      for (final c in s['parametres']['cibles'] as List) {
+        final t = pianoTask('accord', c as String);
+        for (var g = 0; g < t.steps; g++) {
+          final ms = t.stepNotes(g);
+          final left = ms.where((m) => t.grandStaff && m < 60).toList();
+          final right = ms.where((m) => !t.grandStaff || m >= 60).toList();
+          // Une main ne joue pas deux fois la même touche, et tient dans une quinte (cinq doigts) ou une sixte.
+          expect(left.length, lessThanOrEqualTo(1), reason: '${s['id']} $c');
+          if (right.length > 1) {
+            expect(right.last - right.first, lessThanOrEqualTo(9), reason: '${s['id']} $c');
+          }
+          // Deux mains : la gauche en position de do grave (do3 à sol3).
+          for (final m in left) {
+            expect(m, inInclusiveRange(48, 55), reason: '${s['id']} $c');
+          }
+        }
+      }
+    }
+  });
+
+  test('les accords nommés sont justes : do, fa, sol majeurs ; la, ré, mi mineurs', () {
+    Set<int> classes(String c) => {for (final m in pianoTask('accord', c).notes) m % 12};
+    expect(classes('do4+mi4+sol4'), {0, 4, 7});
+    expect(classes('do4+fa4+la4'), {5, 9, 0}); // fa-la-do, renversé
+    expect(classes('si3+ré4+sol4'), {7, 11, 2}); // sol-si-ré, renversé
+    expect(classes('la3+do4+mi4'), {9, 0, 4});
+    expect(classes('ré4+fa4+la4'), {2, 5, 9});
+    expect(classes('mi4+sol4+si4'), {4, 7, 11});
+  });
+
+  testWidgets('accords et deux portées se dessinent : en cours, à moitié joué, fini, étroit et large', (t) async {
+    for (final c in [
+      'do3+do4 do4 do4 ré4 do3+mi4:2 sol3+ré4:2',
+      'do4+mi4+sol4:2 do4+fa4+la4:2 si3+ré4+sol4:2 do4+mi4+sol4:2',
+      'do3 ré3 mi3 do4 ré4 mi4',
+    ]) {
+      final task = c.contains('+') ? pianoTask('accord', c) : pianoTask('suite', c);
+      for (final w in [360.0, 1100.0]) {
+        for (final done in [0, 1, task.steps - 1]) {
+          await t.pumpWidget(MaterialApp(
+            home: Center(
+              child: SizedBox(
+                width: w,
+                height: 290,
+                child: CustomPaint(
+                  painter: ScorePainter(
+                    notes: task.notes,
+                    beats: task.beats,
+                    groups: task.groups,
+                    got: {task.groups.indexOf(done)},
+                    grand: task.grandStaff,
+                    done: done,
+                    lit: done,
+                    labels: [
+                      for (final (i, m) in task.notes.indexed)
+                        task.groups.indexOf(task.groups[i]) == i ? noteName(m) : '',
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ));
+          expect(t.takeException(), isNull, reason: '$c $w $done');
+        }
+      }
+    }
   });
 }

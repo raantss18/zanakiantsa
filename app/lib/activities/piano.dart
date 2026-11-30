@@ -48,7 +48,20 @@ class _PianoActivityState extends State<PianoActivity> {
   late final PianoTask task = pianoTask(mode, cible);
   int done = 0, errors = 0;
   final taps = <int>[];
-  int? pressed, wrong, shown;
+  int? pressed, wrong;
+
+  /// Les touches allumées par le modèle (plusieurs pour un accord).
+  Set<int> shown = const {};
+
+  /// Les notes (indices dans la tâche) du moment en cours déjà jouées (accords, ADR 0091).
+  final got = <int>{};
+
+  /// Les notes à jouer maintenant (une seule, ou celles d'un accord) ; vide quand tout est joué.
+  List<int> get _now => done < task.steps ? task.stepNotes(done) : const [];
+
+  /// La note que le micro doit chercher : au vrai piano, un accord ou deux mains se reconnaissent à la note du haut (la
+  /// mélodie), le micro n'entendant qu'une note à la fois (docs/piano.md, étapes 8 et 11).
+  int? get _want => mode == 'rythme' || _now.isEmpty ? null : _now.last;
   bool _playing = false, _examplePlayed = false;
   int _demoIndex = -1;
 
@@ -149,9 +162,7 @@ class _PianoActivityState extends State<PianoActivity> {
       // Le micro vérifie d'abord la note attendue (plus sûr qu'une note devinée au hasard).
       _mic =
           PianoMicrophone.notes(
-            expected: () => mode == 'rythme' || done >= task.notes.length
-                ? null
-                : task.notes[done],
+            expected: () => _want,
           ).listen(
             (m) {
               // Ni pendant que l'app parle ou joue (bruitage de réussite compris : a.busy), ni juste après.
@@ -184,31 +195,32 @@ class _PianoActivityState extends State<PianoActivity> {
     if (_playing) return;
     _playing = true;
     try {
-      final beats = task.beats;
-      for (final (i, m) in task.notes.indexed) {
+      for (var g = 0; g < task.steps; g++) {
         if (!mounted) return;
+        final ms = task.stepNotes(g);
+        final beat = task.beats[task.groups.indexOf(g)];
         setState(() {
-          shown = m;
-          _demoIndex = i;
+          shown = ms.toSet();
+          _demoIndex = g;
         });
-        PianoSound.play(m, a.speech.playWav);
-        _hush((task.beats[i] * 480).round() + 700);
+        for (final m in ms) {
+          PianoSound.play(m, a.speech.playWav);
+        }
+        _hush((beat * 480).round() + 700);
         await Future<void>.delayed(
-          Duration(milliseconds: (beats[i] * 480).round()),
+          Duration(milliseconds: (beat * 480).round()),
         );
       }
     } finally {
       _playing = false;
-      if (mounted) setState(() => shown = null);
+      if (mounted) setState(() => shown = const {});
     }
   }
 
   void _key(int m, {bool fromMic = false}) {
     // Une note venue du vrai piano ne rejoue pas de son ; sur un vrai piano, l'octave importe peu.
     if (fromMic) {
-      final want = mode == 'rythme' || done >= task.notes.length
-          ? m
-          : task.notes[done];
+      final want = _want ?? m;
       if (m % 12 == want % 12) m = want;
     } else {
       PianoSound.play(m, a.speech.playWav);
@@ -235,12 +247,27 @@ class _PianoActivityState extends State<PianoActivity> {
       }
       return;
     }
-    if (task.accepts(done, m)) {
-      setState(() {
-        done++;
-        wrong = null;
-      });
-      if (done == task.notes.length) a.submit(true);
+    if (mode == 'accord') {
+      final now = _now;
+      // Au micro, la note du haut suffit (une seule note entendue à la fois) ; à l'écran, toutes les notes du moment,
+      // ensemble ou l'une après l'autre.
+      if (fromMic && now.isNotEmpty && m == now.last) {
+        _nextStep();
+        return;
+      }
+      if (now.contains(m)) {
+        final i = [
+          for (var j = 0; j < task.notes.length; j++) j,
+        ].firstWhere((j) => task.groups[j] == done && task.notes[j] == m);
+        setState(() {
+          got.add(i);
+          wrong = null;
+        });
+        if (got.length == now.length) _nextStep();
+        return;
+      }
+    } else if (task.accepts(done, m)) {
+      _nextStep();
       return;
     }
     setState(() => wrong = m);
@@ -255,8 +282,18 @@ class _PianoActivityState extends State<PianoActivity> {
       setState(() {
         done = 0;
         errors = 0;
+        got.clear();
       });
     }
+  }
+
+  void _nextStep() {
+    setState(() {
+      done++;
+      got.clear();
+      wrong = null;
+    });
+    if (done == task.steps) a.submit(true);
   }
 
   @override
@@ -329,9 +366,14 @@ class _PianoActivityState extends State<PianoActivity> {
                 label: t('La partition à jouer'),
                 child: Container(
                   width: double.infinity,
-                  height: landscape
-                      ? (k.maxHeight * 0.36).clamp(130.0, 210.0)
-                      : 210,
+                  // Deux portées : plus haut, pour que chaque portée reste lisible.
+                  height: task.grandStaff
+                      ? (landscape
+                            ? (k.maxHeight * 0.48).clamp(170.0, 270.0)
+                            : 290)
+                      : (landscape
+                            ? (k.maxHeight * 0.36).clamp(130.0, 210.0)
+                            : 210),
                   padding: const EdgeInsets.fromLTRB(10, 8, 10, 6),
                   decoration: BoxDecoration(
                     color: Colors.white,
@@ -342,13 +384,16 @@ class _PianoActivityState extends State<PianoActivity> {
                     painter: ScorePainter(
                       notes: task.notes,
                       beats: task.beats,
+                      groups: task.groups,
+                      got: got,
+                      grand: task.grandStaff,
                       done: done,
                       bass:
                           a.skill.params['cle'] == 'fa' ||
                           task.notes.reduce(max) < 60,
                       rhythmOnly: mode == 'rythme',
                       wrong: wrong != null,
-                      lit: shown == null ? -1 : _demoIndex,
+                      lit: shown.isEmpty ? -1 : _demoIndex,
                       finished: a.solved,
                       labels: mode == 'rythme'
                           ? [
@@ -359,8 +404,16 @@ class _PianoActivityState extends State<PianoActivity> {
                             ]
                           : (!_big || reveal
                                 ? [
-                                    for (final m in task.notes)
-                                      noteName(m, english: english),
+                                    // Un accord : ses notes écrites ensemble sous la première (« do-mi-sol »).
+                                    for (final (i, m) in task.notes.indexed)
+                                      mode != 'accord'
+                                          ? noteName(m, english: english)
+                                          : task.groups.indexOf(task.groups[i]) == i
+                                          ? [
+                                              for (final n in task.stepNotes(task.groups[i]))
+                                                noteName(n, english: english),
+                                            ].join('-')
+                                          : '',
                                   ]
                                 : null),
                       labelColors: _small && mode != 'rythme'
@@ -444,7 +497,7 @@ class _PianoActivityState extends State<PianoActivity> {
                 names: names,
                 colors: _small && (!hint || reveal && mode != 'lire'),
                 english: english,
-                lit: {?shown, ?pressed},
+                lit: {...shown, ?pressed, for (final i in got) task.notes[i]},
                 wrong: wrong,
                 onKey: _key,
                 // En paysage, un clavier plus petit mais lisible, sur toute la largeur (demande d'Antsa).
@@ -891,7 +944,10 @@ class ScorePainter extends CustomPainter {
     required this.notes,
     required this.beats,
     required this.done,
+    this.groups,
+    this.got = const {},
     this.bass = false,
+    this.grand = false,
     this.labels,
     this.labelColors,
     this.wrong = false,
@@ -905,8 +961,19 @@ class ScorePainter extends CustomPainter {
   final List<String?>? above;
   final List<int> notes;
   final List<double> beats;
+
+  /// Le moment de chaque note (ADR 0091) : les notes d'un même moment sont l'une au-dessus de l'autre. Null : une note
+  /// par moment. [done] et [lit] comptent les moments.
+  final List<int>? groups;
+
+  /// Les notes (indices) du moment en cours déjà jouées.
+  final Set<int> got;
   final int done, lit;
-  final bool bass, wrong, rhythmOnly, finished;
+
+  /// [grand] : deux portées, clé de sol au-dessus (do4 et plus haut), clé de fa en dessous.
+  final bool bass, grand, wrong, rhythmOnly, finished;
+
+  /// Le nom sous chaque note ; une chaîne vide : rien (les autres notes d'un accord, nommé sous sa première note).
   final List<String>? labels;
   final List<Color>? labelColors;
 
@@ -914,73 +981,126 @@ class ScorePainter extends CustomPainter {
       blue = Color(0xFF1565C0),
       red = Color(0xFFC62828);
 
+  int _g(int i) => groups?[i] ?? i;
+
   @override
   void paint(Canvas c, Size size) {
     final labelZone = labels == null ? 0.0 : min(46.0, size.height * 0.26);
-    final gap = min((size.height - labelZone) / 9, 22.0);
-    final bottom = (size.height - labelZone) / 2 + 2 * gap;
+    final area = size.height - labelZone;
+    // Une portée : 9 interlignes de haut ; deux portées : 3 au-dessus, 4 + 4 d'écart + 4, 2 en dessous.
+    final gap = grand ? min(area / 17, 18.0) : min(area / 9, 22.0);
+    final topBottom = grand ? 7 * gap : area / 2 + 2 * gap;
+    final lowBottom = 15 * gap;
     final line = Paint()
       ..color = ink
       ..strokeWidth = 1.6;
-    // Positions : chaque note prend une place selon sa durée, jamais trop serrée pour son nom.
+    double staffOf(int m) => grand && m < 60 ? lowBottom : topBottom;
+    int stepOf(int m) => rhythmOnly
+        ? 4
+        : (grand ? (m < 60 ? bassStep(m) : trebleStep(m)) : (bass ? bassStep(m) : trebleStep(m)));
+    TextPainter label(int i, bool isDone) => TextPainter(
+      text: TextSpan(
+        text: isDone ? '${labels![i]} ✓' : labels![i],
+        style: TextStyle(
+          fontFamily: 'Andika',
+          fontSize: min(22, labelZone * 0.5),
+          fontWeight: FontWeight.w700,
+          color: isDone ? green : ink,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    // Positions : chaque moment prend une place selon sa durée, jamais trop serrée pour son nom.
     final clefW = gap * 4.2;
+    final steps = notes.isEmpty ? 0 : _g(notes.length - 1) + 1;
     final xs = <double>[];
     var x = clefW + gap * 1.5;
-    for (final b in beats) {
+    for (var g = 0; g < steps; g++) {
+      final first = [for (var i = 0; i < notes.length; i++) i].firstWhere((i) => _g(i) == g);
+      var w = max(gap * 3.4, beats[first] * gap * 2.4);
+      final named = labels != null && labels![first].isNotEmpty;
+      // Le premier nom ne passe pas sous la clé (« do-do » était caché, émulateur 2026-11-30).
+      if (g == 0 && named) x = max(x, clefW + label(first, true).width / 2 + 12);
+      if (named) w = max(w, label(first, true).width + 18);
       xs.add(x);
-      x += max(gap * 3.4, b * gap * 2.4);
+      x += w;
     }
     final total = x;
-    final current = min(done, notes.length - 1);
+    final current = min(done, steps - 1);
     final scroll = total <= size.width
         ? 0.0
         : (xs[current] - size.width * 0.35).clamp(
             0.0,
             total - size.width + gap,
           );
-    // Portée (ou ligne de rythme) et clé restent fixes ; les notes défilent dessous.
+    // Portée(s) (ou ligne de rythme) et clé restent fixes ; les notes défilent dessous.
     if (rhythmOnly) {
       c.drawLine(
-        Offset(0, bottom - 2 * gap),
-        Offset(size.width, bottom - 2 * gap),
+        Offset(0, topBottom - 2 * gap),
+        Offset(size.width, topBottom - 2 * gap),
         line,
       );
     } else {
-      for (var i = 0; i < 5; i++) {
-        c.drawLine(
-          Offset(0, bottom - i * gap),
-          Offset(size.width, bottom - i * gap),
-          line,
-        );
+      for (final bottom in [topBottom, if (grand) lowBottom]) {
+        for (var i = 0; i < 5; i++) {
+          c.drawLine(
+            Offset(0, bottom - i * gap),
+            Offset(size.width, bottom - i * gap),
+            line,
+          );
+        }
       }
+      if (grand) {
+        // Le trait qui relie les deux portées : on les lit ensemble.
+        c.drawLine(
+          Offset(1, topBottom - 4 * gap),
+          Offset(1, lowBottom),
+          line..strokeWidth = 2.4,
+        );
+        line.strokeWidth = 1.6;
+      }
+    }
+    // Les hampes d'un accord : une seule par moment et par portée, de la note la plus éloignée au-delà de la plus proche.
+    final stems = <(int, double), List<double>>{};
+    for (final (i, m) in notes.indexed) {
+      stems.putIfAbsent((_g(i), staffOf(m)), () => []).add(stepOf(m).toDouble());
     }
     c.save();
     c.clipRect(Rect.fromLTWH(clefW, 0, size.width - clefW, size.height));
     c.translate(-scroll, 0);
+    final arrowed = <int>{};
     for (final (i, m) in notes.indexed) {
-      final step = rhythmOnly ? 4 : (bass ? bassStep(m) : trebleStep(m));
-      final nx = xs[i], y = bottom - step * gap / 2;
-      final isDone = i < done || finished;
-      final isNow = i == done && !finished;
-      final color = isNow && wrong
+      final g = _g(i);
+      final bottom = staffOf(m);
+      final step = stepOf(m);
+      final nx = xs[g], y = bottom - step * gap / 2;
+      final isDone = g < done || finished || got.contains(i);
+      final isNow = g == done && !finished;
+      final color = isNow && wrong && !isDone
           ? red
-          : (isDone ? green : (isNow || i == lit ? blue : ink));
-      if (isNow || i == lit) {
+          : (isDone ? green : (isNow || g == lit ? blue : ink));
+      if (isNow || g == lit) {
         c.drawCircle(
           Offset(nx, y),
           gap * 1.35,
           Paint()..color = (wrong ? red : blue).withValues(alpha: 0.16),
         );
-        // Flèche au-dessus de la portée.
-        final top = min(bottom - 5.2 * gap, y - gap * 2.4);
-        c.drawPath(
-          Path()
-            ..moveTo(nx - gap * 0.6, top - gap * 0.9)
-            ..lineTo(nx + gap * 0.6, top - gap * 0.9)
-            ..lineTo(nx, top)
-            ..close(),
-          Paint()..color = color,
-        );
+        // Flèche au-dessus de la portée du haut, une par moment.
+        if (arrowed.add(g)) {
+          final ys = [
+            for (final (j, n) in notes.indexed)
+              if (_g(j) == g) staffOf(n) - stepOf(n) * gap / 2,
+          ];
+          final top = min(topBottom - 5.2 * gap, ys.reduce(min) - gap * 2.4);
+          c.drawPath(
+            Path()
+              ..moveTo(nx - gap * 0.6, top - gap * 0.9)
+              ..lineTo(nx + gap * 0.6, top - gap * 0.9)
+              ..lineTo(nx, top)
+              ..close(),
+            Paint()..color = isNow && wrong ? red : blue,
+          );
+        }
       }
       final ledger = Paint()
         ..color = ink
@@ -1023,10 +1143,16 @@ class ScorePainter extends CustomPainter {
         c.drawOval(r, head);
       }
       c.restore();
-      if (b < 4) {
-        final up = step < 4;
+      final chord = stems[(g, bottom)]!;
+      final lowStep = chord.reduce(min), highStep = chord.reduce(max);
+      final up = (lowStep + highStep) / 2 < 4;
+      // La hampe part de la note la plus éloignée de son bout : dessinée une fois, par cette note-là.
+      final owner = up ? step == lowStep : step == highStep;
+      if (b < 4 && owner) {
         final sx = up ? nx + gap * 0.64 : nx - gap * 0.64;
-        final end = up ? y - gap * 3.3 : y + gap * 3.3;
+        final end = up
+            ? bottom - highStep * gap / 2 - gap * 3.3
+            : bottom - lowStep * gap / 2 + gap * 3.3;
         c.drawLine(
           Offset(sx, y),
           Offset(sx, end),
@@ -1079,23 +1205,13 @@ class ScorePainter extends CustomPainter {
         )..layout();
         tp.paint(
           c,
-          Offset(nx - tp.width / 2, max(0, bottom - 4 * gap - gap * 3.2)),
+          Offset(nx - tp.width / 2, max(0, topBottom - 4 * gap - gap * 3.2)),
         );
       }
       // Le nom sous la note (couleur douce pour les petits, jamais la couleur seule : le nom est écrit).
-      if (labels != null) {
-        final tp = TextPainter(
-          text: TextSpan(
-            text: isDone ? '${labels![i]} ✓' : labels![i],
-            style: TextStyle(
-              fontFamily: 'Andika',
-              fontSize: min(22, labelZone * 0.5),
-              fontWeight: FontWeight.w700,
-              color: isDone ? green : ink,
-            ),
-          ),
-          textDirection: TextDirection.ltr,
-        )..layout();
+      if (labels != null && labels![i].isNotEmpty) {
+        final stepDone = g < done || finished;
+        final tp = label(i, stepDone);
         final box = Rect.fromCenter(
           center: Offset(nx, size.height - labelZone / 2),
           width: tp.width + 14,
@@ -1114,7 +1230,7 @@ class ScorePainter extends CustomPainter {
           c.drawRRect(
             RRect.fromRectAndRadius(box, const Radius.circular(8)),
             Paint()
-              ..color = color
+              ..color = wrong ? red : blue
               ..style = PaintingStyle.stroke
               ..strokeWidth = 2.5,
           );
@@ -1124,9 +1240,14 @@ class ScorePainter extends CustomPainter {
     }
     c.restore();
     if (!rhythmOnly) {
-      bass
-          ? drawBassClef(c, Offset(gap * 1.2, bottom - 3 * gap), gap)
-          : drawTrebleClef(c, Offset(gap * 1.5, bottom - gap), gap);
+      if (grand) {
+        drawTrebleClef(c, Offset(gap * 1.5, topBottom - gap), gap);
+        drawBassClef(c, Offset(gap * 1.2, lowBottom - 3 * gap), gap);
+      } else {
+        bass
+            ? drawBassClef(c, Offset(gap * 1.2, topBottom - 3 * gap), gap)
+            : drawTrebleClef(c, Offset(gap * 1.5, topBottom - gap), gap);
+      }
     }
   }
 
@@ -1137,5 +1258,6 @@ class ScorePainter extends CustomPainter {
       old.lit != lit ||
       old.finished != finished ||
       old.notes != notes ||
+      old.got.length != got.length ||
       old.labels != labels;
 }

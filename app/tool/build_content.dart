@@ -61,7 +61,7 @@ const letterModes = {'nom', 'casse', 'cursive', 'initiale', 'syllabe'};
 const dimensions = {'hauteur', 'intensite', 'duree', 'tempo'};
 const pieces = {'r', 'b', 'q', 'k', 'n', 'p'};
 /// ADR 0082 : modes de l'activité piano, et airs connus de `lib/core/piano.dart` (melodies).
-const pianoModes = {'trouver', 'suite', 'lire', 'air', 'rythme'};
+const pianoModes = {'trouver', 'suite', 'lire', 'air', 'rythme', 'accord'};
 const pianoMelodies = {'clair-de-la-lune', 'frere-jacques'};
 const chessModes = {'etoiles', 'prise', 'echec', 'mat'};
 const requiredPhrases = {'consigne', 'question', 'indice', 'exemple', 'demonstration', 'bravo'};
@@ -285,6 +285,9 @@ Map<String, dynamic> buildTheme(Directory dir) {
               ? '$c'.split(' ').every((d) => const {'0.5', '1', '2', '3', '4'}.contains(d))
               : params['mode'] == 'air'
               ? RegExp('^(${pianoMelodies.join('|')})(:[12])?(@(do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\\d)?\$').hasMatch('$c')
+              : params['mode'] == 'accord'
+              // ADR 0091 : « do3+do4 mi4:2 » — notes d'un moment liées par +, durée facultative après :.
+              ? '$c'.split(' ').every((st) => RegExp(r'^(do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\d(\+(do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\d)*(:(0\.5|1|2|3|4))?$').hasMatch(st))
               : '$c'.split(' ').every((n) => RegExp(r'^(do|ré|re|mi|fa|sol|la|si)([#♯b♭]?)(-?\d)$').hasMatch(n));
           if (!ok) fail(where, 'piano : cible « $c » (notes comme do4 ré4, ou un air connu)');
         }

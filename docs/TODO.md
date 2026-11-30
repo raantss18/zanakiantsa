@@ -110,10 +110,13 @@
    - « Improviser » : boucle d'accompagnement (do – fa – sol – do, puis blues, grilles mineures), notes conseillées
      colorées, l'app rejoue l'improvisation ;
    - défi du jour piano (lecture, rythme, accords, oreille mêlés).
-3. ⏳ **Piano, suite des cours** (plan dans `docs/piano.md`) : lecture sur deux portées et lecture rapide ; silences,
-   mesures 2/4 3/4 4/4, liaisons, triolets ; oreille (monter/descendre, intervalles, dictée) ; accords (quinte,
-   majeur, mineur, do-fa-sol, renversements, septième) ; gammes majeures et mineures, passage du pouce, arpèges ;
-   deux mains (notes tenues, quintes, basse d'Alberti) ; nuances, legato, staccato ; niveau au-dessus (esprit Czerny
+3. 🔄 **Piano, suite des cours** (plan dans `docs/piano.md`). ✅ 2026-11-30 (ADR 0091) : accords (quinte, do-fa-sol,
+   majeur et mineur) et deux mains (chacune son tour, ensemble) sur deux portées ; vérifié sur l'émulateur, ⏳ tablettes.
+   ✅ Corrigé au passage : le bas d'une activité réduite ne répondait plus (clavier du piano au format SM-X135G) ;
+   noms de l'accueil sur deux lignes. Reste : lecture sur deux portées et lecture rapide ; silences,
+   mesures 2/4 3/4 4/4, liaisons, triolets ; oreille (monter/descendre, intervalles, dictée) ; accords (renversements,
+   septième) ; gammes majeures et mineures, passage du pouce, arpèges ;
+   deux mains (quintes, basse d'Alberti) ; nuances, legato, staccato ; niveau au-dessus (esprit Czerny
    op. 599, Petit livre d'Anna Magdalena, Burgmüller op. 100).
 4. ⏳ **Approches par âge** pour échecs, code et dessin (≤ 7, 8–11, 12+ : jeu et voix / défis courts / théorie).
 5. ✅ **Carte de progression** (ADR 0089) : « Ma carte » dans chaque domaine, chemin classe par classe, « Tu es ici »,

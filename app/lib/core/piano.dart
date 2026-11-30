@@ -166,14 +166,34 @@ const melodyTitles = {
 /// - `trouver` : une note, à n'importe quelle octave (on compare le nom) ;
 /// - `suite` : une suite de notes, dans l'ordre ;
 /// - `lire` : une note montrée sur la portée, à la bonne hauteur ;
-/// - `air` : un air entier, dans l'ordre.
+/// - `air` : un air entier, dans l'ordre ;
+/// - `accord` : une suite de « moments » de plusieurs notes ensemble (accord d'une main, ou une note par main sur deux
+///   portées, ADR 0091) ; à l'écran, les notes d'un moment se jouent ensemble ou l'une après l'autre, dans n'importe
+///   quel ordre.
 class PianoTask {
-  PianoTask(this.mode, this.notes, [List<double>? beats]) : beats = beats ?? [for (final _ in notes) 1.0];
+  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups])
+      : beats = beats ?? [for (final _ in notes) 1.0],
+        groups = groups ?? [for (var i = 0; i < notes.length; i++) i];
   final String mode;
   final List<int> notes;
 
   /// Durée de chaque note en temps (air et rythme).
   final List<double> beats;
+
+  /// Le moment de chaque note (croissant) : deux notes du même moment se jouent ensemble. Ailleurs qu'en mode
+  /// `accord`, une note par moment.
+  final List<int> groups;
+
+  /// Nombre de moments à jouer.
+  int get steps => groups.isEmpty ? 0 : groups.last + 1;
+
+  /// Les notes du moment [g], de la plus grave à la plus aiguë.
+  List<int> stepNotes(int g) =>
+      [for (final (i, m) in notes.indexed) if (groups[i] == g) m]..sort();
+
+  /// Deux portées (clé de sol et clé de fa) : la main gauche (sol3 ou plus grave) et la main droite (do4 ou plus haut)
+  /// jouent. Un si3 seul sous un accord de main droite reste en clé de sol, sur une ligne supplémentaire.
+  bool get grandStaff => notes.reduce(min) <= 55 && notes.reduce(max) >= 60;
 
   /// Une touche jouée est-elle la bonne pour la note [i] ?
   bool accepts(int i, int midi) =>
@@ -183,11 +203,30 @@ class PianoTask {
 /// La tâche d'une cible du contenu (`parametres.cibles`) : des notes séparées par des espaces (« do4 ré4 mi4 »), ou
 /// l'identifiant d'un air (mode `air`).
 /// Mode `rythme` : des durées en temps (« 1 1 2 » = noire, noire, blanche), frappées sur n'importe quelle touche.
+/// Mode `accord` : des moments séparés par des espaces, les notes d'un moment liées par « + », une durée en temps
+/// après « : » si ce n'est pas une noire (« do3+do4 mi4:2 »).
 PianoTask pianoTask(String mode, String cible) => switch (mode) {
       'air' => PianoTask(mode, [for (final n in melodyOf(cible)) n.$1], [for (final n in melodyOf(cible)) n.$2]),
       'rythme' => PianoTask(mode, [for (final _ in cible.split(' ')) 60], [for (final d in cible.split(' ')) double.parse(d)]),
+      'accord' => _chordTask(cible),
       _ => PianoTask(mode, [for (final n in cible.split(' ')) parseNote(n)]),
     };
+
+PianoTask _chordTask(String cible) {
+  final notes = <int>[], beats = <double>[], groups = <int>[];
+  for (final (g, step) in cible.split(' ').indexed) {
+    final [head, ...dur] = step.split(':');
+    final b = dur.isEmpty ? 1.0 : double.parse(dur.first);
+    final ms = [for (final n in head.split('+')) parseNote(n)]..sort();
+    if (ms.toSet().length != ms.length) throw FormatException('note en double dans « $step »');
+    for (final m in ms) {
+      notes.add(m);
+      beats.add(b);
+      groups.add(g);
+    }
+  }
+  return PianoTask('accord', notes, beats, groups);
+}
 
 /// Noms des figures de note (durée en temps).
 final rhythmNames = <double, (String, String)>{
@@ -226,6 +265,12 @@ Map<String, String> pianoVars(String mode, String cible, {bool english = false})
         'mot': [for (final b in task.beats) english ? rhythmNames[b]!.$2 : rhythmNames[b]!.$1].join(', '),
         'rep': [for (final b in task.beats) english ? rhythmNames[b]!.$2 : rhythmNames[b]!.$1].join(', '),
       },
+    'accord' => () {
+        final s = [
+          for (var g = 0; g < task.steps; g++) [for (final m in task.stepNotes(g)) noteName(m, english: english)].join('-'),
+        ].join(', ');
+        return {'mot': s, 'rep': s};
+      }(),
     _ => {'mot': names, 'rep': names},
   };
 }

@@ -677,6 +677,94 @@
       }
     },
     {
+      "id": "deux-mains-alternees",
+      "titre": "Les deux mains, chacune son tour",
+      "niveau": "CE1",
+      "prerequis": [
+        "lire-cle-fa"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "1re année : la double portée, main gauche en clé de fa et main droite en clé de sol."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "suite",
+        "cibles": [
+          "do3 ré3 mi3 do4 ré4 mi4",
+          "sol4 fa4 mi4 sol3 fa3 mi3",
+          "do3 do4 ré3 ré4 mi3 mi4",
+          "do4 mi4 sol4 sol3 mi3 do3",
+          "mi3 fa3 sol3 sol4 fa4 mi4"
+        ]
+      },
+      "idee": "Deux portées : en haut la clé de sol pour la main droite, en bas la clé de fa pour la main gauche. Les mains jouent chacune leur tour.",
+      "phrases": {
+        "consigne": "Les deux mains en position de do : la gauche joue la portée du bas, la droite celle du haut.",
+        "question": "Joue : {mot}.",
+        "indice": "Portée du bas : main gauche, petit doigt sur le do grave. Portée du haut : main droite, pouce sur le do du milieu.",
+        "exemple": "Écoute le modèle : la musique passe d'une main à l'autre.",
+        "demonstration": "Écoute : {rep}. Puis à toi, une main après l'autre.",
+        "bravo": "Bravo ! Tes deux mains ont joué {rep}."
+      },
+      "en": {
+        "titre": "Both hands, taking turns",
+        "idee": "Two staves: the treble clef on top for the right hand, the bass clef below for the left hand. The hands take turns.",
+        "phrases": {
+          "consigne": "Both hands in the C position: the left plays the lower staff, the right plays the upper one.",
+          "question": "Play: {mot}.",
+          "indice": "Lower staff: left hand, little finger on low C. Upper staff: right hand, thumb on middle C.",
+          "exemple": "Listen to the model: the music goes from one hand to the other.",
+          "demonstration": "Listen: {rep}. Then your turn, one hand after the other.",
+          "bravo": "Well done! Both your hands played {rep}."
+        }
+      }
+    },
+    {
+      "id": "deux-mains-ensemble",
+      "titre": "Les deux mains ensemble",
+      "niveau": "CE1",
+      "prerequis": [
+        "deux-mains-alternees"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "1re année : les deux mains ensemble, la main gauche tient une note sous la mélodie."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "accord",
+        "cibles": [
+          "do3+do4 ré3+ré4 mi3+mi4 fa3+fa4 sol3+sol4",
+          "sol3+do4 fa3+ré4 mi3+mi4 ré3+fa4 do3+sol4",
+          "do3+mi4 sol3+ré4 do3+do4:2",
+          "do3+do4 do4 do4 ré4 do3+mi4:2 sol3+ré4:2",
+          "do3+do4 mi4 sol3+ré4 ré4 do3+do4:4"
+        ]
+      },
+      "idee": "Deux notes l'une au-dessus de l'autre se jouent en même temps : une sur chaque portée, une par main. Commence lentement.",
+      "phrases": {
+        "consigne": "Les notes l'une au-dessus de l'autre se jouent ensemble : une main en bas, une main en haut.",
+        "question": "Joue : {mot}.",
+        "indice": "Joue d'abord chaque main seule, lentement, puis les deux ensemble. Sur l'écran, tu peux toucher les deux notes l'une après l'autre.",
+        "exemple": "Écoute le modèle : les deux mains sonnent en même temps.",
+        "demonstration": "Écoute : {rep}. Puis à toi, lentement.",
+        "bravo": "Bravo ! Tu as joué à deux mains : {rep}."
+      },
+      "en": {
+        "titre": "Both hands together",
+        "idee": "Two notes one above the other are played at the same time: one on each staff, one per hand. Start slowly.",
+        "phrases": {
+          "consigne": "Notes one above the other are played together: one hand below, one hand above.",
+          "question": "Play: {mot}.",
+          "indice": "First play each hand alone, slowly, then both together. On the screen, you can touch the two notes one after the other.",
+          "exemple": "Listen to the model: both hands sound at the same time.",
+          "demonstration": "Listen: {rep}. Then your turn, slowly.",
+          "bravo": "Well done! You played with both hands: {rep}."
+        }
+      }
+    },
+    {
       "id": "dieses",
       "titre": "Les dièses",
       "niveau": "CE1",
@@ -761,6 +849,94 @@
           "exemple": "Listen to the model: two eighth notes take as long as one quarter note.",
           "demonstration": "Listen carefully: {rep}. Then tap it.",
           "bravo": "Well done! The rhythm is right."
+        }
+      }
+    },
+    {
+      "id": "accords-do-fa-sol",
+      "titre": "Les accords de do, fa et sol",
+      "niveau": "CE2",
+      "prerequis": [
+        "rythme-croches"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "1re année : extensions et accords."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "accord",
+        "cibles": [
+          "do4+sol4",
+          "do4+mi4+sol4",
+          "do4+mi4+sol4 do4+fa4+la4 do4+mi4+sol4",
+          "do4+mi4+sol4 si3+ré4+sol4 do4+mi4+sol4",
+          "do4+mi4+sol4:2 do4+fa4+la4:2 si3+ré4+sol4:2 do4+mi4+sol4:2"
+        ]
+      },
+      "idee": "Un accord, ce sont plusieurs notes jouées ensemble. Do-mi-sol : une note sur deux. Pour fa et sol, la main bouge à peine.",
+      "phrases": {
+        "consigne": "Les notes l'une au-dessus de l'autre forment un accord : joue-les ensemble, main droite.",
+        "question": "Joue : {mot}.",
+        "indice": "Do-mi-sol : pouce, doigt 3, doigt 5. Pour do-fa-la, le pouce reste sur do. Sur l'écran, tu peux toucher les notes l'une après l'autre.",
+        "exemple": "Écoute le modèle : trois notes en même temps, c'est un accord.",
+        "demonstration": "Écoute : {rep}. Puis à toi.",
+        "bravo": "Bravo ! Tu as joué les accords {rep}."
+      },
+      "en": {
+        "titre": "The C, F and G chords",
+        "idee": "A chord is several notes played together. C-E-G: every other note. For F and G, the hand barely moves.",
+        "phrases": {
+          "consigne": "Notes one above the other make a chord: play them together, right hand.",
+          "question": "Play: {mot}.",
+          "indice": "C-E-G: thumb, finger 3, finger 5. For C-F-A, the thumb stays on C. On the screen, you can touch the notes one after the other.",
+          "exemple": "Listen to the model: three notes at the same time make a chord.",
+          "demonstration": "Listen: {rep}. Then your turn.",
+          "bravo": "Well done! You played the chords {rep}."
+        }
+      }
+    },
+    {
+      "id": "accords-mineurs",
+      "titre": "Accords majeurs et mineurs",
+      "niveau": "CE2",
+      "prerequis": [
+        "accords-do-fa-sol"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "1re année : extensions et accords."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "accord",
+        "cibles": [
+          "la3+do4+mi4",
+          "do4+mi4+sol4 la3+do4+mi4",
+          "ré4+fa4+la4",
+          "mi4+sol4+si4",
+          "do4+mi4+sol4 la3+do4+mi4 do4+fa4+la4 si3+ré4+sol4"
+        ]
+      },
+      "idee": "Do-mi-sol est un accord majeur, souvent clair et joyeux. La-do-mi est un accord mineur, souvent plus doux ou triste. Écoute la différence.",
+      "phrases": {
+        "consigne": "Joue les accords, main droite : écoute s'ils sonnent clairs (majeurs) ou plus doux (mineurs).",
+        "question": "Joue : {mot}.",
+        "indice": "Un accord, c'est une note sur deux : la-do-mi, ré-fa-la, mi-sol-si. Sur l'écran, tu peux toucher les notes l'une après l'autre.",
+        "exemple": "Écoute le modèle : do-mi-sol, puis la-do-mi. Le deuxième sonne plus doux.",
+        "demonstration": "Écoute : {rep}. Puis à toi.",
+        "bravo": "Bravo ! Tu as joué {rep}."
+      },
+      "en": {
+        "titre": "Major and minor chords",
+        "idee": "C-E-G is a major chord, often bright and cheerful. A-C-E is a minor chord, often softer or sad. Listen to the difference.",
+        "phrases": {
+          "consigne": "Play the chords, right hand: listen whether they sound bright (major) or softer (minor).",
+          "question": "Play: {mot}.",
+          "indice": "A chord is every other note: A-C-E, D-F-A, E-G-B. On the screen, you can touch the notes one after the other.",
+          "exemple": "Listen to the model: C-E-G, then A-C-E. The second sounds softer.",
+          "demonstration": "Listen: {rep}. Then your turn.",
+          "bravo": "Well done! You played {rep}."
         }
       }
     }
