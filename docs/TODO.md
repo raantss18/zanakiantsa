@@ -103,7 +103,9 @@
    - **Garder** (déjà mondiales) : continents et océans, grandes périodes, guerres mondiales, urbanisation, mondialisation,
      mers et océans, Renaissance, ouverture atlantique, régimes totalitaires, monde bipolaire.
 
-1. ✅ Publié en 1.2.1 le 2026-11-29.
+1. ✅ Publié en 1.2.1 le 2026-11-29. ✅ 1.2.2 publiée le 2026-11-30 (build 2038, avec l'accord d'Antsa) : interfaces
+   par âge, carte de progression, révision graduée, accords et deux mains, clavier réparé sur petit écran ; le site
+   et le flux de mise à jour annoncent 1.2.2 (somme de contrôle vérifiée).
 2. ⏳ **Piano, entraînement** (comme la partie contre le robot aux échecs) :
    - « Mes partitions » : chansons du domaine public en plusieurs niveaux (main droite → deux mains → accords),
      portée qui défile, l'app attend la bonne note, puis jeu en mesure avec métronome, étoiles ;
