@@ -64,4 +64,9 @@ void main() {
     expect(fr('15 °C'), '15 degrés Celsius');
     expect(fr('10⁻¹⁰ m'), '10 puissance moins 10 m');
   });
+
+  test('altérations des notes (ADR 0093)', () {
+    expect(fr('Joue : sol fa♯ si♭.'), 'Joue : sol fa dièse si bémol.');
+    expect(en('Play: G F♯ B♭.'), 'Play: G F sharp B flat.');
+  });
 }

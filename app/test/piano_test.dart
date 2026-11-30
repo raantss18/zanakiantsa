@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -292,11 +293,21 @@ void main() {
     expect(pianoVars('suite', 'do4/1 ré4/2')['mot'], 'do ré');
   });
 
-  test('gammes : majeures, et un doigté jouable (le pouce passe sous le 3 ou le 4, jamais ailleurs)', () {
-    final lessons = skills.where((s) => (s['parametres']['cibles'] as List).any((c) => '$c'.contains('/'))).toList();
+  test('gammes : majeures, et un doigté jouable (le pouce passe sous le 2, le 3 ou le 4, jamais le 5)', () {
+    final lessons = skills
+        .where((s) => s['id'] != 'arpeges' && (s['parametres']['cibles'] as List).any((c) => '$c'.contains('/')))
+        .toList();
     expect(
       lessons.map((s) => s['id']),
-      containsAll(['passage-du-pouce', 'gamme-do', 'gamme-do-main-gauche', 'gamme-sol', 'gamme-re']),
+      containsAll([
+        'passage-du-pouce',
+        'gamme-do',
+        'gamme-do-main-gauche',
+        'gamme-sol',
+        'gamme-re',
+        'gamme-fa',
+        'gamme-si-bemol',
+      ]),
     );
     for (final s in lessons) {
       final id = s['id'] as String, left = id.contains('main-gauche');
@@ -311,15 +322,56 @@ void main() {
           final out = (step > 0) != left;
           final (a, b) = (f[i]!, f[i + 1]!);
           final ok = out
-              ? b == a + 1 || (b == 1 && {3, 4}.contains(a))
-              : b == a - 1 || (a == 1 && {3, 4}.contains(b));
+              ? b == a + 1 || (b == 1 && {2, 3, 4}.contains(a))
+              : b == a - 1 || (a == 1 && {2, 3, 4}.contains(b));
           expect(ok, isTrue, reason: '$id $c : doigts $a puis $b');
         }
-        // Une gamme entière : tons et demi-tons de la gamme majeure, doigté 1 2 3 1 2 3 4 5 (droite) ou 5 4 3 2 1 3 2 1.
+        // Une gamme entière qui monte : tons et demi-tons de la gamme majeure, doigté de pianoscales.org (ADR 0092, 0093).
         if (t.notes.length == 8 && t.notes.last - t.notes.first == 12) {
           expect([for (var i = 0; i < 7; i++) t.notes[i + 1] - t.notes[i]], [2, 2, 1, 2, 2, 2, 1], reason: c);
-          expect(f, left ? [5, 4, 3, 2, 1, 3, 2, 1] : [1, 2, 3, 1, 2, 3, 4, 5], reason: c);
+          final expected = left
+              ? const [5, 4, 3, 2, 1, 3, 2, 1]
+              : switch (t.notes.first % 12) {
+                  5 => const [1, 2, 3, 4, 1, 2, 3, 4], // fa
+                  10 => const [2, 1, 2, 3, 1, 2, 3, 4], // si♭
+                  _ => const [1, 2, 3, 1, 2, 3, 4, 5], // do, sol, ré
+                };
+          expect(f, expected, reason: c);
         }
+        // Les touches noires des gammes de fa et si♭ s'écrivent en bémol, celles de sol et ré en dièse.
+        for (final m in t.notes.where(isBlack)) {
+          expect(t.flats.contains(m), {'gamme-fa', 'gamme-si-bemol'}.contains(id), reason: '$id $c');
+        }
+      }
+    }
+  });
+
+  test('bémols : si♭ s\'écrit et se nomme si♭, à la place du si sur la portée', () {
+    final t = pianoTask('suite', 'la4 sib4 si♭4 do5');
+    expect(t.notes, [69, 70, 70, 72]);
+    expect(t.flats, {70});
+    expect(t.nameOf(70), 'si♭');
+    expect(t.nameOf(70, english: true), 'B♭');
+    expect(noteName(70), 'la♯');
+    expect(pianoVars('suite', 'fa4 sib4 mib5')['mot'], 'fa si♭ mi♭');
+    expect(pianoTask('accord', 'sib3+ré4+fa4').flats, {58});
+  });
+
+  test('arpèges : les notes de l\'accord, doigts 1 2 3 5 en montant (le pouce en bas)', () {
+    final s = skills.firstWhere((s) => s['id'] == 'arpeges');
+    for (final c in s['parametres']['cibles'] as List) {
+      final t = pianoTask('suite', c as String);
+      final root = t.notes.reduce(min);
+      // Accord parfait : la tonique, la tierce (majeure ou mineure), la quinte, l'octave.
+      final classes = {for (final m in t.notes) (m - root) % 12};
+      expect(classes.difference({0, 3, 4, 7}), isEmpty, reason: c);
+      expect(classes.containsAll({0, 7}) && (classes.contains(3) != classes.contains(4)), isTrue, reason: c);
+      for (final (i, m) in t.notes.indexed) {
+        expect(t.fingers![i], switch ((m - root) % 12) {
+          0 => m == root ? 1 : 5,
+          3 || 4 => 2,
+          _ => 3,
+        }, reason: c);
       }
     }
   });

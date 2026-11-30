@@ -354,7 +354,7 @@ class _PianoActivityState extends State<PianoActivity> {
               )
             : mode == 'trouver'
             ? _NoteChip(
-                label: noteName(task.notes.first, english: english),
+                label: task.nameOf(task.notes.first, english: english),
                 color: _small
                     ? noteColors[task.notes.first % 12]
                     : Colors.white,
@@ -396,6 +396,7 @@ class _PianoActivityState extends State<PianoActivity> {
                       rhythmOnly: mode == 'rythme',
                       // Le doigté au-dessus de la portée (ADR 0092) : 1 = pouce.
                       fingering: task.fingers != null,
+                      flats: task.flats,
                       above: [
                         for (final f in task.fingers ?? const <int?>[])
                           f?.toString(),
@@ -415,11 +416,11 @@ class _PianoActivityState extends State<PianoActivity> {
                                     // Un accord : ses notes écrites ensemble sous la première (« do-mi-sol »).
                                     for (final (i, m) in task.notes.indexed)
                                       mode != 'accord'
-                                          ? noteName(m, english: english)
+                                          ? task.nameOf(m, english: english)
                                           : task.groups.indexOf(task.groups[i]) == i
                                           ? [
                                               for (final n in task.stepNotes(task.groups[i]))
-                                                noteName(n, english: english),
+                                                task.nameOf(n, english: english),
                                             ].join('-')
                                           : '',
                                   ]
@@ -964,7 +965,11 @@ class ScorePainter extends CustomPainter {
     this.finished = false,
     this.above,
     this.fingering = false,
+    this.flats = const {},
   });
+
+  /// Touches noires écrites en bémol (ADR 0093) : à la place de la note d'au-dessus, avec ♭.
+  final Set<int> flats;
 
   /// [above] porte un doigté (ADR 0092) : la portée descend pour laisser, au-dessus de la note la plus haute, la place
   /// du chiffre (le do4 au-dessus de la clé de fa passait sous le « 1 », émulateur 2026-11-30).
@@ -1001,9 +1006,12 @@ class ScorePainter extends CustomPainter {
     final labelZone = labels == null ? 0.0 : min(46.0, size.height * 0.26);
     final area = size.height - labelZone;
     // Une portée : 9 interlignes de haut ; deux portées : 3 au-dessus, 4 + 4 d'écart + 4, 2 en dessous.
-    int stepOf(int m) => rhythmOnly
-        ? 4
-        : (grand ? (m < 60 ? bassStep(m) : trebleStep(m)) : (bass ? bassStep(m) : trebleStep(m)));
+    int stepOf(int m) {
+      if (rhythmOnly) return 4;
+      // Un bémol prend la place de la blanche d'au-dessus (si♭ sur la ligne du si), un dièse celle d'en dessous.
+      final w = flats.contains(m) ? m + 1 : m;
+      return grand ? (m < 60 ? bassStep(w) : trebleStep(w)) : (bass ? bassStep(w) : trebleStep(w));
+    }
     // Doigté sur une portée : en interlignes, la note la plus haute + le chiffre au-dessus, la plus basse en dessous.
     final fit = fingering && !grand && notes.isNotEmpty;
     final hi = fit ? max(8, notes.map(stepOf).reduce(max)) / 2 + 1.0 : 0.0;
@@ -1033,7 +1041,12 @@ class ScorePainter extends CustomPainter {
     final clefW = gap * 4.2;
     final steps = notes.isEmpty ? 0 : _g(notes.length - 1) + 1;
     final xs = <double>[];
-    var x = clefW + gap * 1.5;
+    // Un dièse ou un bémol devant la première note : de la place, sinon la clé le cache (si♭ au début, émulateur).
+    final sharpFirst = !rhythmOnly && notes.isNotEmpty && [
+      for (final (i, m) in notes.indexed)
+        if (_g(i) == 0) m,
+    ].any(isBlack);
+    var x = clefW + gap * (sharpFirst ? 2.9 : 1.5);
     for (var g = 0; g < steps; g++) {
       final first = [for (var i = 0; i < notes.length; i++) i].firstWhere((i) => _g(i) == g);
       var w = max(gap * 3.4, beats[first] * gap * 2.4);
@@ -1048,7 +1061,8 @@ class ScorePainter extends CustomPainter {
     final current = min(done, steps - 1);
     final scroll = total <= size.width
         ? 0.0
-        : (xs[current] - size.width * 0.35).clamp(
+        // La note en cours vers le tiers de la largeur, jamais plus à gauche que la première (son ♭ passait sous la clé).
+        : (xs[current] - max(size.width * 0.35, xs[0])).clamp(
             0.0,
             total - size.width + gap,
           );
@@ -1200,7 +1214,24 @@ class ScorePainter extends CustomPainter {
       if (b == 3) {
         c.drawCircle(Offset(nx + gap * 1.05, y - gap * 0.2), gap * 0.18, head);
       }
-      if (!rhythmOnly && isBlack(m)) {
+      // Une altération à moitié sous la clé (la portée a défilé) : on ne la montre pas.
+      final accidentalShown = nx - gap * 2.3 - scroll >= clefW;
+      if (!rhythmOnly && isBlack(m) && flats.contains(m) && accidentalShown) {
+        // Le bémol dessiné (le caractère ♭ des polices était minuscule, émulateur 2026-11-30) : une hampe et une panse,
+        // la panse sur la note.
+        final bx = nx - gap * 2.15;
+        final pen = Paint()
+          ..color = color
+          ..strokeWidth = max(1.6, gap * 0.14)
+          ..style = PaintingStyle.stroke;
+        c.drawLine(Offset(bx, y - gap * 2.1), Offset(bx, y + gap * 0.55), pen);
+        c.drawPath(
+          Path()
+            ..moveTo(bx, y - gap * 0.15)
+            ..cubicTo(bx + gap * 0.9, y - gap * 0.75, bx + gap * 1.0, y + gap * 0.05, bx, y + gap * 0.55),
+          pen,
+        );
+      } else if (!rhythmOnly && isBlack(m) && !flats.contains(m) && accidentalShown) {
         final tp = TextPainter(
           text: TextSpan(
             text: '♯',

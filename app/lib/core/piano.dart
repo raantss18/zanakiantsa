@@ -57,9 +57,15 @@ int parseNote(String s) {
   return 12 * (int.parse(m[3]!) + 1) + _byName[m[1]]! + alt;
 }
 
-/// Nom d'une note (sans l'octave), en français ou en anglais.
-String noteName(int midi, {bool english = false}) =>
-    (english ? noteNamesEn : noteNamesFr)[midi % 12];
+/// Nom d'une note (sans l'octave), en français ou en anglais. [flat] : une touche noire écrite en bémol (si♭ plutôt que
+/// la♯, ADR 0093).
+String noteName(int midi, {bool english = false, bool flat = false}) =>
+    flat && isBlack(midi)
+        ? '${(english ? noteNamesEn : noteNamesFr)[(midi + 1) % 12]}♭'
+        : (english ? noteNamesEn : noteNamesFr)[midi % 12];
+
+/// Écrite avec un bémol dans le contenu (« sib4 », « si♭4 ») ?
+bool writtenFlat(String note) => RegExp(r'^(do|ré|re|mi|fa|sol|la|si)[b♭]').hasMatch(note.trim());
 
 /// Touche noire ?
 bool isBlack(int midi) => const {1, 3, 6, 8, 10}.contains(midi % 12);
@@ -171,7 +177,7 @@ const melodyTitles = {
 ///   portées, ADR 0091) ; à l'écran, les notes d'un moment se jouent ensemble ou l'une après l'autre, dans n'importe
 ///   quel ordre.
 class PianoTask {
-  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups, this.fingers])
+  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups, this.fingers, this.flats = const {}])
       : beats = beats ?? [for (final _ in notes) 1.0],
         groups = groups ?? [for (var i = 0; i < notes.length; i++) i];
   final String mode;
@@ -180,6 +186,13 @@ class PianoTask {
   /// Le doigt de chaque note (1 = pouce … 5 = petit doigt), écrit au-dessus de la portée ; null : pas de doigté
   /// (ADR 0092, gammes et passage du pouce).
   final List<int?>? fingers;
+
+  /// Les touches noires écrites en bémol (hauteurs MIDI) : sur la portée, à la place de la note d'au-dessus, avec ♭
+  /// (ADR 0093).
+  final Set<int> flats;
+
+  /// Le nom d'une note de la tâche, en bémol si elle est écrite ainsi.
+  String nameOf(int midi, {bool english = false}) => noteName(midi, english: english, flat: flats.contains(midi));
 
   /// Durée de chaque note en temps (air et rythme).
   final List<double> beats;
@@ -218,21 +231,23 @@ PianoTask pianoTask(String mode, String cible) => switch (mode) {
 
 /// Des notes séparées par des espaces, chacune avec son doigt facultatif après « / » (« do4/1 ré4/2 fa4/1 »).
 PianoTask _noteTask(String mode, String cible) {
-  final notes = <int>[], fingers = <int?>[];
+  final notes = <int>[], fingers = <int?>[], flats = <int>{};
   for (final n in cible.split(' ')) {
     final [name, ...f] = n.split('/');
     notes.add(parseNote(name));
+    if (writtenFlat(name)) flats.add(notes.last);
     fingers.add(f.isEmpty ? null : int.parse(f.first));
   }
-  return PianoTask(mode, notes, null, null, fingers.every((f) => f == null) ? null : fingers);
+  return PianoTask(mode, notes, null, null, fingers.every((f) => f == null) ? null : fingers, flats);
 }
 
 PianoTask _chordTask(String cible) {
-  final notes = <int>[], beats = <double>[], groups = <int>[];
+  final notes = <int>[], beats = <double>[], groups = <int>[], flats = <int>{};
   for (final (g, step) in cible.split(' ').indexed) {
     final [head, ...dur] = step.split(':');
     final b = dur.isEmpty ? 1.0 : double.parse(dur.first);
     final ms = [for (final n in head.split('+')) parseNote(n)]..sort();
+    flats.addAll([for (final n in head.split('+')) if (writtenFlat(n)) parseNote(n)]);
     if (ms.toSet().length != ms.length) throw FormatException('note en double dans « $step »');
     for (final m in ms) {
       notes.add(m);
@@ -240,7 +255,7 @@ PianoTask _chordTask(String cible) {
       groups.add(g);
     }
   }
-  return PianoTask('accord', notes, beats, groups);
+  return PianoTask('accord', notes, beats, groups, null, flats);
 }
 
 /// Noms des figures de note (durée en temps).
@@ -272,7 +287,7 @@ bool rhythmOk(List<double> beats, List<int> taps, {double tolerance = 0.35}) {
 /// Variables des phrases : `mot` (ce qu'on demande, jamais la réponse en mode `lire`) et `rep` (la réponse en mots).
 Map<String, String> pianoVars(String mode, String cible, {bool english = false}) {
   final task = pianoTask(mode, cible);
-  final names = [for (final m in task.notes) noteName(m, english: english)].join(' ');
+  final names = [for (final m in task.notes) task.nameOf(m, english: english)].join(' ');
   return switch (mode) {
     'air' => {'mot': _airTitle(cible, english), 'rep': names},
     'lire' => {'mot': '', 'rep': names},
@@ -282,7 +297,7 @@ Map<String, String> pianoVars(String mode, String cible, {bool english = false})
       },
     'accord' => () {
         final s = [
-          for (var g = 0; g < task.steps; g++) [for (final m in task.stepNotes(g)) noteName(m, english: english)].join('-'),
+          for (var g = 0; g < task.steps; g++) [for (final m in task.stepNotes(g)) task.nameOf(m, english: english)].join('-'),
         ].join(', ');
         return {'mot': s, 'rep': s};
       }(),

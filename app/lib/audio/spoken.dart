@@ -77,6 +77,8 @@ String spoken(String text, String lang) {
       .replaceAll(RegExp(r'\bkm/h\b'), w('kilomètres par heure', 'kilometres per hour'))
       .replaceAll(RegExp(r'\bm/s\b'), w('mètres par seconde', 'metres per second'))
       .replaceAll(RegExp(r'°C\b'), w(' degrés Celsius', ' degrees Celsius'));
+  // Altérations des notes (ADR 0093) : « fa♯ » se dit « fa dièse », « si♭ » « si bémol ».
+  s = s.replaceAll('♯', w(' dièse', ' sharp')).replaceAll('♭', w(' bémol', ' flat'));
 
   // Indices : uₙ₊₁ → u indice n+1.
   s = s.replaceAllMapped(
