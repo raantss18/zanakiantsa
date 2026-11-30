@@ -67,7 +67,8 @@
   },
   "sources": {
     "vandevelde": "https://bibliotheques.paris.fr/doc/SYRACUSE/943598",
-    "progression": "https://1piano1blog.com/la-methode-rose-de-ernest-van-de-velde/"
+    "progression": "https://1piano1blog.com/la-methode-rose-de-ernest-van-de-velde/",
+    "doigte": "https://faculty.evansville.edu/gu2/Scales.htm"
   },
   "hors_ecole": true,
   "competences": [
@@ -937,6 +938,225 @@
           "exemple": "Listen to the model: C-E-G, then A-C-E. The second sounds softer.",
           "demonstration": "Listen: {rep}. Then your turn.",
           "bravo": "Well done! You played {rep}."
+        }
+      }
+    },
+    {
+      "id": "passage-du-pouce",
+      "titre": "Le passage du pouce",
+      "niveau": "CE2",
+      "prerequis": [
+        "position-sol"
+      ],
+      "programme": {
+        "source": "doigte",
+        "texte": "Gammes : le pouce passe sous le doigt 3 (doigté 1 2 3, 1 2 3 4 5)."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "suite",
+        "cibles": [
+          "do4/1 ré4/2 mi4/3 fa4/1",
+          "do4/1 ré4/2 mi4/3 fa4/1 sol4/2 la4/3",
+          "fa4/1 mi4/3 ré4/2 do4/1",
+          "do4/1 ré4/2 mi4/3 fa4/1 mi4/3 ré4/2 do4/1",
+          "la4/3 sol4/2 fa4/1 mi4/3 ré4/2 do4/1"
+        ]
+      },
+      "idee": "Cinq doigts pour huit notes : après le doigt 3, le pouce passe dessous et la main continue. En descendant, le doigt 3 passe par-dessus le pouce.",
+      "phrases": {
+        "consigne": "Main droite : joue les notes avec le doigt écrit au-dessus (1 = pouce).",
+        "question": "Joue : {mot}.",
+        "indice": "Après mi avec le doigt 3, glisse le pouce sous la main pour jouer fa. Le poignet reste souple, sans sauter.",
+        "exemple": "Écoute : la main ne s'arrête pas, le pouce passe dessous sans bruit.",
+        "demonstration": "Écoute : {rep}. Puis à toi.",
+        "bravo": "Bravo ! Ton pouce est passé dessous : {rep}."
+      },
+      "en": {
+        "titre": "Thumb under",
+        "idee": "Five fingers for eight notes: after finger 3, the thumb passes under and the hand goes on. Going down, finger 3 crosses over the thumb.",
+        "phrases": {
+          "consigne": "Right hand: play the notes with the finger written above (1 = thumb).",
+          "question": "Play: {mot}.",
+          "indice": "After E with finger 3, slide your thumb under your hand to play F. Keep the wrist soft, no jumping.",
+          "exemple": "Listen: the hand doesn't stop, the thumb passes under quietly.",
+          "demonstration": "Listen: {rep}. Then your turn.",
+          "bravo": "Well done! Your thumb passed under: {rep}."
+        }
+      }
+    },
+    {
+      "id": "gamme-do",
+      "titre": "La gamme de do majeur",
+      "niveau": "CE2",
+      "prerequis": [
+        "passage-du-pouce"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "1re année : les gammes majeures (do majeur)."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "suite",
+        "cibles": [
+          "do4/1 ré4/2 mi4/3 fa4/1 sol4/2",
+          "do4/1 ré4/2 mi4/3 fa4/1 sol4/2 la4/3 si4/4 do5/5",
+          "do5/5 si4/4 la4/3 sol4/2 fa4/1 mi4/3 ré4/2 do4/1",
+          "do4/1 ré4/2 mi4/3 fa4/1 sol4/2 la4/3 si4/4 do5/5 si4/4 la4/3 sol4/2 fa4/1 mi4/3 ré4/2 do4/1"
+        ]
+      },
+      "idee": "Une gamme, ce sont huit notes qui se suivent, d'un do au do suivant. En do majeur, rien que des touches blanches ; doigté 1 2 3, 1 2 3 4 5.",
+      "phrases": {
+        "consigne": "Main droite : la gamme de do, avec les doigts écrits au-dessus.",
+        "question": "Joue : {mot}.",
+        "indice": "1 2 3, le pouce passe sous le 3 pour fa, puis 1 2 3 4 5 jusqu'au do d'en haut. En redescendant, le 3 passe par-dessus le pouce après fa.",
+        "exemple": "Écoute la gamme de do : elle monte d'un do jusqu'au do suivant, régulière.",
+        "demonstration": "Écoute : {rep}. Puis à toi.",
+        "bravo": "Bravo ! Tu as joué la gamme : {rep}."
+      },
+      "en": {
+        "titre": "The C major scale",
+        "idee": "A scale is eight notes in a row, from one C to the next. C major uses only white keys; fingering 1 2 3, 1 2 3 4 5.",
+        "phrases": {
+          "consigne": "Right hand: the C scale, with the fingers written above.",
+          "question": "Play: {mot}.",
+          "indice": "1 2 3, the thumb passes under 3 for F, then 1 2 3 4 5 up to the top C. Coming down, 3 crosses over the thumb after F.",
+          "exemple": "Listen to the C scale: it climbs evenly from one C to the next.",
+          "demonstration": "Listen: {rep}. Then your turn.",
+          "bravo": "Well done! You played the scale: {rep}."
+        }
+      }
+    },
+    {
+      "id": "gamme-do-main-gauche",
+      "titre": "La gamme de do, main gauche",
+      "niveau": "CM1",
+      "prerequis": [
+        "gamme-do",
+        "lire-cle-fa"
+      ],
+      "programme": {
+        "source": "doigte",
+        "texte": "Main gauche : doigté 5 4 3 2 1, 3 2 1."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "suite",
+        "cle": "fa",
+        "cibles": [
+          "do3/5 ré3/4 mi3/3 fa3/2 sol3/1",
+          "do3/5 ré3/4 mi3/3 fa3/2 sol3/1 la3/3 si3/2 do4/1",
+          "do4/1 si3/2 la3/3 sol3/1 fa3/2 mi3/3 ré3/4 do3/5",
+          "do3/5 ré3/4 mi3/3 fa3/2 sol3/1 la3/3 si3/2 do4/1 si3/2 la3/3 sol3/1 fa3/2 mi3/3 ré3/4 do3/5"
+        ]
+      },
+      "idee": "La main gauche fait le chemin inverse : 5 4 3 2 1, puis le doigt 3 passe par-dessus le pouce, 3 2 1.",
+      "phrases": {
+        "consigne": "Main gauche : la gamme de do, avec les doigts écrits au-dessus (5 = petit doigt).",
+        "question": "Joue : {mot}.",
+        "indice": "Petit doigt sur do, jusqu'au pouce sur sol ; puis le doigt 3 passe par-dessus le pouce pour la. En redescendant, le pouce passe sous le 3 après la.",
+        "exemple": "Écoute : la même gamme, plus grave, jouée par la main gauche.",
+        "demonstration": "Écoute : {rep}. Puis à toi.",
+        "bravo": "Bravo ! La main gauche a joué la gamme : {rep}."
+      },
+      "en": {
+        "titre": "The C scale, left hand",
+        "idee": "The left hand goes the other way: 5 4 3 2 1, then finger 3 crosses over the thumb, 3 2 1.",
+        "phrases": {
+          "consigne": "Left hand: the C scale, with the fingers written above (5 = little finger).",
+          "question": "Play: {mot}.",
+          "indice": "Little finger on C, up to the thumb on G; then finger 3 crosses over the thumb for A. Coming down, the thumb passes under 3 after A.",
+          "exemple": "Listen: the same scale, lower, played by the left hand.",
+          "demonstration": "Listen: {rep}. Then your turn.",
+          "bravo": "Well done! The left hand played the scale: {rep}."
+        }
+      }
+    },
+    {
+      "id": "gamme-sol",
+      "titre": "La gamme de sol majeur",
+      "niveau": "CM1",
+      "prerequis": [
+        "gamme-do",
+        "dieses"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "1re année : les gammes majeures (sol majeur)."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "suite",
+        "cibles": [
+          "sol4/1 la4/2 si4/3 do5/1 ré5/2",
+          "sol4/1 la4/2 si4/3 do5/1 ré5/2 mi5/3 fa#5/4 sol5/5",
+          "sol5/5 fa#5/4 mi5/3 ré5/2 do5/1 si4/3 la4/2 sol4/1",
+          "sol4/1 la4/2 si4/3 do5/1 ré5/2 mi5/3 fa#5/4 sol5/5 fa#5/4 mi5/3 ré5/2 do5/1 si4/3 la4/2 sol4/1"
+        ]
+      },
+      "idee": "La même gamme qui part de sol. Pour qu'elle sonne comme celle de do, il faut un fa dièse : la touche noire. Même doigté : 1 2 3, 1 2 3 4 5.",
+      "phrases": {
+        "consigne": "Main droite : la gamme de sol, avec les doigts écrits au-dessus. Attention au fa dièse.",
+        "question": "Joue : {mot}.",
+        "indice": "Pouce sur sol, le pouce passe sous le 3 pour do, et le doigt 4 joue la touche noire fa dièse.",
+        "exemple": "Écoute : sans le fa dièse, la gamme sonnerait faux à la fin.",
+        "demonstration": "Écoute : {rep}. Puis à toi.",
+        "bravo": "Bravo ! Tu as joué la gamme de sol : {rep}."
+      },
+      "en": {
+        "titre": "The G major scale",
+        "idee": "The same scale starting on G. To sound like the C scale, it needs an F sharp: the black key. Same fingering: 1 2 3, 1 2 3 4 5.",
+        "phrases": {
+          "consigne": "Right hand: the G scale, with the fingers written above. Watch out for F sharp.",
+          "question": "Play: {mot}.",
+          "indice": "Thumb on G, the thumb passes under 3 for C, and finger 4 plays the black key F sharp.",
+          "exemple": "Listen: without the F sharp, the end of the scale would sound wrong.",
+          "demonstration": "Listen: {rep}. Then your turn.",
+          "bravo": "Well done! You played the G scale: {rep}."
+        }
+      }
+    },
+    {
+      "id": "gamme-re",
+      "titre": "La gamme de ré majeur",
+      "niveau": "CM1",
+      "prerequis": [
+        "gamme-sol"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "1re année : les gammes majeures (ré majeur)."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "suite",
+        "cibles": [
+          "ré4/1 mi4/2 fa#4/3 sol4/1 la4/2",
+          "ré4/1 mi4/2 fa#4/3 sol4/1 la4/2 si4/3 do#5/4 ré5/5",
+          "ré5/5 do#5/4 si4/3 la4/2 sol4/1 fa#4/3 mi4/2 ré4/1",
+          "ré4/1 mi4/2 fa#4/3 sol4/1 la4/2 si4/3 do#5/4 ré5/5 do#5/4 si4/3 la4/2 sol4/1 fa#4/3 mi4/2 ré4/1"
+        ]
+      },
+      "idee": "Partir de ré demande deux dièses : fa dièse et do dièse. Le doigté ne change pas : 1 2 3, 1 2 3 4 5.",
+      "phrases": {
+        "consigne": "Main droite : la gamme de ré, avec les doigts écrits au-dessus. Deux touches noires.",
+        "question": "Joue : {mot}.",
+        "indice": "Le doigt 3 joue fa dièse, le pouce passe dessous pour sol, puis le doigt 4 joue do dièse.",
+        "exemple": "Écoute : deux touches noires, et la gamme sonne comme celle de do, plus haut.",
+        "demonstration": "Écoute : {rep}. Puis à toi.",
+        "bravo": "Bravo ! Tu as joué la gamme de ré : {rep}."
+      },
+      "en": {
+        "titre": "The D major scale",
+        "idee": "Starting on D needs two sharps: F sharp and C sharp. The fingering doesn't change: 1 2 3, 1 2 3 4 5.",
+        "phrases": {
+          "consigne": "Right hand: the D scale, with the fingers written above. Two black keys.",
+          "question": "Play: {mot}.",
+          "indice": "Finger 3 plays F sharp, the thumb passes under for G, then finger 4 plays C sharp.",
+          "exemple": "Listen: two black keys, and the scale sounds like the C scale, higher.",
+          "demonstration": "Listen: {rep}. Then your turn.",
+          "bravo": "Well done! You played the D scale: {rep}."
         }
       }
     }

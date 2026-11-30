@@ -171,11 +171,15 @@ const melodyTitles = {
 ///   portées, ADR 0091) ; à l'écran, les notes d'un moment se jouent ensemble ou l'une après l'autre, dans n'importe
 ///   quel ordre.
 class PianoTask {
-  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups])
+  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups, this.fingers])
       : beats = beats ?? [for (final _ in notes) 1.0],
         groups = groups ?? [for (var i = 0; i < notes.length; i++) i];
   final String mode;
   final List<int> notes;
+
+  /// Le doigt de chaque note (1 = pouce … 5 = petit doigt), écrit au-dessus de la portée ; null : pas de doigté
+  /// (ADR 0092, gammes et passage du pouce).
+  final List<int?>? fingers;
 
   /// Durée de chaque note en temps (air et rythme).
   final List<double> beats;
@@ -201,7 +205,7 @@ class PianoTask {
 }
 
 /// La tâche d'une cible du contenu (`parametres.cibles`) : des notes séparées par des espaces (« do4 ré4 mi4 »), ou
-/// l'identifiant d'un air (mode `air`).
+/// l'identifiant d'un air (mode `air`). Mode `suite` : un doigt facultatif après chaque note (« do4/1 »).
 /// Mode `rythme` : des durées en temps (« 1 1 2 » = noire, noire, blanche), frappées sur n'importe quelle touche.
 /// Mode `accord` : des moments séparés par des espaces, les notes d'un moment liées par « + », une durée en temps
 /// après « : » si ce n'est pas une noire (« do3+do4 mi4:2 »).
@@ -209,8 +213,19 @@ PianoTask pianoTask(String mode, String cible) => switch (mode) {
       'air' => PianoTask(mode, [for (final n in melodyOf(cible)) n.$1], [for (final n in melodyOf(cible)) n.$2]),
       'rythme' => PianoTask(mode, [for (final _ in cible.split(' ')) 60], [for (final d in cible.split(' ')) double.parse(d)]),
       'accord' => _chordTask(cible),
-      _ => PianoTask(mode, [for (final n in cible.split(' ')) parseNote(n)]),
+      _ => _noteTask(mode, cible),
     };
+
+/// Des notes séparées par des espaces, chacune avec son doigt facultatif après « / » (« do4/1 ré4/2 fa4/1 »).
+PianoTask _noteTask(String mode, String cible) {
+  final notes = <int>[], fingers = <int?>[];
+  for (final n in cible.split(' ')) {
+    final [name, ...f] = n.split('/');
+    notes.add(parseNote(name));
+    fingers.add(f.isEmpty ? null : int.parse(f.first));
+  }
+  return PianoTask(mode, notes, null, null, fingers.every((f) => f == null) ? null : fingers);
+}
 
 PianoTask _chordTask(String cible) {
   final notes = <int>[], beats = <double>[], groups = <int>[];

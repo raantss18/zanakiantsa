@@ -288,7 +288,10 @@ Map<String, dynamic> buildTheme(Directory dir) {
               : params['mode'] == 'accord'
               // ADR 0091 : « do3+do4 mi4:2 » — notes d'un moment liées par +, durée facultative après :.
               ? '$c'.split(' ').every((st) => RegExp(r'^(do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\d(\+(do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\d)*(:(0\.5|1|2|3|4))?$').hasMatch(st))
-              : '$c'.split(' ').every((n) => RegExp(r'^(do|ré|re|mi|fa|sol|la|si)([#♯b♭]?)(-?\d)$').hasMatch(n));
+              : '$c'.split(' ').every((n) => RegExp(params['mode'] == 'suite'
+                  // ADR 0092 : un doigt facultatif après « / » (« do4/1 »).
+                  ? r'^(do|ré|re|mi|fa|sol|la|si)([#♯b♭]?)(-?\d)(/[1-5])?$'
+                  : r'^(do|ré|re|mi|fa|sol|la|si)([#♯b♭]?)(-?\d)$').hasMatch(n));
           if (!ok) fail(where, 'piano : cible « $c » (notes comme do4 ré4, ou un air connu)');
         }
       }

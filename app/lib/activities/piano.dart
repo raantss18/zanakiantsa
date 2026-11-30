@@ -314,6 +314,8 @@ class _PianoActivityState extends State<PianoActivity> {
         // Ailleurs, il part du do sous la note la plus grave (do3 pour la main gauche, do4 pour la droite) et va au moins
         // jusqu'à la plus aiguë.
         final lowest = task.notes.reduce(min), highest = task.notes.reduce(max);
+        // Une leçon en clé de fa (gamme de la main gauche, ADR 0092) reste sur une portée, do4 sur une ligne en plus.
+        final grand = task.grandStaff && a.skill.params['cle'] != 'fa';
         final low = mode == 'trouver'
             ? const [60, 53, 57][a.question.b % 3] + (lowest ~/ 12 - 5) * 12
             : lowest - lowest % 12;
@@ -367,7 +369,7 @@ class _PianoActivityState extends State<PianoActivity> {
                 child: Container(
                   width: double.infinity,
                   // Deux portées : plus haut, pour que chaque portée reste lisible.
-                  height: task.grandStaff
+                  height: grand
                       ? (landscape
                             ? (k.maxHeight * 0.48).clamp(170.0, 270.0)
                             : 290)
@@ -386,12 +388,18 @@ class _PianoActivityState extends State<PianoActivity> {
                       beats: task.beats,
                       groups: task.groups,
                       got: got,
-                      grand: task.grandStaff,
+                      grand: grand,
                       done: done,
                       bass:
                           a.skill.params['cle'] == 'fa' ||
                           task.notes.reduce(max) < 60,
                       rhythmOnly: mode == 'rythme',
+                      // Le doigté au-dessus de la portée (ADR 0092) : 1 = pouce.
+                      fingering: task.fingers != null,
+                      above: [
+                        for (final f in task.fingers ?? const <int?>[])
+                          f?.toString(),
+                      ],
                       wrong: wrong != null,
                       lit: shown.isEmpty ? -1 : _demoIndex,
                       finished: a.solved,
@@ -955,7 +963,12 @@ class ScorePainter extends CustomPainter {
     this.rhythmOnly = false,
     this.finished = false,
     this.above,
+    this.fingering = false,
   });
+
+  /// [above] porte un doigté (ADR 0092) : la portée descend pour laisser, au-dessus de la note la plus haute, la place
+  /// du chiffre (le do4 au-dessus de la clé de fa passait sous le « 1 », émulateur 2026-11-30).
+  final bool fingering;
 
   /// Texte au-dessus de certaines notes (le nom de l'accord quand il change), null ailleurs.
   final List<String?>? above;
@@ -988,16 +1001,22 @@ class ScorePainter extends CustomPainter {
     final labelZone = labels == null ? 0.0 : min(46.0, size.height * 0.26);
     final area = size.height - labelZone;
     // Une portée : 9 interlignes de haut ; deux portées : 3 au-dessus, 4 + 4 d'écart + 4, 2 en dessous.
-    final gap = grand ? min(area / 17, 18.0) : min(area / 9, 22.0);
-    final topBottom = grand ? 7 * gap : area / 2 + 2 * gap;
+    int stepOf(int m) => rhythmOnly
+        ? 4
+        : (grand ? (m < 60 ? bassStep(m) : trebleStep(m)) : (bass ? bassStep(m) : trebleStep(m)));
+    // Doigté sur une portée : en interlignes, la note la plus haute + le chiffre au-dessus, la plus basse en dessous.
+    final fit = fingering && !grand && notes.isNotEmpty;
+    final hi = fit ? max(8, notes.map(stepOf).reduce(max)) / 2 + 1.0 : 0.0;
+    final up = hi + 1.9, down = fit ? -min(0, notes.map(stepOf).reduce(min)) / 2 + 1.5 : 0.0;
+    final gap = grand
+        ? min(area / 17, 18.0)
+        : (fit ? min(area / (up + down), 22.0) : min(area / 9, 22.0));
+    final topBottom = grand ? 7 * gap : (fit ? up * gap : area / 2 + 2 * gap);
     final lowBottom = 15 * gap;
     final line = Paint()
       ..color = ink
       ..strokeWidth = 1.6;
     double staffOf(int m) => grand && m < 60 ? lowBottom : topBottom;
-    int stepOf(int m) => rhythmOnly
-        ? 4
-        : (grand ? (m < 60 ? bassStep(m) : trebleStep(m)) : (bass ? bassStep(m) : trebleStep(m)));
     TextPainter label(int i, bool isDone) => TextPainter(
       text: TextSpan(
         text: isDone ? '${labels![i]} ✓' : labels![i],
@@ -1085,8 +1104,9 @@ class ScorePainter extends CustomPainter {
           gap * 1.35,
           Paint()..color = (wrong ? red : blue).withValues(alpha: 0.16),
         );
-        // Flèche au-dessus de la portée du haut, une par moment.
-        if (arrowed.add(g)) {
+        // Flèche au-dessus de la portée du haut, une par moment ; pas sous un texte (le doigté) : le texte passe en bleu.
+        final labelled = above != null && i < above!.length && above![i] != null;
+        if (arrowed.add(g) && !labelled) {
           final ys = [
             for (final (j, n) in notes.indexed)
               if (_g(j) == g) staffOf(n) - stepOf(n) * gap / 2,
@@ -1198,14 +1218,21 @@ class ScorePainter extends CustomPainter {
               fontFamily: 'Andika',
               fontSize: min(18, gap * 1.3),
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF6A1B9A),
+              color: isNow || g == lit
+                  ? (isNow && wrong ? red : blue)
+                  : const Color(0xFF6A1B9A),
             ),
           ),
           textDirection: TextDirection.ltr,
         )..layout();
         tp.paint(
           c,
-          Offset(nx - tp.width / 2, max(0, topBottom - 4 * gap - gap * 3.2)),
+          Offset(
+            nx - tp.width / 2,
+            fit
+                ? max(0, topBottom - hi * gap - tp.height)
+                : max(0, topBottom - 4 * gap - gap * 3.2),
+          ),
         );
       }
       // Le nom sous la note (couleur douce pour les petits, jamais la couleur seule : le nom est écrit).

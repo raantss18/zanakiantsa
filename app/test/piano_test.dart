@@ -283,4 +283,44 @@ void main() {
       }
     }
   });
+
+  test('doigté : « do4/1 » donne la note et le doigt ; sans doigt, pas de doigté', () {
+    final t = pianoTask('suite', 'do4/1 ré4/2 fa4/1');
+    expect(t.notes, [60, 62, 65]);
+    expect(t.fingers, [1, 2, 1]);
+    expect(pianoTask('suite', 'do4 ré4').fingers, isNull);
+    expect(pianoVars('suite', 'do4/1 ré4/2')['mot'], 'do ré');
+  });
+
+  test('gammes : majeures, et un doigté jouable (le pouce passe sous le 3 ou le 4, jamais ailleurs)', () {
+    final lessons = skills.where((s) => (s['parametres']['cibles'] as List).any((c) => '$c'.contains('/'))).toList();
+    expect(
+      lessons.map((s) => s['id']),
+      containsAll(['passage-du-pouce', 'gamme-do', 'gamme-do-main-gauche', 'gamme-sol', 'gamme-re']),
+    );
+    for (final s in lessons) {
+      final id = s['id'] as String, left = id.contains('main-gauche');
+      for (final c in s['parametres']['cibles'] as List) {
+        final t = pianoTask('suite', c as String);
+        final f = t.fingers!;
+        expect(f.every((x) => x != null), isTrue, reason: c);
+        for (var i = 0; i + 1 < t.notes.length; i++) {
+          final step = t.notes[i + 1] - t.notes[i];
+          expect(step.abs(), inInclusiveRange(1, 2), reason: '$id $c : note $i');
+          // Vers le petit doigt (main droite qui monte, main gauche qui descend) ou vers le pouce.
+          final out = (step > 0) != left;
+          final (a, b) = (f[i]!, f[i + 1]!);
+          final ok = out
+              ? b == a + 1 || (b == 1 && {3, 4}.contains(a))
+              : b == a - 1 || (a == 1 && {3, 4}.contains(b));
+          expect(ok, isTrue, reason: '$id $c : doigts $a puis $b');
+        }
+        // Une gamme entière : tons et demi-tons de la gamme majeure, doigté 1 2 3 1 2 3 4 5 (droite) ou 5 4 3 2 1 3 2 1.
+        if (t.notes.length == 8 && t.notes.last - t.notes.first == 12) {
+          expect([for (var i = 0; i < 7; i++) t.notes[i + 1] - t.notes[i]], [2, 2, 1, 2, 2, 2, 1], reason: c);
+          expect(f, left ? [5, 4, 3, 2, 1, 3, 2, 1] : [1, 2, 3, 1, 2, 3, 4, 5], reason: c);
+        }
+      }
+    }
+  });
 }
