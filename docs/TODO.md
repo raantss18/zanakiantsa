@@ -117,7 +117,7 @@
    ✅ Corrigé au passage : le bas d'une activité réduite ne répondait plus (clavier du piano au format SM-X135G) ;
    noms de l'accueil sur deux lignes.
    ✅ 2026-11-30 (ADR 0092) : passage du pouce, gammes de do (deux mains), sol et ré majeur, doigté écrit au-dessus des
-   notes ; vérifié sur l'émulateur (gammes jouées jusqu'à l'étoile), ⏳ tablettes. Reste : lecture sur deux portées et lecture rapide ; silences,
+   notes ; vérifié sur l'émulateur (gammes jouées jusqu'à l'étoile), **publié en 1.2.3** (build 2039), ⏳ tablettes. Reste : lecture sur deux portées et lecture rapide ; silences,
    mesures 2/4 3/4 4/4, liaisons, triolets ; oreille (monter/descendre, intervalles, dictée) ; accords (renversements,
    septième) ; gammes de fa et si♭ (bémols à écrire sur la portée), gammes mineures, arpèges ;
    deux mains (quintes, basse d'Alberti) ; nuances, legato, staccato ; niveau au-dessus (esprit Czerny
