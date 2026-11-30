@@ -832,8 +832,10 @@ class _SessionPageState extends State<SessionPage> {
         child: SafeArea(
           // Paysage (ADR 0052, 0054) : le texte passe dans une colonne à gauche et l'activité prend toute la hauteur.
           child: LayoutBuilder(builder: (context, k) {
-            // Au piano, pas de texte à côté : la partition et le clavier prennent toute la largeur (demande d'Antsa).
-            final side = !over && activityBesideText(k.biggest) && a.skill.activity != 'piano';
+            // Au piano, pas de texte à côté : la partition et le clavier prennent toute la largeur (demande d'Antsa), sauf
+            // sur un écran bas (SM-X135G en paysage, 433 dp) : la bulle au-dessus ne laissait que 80 dp à la partition
+            // pendant le cours (émulateur, 2026-11-30, ADR 0091).
+            final side = !over && activityBesideText(k.biggest) && (a.skill.activity != 'piano' || k.maxHeight < 560);
             // Pendant un exemple, le badge « Nouveau » et le bouton « J'ai compris » : sur la page, ou dans la colonne de
             // gauche quand l'échiquier a toute la hauteur.
             final badge = a.diagnostic
@@ -862,7 +864,9 @@ class _SessionPageState extends State<SessionPage> {
                                     ),
                                     onPressed: _understood,
                                     icon: const Icon(Icons.check_rounded, size: 40),
-                                    label: Text(t("J'ai compris, à moi !")),
+                                    // Sur une ligne, réduit s'il le faut : dans la colonne de gauche, le « ! » partait seul à la ligne
+                                    // (émulateur au format SM-X135G, 2026-11-30).
+                                    label: FittedBox(fit: BoxFit.scaleDown, child: Text(t("J'ai compris, à moi !"), maxLines: 1)),
                                   ),
                                 ),
                               ),

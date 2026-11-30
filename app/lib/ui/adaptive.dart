@@ -133,10 +133,13 @@ class ScaledActivity extends StatelessWidget {
   @override
   Widget build(BuildContext context) => scale == 1
       ? child
-      : Transform.scale(
-          scale: scale,
+      // La boîte de taille 1/scale est DANS la transformation (sous elle, réduite, sa taille restait celle de la zone et
+      // le bas de l'activité ne recevait plus aucun toucher : le clavier du piano, au format SM-X135G, 2026-11-30).
+      : FractionallySizedBox(
           alignment: Alignment.topLeft,
-          child: FractionallySizedBox(alignment: Alignment.topLeft, widthFactor: 1 / scale, heightFactor: 1 / scale, child: child),
+          widthFactor: 1 / scale,
+          heightFactor: 1 / scale,
+          child: Transform.scale(scale: scale, alignment: Alignment.topLeft, child: child),
         );
 }
 

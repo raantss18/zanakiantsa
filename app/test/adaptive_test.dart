@@ -164,4 +164,39 @@ void main() {
       expect(1163 - e.left - e.right, readableWidth);
     });
   });
+
+  // Réduite (petit écran) ou agrandie (grande tablette), une activité reçoit les touchers partout où elle se dessine :
+  // réduite, son bas ne répondait plus (le clavier du piano au format SM-X135G en paysage, 2026-11-30).
+  for (final scale in [0.6, 1.0, 1.5]) {
+    testWidgets('activité à l\'échelle $scale : le coin en bas à droite répond au toucher', (t) async {
+      var hits = 0;
+      await t.pumpWidget(
+        MaterialApp(
+          home: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: 400,
+              height: 300,
+              child: ScaledActivity(
+                scale: scale,
+                child: Align(
+                  alignment: Alignment.bottomRight,
+                  child: GestureDetector(
+                    onTapDown: (_) => hits++,
+                    child: const SizedBox(key: Key('coin'), width: 40, height: 40, child: ColoredBox(color: Colors.red)),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      // Le coin se dessine bien dans la zone (400 × 300), en bas à droite.
+      final r = t.getRect(find.byKey(const Key('coin')));
+      expect(r.right, closeTo(400, 0.5));
+      expect(r.bottom, closeTo(300, 0.5));
+      await t.tapAt(r.center);
+      expect(hits, 1);
+    });
+  }
 }

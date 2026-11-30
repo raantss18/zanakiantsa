@@ -594,17 +594,31 @@ class DayCard extends StatelessWidget {
               child: Icon(Icons.play_arrow_rounded, size: compact ? 44 : 56, color: next ? u.onPrimary : ink),
             ),
           );
-    // Nom jamais coupé : deux lignes au besoin, et il rétrécit plutôt que de finir en « … ».
-    final name = FittedBox(
-      fit: BoxFit.scaleDown,
-      alignment: wide ? Alignment.center : Alignment.centerLeft,
-      child: Text(topic.name, maxLines: 2, textAlign: wide ? TextAlign.center : TextAlign.start, style: TextStyle(
-              fontFamily: titleFamily,
-              fontSize: (compact ? 25 : 29) * titleScale(),
-              fontWeight: titleFamily == 'PlaywriteFR' ? FontWeight.w400 : FontWeight.w700,
-              height: titleFamily == 'PlaywriteFR' ? 1.4 : null,
-              color: ink)),
-    );
+    // Nom jamais coupé : deux lignes au besoin (entre deux mots), et il ne rétrécit que si un mot seul ne tient pas.
+    // Avant, la boîte réduisait le nom entier sur une ligne : « Lire et écrire » devenait bien plus petit qu'« Explorer »
+    // (émulateur, 2026-11-30).
+    final nameStyle = TextStyle(
+        fontFamily: titleFamily,
+        fontSize: (compact ? 25 : 29) * titleScale(),
+        fontWeight: titleFamily == 'PlaywriteFR' ? FontWeight.w400 : FontWeight.w700,
+        height: titleFamily == 'PlaywriteFR' ? 1.4 : null,
+        color: ink);
+    final name = LayoutBuilder(builder: (context, box) {
+      final scaler = MediaQuery.textScalerOf(context);
+      var widest = 0.0;
+      for (final word in topic.name.split(' ')) {
+        final tp = TextPainter(text: TextSpan(text: word, style: nameStyle), textDirection: TextDirection.ltr, textScaler: scaler)
+          ..layout();
+        widest = max(widest, tp.width);
+      }
+      // Marge : la cursive déborde un peu de la largeur mesurée (« Les nombre » sans son s, émulateur 2026-11-30).
+      final text = Text(topic.name, maxLines: 2, textAlign: wide ? TextAlign.center : TextAlign.start, style: nameStyle);
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: wide ? Alignment.center : Alignment.centerLeft,
+        child: box.maxWidth.isFinite ? SizedBox(width: max(box.maxWidth, widest * 1.1 + 6), child: text) : text,
+      );
+    });
     final minutes = item.done.inMinutes;
     return Semantics(
       button: true,
