@@ -295,7 +295,7 @@ void main() {
 
   test('gammes : majeures, et un doigté jouable (le pouce passe sous le 2, le 3 ou le 4, jamais le 5)', () {
     final lessons = skills
-        .where((s) => s['id'] != 'arpeges' && (s['parametres']['cibles'] as List).any((c) => '$c'.contains('/')))
+        .where((s) => !'${s['id']}'.startsWith('arpeges') && (s['parametres']['cibles'] as List).any((c) => '$c'.contains('/')))
         .toList();
     expect(
       lessons.map((s) => s['id']),
@@ -357,6 +357,20 @@ void main() {
     }
   });
 
+  test('accord avec une seconde : les deux notes voisines ne se recouvrent pas', () {
+    // si-ré-fa-sol en clé de sol (pas : -1, 1, 3, 4), hampe vers le haut : sol passe à droite.
+    const g7 = [-1.0, 1.0, 3.0, 4.0];
+    expect([for (final x in g7) headShift(g7, x, true)], [0, 0, 0, 1]);
+    // Hampe vers le bas : la note du bas de la seconde passe à gauche.
+    expect([for (final x in g7) headShift(g7, x, false)], [0, 0, -1, 0]);
+    // Trois notes voisines : une sur deux seulement change de côté.
+    const cluster = [0.0, 1.0, 2.0];
+    expect([for (final x in cluster) headShift(cluster, x, true)], [0, 1, 0]);
+    // Accord en tierces : rien ne bouge.
+    const triad = [0.0, 2.0, 4.0];
+    expect([for (final x in triad) headShift(triad, x, true)], [0, 0, 0]);
+  });
+
   test('défilement : la note en cours garde la place de son ♯ après la clé (partition étroite en paysage)', () {
     // Mesures de l'émulateur du 2026-12-01 : partition de 420 px, interligne 24.
     const gap = 24.0, clefW = gap * 4.2, width = 420.0;
@@ -384,22 +398,66 @@ void main() {
     expect(pianoTask('accord', 'sib3+ré4+fa4').flats, {58});
   });
 
-  test('arpèges : les notes de l\'accord, doigts 1 2 3 5 en montant (le pouce en bas)', () {
-    final s = skills.firstWhere((s) => s['id'] == 'arpeges');
-    for (final c in s['parametres']['cibles'] as List) {
-      final t = pianoTask('suite', c as String);
+  test('arpèges : les notes de l\'accord, doigts 1 2 3 5 à droite, 5 4 2 1 à gauche (en montant)', () {
+    for (final c in [
+      for (final s in skills.where((s) => '${s['id']}'.startsWith('arpeges')))
+        for (final c in s['parametres']['cibles'] as List) (s['id'] == 'arpeges-main-gauche', '$c'),
+    ]) {
+      final (left, cible) = c;
+      final t = pianoTask('suite', cible);
       final root = t.notes.reduce(min);
       // Accord parfait : la tonique, la tierce (majeure ou mineure), la quinte, l'octave.
       final classes = {for (final m in t.notes) (m - root) % 12};
-      expect(classes.difference({0, 3, 4, 7}), isEmpty, reason: c);
-      expect(classes.containsAll({0, 7}) && (classes.contains(3) != classes.contains(4)), isTrue, reason: c);
+      expect(classes.difference({0, 3, 4, 7}), isEmpty, reason: cible);
+      expect(classes.containsAll({0, 7}) && (classes.contains(3) != classes.contains(4)), isTrue, reason: cible);
       for (final (i, m) in t.notes.indexed) {
+        // Ligne « 1231235 / 5421421 » de la page de Miami, une octave (ADR 0093, 0095).
         expect(t.fingers![i], switch ((m - root) % 12) {
-          0 => m == root ? 1 : 5,
-          3 || 4 => 2,
-          _ => 3,
-        }, reason: c);
+          0 => (m == root) == left ? 5 : 1,
+          3 || 4 => left ? 4 : 2,
+          _ => left ? 2 : 3,
+        }, reason: cible);
       }
     }
+  });
+
+  test('renversements : toujours le même accord, la fondamentale, la tierce ou la quinte en bas', () {
+    final s = skills.firstWhere((s) => s['id'] == 'renversements');
+    final basses = <int>{};
+    for (final c in s['parametres']['cibles'] as List) {
+      final t = pianoTask('accord', c as String);
+      for (var g = 0; g < t.steps; g++) {
+        final n = t.stepNotes(g);
+        expect(n.length, 3, reason: c);
+        // Accord majeur : une des trois positions, rangée de bas en haut dans l'octave.
+        final root = switch ([n[1] - n[0], n[2] - n[1]]) {
+          [4, 3] => n[0], // état fondamental
+          [3, 5] => n[2], // premier renversement : la tierce en bas
+          [5, 4] => n[1], // deuxième renversement : la quinte en bas
+          _ => fail('$c : moment $g, $n n\'est pas un accord majeur rangé'),
+        };
+        basses.add((n[0] - root) % 12);
+        expect(n.last - n.first, lessThanOrEqualTo(9), reason: '$c : une main');
+      }
+    }
+    expect(basses, {0, 4, 7});
+  });
+
+  test('sol 7 : sol si ré fa, puis l\'accord de do', () {
+    final s = skills.firstWhere((s) => s['id'] == 'accord-septieme');
+    var resolved = false;
+    for (final c in s['parametres']['cibles'] as List) {
+      final t = pianoTask('accord', c as String);
+      for (var g = 0; g < t.steps; g++) {
+        final cl = {for (final m in t.stepNotes(g)) m % 12};
+        expect(cl.difference({7, 11, 2, 5}).isEmpty || cl.difference({0, 4, 7}).isEmpty, isTrue, reason: c);
+        if (cl.length == 4 && g + 1 < t.steps) {
+          expect({for (final m in t.stepNotes(g + 1)) m % 12}, {0, 4, 7}, reason: c);
+          resolved = true;
+        }
+      }
+      expect(t.grandStaff, isFalse, reason: '$c : une seule portée, main droite');
+    }
+    expect(resolved, isTrue);
   });
 }

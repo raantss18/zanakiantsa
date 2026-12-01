@@ -71,7 +71,9 @@
     "doigte": "https://pianoscales.org/major.html",
     "arpeges": "https://www.cs.miami.edu/home/burt/music/finger-charts.html",
     "mineures": "https://pianoscales.org/minor.html",
-    "harmoniques": "https://pianoscales.org/minor-harmonic.html"
+    "harmoniques": "https://pianoscales.org/minor-harmonic.html",
+    "renversement": "https://fr.wikipedia.org/wiki/Renversement_(musique)",
+    "septieme": "https://fr.wikipedia.org/wiki/Accord_de_septi%C3%A8me_de_dominante"
   },
   "hors_ecole": true,
   "competences": [
@@ -1428,6 +1430,142 @@
           "exemple": "Listen: a harmonic minor scale, with its big step before the last note.",
           "demonstration": "Listen: {rep}. Then your turn.",
           "bravo": "Well done! You played the minor scale: {rep}."
+        }
+      }
+    },
+    {
+      "id": "arpeges-main-gauche",
+      "titre": "Les arpèges, main gauche",
+      "niveau": "CM1",
+      "prerequis": [
+        "arpeges",
+        "gamme-do-main-gauche"
+      ],
+      "programme": {
+        "source": "arpeges",
+        "texte": "Arpèges, état fondamental, main gauche : doigté 5 4 2 1."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "suite",
+        "cle": "fa",
+        "cibles": [
+          "do3/5 mi3/4 sol3/2 do4/1",
+          "do4/1 sol3/2 mi3/4 do3/5",
+          "do3/5 mi3/4 sol3/2 do4/1 sol3/2 mi3/4 do3/5",
+          "fa2/5 la2/4 do3/2 fa3/1",
+          "sol2/5 si2/4 ré3/2 sol3/1",
+          "la2/5 do3/4 mi3/2 la3/1"
+        ]
+      },
+      "idee": "La main gauche joue l'arpège en partant du petit doigt : 5 sur la note grave, puis 4, 2, et le pouce sur la même note une octave plus haut.",
+      "phrases": {
+        "consigne": "Main gauche : joue l'accord note après note, avec les doigts écrits au-dessus (5 = petit doigt).",
+        "question": "Joue : {mot}.",
+        "indice": "Ouvre la main gauche : petit doigt sur la note grave, puis les doigts 4 et 2 ; le pouce va chercher la même note une octave plus haut.",
+        "exemple": "Écoute : les notes de l'accord, dans le grave, l'une après l'autre.",
+        "demonstration": "Écoute : {rep}. Puis à toi.",
+        "bravo": "Bravo ! La main gauche a joué l'arpège : {rep}."
+      },
+      "en": {
+        "titre": "Arpeggios, left hand",
+        "idee": "The left hand plays the arpeggio starting with the little finger: 5 on the low note, then 4, 2, and the thumb on the same note an octave higher.",
+        "phrases": {
+          "consigne": "Left hand: play the chord one note at a time, with the fingers written above (5 = little finger).",
+          "question": "Play: {mot}.",
+          "indice": "Open your left hand: little finger on the low note, then fingers 4 and 2; the thumb reaches the same note an octave higher.",
+          "exemple": "Listen: the chord notes, low down, one after the other.",
+          "demonstration": "Listen: {rep}. Then your turn.",
+          "bravo": "Well done! The left hand played the arpeggio: {rep}."
+        }
+      }
+    },
+    {
+      "id": "renversements",
+      "titre": "Les renversements d'accords",
+      "niveau": "CM1",
+      "prerequis": [
+        "accords-do-fa-sol",
+        "arpeges"
+      ],
+      "programme": {
+        "source": "renversement",
+        "texte": "État fondamental, premier et deuxième renversement : la fondamentale, la tierce ou la quinte à la basse."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "accord",
+        "cibles": [
+          "do4+mi4+sol4",
+          "mi4+sol4+do5",
+          "sol4+do5+mi5",
+          "do4+mi4+sol4 mi4+sol4+do5 sol4+do5+mi5",
+          "sol4+do5+mi5 mi4+sol4+do5 do4+mi4+sol4",
+          "fa4+la4+do5 la4+do5+fa5 do5+fa5+la5"
+        ]
+      },
+      "idee": "On peut ranger les trois notes d'un accord autrement : do-mi-sol, puis mi-sol-do, puis sol-do-mi. C'est toujours l'accord de do ; seule la note du bas change. Ce sont les renversements.",
+      "phrases": {
+        "consigne": "Main droite : l'accord de do, puis ses renversements. Regarde quelle note est en bas.",
+        "question": "Joue : {mot}.",
+        "indice": "Pouce sur la note du bas, petit doigt sur celle du haut. Pour renverser, la note du bas monte d'une octave : do-mi-sol devient mi-sol-do.",
+        "exemple": "Écoute : do-mi-sol, mi-sol-do, sol-do-mi. Les mêmes notes, rangées autrement.",
+        "demonstration": "Écoute : {rep}. Puis à toi.",
+        "bravo": "Bravo ! Tu as joué l'accord et ses renversements : {rep}."
+      },
+      "en": {
+        "titre": "Chord inversions",
+        "idee": "The three notes of a chord can be stacked differently: C-E-G, then E-G-C, then G-C-E. It is still the C chord; only the bottom note changes. These are the inversions.",
+        "phrases": {
+          "consigne": "Right hand: the C chord, then its inversions. Look at which note is at the bottom.",
+          "question": "Play: {mot}.",
+          "indice": "Thumb on the bottom note, little finger on the top one. To invert, the bottom note moves up an octave: C-E-G becomes E-G-C.",
+          "exemple": "Listen: C-E-G, E-G-C, G-C-E. The same notes, stacked differently.",
+          "demonstration": "Listen: {rep}. Then your turn.",
+          "bravo": "Well done! You played the chord and its inversions: {rep}."
+        }
+      }
+    },
+    {
+      "id": "accord-septieme",
+      "titre": "L'accord de sol 7",
+      "niveau": "CM1",
+      "prerequis": [
+        "renversements"
+      ],
+      "programme": {
+        "source": "septieme",
+        "texte": "Accord de septième de dominante : sol, si, ré, fa ; il va vers l'accord de do."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "accord",
+        "cibles": [
+          "si3+ré4+sol4",
+          "si3+ré4+fa4+sol4",
+          "si3+ré4+fa4+sol4:2 do4+mi4+sol4:2",
+          "do4+mi4+sol4:2 si3+ré4+fa4+sol4:2 do4+mi4+sol4:2"
+        ]
+      },
+      "idee": "Ajoute fa à l'accord de sol : sol-si-ré-fa, c'est l'accord de sol 7. Pour qu'il tienne dans la main, on le renverse : si-ré-fa-sol. Il donne envie d'aller ailleurs : vers l'accord de do, où il se repose.",
+      "phrases": {
+        "consigne": "Main droite : quatre notes ensemble, puis l'accord de do qui suit.",
+        "question": "Joue : {mot}.",
+        "indice": "Si-ré-fa-sol : pouce sur si, petit doigt sur sol. Pour aller vers do, si monte à do et fa descend à mi ; sol reste.",
+        "exemple": "Écoute : sol 7, puis do. On entend que la musique se pose.",
+        "demonstration": "Écoute : {rep}. Puis à toi.",
+        "bravo": "Bravo ! Tu as joué sol 7 et son arrivée sur do : {rep}."
+      },
+      "en": {
+        "titre": "The G7 chord",
+        "idee": "Add F to the G chord: G-B-D-F is the G7 chord. To fit the hand, it is inverted: B-D-F-G. It wants to go somewhere: to the C chord, where it comes to rest.",
+        "phrases": {
+          "consigne": "Right hand: four notes together, then the C chord that follows.",
+          "question": "Play: {mot}.",
+          "indice": "B-D-F-G: thumb on B, little finger on G. To go to C, B goes up to C and F goes down to E; G stays.",
+          "exemple": "Listen: G7, then C. You can hear the music settle.",
+          "demonstration": "Listen: {rep}. Then your turn.",
+          "bravo": "Well done! You played G7 and its arrival on C: {rep}."
         }
       }
     }

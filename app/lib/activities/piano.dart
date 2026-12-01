@@ -944,6 +944,20 @@ void drawBassClef(Canvas c, Offset faLine, double gap) {
   c.drawCircle(Offset(x + gap * 2.4, y + gap * 0.5), gap * 0.18, dot);
 }
 
+/// Décalage d'une tête de note dans un accord (en largeurs de tête) : deux notes voisines (une seconde, fa-sol dans
+/// si-ré-fa-sol) ne se recouvrent pas ; comme en gravure, l'une passe de l'autre côté de la hampe, à droite d'une hampe
+/// qui monte, à gauche d'une hampe qui descend (sol 7 illisible, émulateur 2026-12-01).
+double headShift(List<double> chord, double step, bool up) {
+  final s = [...chord]..sort((a, b) => up ? a.compareTo(b) : b.compareTo(a));
+  var prevShifted = false;
+  for (var k = 0; k < s.length; k++) {
+    final shifted = k > 0 && !prevShifted && (s[k] - s[k - 1]).abs() == 1;
+    if (s[k] == step) return shifted ? (up ? 1 : -1) : 0;
+    prevShifted = shifted;
+  }
+  return 0;
+}
+
 /// Défilement de la partition : la note en cours vers le tiers de la largeur, jamais plus à gauche que la première, ni
 /// si près de la clé que son ♯ ou son ♭ passe dessous (fa♯ caché en mi mineur, partition étroite en paysage, émulateur
 /// 2026-12-01).
@@ -1117,6 +1131,10 @@ class ScorePainter extends CustomPainter {
       final bottom = staffOf(m);
       final step = stepOf(m);
       final nx = xs[g], y = bottom - step * gap / 2;
+      final chord = stems[(g, bottom)]!;
+      final lowStep = chord.reduce(min), highStep = chord.reduce(max);
+      final up = (lowStep + highStep) / 2 < 4;
+      final hx = nx + headShift(chord, step.toDouble(), up) * gap * 1.28;
       final isDone = g < done || finished || got.contains(i);
       final isNow = g == done && !finished;
       final color = isNow && wrong && !isDone
@@ -1152,15 +1170,15 @@ class ScorePainter extends CustomPainter {
       if (!rhythmOnly) {
         for (var s = -2; s >= step; s -= 2) {
           c.drawLine(
-            Offset(nx - gap * 0.95, bottom - s * gap / 2),
-            Offset(nx + gap * 0.95, bottom - s * gap / 2),
+            Offset(min(nx, hx) - gap * 0.95, bottom - s * gap / 2),
+            Offset(max(nx, hx) + gap * 0.95, bottom - s * gap / 2),
             ledger,
           );
         }
         for (var s = 10; s <= step; s += 2) {
           c.drawLine(
-            Offset(nx - gap * 0.95, bottom - s * gap / 2),
-            Offset(nx + gap * 0.95, bottom - s * gap / 2),
+            Offset(min(nx, hx) - gap * 0.95, bottom - s * gap / 2),
+            Offset(max(nx, hx) + gap * 0.95, bottom - s * gap / 2),
             ledger,
           );
         }
@@ -1168,7 +1186,7 @@ class ScorePainter extends CustomPainter {
       final b = beats[i];
       final head = Paint()..color = color;
       c.save();
-      c.translate(nx, y);
+      c.translate(hx, y);
       c.rotate(-0.35);
       final r = Rect.fromCenter(
         center: Offset.zero,
@@ -1187,9 +1205,6 @@ class ScorePainter extends CustomPainter {
         c.drawOval(r, head);
       }
       c.restore();
-      final chord = stems[(g, bottom)]!;
-      final lowStep = chord.reduce(min), highStep = chord.reduce(max);
-      final up = (lowStep + highStep) / 2 < 4;
       // La hampe part de la note la plus éloignée de son bout : dessinée une fois, par cette note-là.
       final owner = up ? step == lowStep : step == highStep;
       if (b < 4 && owner) {
@@ -1222,14 +1237,14 @@ class ScorePainter extends CustomPainter {
         }
       }
       if (b == 3) {
-        c.drawCircle(Offset(nx + gap * 1.05, y - gap * 0.2), gap * 0.18, head);
+        c.drawCircle(Offset(hx + gap * 1.05, y - gap * 0.2), gap * 0.18, head);
       }
       // Une altération à moitié sous la clé (la portée a défilé) : on ne la montre pas.
       final accidentalShown = nx - gap * 2.3 - scroll >= clefW;
       if (!rhythmOnly && isBlack(m) && flats.contains(m) && accidentalShown) {
         // Le bémol dessiné (le caractère ♭ des polices était minuscule, émulateur 2026-11-30) : une hampe et une panse,
         // la panse sur la note.
-        final bx = nx - gap * 2.15;
+        final bx = min(nx, hx) - gap * 2.15;
         final pen = Paint()
           ..color = color
           ..strokeWidth = max(1.6, gap * 0.14)
@@ -1249,7 +1264,7 @@ class ScorePainter extends CustomPainter {
           ),
           textDirection: TextDirection.ltr,
         )..layout();
-        tp.paint(c, Offset(nx - gap * 2.2, y - tp.height / 2));
+        tp.paint(c, Offset(min(nx, hx) - gap * 2.2, y - tp.height / 2));
       }
       if (above != null && i < above!.length && above![i] != null) {
         final tp = TextPainter(
