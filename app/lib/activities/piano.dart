@@ -944,6 +944,22 @@ void drawBassClef(Canvas c, Offset faLine, double gap) {
   c.drawCircle(Offset(x + gap * 2.4, y + gap * 0.5), gap * 0.18, dot);
 }
 
+/// Défilement de la partition : la note en cours vers le tiers de la largeur, jamais plus à gauche que la première, ni
+/// si près de la clé que son ♯ ou son ♭ passe dessous (fa♯ caché en mi mineur, partition étroite en paysage, émulateur
+/// 2026-12-01).
+double scoreScroll(
+  List<double> xs,
+  int current,
+  double total,
+  double width,
+  double clefW,
+  double gap,
+) {
+  if (total <= width) return 0;
+  final at = [width * 0.35, xs[0], clefW + gap * 2.9].reduce(max);
+  return (xs[current] - at).clamp(0.0, max(0.0, total - width + gap));
+}
+
 /// La partition d'un exercice (ADR 0084, demande d'Antsa du 2026-11-29 : « directement en partition avec la note en
 /// dessous ») : portée, clé, notes avec leur vraie durée, nom écrit sous chaque note ; la note à jouer est entourée et
 /// montrée par une flèche, les notes jouées deviennent vertes (et cochées), une erreur rouge. La portée défile pour
@@ -1059,13 +1075,7 @@ class ScorePainter extends CustomPainter {
     }
     final total = x;
     final current = min(done, steps - 1);
-    final scroll = total <= size.width
-        ? 0.0
-        // La note en cours vers le tiers de la largeur, jamais plus à gauche que la première (son ♭ passait sous la clé).
-        : (xs[current] - max(size.width * 0.35, xs[0])).clamp(
-            0.0,
-            total - size.width + gap,
-          );
+    final scroll = scoreScroll(xs, current, total, size.width, clefW, gap);
     // Portée(s) (ou ligne de rythme) et clé restent fixes ; les notes défilent dessous.
     if (rhythmOnly) {
       c.drawLine(

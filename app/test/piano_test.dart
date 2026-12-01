@@ -307,17 +307,21 @@ void main() {
         'gamme-re',
         'gamme-fa',
         'gamme-si-bemol',
+        'gamme-la-mineur',
+        'gamme-la-mineur-main-gauche',
+        'gammes-mi-re-mineur',
       ]),
     );
     for (final s in lessons) {
-      final id = s['id'] as String, left = id.contains('main-gauche');
+      final id = s['id'] as String, left = id.contains('main-gauche'), minor = id.contains('mineur');
       for (final c in s['parametres']['cibles'] as List) {
         final t = pianoTask('suite', c as String);
         final f = t.fingers!;
         expect(f.every((x) => x != null), isTrue, reason: c);
         for (var i = 0; i + 1 < t.notes.length; i++) {
           final step = t.notes[i + 1] - t.notes[i];
-          expect(step.abs(), inInclusiveRange(1, 2), reason: '$id $c : note $i');
+          // Le pas de la 6e à la 7e note d'une gamme mineure harmonique : un ton et demi (seconde augmentée).
+          expect(step.abs(), inInclusiveRange(1, minor ? 3 : 2), reason: '$id $c : note $i');
           // Vers le petit doigt (main droite qui monte, main gauche qui descend) ou vers le pouce.
           final out = (step > 0) != left;
           final (a, b) = (f[i]!, f[i + 1]!);
@@ -328,22 +332,45 @@ void main() {
         }
         // Une gamme entière qui monte : tons et demi-tons de la gamme majeure, doigté de pianoscales.org (ADR 0092, 0093).
         if (t.notes.length == 8 && t.notes.last - t.notes.first == 12) {
-          expect([for (var i = 0; i < 7; i++) t.notes[i + 1] - t.notes[i]], [2, 2, 1, 2, 2, 2, 1], reason: c);
+          final steps = [for (var i = 0; i < 7; i++) t.notes[i + 1] - t.notes[i]];
+          // Majeure, ou mineure naturelle ou harmonique (pianoscales.org, ADR 0092 à 0094).
+          expect(steps, minor ? anyOf(equals([2, 1, 2, 2, 1, 2, 2]), equals([2, 1, 2, 2, 1, 3, 1])) : [2, 2, 1, 2, 2, 2, 1], reason: c);
           final expected = left
               ? const [5, 4, 3, 2, 1, 3, 2, 1]
               : switch (t.notes.first % 12) {
                   5 => const [1, 2, 3, 4, 1, 2, 3, 4], // fa
                   10 => const [2, 1, 2, 3, 1, 2, 3, 4], // si♭
-                  _ => const [1, 2, 3, 1, 2, 3, 4, 5], // do, sol, ré
+                  _ => const [1, 2, 3, 1, 2, 3, 4, 5], // do, sol, ré, et les mineures la, mi, ré
                 };
           expect(f, expected, reason: c);
         }
-        // Les touches noires des gammes de fa et si♭ s'écrivent en bémol, celles de sol et ré en dièse.
+        // Les touches noires s'écrivent comme dans la gamme : si♭ (et mi♭) en bémol ; fa♯, do♯, sol♯, ré♯ en dièse.
+        final flatClasses = switch (id) {
+          'gamme-fa' || 'gammes-mi-re-mineur' => const {10},
+          'gamme-si-bemol' => const {10, 3},
+          _ => const <int>{},
+        };
         for (final m in t.notes.where(isBlack)) {
-          expect(t.flats.contains(m), {'gamme-fa', 'gamme-si-bemol'}.contains(id), reason: '$id $c');
+          expect(t.flats.contains(m), flatClasses.contains(m % 12), reason: '$id $c');
         }
       }
     }
+  });
+
+  test('défilement : la note en cours garde la place de son ♯ après la clé (partition étroite en paysage)', () {
+    // Mesures de l'émulateur du 2026-12-01 : partition de 420 px, interligne 24.
+    const gap = 24.0, clefW = gap * 4.2, width = 420.0;
+    // Première note blanche (mi), donc sans place réservée pour une altération ; fa♯ vient juste après.
+    final xs = [for (var i = 0; i < 15; i++) clefW + gap * 1.5 + i * gap * 3.4];
+    final total = xs.last + gap * 3.4;
+    // La première note garde sa place (celle d'un ♯ est réservée à part, sharpFirst) ; les suivantes défilent.
+    for (var i = 1; i < xs.length; i++) {
+      final at = xs[i] - scoreScroll(xs, i, total, width, clefW, gap);
+      // Le ♯ ou le ♭ se dessine à 2,3 interlignes avant la note : jamais sous la clé.
+      expect(at - gap * 2.3, greaterThanOrEqualTo(clefW), reason: 'note $i');
+      expect(at, lessThanOrEqualTo(width), reason: 'note $i');
+    }
+    expect(scoreScroll(xs, 3, 300, 420, clefW, gap), 0);
   });
 
   test('bémols : si♭ s\'écrit et se nomme si♭, à la place du si sur la portée', () {

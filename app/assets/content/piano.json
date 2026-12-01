@@ -69,7 +69,9 @@
     "vandevelde": "https://bibliotheques.paris.fr/doc/SYRACUSE/943598",
     "progression": "https://1piano1blog.com/la-methode-rose-de-ernest-van-de-velde/",
     "doigte": "https://pianoscales.org/major.html",
-    "arpeges": "https://www.cs.miami.edu/home/burt/music/finger-charts.html"
+    "arpeges": "https://www.cs.miami.edu/home/burt/music/finger-charts.html",
+    "mineures": "https://pianoscales.org/minor.html",
+    "harmoniques": "https://pianoscales.org/minor-harmonic.html"
   },
   "hors_ecole": true,
   "competences": [
@@ -1289,6 +1291,143 @@
           "exemple": "Listen: the chord notes one after the other, like a harp.",
           "demonstration": "Listen: {rep}. Then your turn.",
           "bravo": "Well done! You played the arpeggio: {rep}."
+        }
+      }
+    },
+    {
+      "id": "gamme-la-mineur",
+      "titre": "La gamme de la mineur",
+      "niveau": "CM1",
+      "prerequis": [
+        "gamme-do"
+      ],
+      "programme": {
+        "source": "mineures",
+        "texte": "La mineur : la si do ré mi fa sol la ; main droite 1 2 3, 1 2 3 4 5. Harmonique : sol dièse."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "suite",
+        "cibles": [
+          "la4/1 si4/2 do5/3 ré5/1 mi5/2",
+          "la4/1 si4/2 do5/3 ré5/1 mi5/2 fa5/3 sol5/4 la5/5",
+          "la5/5 sol5/4 fa5/3 mi5/2 ré5/1 do5/3 si4/2 la4/1",
+          "la4/1 si4/2 do5/3 ré5/1 mi5/2 fa5/3 sol#5/4 la5/5",
+          "la5/5 sol#5/4 fa5/3 mi5/2 ré5/1 do5/3 si4/2 la4/1",
+          "la4/1 si4/2 do5/3 ré5/1 mi5/2 fa5/3 sol#5/4 la5/5 sol#5/4 fa5/3 mi5/2 ré5/1 do5/3 si4/2 la4/1"
+        ]
+      },
+      "idee": "La gamme de la mineur prend les touches blanches de la gamme de do, mais part de la : les demi-tons ne tombent plus au même endroit. Dans la gamme mineure harmonique, la septième note monte : sol devient sol dièse.",
+      "phrases": {
+        "consigne": "Main droite : la gamme de la mineur, avec les doigts écrits au-dessus. Puis la même avec sol dièse.",
+        "question": "Joue : {mot}.",
+        "indice": "Même doigté que la gamme de do : 1 2 3, le pouce passe sous le 3, puis 1 2 3 4 5. Dans la gamme harmonique, le doigt 4 joue sol dièse, la touche noire à droite du sol.",
+        "exemple": "Écoute : la mineur, puis la mineur harmonique avec sol dièse. Entends-tu le grand pas avant la dernière note ?",
+        "demonstration": "Écoute : {rep}. Puis à toi.",
+        "bravo": "Bravo ! Tu as joué la gamme de la mineur : {rep}."
+      },
+      "en": {
+        "titre": "The A minor scale",
+        "idee": "The A minor scale uses the white keys of the C scale but starts on A, so the half steps fall in different places. In the harmonic minor scale, the seventh note goes up: G becomes G sharp.",
+        "phrases": {
+          "consigne": "Right hand: the A minor scale, with the fingers written above. Then the same with G sharp.",
+          "question": "Play: {mot}.",
+          "indice": "Same fingering as the C scale: 1 2 3, the thumb passes under 3, then 1 2 3 4 5. In the harmonic scale, finger 4 plays G sharp, the black key right of G.",
+          "exemple": "Listen: A minor, then A harmonic minor with G sharp. Can you hear the big step before the last note?",
+          "demonstration": "Listen: {rep}. Then your turn.",
+          "bravo": "Well done! You played the A minor scale: {rep}."
+        }
+      }
+    },
+    {
+      "id": "gamme-la-mineur-main-gauche",
+      "titre": "La gamme de la mineur, main gauche",
+      "niveau": "CM1",
+      "prerequis": [
+        "gamme-la-mineur",
+        "gamme-do-main-gauche"
+      ],
+      "programme": {
+        "source": "mineures",
+        "texte": "La mineur, main gauche : doigté 5 4 3 2 1, 3 2 1."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "suite",
+        "cle": "fa",
+        "cibles": [
+          "la2/5 si2/4 do3/3 ré3/2 mi3/1",
+          "la2/5 si2/4 do3/3 ré3/2 mi3/1 fa3/3 sol3/2 la3/1",
+          "la3/1 sol3/2 fa3/3 mi3/1 ré3/2 do3/3 si2/4 la2/5",
+          "la2/5 si2/4 do3/3 ré3/2 mi3/1 fa3/3 sol#3/2 la3/1",
+          "la2/5 si2/4 do3/3 ré3/2 mi3/1 fa3/3 sol#3/2 la3/1 sol#3/2 fa3/3 mi3/1 ré3/2 do3/3 si2/4 la2/5"
+        ]
+      },
+      "idee": "La main gauche joue la gamme de la mineur comme celle de do : 5 4 3 2 1, puis le doigt 3 passe par-dessus le pouce.",
+      "phrases": {
+        "consigne": "Main gauche : la gamme de la mineur, avec les doigts écrits au-dessus (5 = petit doigt).",
+        "question": "Joue : {mot}.",
+        "indice": "Petit doigt sur la, jusqu'au pouce sur mi ; puis le doigt 3 passe par-dessus le pouce pour fa. Dans la gamme harmonique, le doigt 2 joue sol dièse.",
+        "exemple": "Écoute : la gamme de la mineur, plus grave, jouée par la main gauche.",
+        "demonstration": "Écoute : {rep}. Puis à toi.",
+        "bravo": "Bravo ! La main gauche a joué la gamme de la mineur : {rep}."
+      },
+      "en": {
+        "titre": "The A minor scale, left hand",
+        "idee": "The left hand plays the A minor scale like the C scale: 5 4 3 2 1, then finger 3 crosses over the thumb.",
+        "phrases": {
+          "consigne": "Left hand: the A minor scale, with the fingers written above (5 = little finger).",
+          "question": "Play: {mot}.",
+          "indice": "Little finger on A, up to the thumb on E; then finger 3 crosses over the thumb for F. In the harmonic scale, finger 2 plays G sharp.",
+          "exemple": "Listen: the A minor scale, lower, played by the left hand.",
+          "demonstration": "Listen: {rep}. Then your turn.",
+          "bravo": "Well done! The left hand played the A minor scale: {rep}."
+        }
+      }
+    },
+    {
+      "id": "gammes-mi-re-mineur",
+      "titre": "Les gammes de mi et ré mineur",
+      "niveau": "CM1",
+      "prerequis": [
+        "gamme-la-mineur",
+        "gamme-fa"
+      ],
+      "programme": {
+        "source": "harmoniques",
+        "texte": "Mineures harmoniques : mi (fa dièse, ré dièse) et ré (si bémol, do dièse) ; main droite 1 2 3, 1 2 3 4 5."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "suite",
+        "cibles": [
+          "mi4/1 fa#4/2 sol4/3 la4/1 si4/2 do5/3 ré#5/4 mi5/5",
+          "mi5/5 ré#5/4 do5/3 si4/2 la4/1 sol4/3 fa#4/2 mi4/1",
+          "ré4/1 mi4/2 fa4/3 sol4/1 la4/2 sib4/3 do#5/4 ré5/5",
+          "ré5/5 do#5/4 sib4/3 la4/2 sol4/1 fa4/3 mi4/2 ré4/1",
+          "mi4/1 fa#4/2 sol4/3 la4/1 si4/2 do5/3 ré#5/4 mi5/5 ré#5/4 do5/3 si4/2 la4/1 sol4/3 fa#4/2 mi4/1",
+          "ré4/1 mi4/2 fa4/3 sol4/1 la4/2 sib4/3 do#5/4 ré5/5 do#5/4 sib4/3 la4/2 sol4/1 fa4/3 mi4/2 ré4/1"
+        ]
+      },
+      "idee": "Les gammes mineures harmoniques ont toutes la même forme : comme en la mineur, la septième note monte d'un demi-ton. Mi mineur a fa dièse et ré dièse ; ré mineur a si bémol et do dièse. Le doigté reste 1 2 3, 1 2 3 4 5.",
+      "phrases": {
+        "consigne": "Main droite : mi mineur, puis ré mineur, avec les doigts écrits au-dessus. Regarde bien les ♯ et les ♭.",
+        "question": "Joue : {mot}.",
+        "indice": "Mi mineur : le doigt 2 joue fa dièse et le doigt 4 ré dièse. Ré mineur : le doigt 3 joue si bémol et le doigt 4 do dièse, juste au-dessus.",
+        "exemple": "Écoute : une gamme mineure harmonique, avec son grand pas avant la dernière note.",
+        "demonstration": "Écoute : {rep}. Puis à toi.",
+        "bravo": "Bravo ! Tu as joué la gamme mineure : {rep}."
+      },
+      "en": {
+        "titre": "The E and D minor scales",
+        "idee": "Harmonic minor scales all have the same shape: as in A minor, the seventh note goes up a half step. E minor has F sharp and D sharp; D minor has B flat and C sharp. The fingering stays 1 2 3, 1 2 3 4 5.",
+        "phrases": {
+          "consigne": "Right hand: E minor, then D minor, with the fingers written above. Look carefully at the ♯ and ♭.",
+          "question": "Play: {mot}.",
+          "indice": "E minor: finger 2 plays F sharp and finger 4 plays D sharp. D minor: finger 3 plays B flat and finger 4 plays C sharp, just above.",
+          "exemple": "Listen: a harmonic minor scale, with its big step before the last note.",
+          "demonstration": "Listen: {rep}. Then your turn.",
+          "bravo": "Well done! You played the minor scale: {rep}."
         }
       }
     }

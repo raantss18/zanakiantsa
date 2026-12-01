@@ -121,9 +121,11 @@
    ✅ 2026-11-30 (ADR 0093) : bémols sur la portée et à la voix (« si bémol », « fa dièse »), gammes de fa et si♭,
    arpèges (do, fa, sol, la mineur) ; vérifié sur l'émulateur, **publié en 1.2.4** (build 2040, 2026-12-01), ⏳ tablettes. Reste : lecture sur deux portées et lecture rapide ; silences,
    mesures 2/4 3/4 4/4, liaisons, triolets ; oreille (monter/descendre, intervalles, dictée) ; accords (renversements,
-   septième) ; gammes mineures, arpèges sur deux octaves et à la main gauche ;
+   septième) ; arpèges sur deux octaves et à la main gauche ; gamme mineure mélodique ;
    deux mains (quintes, basse d'Alberti) ; nuances, legato, staccato ; niveau au-dessus (esprit Czerny
    op. 599, Petit livre d'Anna Magdalena, Burgmüller op. 100).
+   ✅ 2026-12-01 (ADR 0094) : gammes mineures (la mineur deux mains, mi et ré mineur harmoniques) ; ♯ qui disparaissait sous la clé
+   en paysage corrigé ; vérifié sur l'émulateur, ⏳ tablettes, ⏳ publication.
 4. ⏳ **Approches par âge** pour échecs, code et dessin (≤ 7, 8–11, 12+ : jeu et voix / défis courts / théorie).
 5. ✅ **Carte de progression** (ADR 0089) : « Ma carte » dans chaque domaine, chemin classe par classe, « Tu es ici »,
    classe suivante en pointillé ; toucher une étape lance la leçon. Vérifié sur l'émulateur.
