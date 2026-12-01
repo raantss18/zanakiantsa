@@ -120,8 +120,8 @@
    notes ; vérifié sur l'émulateur (gammes jouées jusqu'à l'étoile), **publié en 1.2.3** (build 2039), ⏳ tablettes.
    ✅ 2026-11-30 (ADR 0093) : bémols sur la portée et à la voix (« si bémol », « fa dièse »), gammes de fa et si♭,
    arpèges (do, fa, sol, la mineur) ; vérifié sur l'émulateur, **publié en 1.2.4** (build 2040, 2026-12-01), ⏳ tablettes. Reste : lecture sur deux portées et lecture rapide ; silences,
-   mesures 2/4 3/4 4/4, liaisons, triolets ; oreille (monter/descendre, intervalles, dictée) ; accords (renversements,
-   autres septièmes) ; arpèges sur deux octaves ; gamme mineure mélodique ;
+   mesures 2/4 3/4 4/4, liaisons, triolets ; oreille (monter/descendre, intervalles, dictée) ; accords (septièmes
+   autres que sol 7) ; arpèges sur deux octaves ; gamme mineure mélodique ;
    deux mains (quintes, basse d'Alberti) ; nuances, legato, staccato ; niveau au-dessus (esprit Czerny
    op. 599, Petit livre d'Anna Magdalena, Burgmüller op. 100).
    ✅ 2026-12-01 (ADR 0094) : gammes mineures (la mineur deux mains, mi et ré mineur harmoniques) ; ♯ qui disparaissait sous la clé
