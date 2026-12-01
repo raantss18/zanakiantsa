@@ -119,7 +119,7 @@
    ✅ 2026-11-30 (ADR 0092) : passage du pouce, gammes de do (deux mains), sol et ré majeur, doigté écrit au-dessus des
    notes ; vérifié sur l'émulateur (gammes jouées jusqu'à l'étoile), **publié en 1.2.3** (build 2039), ⏳ tablettes.
    ✅ 2026-11-30 (ADR 0093) : bémols sur la portée et à la voix (« si bémol », « fa dièse »), gammes de fa et si♭,
-   arpèges (do, fa, sol, la mineur) ; vérifié sur l'émulateur, ⏳ tablettes, ⏳ publication. Reste : lecture sur deux portées et lecture rapide ; silences,
+   arpèges (do, fa, sol, la mineur) ; vérifié sur l'émulateur, **publié en 1.2.4** (build 2040, 2026-12-01), ⏳ tablettes. Reste : lecture sur deux portées et lecture rapide ; silences,
    mesures 2/4 3/4 4/4, liaisons, triolets ; oreille (monter/descendre, intervalles, dictée) ; accords (renversements,
    septième) ; gammes mineures, arpèges sur deux octaves et à la main gauche ;
    deux mains (quintes, basse d'Alberti) ; nuances, legato, staccato ; niveau au-dessus (esprit Czerny
