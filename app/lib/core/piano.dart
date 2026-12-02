@@ -290,7 +290,8 @@ Map<String, String> pianoVars(String mode, String cible, {bool english = false})
   final names = [for (final m in task.notes) task.nameOf(m, english: english)].join(' ');
   return switch (mode) {
     'air' => {'mot': _airTitle(cible, english), 'rep': names},
-    'lire' => {'mot': '', 'rep': names},
+    // Lire et l'oreille : la question ne donne jamais les notes, ce sont elles qu'on cherche.
+    'lire' || 'oreille' => {'mot': '', 'rep': names},
     'rythme' => {
         'mot': [for (final b in task.beats) english ? rhythmNames[b]!.$2 : rhythmNames[b]!.$1].join(', '),
         'rep': [for (final b in task.beats) english ? rhythmNames[b]!.$2 : rhythmNames[b]!.$1].join(', '),

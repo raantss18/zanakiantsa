@@ -61,7 +61,8 @@ const letterModes = {'nom', 'casse', 'cursive', 'initiale', 'syllabe'};
 const dimensions = {'hauteur', 'intensite', 'duree', 'tempo'};
 const pieces = {'r', 'b', 'q', 'k', 'n', 'p'};
 /// ADR 0082 : modes de l'activité piano, et airs connus de `lib/core/piano.dart` (melodies).
-const pianoModes = {'trouver', 'suite', 'lire', 'air', 'rythme', 'accord'};
+// `oreille` (ADR 0096) : l'app joue des notes sans les montrer, l'enfant les retrouve au clavier.
+const pianoModes = {'trouver', 'suite', 'lire', 'air', 'rythme', 'accord', 'oreille'};
 const pianoMelodies = {'clair-de-la-lune', 'frere-jacques'};
 const chessModes = {'etoiles', 'prise', 'echec', 'mat'};
 const requiredPhrases = {'consigne', 'question', 'indice', 'exemple', 'demonstration', 'bravo'};

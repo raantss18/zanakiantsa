@@ -295,7 +295,7 @@ void main() {
 
   test('gammes : majeures, et un doigté jouable (le pouce passe sous le 2, le 3 ou le 4, jamais le 5)', () {
     final lessons = skills
-        .where((s) => !'${s['id']}'.startsWith('arpeges') && (s['parametres']['cibles'] as List).any((c) => '$c'.contains('/')))
+        .where((s) => !'${s['id']}'.startsWith('arpeges') && s['id'] != 'basse-alberti' && (s['parametres']['cibles'] as List).any((c) => '$c'.contains('/')))
         .toList();
     expect(
       lessons.map((s) => s['id']),
@@ -417,6 +417,41 @@ void main() {
           3 || 4 => left ? 4 : 2,
           _ => left ? 2 : 3,
         }, reason: cible);
+      }
+    }
+  });
+
+  test('oreille : la question ne donne pas les notes ; chaque fragment part de do, en position de do', () {
+    expect(pianoVars('oreille', 'do4 ré4')['mot'], '');
+    expect(pianoVars('oreille', 'do4 ré4')['rep'], 'do ré');
+    final s = skills.firstWhere((s) => s['id'] == 'oreille-position-do');
+    for (final c in s['parametres']['cibles'] as List) {
+      final t = pianoTask('oreille', c as String);
+      expect(t.notes.first, 60, reason: c);
+      expect(t.notes.every((m) => m >= 60 && m <= 67 && !isBlack(m)), isTrue, reason: c);
+      expect(t.accepts(1, t.notes[1] + 12), isFalse, reason: '$c : la hauteur exacte');
+    }
+  });
+
+  test('basse d\'Alberti : bas, haut, milieu, haut, sur un accord majeur, petit doigt en bas, pouce en haut', () {
+    final s = skills.firstWhere((s) => s['id'] == 'basse-alberti');
+    for (final c in s['parametres']['cibles'] as List) {
+      final t = pianoTask('suite', c as String);
+      expect(t.notes.length % 4, 0, reason: c);
+      for (var i = 0; i < t.notes.length; i += 4) {
+        final [lo, hi, mid, hi2] = t.notes.sublist(i, i + 4);
+        // Ordre de la page Wikipédia (ADR 0096) : note basse, note haute, note intermédiaire, note haute.
+        expect(hi2, hi, reason: c);
+        expect(lo < mid && mid < hi, isTrue, reason: c);
+        expect(hi - lo, lessThanOrEqualTo(9), reason: '$c : une main');
+        // Un accord majeur, à l'état fondamental ou renversé.
+        final classes = {for (final m in [lo, mid, hi]) m % 12};
+        expect(
+          [for (final r in classes) {r, (r + 4) % 12, (r + 7) % 12}].any((x) => x.containsAll(classes)),
+          isTrue,
+          reason: c,
+        );
+        expect(t.fingers!.sublist(i, i + 4), [5, 1, anyOf(2, 3), 1], reason: c);
       }
     }
   });

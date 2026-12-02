@@ -1,0 +1,27 @@
+id: basse-alberti
+titre: "La basse d'Alberti"
+niveau: CM1
+prerequis: [arpeges-main-gauche, renversements]
+programme: { source: alberti, texte: "Basse d'Alberti : note basse, note haute, note du milieu, note haute (do-sol-mi-sol)." }
+activite: piano
+# Doigté 5 1 3 1 (ou 5 1 2 1) : non donné par la source, supposé (ADR 0096).
+parametres: { mode: suite, cle: fa, cibles: ["do3/5 sol3/1 mi3/3 sol3/1", "do3/5 sol3/1 mi3/3 sol3/1 do3/5 sol3/1 mi3/3 sol3/1", "do3/5 la3/1 fa3/2 la3/1", "si2/5 sol3/1 ré3/3 sol3/1", "do3/5 sol3/1 mi3/3 sol3/1 do3/5 la3/1 fa3/2 la3/1", "do3/5 sol3/1 mi3/3 sol3/1 si2/5 sol3/1 ré3/3 sol3/1 do3/5 sol3/1 mi3/3 sol3/1"] }
+idee: "La basse d'Alberti joue un accord en morceaux, toujours dans le même ordre : la note du bas, la note du haut, celle du milieu, puis encore celle du haut. Do-sol-mi-sol, et l'accord se met à danser."
+phrases:
+  consigne: "Main gauche : joue l'accord en morceaux, bas, haut, milieu, haut, avec les doigts écrits au-dessus."
+  question: "Joue : {mot}."
+  indice: "Le petit doigt reste sur la note du bas, le pouce sur la note du haut ; le doigt du milieu tombe entre les deux."
+  exemple: "Écoute : bas, haut, milieu, haut. Do, sol, mi, sol."
+  demonstration: "Écoute : {rep}. Puis à toi."
+  bravo: "Bravo ! Ta main gauche a joué la basse d'Alberti : {rep}."
+
+en:
+  titre: "The Alberti bass"
+  idee: "The Alberti bass plays a chord in pieces, always in the same order: the bottom note, the top note, the middle one, then the top again. C-G-E-G, and the chord starts to dance."
+  phrases:
+    consigne: "Left hand: play the chord in pieces, bottom, top, middle, top, with the fingers written above."
+    question: "Play: {mot}."
+    indice: "The little finger stays on the bottom note, the thumb on the top note; the middle finger falls between them."
+    exemple: "Listen: bottom, top, middle, top. C, G, E, G."
+    demonstration: "Listen: {rep}. Then your turn."
+    bravo: "Well done! Your left hand played the Alberti bass: {rep}."

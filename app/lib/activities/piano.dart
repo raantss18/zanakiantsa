@@ -81,7 +81,8 @@ class _PianoActivityState extends State<PianoActivity> {
     }
     a.show('question').then((_) {
       // Un air : l'app le joue une fois avant que l'enfant essaie (comme le professeur au piano).
-      if (!a.example && mounted && mode == 'air') _demo();
+      // L'oreille (ADR 0096) : les notes à retrouver sonnent tout de suite.
+      if (!a.example && mounted && (mode == 'air' || mode == 'oreille')) _demo();
     });
   }
 
@@ -199,9 +200,11 @@ class _PianoActivityState extends State<PianoActivity> {
         if (!mounted) return;
         final ms = task.stepNotes(g);
         final beat = task.beats[task.groups.indexOf(g)];
+        // À l'oreille, les touches ne s'allument que pendant le cours et la correction : sinon la réponse se voit.
+        final see = mode != 'oreille' || a.demonstrate || a.solved || a.example;
         setState(() {
-          shown = ms.toSet();
-          _demoIndex = g;
+          shown = see ? ms.toSet() : const {};
+          _demoIndex = see ? g : -1;
         });
         for (final m in ms) {
           PianoSound.play(m, a.speech.playWav);
@@ -328,7 +331,16 @@ class _PianoActivityState extends State<PianoActivity> {
         while (isBlack(high)) {
           high++;
         }
-        Widget top() => mode == 'lire'
+        Widget top() => mode == 'oreille'
+            ? _EarCard(
+                count: task.notes.length,
+                done: a.solved ? task.notes.length : done,
+                names: [
+                  for (final m in task.notes) task.nameOf(m, english: english),
+                ],
+                reveal: reveal,
+              )
+            : mode == 'lire'
             ? Semantics(
                 image: true,
                 label: a.skill.params['cle'] == 'fa'
@@ -530,6 +542,57 @@ class _PianoActivityState extends State<PianoActivity> {
       },
     );
   }
+}
+
+/// L'oreille (ADR 0096) : une case par note à retrouver, « ? » tant qu'elle n'est pas jouée, son nom et une coche ensuite
+/// (jamais la couleur seule).
+class _EarCard extends StatelessWidget {
+  const _EarCard({
+    required this.count,
+    required this.done,
+    required this.names,
+    required this.reveal,
+  });
+  final int count, done;
+  final List<String> names;
+  final bool reveal;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: tf('Note {n} sur {total} à retrouver à l\'oreille', {
+      'n': min(done + 1, count),
+      'total': count,
+    }),
+    child: Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFF8A938D)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.hearing_rounded, size: 44, color: ink),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            alignment: WrapAlignment.center,
+            children: [
+              for (var i = 0; i < count; i++)
+                _NoteChip(
+                  label: i < done || reveal ? names[i] : '?',
+                  color: Colors.white,
+                  state: i < done ? _ChipState.done : _ChipState.now,
+                ),
+            ],
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 enum _ChipState { done, now }

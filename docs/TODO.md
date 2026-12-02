@@ -120,14 +120,16 @@
    notes ; vérifié sur l'émulateur (gammes jouées jusqu'à l'étoile), **publié en 1.2.3** (build 2039), ⏳ tablettes.
    ✅ 2026-11-30 (ADR 0093) : bémols sur la portée et à la voix (« si bémol », « fa dièse »), gammes de fa et si♭,
    arpèges (do, fa, sol, la mineur) ; vérifié sur l'émulateur, **publié en 1.2.4** (build 2040, 2026-12-01), ⏳ tablettes. Reste : lecture sur deux portées et lecture rapide ; silences,
-   mesures 2/4 3/4 4/4, liaisons, triolets ; oreille (monter/descendre, intervalles, dictée) ; accords (septièmes
+   mesures 2/4 3/4 4/4, liaisons, triolets ; oreille (intervalles, dictée écrite ; rejouer à l'oreille fait) ; accords (septièmes
    autres que sol 7) ; arpèges sur deux octaves ; gamme mineure mélodique ;
-   deux mains (quintes, basse d'Alberti) ; nuances, legato, staccato ; niveau au-dessus (esprit Czerny
+   deux mains (quintes ; basse d'Alberti faite) ; nuances, legato, staccato ; niveau au-dessus (esprit Czerny
    op. 599, Petit livre d'Anna Magdalena, Burgmüller op. 100).
    ✅ 2026-12-01 (ADR 0094) : gammes mineures (la mineur deux mains, mi et ré mineur harmoniques) ; ♯ qui disparaissait sous la clé
    en paysage corrigé ; vérifié sur l'émulateur, ⏳ tablettes, ⏳ publication.
    ✅ 2026-12-01 (ADR 0095) : arpèges main gauche (5 4 2 1), renversements, accord de sol 7 vers do ; secondes d'un
    accord qui se recouvraient corrigées ; vérifié sur l'émulateur, ⏳ tablettes, ⏳ publication.
+   ✅ 2026-12-02 (ADR 0096) : rejouer à l'oreille (nouveau mode, notes cachées, départ sur do) ; basse d'Alberti main
+   gauche (do-sol-mi-sol, fa, sol) ; vérifié sur l'émulateur, ⏳ tablettes, ⏳ publication.
 4. ⏳ **Approches par âge** pour échecs, code et dessin (≤ 7, 8–11, 12+ : jeu et voix / défis courts / théorie).
 5. ✅ **Carte de progression** (ADR 0089) : « Ma carte » dans chaque domaine, chemin classe par classe, « Tu es ici »,
    classe suivante en pointillé ; toucher une étape lance la leçon. Vérifié sur l'émulateur.

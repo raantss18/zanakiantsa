@@ -12,6 +12,7 @@ const enActivites = <String, String>{
   'Continuer': 'Keep going',
   'Pour entendre les notes de ton piano, l\'appli a besoin du micro. Le son reste dans l\'appareil : il n\'est ni enregistré ni envoyé. Demande à un adulte.': 'To hear your piano’s notes, the app needs the microphone. The sound stays on the device: it is never recorded or sent. Ask a grown-up.',
   'Une note sur la portée, en clé de fa': 'A note on the staff, bass clef',
+  'Note {n} sur {total} à retrouver à l\'oreille': 'Note {n} of {total} to find by ear',
   // core/fractions.dart
   'En bas, on écrit le nombre total de parts ; en haut, les parts coloriées.': 'At the bottom, we write how many parts there are in all; at the top, the coloured parts.',
   'Ça, ce sont les parts blanches. On compte les parts coloriées.': 'Those are the white parts. We count the coloured parts.',

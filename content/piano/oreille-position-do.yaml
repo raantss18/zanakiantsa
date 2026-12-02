@@ -1,0 +1,27 @@
+id: oreille-position-do
+titre: "Rejouer à l'oreille"
+niveau: GS
+prerequis: [air-frere-jacques]
+programme: { source: dictee, texte: "Dictée musicale par fragments, rejouée sur l'instrument : position de do, la première note est toujours do." }
+activite: piano
+# Fragments courts qui partent de do (choix de l'app, supposé ; ADR 0096). Les touches ne s'allument pas : on écoute.
+parametres: { mode: oreille, cibles: ["do4 ré4", "do4 mi4", "do4 ré4 mi4", "do4 sol4", "do4 mi4 sol4", "do4 ré4 do4", "do4 mi4 ré4", "do4 ré4 mi4 fa4 sol4", "do4 sol4 mi4 do4", "do4 fa4 mi4 ré4"] }
+idee: "Écouter, puis rejouer sans regarder la partition : la première note est toujours do, la suite se trouve en écoutant si ça monte ou si ça descend."
+phrases:
+  consigne: "Écoute les notes, puis rejoue-les. La première est toujours do."
+  question: "Écoute, puis rejoue ces notes en partant de do."
+  indice: "Rejoue do, puis écoute encore : la note suivante est-elle plus aiguë (à droite) ou plus grave (à gauche) ?"
+  exemple: "Écoute : do, puis la note suivante. Pour cette fois, je te montre les touches."
+  demonstration: "Écoute bien : {rep}. Puis à toi."
+  bravo: "Bravo, tu as l'oreille ! C'était {rep}."
+
+en:
+  titre: "Play it back by ear"
+  idee: "Listen, then play it back without looking at the score: the first note is always C; find the rest by hearing whether it goes up or down."
+  phrases:
+    consigne: "Listen to the notes, then play them back. The first one is always C."
+    question: "Listen, then play these notes back, starting on C."
+    indice: "Play C again, then listen once more: is the next note higher (to the right) or lower (to the left)?"
+    exemple: "Listen: C, then the next note. Just this once, I'll show you the keys."
+    demonstration: "Listen carefully: {rep}. Then your turn."
+    bravo: "Well done, you've got a good ear! It was {rep}."
