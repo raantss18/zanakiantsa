@@ -283,7 +283,10 @@ Map<String, dynamic> buildTheme(Directory dir) {
         if (cibles.isEmpty) fail(where, 'piano : au moins une cible');
         for (final c in cibles) {
           final ok = params['mode'] == 'rythme'
-              ? '$c'.split(' ').every((d) => const {'0.5', '1', '2', '3', '4'}.contains(d))
+              // ADR 0097 : « s1 » soupir, « s2 » demi-pause, jamais en premier ni en dernier (pas d'écart à mesurer).
+              ? '$c'.split(' ').every((d) => const {'0.5', '1', '2', '3', '4', 's1', 's2'}.contains(d)) &&
+                  !'$c'.startsWith('s') &&
+                  !'$c'.split(' ').last.startsWith('s')
               : params['mode'] == 'air'
               ? RegExp('^(${pianoMelodies.join('|')})(:[12])?(@(do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\\d)?\$').hasMatch('$c')
               : params['mode'] == 'accord'

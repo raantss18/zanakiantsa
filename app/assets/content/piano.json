@@ -75,7 +75,9 @@
     "renversement": "https://fr.wikipedia.org/wiki/Renversement_(musique)",
     "septieme": "https://fr.wikipedia.org/wiki/Accord_de_septi%C3%A8me_de_dominante",
     "alberti": "https://fr.wikipedia.org/wiki/Basse_d%27Alberti",
-    "dictee": "https://fr.wikipedia.org/wiki/Dict%C3%A9e_musicale"
+    "dictee": "https://fr.wikipedia.org/wiki/Dict%C3%A9e_musicale",
+    "quinte": "https://fr.wikipedia.org/wiki/Quinte",
+    "silences": "https://fr.wikipedia.org/wiki/Silence_en_musique"
   },
   "hors_ecole": true,
   "competences": [
@@ -643,6 +645,51 @@
       }
     },
     {
+      "id": "rythme-silences",
+      "titre": "Les silences : soupir et demi-pause",
+      "niveau": "CP",
+      "prerequis": [
+        "rythme-ronde"
+      ],
+      "programme": {
+        "source": "silences",
+        "texte": "Silences : le soupir vaut une noire, la demi-pause une blanche."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "rythme",
+        "cibles": [
+          "1 s1 1 1",
+          "1 1 s1 1",
+          "2 s2 1 1",
+          "1 s1 2 1",
+          "1 1 s2 2",
+          "2 s1 1 s1 1"
+        ]
+      },
+      "idee": "Un silence, c'est un moment où l'on ne joue pas, mais où l'on compte quand même. Le soupir dure comme une noire, un temps ; la demi-pause comme une blanche, deux temps.",
+      "phrases": {
+        "consigne": "Frappe les notes à ta vitesse ; pendant un silence, ne frappe pas, compte dans ta tête.",
+        "question": "Frappe : {mot}.",
+        "indice": "Compte à voix basse : la note, « un » ; le soupir, « chut » pendant un temps ; la demi-pause, « chut, chut ».",
+        "exemple": "Écoute le modèle : pendant le silence, rien ne sonne, mais le temps passe.",
+        "demonstration": "Écoute bien : {rep}. Puis frappe-le.",
+        "bravo": "Bravo ! Tu as bien attendu pendant les silences."
+      },
+      "en": {
+        "titre": "Rests: quarter and half rests",
+        "idee": "A rest is a moment when you don't play, but you still count. A quarter rest lasts as long as a quarter note, one beat; a half rest as long as a half note, two beats.",
+        "phrases": {
+          "consigne": "Tap the notes at your own speed; during a rest, don't tap, count in your head.",
+          "question": "Tap: {mot}.",
+          "indice": "Count quietly: a note, \"one\"; a quarter rest, \"shh\" for one beat; a half rest, \"shh, shh\".",
+          "exemple": "Listen to the model: during the rest nothing sounds, but time goes by.",
+          "demonstration": "Listen carefully: {rep}. Then tap it.",
+          "bravo": "Well done! You waited well during the rests."
+        }
+      }
+    },
+    {
       "id": "lire-cle-sol-2",
       "titre": "Lire de sol à ré",
       "niveau": "CE1",
@@ -950,6 +997,52 @@
           "exemple": "Listen to the model: three notes at the same time make a chord.",
           "demonstration": "Listen: {rep}. Then your turn.",
           "bravo": "Well done! You played the chords {rep}."
+        }
+      }
+    },
+    {
+      "id": "quintes-main-gauche",
+      "titre": "Les quintes, main gauche",
+      "niveau": "CE2",
+      "prerequis": [
+        "deux-mains-ensemble",
+        "accords-do-fa-sol"
+      ],
+      "programme": {
+        "source": "quinte",
+        "texte": "Quinte juste : do-sol, sept demi-tons ; la main gauche la tient sous la mélodie."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "accord",
+        "cibles": [
+          "do3+sol3:2 do3+sol3:2",
+          "do3+sol3:2 fa2+do3:2 do3+sol3:4",
+          "do3+sol3+do4 ré4 mi4 do4",
+          "do3+sol3+mi4 ré4 do3+sol3+do4:2",
+          "do3+sol3+do4 mi4 fa2+do3+fa4 mi4 sol2+ré3+ré4:2 do3+sol3+do4:2",
+          "do3+sol3+mi4 fa4 sol2+ré3+sol4:2 fa2+do3+fa4 mi4 sol2+ré3+ré4 do3+sol3+do4:3"
+        ]
+      },
+      "idee": "Une quinte, c'est do et sol joués ensemble : cinq notes de do à sol, en comptant les deux. La main gauche la tient, le pouce sur sol et le petit doigt sur do, pendant que la main droite chante.",
+      "phrases": {
+        "consigne": "La main gauche joue la quinte (deux notes ensemble) pendant que la main droite joue la mélodie.",
+        "question": "Joue : {mot}.",
+        "indice": "Pose d'abord la main gauche : petit doigt sur do, pouce sur sol. Elle ne bouge pas pendant que la main droite joue.",
+        "exemple": "Écoute : la quinte do-sol en bas, et la mélodie au-dessus.",
+        "demonstration": "Écoute : {rep}. Puis à toi.",
+        "bravo": "Bravo ! Les deux mains ensemble, avec une quinte : {rep}."
+      },
+      "en": {
+        "titre": "Fifths, left hand",
+        "idee": "A fifth is C and G played together: five notes from C to G, counting both. The left hand holds it, thumb on G and little finger on C, while the right hand sings.",
+        "phrases": {
+          "consigne": "The left hand plays the fifth (two notes together) while the right hand plays the melody.",
+          "question": "Play: {mot}.",
+          "indice": "Place your left hand first: little finger on C, thumb on G. It stays still while the right hand plays.",
+          "exemple": "Listen: the C-G fifth down low, and the melody above.",
+          "demonstration": "Listen: {rep}. Then your turn.",
+          "bravo": "Well done! Both hands together, with a fifth: {rep}."
         }
       }
     },

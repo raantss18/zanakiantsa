@@ -75,7 +75,7 @@ void main() {
     'le clavier : une touche par note, au toucher la bonne note part',
     (t) async {
       final h = t.ensureSemantics();
-    final played = <int>[];
+      final played = <int>[];
       await t.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -92,7 +92,7 @@ void main() {
       await t.tap(find.bySemanticsLabel('mi'));
       await t.tap(find.bySemanticsLabel('fa♯'));
       expect(played, [64, 66]);
-    h.dispose();
+      h.dispose();
     },
   );
 
@@ -125,16 +125,28 @@ void main() {
   test('un air transposé garde ses intervalles et reste dans cinq doigts', () {
     final sol = melodyOf('frere-jacques@sol4');
     expect(sol.first.$1, parseNote('sol4'));
-    expect(sol.map((n) => n.$1).reduce((a, b) => a > b ? a : b), parseNote('ré5'));
+    expect(
+      sol.map((n) => n.$1).reduce((a, b) => a > b ? a : b),
+      parseNote('ré5'),
+    );
     expect(melodyOf('clair-de-la-lune:2@do3').first.$1, parseNote('do3'));
-    expect(pianoVars('air', 'clair-de-la-lune:1@do3')['mot'], 'le début de « Au clair de la lune »');
+    expect(
+      pianoVars('air', 'clair-de-la-lune:1@do3')['mot'],
+      'le début de « Au clair de la lune »',
+    );
   });
 
   test('rythme : juste à toute vitesse, faux si une blanche est jouée comme une noire', () {
     const beats = [1.0, 1.0, 2.0, 1.0];
     expect(rhythmOk(beats, [0, 500, 1000, 2000]), isTrue);
-    expect(rhythmOk(beats, [0, 300, 610, 1190]), isTrue); // plus vite, toujours juste
-    expect(rhythmOk(beats, [0, 500, 1000, 1500]), isFalse); // blanche trop courte
+    expect(
+      rhythmOk(beats, [0, 300, 610, 1190]),
+      isTrue,
+    ); // plus vite, toujours juste
+    expect(
+      rhythmOk(beats, [0, 500, 1000, 1500]),
+      isFalse,
+    ); // blanche trop courte
     expect(rhythmOk(beats, [0, 500, 1000]), isFalse); // une note manque
     expect(rhythmOk(const [0.5, 0.5, 1, 1], [0, 250, 500, 1000]), isTrue);
     expect(pianoVars('rythme', '1 1 2')['mot'], 'noire, noire, blanche');
@@ -142,51 +154,93 @@ void main() {
 
   testWidgets('les figures de note se dessinent', (t) async {
     for (final b in [0.5, 1.0, 2.0, 3.0, 4.0]) {
-      await t.pumpWidget(MaterialApp(home: Center(child: SizedBox(width: 40, height: 70, child: CustomPaint(painter: NoteFigurePainter(b))))));
+      await t.pumpWidget(
+        MaterialApp(
+          home: Center(
+            child: SizedBox(
+              width: 40,
+              height: 70,
+              child: CustomPaint(painter: NoteFigurePainter(b)),
+            ),
+          ),
+        ),
+      );
       expect(t.takeException(), isNull);
     }
-    await t.pumpWidget(MaterialApp(home: Center(child: SizedBox(width: 360, height: 190, child: CustomPaint(painter: StaffPainter(parseNote('do3'), bass: true))))));
+    await t.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: SizedBox(
+            width: 360,
+            height: 190,
+            child: CustomPaint(
+              painter: StaffPainter(parseNote('do3'), bass: true),
+            ),
+          ),
+        ),
+      ),
+    );
     expect(t.takeException(), isNull);
   });
 
-  testWidgets('la partition se dessine : airs, main gauche, rythme, en cours et finie, étroite et large', (t) async {
-    for (final cible in ['clair-de-la-lune', 'frere-jacques@sol4', 'clair-de-la-lune@do3']) {
-      final task = pianoTask('air', cible);
-      for (final w in [360.0, 1100.0]) {
-        for (final done in [0, 3, task.notes.length - 1]) {
-          await t.pumpWidget(MaterialApp(
-            home: Center(
-              child: SizedBox(
-                width: w,
-                height: 200,
-                child: CustomPaint(
-                  painter: ScorePainter(
-                    notes: task.notes,
-                    beats: task.beats,
-                    done: done,
-                    bass: task.notes.reduce((a, b) => a > b ? a : b) < 60,
-                    labels: [for (final m in task.notes) noteName(m)],
+  testWidgets(
+    'la partition se dessine : airs, main gauche, rythme, en cours et finie, étroite et large',
+    (t) async {
+      for (final cible in [
+        'clair-de-la-lune',
+        'frere-jacques@sol4',
+        'clair-de-la-lune@do3',
+      ]) {
+        final task = pianoTask('air', cible);
+        for (final w in [360.0, 1100.0]) {
+          for (final done in [0, 3, task.notes.length - 1]) {
+            await t.pumpWidget(
+              MaterialApp(
+                home: Center(
+                  child: SizedBox(
+                    width: w,
+                    height: 200,
+                    child: CustomPaint(
+                      painter: ScorePainter(
+                        notes: task.notes,
+                        beats: task.beats,
+                        done: done,
+                        bass: task.notes.reduce((a, b) => a > b ? a : b) < 60,
+                        labels: [for (final m in task.notes) noteName(m)],
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ));
-          expect(t.takeException(), isNull, reason: '$cible $w $done');
+            );
+            expect(t.takeException(), isNull, reason: '$cible $w $done');
+          }
         }
       }
-    }
-    final r = pianoTask('rythme', '0.5 0.5 1 2 3 4');
-    await t.pumpWidget(MaterialApp(
-      home: Center(
-        child: SizedBox(
-          width: 500,
-          height: 180,
-          child: CustomPaint(painter: ScorePainter(notes: r.notes, beats: r.beats, done: 2, rhythmOnly: true, labels: const ['a', 'b', 'c', 'd', 'e', 'f'], finished: true)),
+      final r = pianoTask('rythme', '0.5 0.5 1 2 3 4');
+      await t.pumpWidget(
+        MaterialApp(
+          home: Center(
+            child: SizedBox(
+              width: 500,
+              height: 180,
+              child: CustomPaint(
+                painter: ScorePainter(
+                  notes: r.notes,
+                  beats: r.beats,
+                  done: 2,
+                  rhythmOnly: true,
+                  labels: const ['a', 'b', 'c', 'd', 'e', 'f'],
+                  finished: true,
+                ),
+              ),
+            ),
+          ),
         ),
-      ),
-    ));
-    expect(t.takeException(), isNull);
-  });
+      );
+      expect(t.takeException(), isNull);
+    },
+  );
 
   // ADR 0091 : accords et deux mains.
   test('accord : moments, notes de chaque moment, durées', () {
@@ -197,7 +251,10 @@ void main() {
     expect(t.stepNotes(2), [60, 64, 67]);
     expect(t.beats, [1, 1, 2, 1, 1, 1]);
     expect(t.grandStaff, isTrue);
-    expect(pianoVars('accord', 'do4+mi4+sol4 la3+do4+mi4')['mot'], 'do-mi-sol, la-do-mi');
+    expect(
+      pianoVars('accord', 'do4+mi4+sol4 la3+do4+mi4')['mot'],
+      'do-mi-sol, la-do-mi',
+    );
     expect(() => pianoTask('accord', 'do4+do4'), throwsFormatException);
     // Une note par moment ailleurs : les suites ne changent pas.
     final s = pianoTask('suite', 'do4 ré4');
@@ -211,91 +268,129 @@ void main() {
     expect(pianoTask('suite', 'do3 do4').grandStaff, isTrue);
   });
 
-  final content = jsonDecode(File('assets/content/piano.json').readAsStringSync()) as Map;
-  final skills = [for (final s in content['competences'] as List) Map<String, dynamic>.from(s as Map)];
-  test('les leçons d\'accords et à deux mains se jouent avec cinq doigts par main', () {
-    final lessons = skills.where((s) => s['parametres']['mode'] == 'accord').toList();
-    expect(lessons.length, greaterThanOrEqualTo(3));
-    for (final s in lessons) {
-      for (final c in s['parametres']['cibles'] as List) {
-        final t = pianoTask('accord', c as String);
-        for (var g = 0; g < t.steps; g++) {
-          final ms = t.stepNotes(g);
-          final left = ms.where((m) => t.grandStaff && m < 60).toList();
-          final right = ms.where((m) => !t.grandStaff || m >= 60).toList();
-          // Une main ne joue pas deux fois la même touche, et tient dans une quinte (cinq doigts) ou une sixte.
-          expect(left.length, lessThanOrEqualTo(1), reason: '${s['id']} $c');
-          if (right.length > 1) {
-            expect(right.last - right.first, lessThanOrEqualTo(9), reason: '${s['id']} $c');
-          }
-          // Deux mains : la gauche en position de do grave (do3 à sol3).
-          for (final m in left) {
-            expect(m, inInclusiveRange(48, 55), reason: '${s['id']} $c');
+  final content =
+      jsonDecode(File('assets/content/piano.json').readAsStringSync()) as Map;
+  final skills = [
+    for (final s in content['competences'] as List)
+      Map<String, dynamic>.from(s as Map),
+  ];
+  test(
+    'les leçons d\'accords et à deux mains se jouent avec cinq doigts par main',
+    () {
+      final lessons = skills
+          .where((s) => s['parametres']['mode'] == 'accord')
+          .toList();
+      expect(lessons.length, greaterThanOrEqualTo(3));
+      for (final s in lessons) {
+        for (final c in s['parametres']['cibles'] as List) {
+          final t = pianoTask('accord', c as String);
+          for (var g = 0; g < t.steps; g++) {
+            final ms = t.stepNotes(g);
+            final left = ms.where((m) => t.grandStaff && m < 60).toList();
+            final right = ms.where((m) => !t.grandStaff || m >= 60).toList();
+            // Une main ne joue pas deux fois la même touche, et tient dans une quinte (cinq doigts) ou une sixte.
+            for (final hand in [left, right]) {
+              if (hand.length > 1) {
+                expect(
+                  hand.last - hand.first,
+                  lessThanOrEqualTo(9),
+                  reason: '${s['id']} $c',
+                );
+              }
+            }
+            // Deux mains : la gauche dans le grave, de fa2 (quinte fa-do, ADR 0097) à sol3.
+            for (final m in left) {
+              expect(m, inInclusiveRange(41, 55), reason: '${s['id']} $c');
+            }
           }
         }
       }
-    }
-  });
+    },
+  );
 
-  test('les accords nommés sont justes : do, fa, sol majeurs ; la, ré, mi mineurs', () {
-    Set<int> classes(String c) => {for (final m in pianoTask('accord', c).notes) m % 12};
-    expect(classes('do4+mi4+sol4'), {0, 4, 7});
-    expect(classes('do4+fa4+la4'), {5, 9, 0}); // fa-la-do, renversé
-    expect(classes('si3+ré4+sol4'), {7, 11, 2}); // sol-si-ré, renversé
-    expect(classes('la3+do4+mi4'), {9, 0, 4});
-    expect(classes('ré4+fa4+la4'), {2, 5, 9});
-    expect(classes('mi4+sol4+si4'), {4, 7, 11});
-  });
+  test(
+    'les accords nommés sont justes : do, fa, sol majeurs ; la, ré, mi mineurs',
+    () {
+      Set<int> classes(String c) => {
+        for (final m in pianoTask('accord', c).notes) m % 12,
+      };
+      expect(classes('do4+mi4+sol4'), {0, 4, 7});
+      expect(classes('do4+fa4+la4'), {5, 9, 0}); // fa-la-do, renversé
+      expect(classes('si3+ré4+sol4'), {7, 11, 2}); // sol-si-ré, renversé
+      expect(classes('la3+do4+mi4'), {9, 0, 4});
+      expect(classes('ré4+fa4+la4'), {2, 5, 9});
+      expect(classes('mi4+sol4+si4'), {4, 7, 11});
+    },
+  );
 
-  testWidgets('accords et deux portées se dessinent : en cours, à moitié joué, fini, étroit et large', (t) async {
-    for (final c in [
-      'do3+do4 do4 do4 ré4 do3+mi4:2 sol3+ré4:2',
-      'do4+mi4+sol4:2 do4+fa4+la4:2 si3+ré4+sol4:2 do4+mi4+sol4:2',
-      'do3 ré3 mi3 do4 ré4 mi4',
-    ]) {
-      final task = c.contains('+') ? pianoTask('accord', c) : pianoTask('suite', c);
-      for (final w in [360.0, 1100.0]) {
-        for (final done in [0, 1, task.steps - 1]) {
-          await t.pumpWidget(MaterialApp(
-            home: Center(
-              child: SizedBox(
-                width: w,
-                height: 290,
-                child: CustomPaint(
-                  painter: ScorePainter(
-                    notes: task.notes,
-                    beats: task.beats,
-                    groups: task.groups,
-                    got: {task.groups.indexOf(done)},
-                    grand: task.grandStaff,
-                    done: done,
-                    lit: done,
-                    labels: [
-                      for (final (i, m) in task.notes.indexed)
-                        task.groups.indexOf(task.groups[i]) == i ? noteName(m) : '',
-                    ],
+  testWidgets(
+    'accords et deux portées se dessinent : en cours, à moitié joué, fini, étroit et large',
+    (t) async {
+      for (final c in [
+        'do3+do4 do4 do4 ré4 do3+mi4:2 sol3+ré4:2',
+        'do4+mi4+sol4:2 do4+fa4+la4:2 si3+ré4+sol4:2 do4+mi4+sol4:2',
+        'do3 ré3 mi3 do4 ré4 mi4',
+      ]) {
+        final task = c.contains('+')
+            ? pianoTask('accord', c)
+            : pianoTask('suite', c);
+        for (final w in [360.0, 1100.0]) {
+          for (final done in [0, 1, task.steps - 1]) {
+            await t.pumpWidget(
+              MaterialApp(
+                home: Center(
+                  child: SizedBox(
+                    width: w,
+                    height: 290,
+                    child: CustomPaint(
+                      painter: ScorePainter(
+                        notes: task.notes,
+                        beats: task.beats,
+                        groups: task.groups,
+                        got: {task.groups.indexOf(done)},
+                        grand: task.grandStaff,
+                        done: done,
+                        lit: done,
+                        labels: [
+                          for (final (i, m) in task.notes.indexed)
+                            task.groups.indexOf(task.groups[i]) == i
+                                ? noteName(m)
+                                : '',
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ));
-          expect(t.takeException(), isNull, reason: '$c $w $done');
+            );
+            expect(t.takeException(), isNull, reason: '$c $w $done');
+          }
         }
       }
-    }
-  });
+    },
+  );
 
-  test('doigté : « do4/1 » donne la note et le doigt ; sans doigt, pas de doigté', () {
-    final t = pianoTask('suite', 'do4/1 ré4/2 fa4/1');
-    expect(t.notes, [60, 62, 65]);
-    expect(t.fingers, [1, 2, 1]);
-    expect(pianoTask('suite', 'do4 ré4').fingers, isNull);
-    expect(pianoVars('suite', 'do4/1 ré4/2')['mot'], 'do ré');
-  });
+  test(
+    'doigté : « do4/1 » donne la note et le doigt ; sans doigt, pas de doigté',
+    () {
+      final t = pianoTask('suite', 'do4/1 ré4/2 fa4/1');
+      expect(t.notes, [60, 62, 65]);
+      expect(t.fingers, [1, 2, 1]);
+      expect(pianoTask('suite', 'do4 ré4').fingers, isNull);
+      expect(pianoVars('suite', 'do4/1 ré4/2')['mot'], 'do ré');
+    },
+  );
 
   test('gammes : majeures, et un doigté jouable (le pouce passe sous le 2, le 3 ou le 4, jamais le 5)', () {
     final lessons = skills
-        .where((s) => !'${s['id']}'.startsWith('arpeges') && s['id'] != 'basse-alberti' && (s['parametres']['cibles'] as List).any((c) => '$c'.contains('/')))
+        .where(
+          (s) =>
+              !'${s['id']}'.startsWith('arpeges') &&
+              s['id'] != 'basse-alberti' &&
+              (s['parametres']['cibles'] as List).any(
+                (c) => '$c'.contains('/'),
+              ),
+        )
         .toList();
     expect(
       lessons.map((s) => s['id']),
@@ -313,7 +408,9 @@ void main() {
       ]),
     );
     for (final s in lessons) {
-      final id = s['id'] as String, left = id.contains('main-gauche'), minor = id.contains('mineur');
+      final id = s['id'] as String,
+          left = id.contains('main-gauche'),
+          minor = id.contains('mineur');
       for (final c in s['parametres']['cibles'] as List) {
         final t = pianoTask('suite', c as String);
         final f = t.fingers!;
@@ -321,7 +418,11 @@ void main() {
         for (var i = 0; i + 1 < t.notes.length; i++) {
           final step = t.notes[i + 1] - t.notes[i];
           // Le pas de la 6e à la 7e note d'une gamme mineure harmonique : un ton et demi (seconde augmentée).
-          expect(step.abs(), inInclusiveRange(1, minor ? 3 : 2), reason: '$id $c : note $i');
+          expect(
+            step.abs(),
+            inInclusiveRange(1, minor ? 3 : 2),
+            reason: '$id $c : note $i',
+          );
           // Vers le petit doigt (main droite qui monte, main gauche qui descend) ou vers le pouce.
           final out = (step > 0) != left;
           final (a, b) = (f[i]!, f[i + 1]!);
@@ -332,15 +433,35 @@ void main() {
         }
         // Une gamme entière qui monte : tons et demi-tons de la gamme majeure, doigté de pianoscales.org (ADR 0092, 0093).
         if (t.notes.length == 8 && t.notes.last - t.notes.first == 12) {
-          final steps = [for (var i = 0; i < 7; i++) t.notes[i + 1] - t.notes[i]];
+          final steps = [
+            for (var i = 0; i < 7; i++) t.notes[i + 1] - t.notes[i],
+          ];
           // Majeure, ou mineure naturelle ou harmonique (pianoscales.org, ADR 0092 à 0094).
-          expect(steps, minor ? anyOf(equals([2, 1, 2, 2, 1, 2, 2]), equals([2, 1, 2, 2, 1, 3, 1])) : [2, 2, 1, 2, 2, 2, 1], reason: c);
+          expect(
+            steps,
+            minor
+                ? anyOf(
+                    equals([2, 1, 2, 2, 1, 2, 2]),
+                    equals([2, 1, 2, 2, 1, 3, 1]),
+                  )
+                : [2, 2, 1, 2, 2, 2, 1],
+            reason: c,
+          );
           final expected = left
               ? const [5, 4, 3, 2, 1, 3, 2, 1]
               : switch (t.notes.first % 12) {
                   5 => const [1, 2, 3, 4, 1, 2, 3, 4], // fa
                   10 => const [2, 1, 2, 3, 1, 2, 3, 4], // si♭
-                  _ => const [1, 2, 3, 1, 2, 3, 4, 5], // do, sol, ré, et les mineures la, mi, ré
+                  _ => const [
+                    1,
+                    2,
+                    3,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                  ], // do, sol, ré, et les mineures la, mi, ré
                 };
           expect(f, expected, reason: c);
         }
@@ -351,25 +472,32 @@ void main() {
           _ => const <int>{},
         };
         for (final m in t.notes.where(isBlack)) {
-          expect(t.flats.contains(m), flatClasses.contains(m % 12), reason: '$id $c');
+          expect(
+            t.flats.contains(m),
+            flatClasses.contains(m % 12),
+            reason: '$id $c',
+          );
         }
       }
     }
   });
 
-  test('accord avec une seconde : les deux notes voisines ne se recouvrent pas', () {
-    // si-ré-fa-sol en clé de sol (pas : -1, 1, 3, 4), hampe vers le haut : sol passe à droite.
-    const g7 = [-1.0, 1.0, 3.0, 4.0];
-    expect([for (final x in g7) headShift(g7, x, true)], [0, 0, 0, 1]);
-    // Hampe vers le bas : la note du bas de la seconde passe à gauche.
-    expect([for (final x in g7) headShift(g7, x, false)], [0, 0, -1, 0]);
-    // Trois notes voisines : une sur deux seulement change de côté.
-    const cluster = [0.0, 1.0, 2.0];
-    expect([for (final x in cluster) headShift(cluster, x, true)], [0, 1, 0]);
-    // Accord en tierces : rien ne bouge.
-    const triad = [0.0, 2.0, 4.0];
-    expect([for (final x in triad) headShift(triad, x, true)], [0, 0, 0]);
-  });
+  test(
+    'accord avec une seconde : les deux notes voisines ne se recouvrent pas',
+    () {
+      // si-ré-fa-sol en clé de sol (pas : -1, 1, 3, 4), hampe vers le haut : sol passe à droite.
+      const g7 = [-1.0, 1.0, 3.0, 4.0];
+      expect([for (final x in g7) headShift(g7, x, true)], [0, 0, 0, 1]);
+      // Hampe vers le bas : la note du bas de la seconde passe à gauche.
+      expect([for (final x in g7) headShift(g7, x, false)], [0, 0, -1, 0]);
+      // Trois notes voisines : une sur deux seulement change de côté.
+      const cluster = [0.0, 1.0, 2.0];
+      expect([for (final x in cluster) headShift(cluster, x, true)], [0, 1, 0]);
+      // Accord en tierces : rien ne bouge.
+      const triad = [0.0, 2.0, 4.0];
+      expect([for (final x in triad) headShift(triad, x, true)], [0, 0, 0]);
+    },
+  );
 
   test('défilement : la note en cours garde la place de son ♯ après la clé (partition étroite en paysage)', () {
     // Mesures de l'émulateur du 2026-12-01 : partition de 420 px, interligne 24.
@@ -387,21 +515,25 @@ void main() {
     expect(scoreScroll(xs, 3, 300, 420, clefW, gap), 0);
   });
 
-  test('bémols : si♭ s\'écrit et se nomme si♭, à la place du si sur la portée', () {
-    final t = pianoTask('suite', 'la4 sib4 si♭4 do5');
-    expect(t.notes, [69, 70, 70, 72]);
-    expect(t.flats, {70});
-    expect(t.nameOf(70), 'si♭');
-    expect(t.nameOf(70, english: true), 'B♭');
-    expect(noteName(70), 'la♯');
-    expect(pianoVars('suite', 'fa4 sib4 mib5')['mot'], 'fa si♭ mi♭');
-    expect(pianoTask('accord', 'sib3+ré4+fa4').flats, {58});
-  });
+  test(
+    'bémols : si♭ s\'écrit et se nomme si♭, à la place du si sur la portée',
+    () {
+      final t = pianoTask('suite', 'la4 sib4 si♭4 do5');
+      expect(t.notes, [69, 70, 70, 72]);
+      expect(t.flats, {70});
+      expect(t.nameOf(70), 'si♭');
+      expect(t.nameOf(70, english: true), 'B♭');
+      expect(noteName(70), 'la♯');
+      expect(pianoVars('suite', 'fa4 sib4 mib5')['mot'], 'fa si♭ mi♭');
+      expect(pianoTask('accord', 'sib3+ré4+fa4').flats, {58});
+    },
+  );
 
   test('arpèges : les notes de l\'accord, doigts 1 2 3 5 à droite, 5 4 2 1 à gauche (en montant)', () {
     for (final c in [
       for (final s in skills.where((s) => '${s['id']}'.startsWith('arpeges')))
-        for (final c in s['parametres']['cibles'] as List) (s['id'] == 'arpeges-main-gauche', '$c'),
+        for (final c in s['parametres']['cibles'] as List)
+          (s['id'] == 'arpeges-main-gauche', '$c'),
     ]) {
       final (left, cible) = c;
       final t = pianoTask('suite', cible);
@@ -409,7 +541,12 @@ void main() {
       // Accord parfait : la tonique, la tierce (majeure ou mineure), la quinte, l'octave.
       final classes = {for (final m in t.notes) (m - root) % 12};
       expect(classes.difference({0, 3, 4, 7}), isEmpty, reason: cible);
-      expect(classes.containsAll({0, 7}) && (classes.contains(3) != classes.contains(4)), isTrue, reason: cible);
+      expect(
+        classes.containsAll({0, 7}) &&
+            (classes.contains(3) != classes.contains(4)),
+        isTrue,
+        reason: cible,
+      );
       for (final (i, m) in t.notes.indexed) {
         // Ligne « 1231235 / 5421421 » de la page de Miami, une octave (ADR 0093, 0095).
         expect(t.fingers![i], switch ((m - root) % 12) {
@@ -421,6 +558,92 @@ void main() {
     }
   });
 
+  test('silences : le soupir et la demi-pause allongent l\'attente, ne se frappent pas et sont nommés', () {
+    final t = pianoTask('rythme', '1 s1 2 s2 1');
+    expect(t.notes.length, 3);
+    expect(t.rests, {0: 1.0, 1: 2.0});
+    expect([for (var i = 0; i < 3; i++) t.gapAfter(i)], [2.0, 4.0, 1.0]);
+    expect(
+      pianoVars('rythme', '1 s1 2 s2 1')['mot'],
+      'noire, soupir, blanche, demi-pause, noire',
+    );
+    // Frappé sans attendre pendant le soupir : faux ; en l'attendant : juste.
+    final gaps = [for (var i = 0; i < 3; i++) t.gapAfter(i)];
+    expect(rhythmOk(gaps, [0, 1000, 3000]), isTrue);
+    expect(rhythmOk(gaps, [0, 1000, 2000]), isFalse);
+    expect(() => pianoTask('rythme', 's1 1'), throwsFormatException);
+    final s = skills.firstWhere((s) => s['id'] == 'rythme-silences');
+    for (final c in s['parametres']['cibles'] as List) {
+      expect(pianoTask('rythme', c as String).rests, isNotEmpty, reason: c);
+    }
+  });
+
+  testWidgets(
+    'silences dessinés : soupir et demi-pause, avec leur nom, étroit et large',
+    (t) async {
+      final task = pianoTask('rythme', '1 s1 2 s2 1 1');
+      for (final w in [360.0, 1100.0]) {
+        for (final done in [0, 2]) {
+          await t.pumpWidget(
+            MaterialApp(
+              home: Center(
+                child: SizedBox(
+                  width: w,
+                  height: 210,
+                  child: CustomPaint(
+                    painter: ScorePainter(
+                      notes: task.notes,
+                      beats: task.beats,
+                      done: done,
+                      rhythmOnly: true,
+                      rests: task.rests,
+                      restLabels: const {0: 'soupir', 1: 'demi-pause'},
+                      labels: [for (final b in task.beats) rhythmNames[b]!.$1],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+          expect(t.takeException(), isNull);
+        }
+      }
+    },
+  );
+
+  test('partition : deux noms voisins ne se touchent pas (accord long, silence)', () {
+    // « ré » (étroit) puis « do-sol-mi » (large) : la place tient compte des deux moitiés.
+    final (xs, _, _) = scoreLayout(start: 0, widths: [40, 40], halves: [10, 50]);
+    expect(xs[1] - xs[0], greaterThanOrEqualTo(10 + 50 + 18));
+    // « noire », un silence « demi-pause », puis « blanche ».
+    final (ys, rests, end) = scoreLayout(
+      start: 0,
+      widths: [40, 40],
+      halves: [25, 30],
+      rests: {0: (40, 45)},
+    );
+    expect(rests[0]! - ys[0], greaterThanOrEqualTo(25 + 45 + 18));
+    expect(ys[1] - rests[0]!, greaterThanOrEqualTo(45 + 30 + 18));
+    expect(end, greaterThan(ys[1]));
+  });
+
+  test('quintes : la main gauche tient une quinte juste (7 demi-tons) sous la mélodie', () {
+    final s = skills.firstWhere((s) => s['id'] == 'quintes-main-gauche');
+    for (final c in s['parametres']['cibles'] as List) {
+      final t = pianoTask('accord', c as String);
+      for (var g = 0; g < t.steps; g++) {
+        final left = [
+          for (final m in t.stepNotes(g))
+            if (m < 60) m,
+        ];
+        if (left.isEmpty) continue;
+        expect(left.length, 2, reason: '$c : moment $g');
+        expect(left[1] - left[0], 7, reason: '$c : moment $g');
+      }
+      expect(t.notes.any((m) => m < 60), isTrue, reason: c);
+    }
+  });
+
   test('oreille : la question ne donne pas les notes ; chaque fragment part de do, en position de do', () {
     expect(pianoVars('oreille', 'do4 ré4')['mot'], '');
     expect(pianoVars('oreille', 'do4 ré4')['rep'], 'do ré');
@@ -428,8 +651,16 @@ void main() {
     for (final c in s['parametres']['cibles'] as List) {
       final t = pianoTask('oreille', c as String);
       expect(t.notes.first, 60, reason: c);
-      expect(t.notes.every((m) => m >= 60 && m <= 67 && !isBlack(m)), isTrue, reason: c);
-      expect(t.accepts(1, t.notes[1] + 12), isFalse, reason: '$c : la hauteur exacte');
+      expect(
+        t.notes.every((m) => m >= 60 && m <= 67 && !isBlack(m)),
+        isTrue,
+        reason: c,
+      );
+      expect(
+        t.accepts(1, t.notes[1] + 12),
+        isFalse,
+        reason: '$c : la hauteur exacte',
+      );
     }
   });
 
@@ -445,9 +676,13 @@ void main() {
         expect(lo < mid && mid < hi, isTrue, reason: c);
         expect(hi - lo, lessThanOrEqualTo(9), reason: '$c : une main');
         // Un accord majeur, à l'état fondamental ou renversé.
-        final classes = {for (final m in [lo, mid, hi]) m % 12};
+        final classes = {
+          for (final m in [lo, mid, hi]) m % 12,
+        };
         expect(
-          [for (final r in classes) {r, (r + 4) % 12, (r + 7) % 12}].any((x) => x.containsAll(classes)),
+          [
+            for (final r in classes) {r, (r + 4) % 12, (r + 7) % 12},
+          ].any((x) => x.containsAll(classes)),
           isTrue,
           reason: c,
         );
@@ -485,13 +720,26 @@ void main() {
       final t = pianoTask('accord', c as String);
       for (var g = 0; g < t.steps; g++) {
         final cl = {for (final m in t.stepNotes(g)) m % 12};
-        expect(cl.difference({7, 11, 2, 5}).isEmpty || cl.difference({0, 4, 7}).isEmpty, isTrue, reason: c);
+        expect(
+          cl.difference({7, 11, 2, 5}).isEmpty ||
+              cl.difference({0, 4, 7}).isEmpty,
+          isTrue,
+          reason: c,
+        );
         if (cl.length == 4 && g + 1 < t.steps) {
-          expect({for (final m in t.stepNotes(g + 1)) m % 12}, {0, 4, 7}, reason: c);
+          expect(
+            {for (final m in t.stepNotes(g + 1)) m % 12},
+            {0, 4, 7},
+            reason: c,
+          );
           resolved = true;
         }
       }
-      expect(t.grandStaff, isFalse, reason: '$c : une seule portée, main droite');
+      expect(
+        t.grandStaff,
+        isFalse,
+        reason: '$c : une seule portée, main droite',
+      );
     }
     expect(resolved, isTrue);
   });

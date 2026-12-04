@@ -199,7 +199,8 @@ class _PianoActivityState extends State<PianoActivity> {
       for (var g = 0; g < task.steps; g++) {
         if (!mounted) return;
         final ms = task.stepNotes(g);
-        final beat = task.beats[task.groups.indexOf(g)];
+        // Le silence après la note compte dans l'attente (ADR 0097).
+        final beat = task.gapAfter(task.groups.indexOf(g));
         // À l'oreille, les touches ne s'allument que pendant le cours et la correction : sinon la réponse se voit.
         final see = mode != 'oreille' || a.demonstrate || a.solved || a.example;
         setState(() {
@@ -239,7 +240,9 @@ class _PianoActivityState extends State<PianoActivity> {
       taps.add(DateTime.now().millisecondsSinceEpoch);
       setState(() => done++);
       if (done == task.notes.length) {
-        final ok = rhythmOk(task.beats, taps);
+        final ok = rhythmOk([
+          for (var i = 0; i < task.notes.length; i++) task.gapAfter(i),
+        ], taps);
         if (!ok) {
           setState(() {
             done = 0;
@@ -406,6 +409,15 @@ class _PianoActivityState extends State<PianoActivity> {
                           a.skill.params['cle'] == 'fa' ||
                           task.notes.reduce(max) < 60,
                       rhythmOnly: mode == 'rythme',
+                      rests: task.rests,
+                      restLabels: mode == 'rythme'
+                          ? {
+                              for (final e in task.rests.entries)
+                                e.key: english
+                                    ? restNames[e.value]?.$2 ?? ''
+                                    : restNames[e.value]?.$1 ?? '',
+                            }
+                          : const {},
                       // Le doigté au-dessus de la portée (ADR 0092) : 1 = pouce.
                       fingering: task.fingers != null,
                       flats: task.flats,
@@ -1059,7 +1071,14 @@ class ScorePainter extends CustomPainter {
     this.above,
     this.fingering = false,
     this.flats = const {},
+    this.rests = const {},
+    this.restLabels = const {},
   });
+
+  /// Les silences (ADR 0097) : après la note [i], un silence de [rests][i] temps (soupir 1, demi-pause 2), écrit à sa
+  /// place avec son nom dessous ([restLabels]).
+  final Map<int, double> rests;
+  final Map<int, String> restLabels;
 
   /// Touches noires écrites en bémol (ADR 0093) : à la place de la note d'au-dessus, avec ♭.
   final Set<int> flats;
@@ -1134,22 +1153,41 @@ class ScorePainter extends CustomPainter {
     final clefW = gap * 4.2;
     final steps = notes.isEmpty ? 0 : _g(notes.length - 1) + 1;
     final xs = <double>[];
+    final restAt = <(int, double, double)>[];
     // Un dièse ou un bémol devant la première note : de la place, sinon la clé le cache (si♭ au début, émulateur).
     final sharpFirst = !rhythmOnly && notes.isNotEmpty && [
       for (final (i, m) in notes.indexed)
         if (_g(i) == 0) m,
     ].any(isBlack);
     var x = clefW + gap * (sharpFirst ? 2.9 : 1.5);
-    for (var g = 0; g < steps; g++) {
-      final first = [for (var i = 0; i < notes.length; i++) i].firstWhere((i) => _g(i) == g);
-      var w = max(gap * 3.4, beats[first] * gap * 2.4);
-      final named = labels != null && labels![first].isNotEmpty;
-      // Le premier nom ne passe pas sous la clé (« do-do » était caché, émulateur 2026-11-30).
-      if (g == 0 && named) x = max(x, clefW + label(first, true).width / 2 + 12);
-      if (named) w = max(w, label(first, true).width + 18);
-      xs.add(x);
-      x += w;
+    final firsts = [
+      for (var g = 0; g < steps; g++)
+        [for (var i = 0; i < notes.length; i++) i].firstWhere((i) => _g(i) == g),
+    ];
+    // La moitié de la largeur du nom écrit sous un moment (0 sans nom).
+    double half(int g) => g >= steps || labels == null || labels![firsts[g]].isEmpty
+        ? 0
+        : label(firsts[g], true).width / 2;
+    double restHalf(int i) {
+      final name = rests[i] == null ? '' : restLabels[i] ?? '';
+      return name.isEmpty ? 0 : _text(name, labelZone).width / 2;
     }
+    if (steps > 0 && half(0) > 0) x = max(x, clefW + half(0) + 12);
+    final (stepXs, restXs, end) = scoreLayout(
+      start: x,
+      widths: [for (final i in firsts) max(gap * 3.4, beats[i] * gap * 2.4)],
+      halves: [for (var g = 0; g < steps; g++) half(g)],
+      rests: {
+        for (var g = 0; g < steps; g++)
+          if (rests[firsts[g]] case final r?)
+            g: (max(gap * 3.4, r * gap * 2.4), restHalf(firsts[g])),
+      },
+    );
+    xs.addAll(stepXs);
+    for (final MapEntry(key: g, value: rx) in restXs.entries) {
+      restAt.add((firsts[g], rx, rests[firsts[g]]!));
+    }
+    x = end;
     final total = x;
     final current = min(done, steps - 1);
     final scroll = scoreScroll(xs, current, total, size.width, clefW, gap);
@@ -1384,6 +1422,25 @@ class ScorePainter extends CustomPainter {
         tp.paint(c, box.center - Offset(tp.width / 2, tp.height / 2));
       }
     }
+    for (final (i, rx, b) in restAt) {
+      final color = _g(i) < done || finished ? green : ink;
+      drawRest(c, Offset(rx, topBottom - 2 * gap), gap, b, color);
+      final name = restLabels[i] ?? '';
+      if (labels != null && name.isNotEmpty) {
+        final tp = _text(name, labelZone, color: color);
+        final box = Rect.fromCenter(
+          center: Offset(rx, size.height - labelZone / 2),
+          width: tp.width + 14,
+          height: tp.height + 6,
+        );
+        if (box.left - scroll < clefW) continue;
+        c.drawRRect(
+          RRect.fromRectAndRadius(box, const Radius.circular(8)),
+          Paint()..color = const Color(0xFFF1F1EC),
+        );
+        tp.paint(c, box.center - Offset(tp.width / 2, tp.height / 2));
+      }
+    }
     c.restore();
     if (!rhythmOnly) {
       if (grand) {
@@ -1397,6 +1454,19 @@ class ScorePainter extends CustomPainter {
     }
   }
 
+  TextPainter _text(String s, double zone, {Color color = ink}) => TextPainter(
+    text: TextSpan(
+      text: s,
+      style: TextStyle(
+        fontFamily: 'Andika',
+        fontSize: min(22, zone * 0.5),
+        fontWeight: FontWeight.w700,
+        color: color,
+      ),
+    ),
+    textDirection: TextDirection.ltr,
+  )..layout();
+
   @override
   bool shouldRepaint(covariant ScorePainter old) =>
       old.done != done ||
@@ -1406,4 +1476,65 @@ class ScorePainter extends CustomPainter {
       old.notes != notes ||
       old.got.length != got.length ||
       old.labels != labels;
+}
+
+/// Où se placent les moments d'une partition (et les silences après certains), à partir de [start] : chacun prend au
+/// moins sa largeur ([widths], selon sa durée), et deux noms voisins (moitiés de largeur [halves]) ne se touchent jamais
+/// (« ré » contre « do-sol-mi », « noire » contre « demi-pause », émulateur 2026-12-04). [rests] : après le moment g,
+/// un silence (sa largeur, la moitié de son nom). Rend les x des moments, ceux des silences, et la fin.
+(List<double>, Map<int, double>, double) scoreLayout({
+  required double start,
+  required List<double> widths,
+  required List<double> halves,
+  Map<int, (double, double)> rests = const {},
+}) {
+  double h(int g) => g < halves.length ? halves[g] : 0;
+  final xs = <double>[], restXs = <int, double>{};
+  var x = start;
+  for (var g = 0; g < widths.length; g++) {
+    final rest = rests[g];
+    var w = max(widths[g], h(g) > 0 ? h(g) * 2 + 18 : 0);
+    w = max(w, h(g) + (rest?.$2 ?? h(g + 1)) + 18);
+    xs.add(x);
+    x += w;
+    if (rest != null) {
+      restXs[g] = x;
+      x += max(rest.$1, rest.$2 + h(g + 1) + 18);
+    }
+  }
+  return (xs, restXs, x);
+}
+
+/// Un silence dessiné sur la ligne du milieu [mid] (ADR 0097) : la demi-pause (2 temps), un petit rectangle posé sur la
+/// ligne ; le soupir (1 temps), un trait en zigzag terminé par un crochet.
+void drawRest(Canvas c, Offset mid, double gap, double beats, Color color) {
+  if (beats >= 2) {
+    c.drawRect(
+      Rect.fromLTWH(mid.dx - gap * 0.75, mid.dy - gap * 0.6, gap * 1.5, gap * 0.6),
+      Paint()..color = color,
+    );
+    c.drawLine(
+      Offset(mid.dx - gap * 1.1, mid.dy),
+      Offset(mid.dx + gap * 1.1, mid.dy),
+      Paint()
+        ..color = color
+        ..strokeWidth = gap * 0.12,
+    );
+    return;
+  }
+  final g = gap;
+  c.drawPath(
+    Path()
+      ..moveTo(mid.dx - g * 0.35, mid.dy - g * 1.6)
+      ..lineTo(mid.dx + g * 0.35, mid.dy - g * 0.75)
+      ..lineTo(mid.dx - g * 0.3, mid.dy + g * 0.05)
+      ..lineTo(mid.dx + g * 0.35, mid.dy + g * 0.8)
+      ..quadraticBezierTo(mid.dx - g * 0.6, mid.dy + g * 0.6, mid.dx - g * 0.1, mid.dy + g * 1.6),
+    Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = g * 0.3
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round,
+  );
 }

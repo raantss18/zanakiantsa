@@ -177,7 +177,7 @@ const melodyTitles = {
 ///   portées, ADR 0091) ; à l'écran, les notes d'un moment se jouent ensemble ou l'une après l'autre, dans n'importe
 ///   quel ordre.
 class PianoTask {
-  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups, this.fingers, this.flats = const {}])
+  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups, this.fingers, this.flats = const {}, this.rests = const {}])
       : beats = beats ?? [for (final _ in notes) 1.0],
         groups = groups ?? [for (var i = 0; i < notes.length; i++) i];
   final String mode;
@@ -190,6 +190,12 @@ class PianoTask {
   /// Les touches noires écrites en bémol (hauteurs MIDI) : sur la portée, à la place de la note d'au-dessus, avec ♭
   /// (ADR 0093).
   final Set<int> flats;
+
+  /// Les silences (ADR 0097) : la durée en temps du silence écrit après la note [i] (mode `rythme`).
+  final Map<int, double> rests;
+
+  /// Le temps entre la note [i] et la suivante : sa durée, plus le silence qui la suit.
+  double gapAfter(int i) => beats[i] + (rests[i] ?? 0);
 
   /// Le nom d'une note de la tâche, en bémol si elle est écrite ainsi.
   String nameOf(int midi, {bool english = false}) => noteName(midi, english: english, flat: flats.contains(midi));
@@ -224,10 +230,38 @@ class PianoTask {
 /// après « : » si ce n'est pas une noire (« do3+do4 mi4:2 »).
 PianoTask pianoTask(String mode, String cible) => switch (mode) {
       'air' => PianoTask(mode, [for (final n in melodyOf(cible)) n.$1], [for (final n in melodyOf(cible)) n.$2]),
-      'rythme' => PianoTask(mode, [for (final _ in cible.split(' ')) 60], [for (final d in cible.split(' ')) double.parse(d)]),
+      'rythme' => _rhythmTask(cible),
       'accord' => _chordTask(cible),
       _ => _noteTask(mode, cible),
     };
+
+/// Un rythme : des durées en temps ; « s1 » (soupir) ou « s2 » (demi-pause) : un silence après la note d'avant.
+PianoTask _rhythmTask(String cible) {
+  final beats = <double>[], rests = <int, double>{};
+  for (final d in cible.split(' ')) {
+    if (d.startsWith('s')) {
+      if (beats.isEmpty) throw FormatException('un silence avant la première note : « $cible »');
+      rests[beats.length - 1] = (rests[beats.length - 1] ?? 0) + double.parse(d.substring(1));
+    } else {
+      beats.add(double.parse(d));
+    }
+  }
+  return PianoTask('rythme', [for (final _ in beats) 60], beats, null, null, const {}, rests);
+}
+
+/// Les figures d'un rythme, dans l'ordre, silences compris (« noire, soupir, blanche »).
+List<String> rhythmWords(String cible, {bool english = false}) => [
+      for (final d in cible.split(' '))
+        d.startsWith('s')
+            ? (english ? restNames[double.parse(d.substring(1))]!.$2 : restNames[double.parse(d.substring(1))]!.$1)
+            : (english ? rhythmNames[double.parse(d)]!.$2 : rhythmNames[double.parse(d)]!.$1),
+    ];
+
+/// Noms des silences (durée en temps) : https://fr.wikipedia.org/wiki/Silence_en_musique (ADR 0097).
+final restNames = <double, (String, String)>{
+  1.0: ('soupir', 'quarter rest'),
+  2.0: ('demi-pause', 'half rest'),
+};
 
 /// Des notes séparées par des espaces, chacune avec son doigt facultatif après « / » (« do4/1 ré4/2 fa4/1 »).
 PianoTask _noteTask(String mode, String cible) {
@@ -293,8 +327,8 @@ Map<String, String> pianoVars(String mode, String cible, {bool english = false})
     // Lire et l'oreille : la question ne donne jamais les notes, ce sont elles qu'on cherche.
     'lire' || 'oreille' => {'mot': '', 'rep': names},
     'rythme' => {
-        'mot': [for (final b in task.beats) english ? rhythmNames[b]!.$2 : rhythmNames[b]!.$1].join(', '),
-        'rep': [for (final b in task.beats) english ? rhythmNames[b]!.$2 : rhythmNames[b]!.$1].join(', '),
+        'mot': rhythmWords(cible, english: english).join(', '),
+        'rep': rhythmWords(cible, english: english).join(', '),
       },
     'accord' => () {
         final s = [
