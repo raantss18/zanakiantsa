@@ -3,6 +3,31 @@
 > Une seule liste, tenue à jour à chaque tâche. Statuts : ✅ fait · 🔄 en cours · ⏳ à faire · ❓ décision d'Antsa.
 > Une tâche n'est ✅ qu'après tests + essai réel sur les tablettes (`CLAUDE.md`).
 
+## ❓ 2026-12-06 — Interface : corps humain plus réaliste, modernisation, convivialité pédagogique (demande d'Antsa)
+
+Demande : « le corps humain n'est pas assez réaliste », et beaucoup d'autres écrans à étudier pour moderniser.
+
+**Constat (émulateur, 2026-12-06)** : le corps de `corps-parties` est fait de rectangles arrondis (ni coudes, ni
+genoux, ni doigts) ; les 50 leçons de `content/nature` n'ont aucune image (digestion, cœur, sens : texte seul) ;
+toutes les illustrations sont des émojis Twemoji.
+
+**Étude (sources lues le 2026-12-06)** :
+- Planches libres : LadyofHats sur Wikimedia Commons, SVG, domaine public (squelette, digestif, respiratoire) ;
+  Servier Medical Art, CC BY 4.0, PNG/PPTX (https://smart.servier.com/using-smart-images-what-you-can-do) ;
+  NIH BioArt (https://bioart.niaid.nih.gov/terms). Écartés : OpenStax (non commercial), unDraw (pas de redistribution).
+- Réalisme : aucune étude directe 5–10 ans sur l'anatomie trouvée. Les détails hors sujet font baisser
+  l'apprentissage (https://doi.org/10.1007/s10648-020-09522-4) ; illustrations épurées meilleures chez les lecteurs
+  débutants (https://pmc.ncbi.nlm.nih.gov/articles/PMC7522290/). **Supposé** : silhouette d'enfant crédible, puis
+  schémas semi-réalistes épurés, un système à la fois ; pas de photoréalisme médical.
+- 3D : paquets Flutter en WebView ou « pre-1.0 », non testés sur la SM-X135G : repoussé.
+
+**Plan proposé (❓ accord d'Antsa, dont le téléchargement des planches)** :
+1. ⏳ Corps humain : silhouette d'enfant en SVG par calques (articulations, mains, pieds, visage), zones tactiles par
+   partie ; puis squelette, muscles, organes sur la même silhouette.
+2. ⏳ Une image par leçon de sciences de la nature, en commençant par digestion, cœur, respiration, sens, cellule.
+3. ⏳ Une charte d'illustration unique (trait, palette, étiquette révélée au toucher), écrite dans `docs/design.md`.
+4. ⏳ Revue des autres écrans, un par un, captures à l'appui.
+
 ## 🔄 2026-11-29 — Innover : niveaux, âges, piano, carte, révision, bilan (demandes d'Antsa)
 
 ✅ **Publié en 1.2.1** (build 2037) le 2026-11-29 : tout ce qui est ✅ ici. Site vérifié (domaine Piano, textes du micro et des classes).
