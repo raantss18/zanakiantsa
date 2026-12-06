@@ -41,7 +41,8 @@ toutes les illustrations sont des émojis Twemoji.
    ✅ 2026-12-06 (ADR 0104, « Continue à dessiner ») : sens (la leçon de MS se joue en touchant un visage dessiné,
    fille ou garçon), système nerveux (vue `nerveux`, 3 questions), cellule (figure `cellule`, 5 questions) ; essayé sur
    l'émulateur (sens : erreur grisée + croix, étoile ; cellule affichée), ⏳ tablettes, ⏳ paysage, **publié en 1.2.7** (build 2043, 2026-12-06).
-3. ⏳ Une charte d'illustration unique (trait, palette, étiquette révélée au toucher), écrite dans `docs/design.md`.
+3. ✅ 2026-12-06 (ADR 0105, « enchaine les deux ») : charte d'illustration dans `docs/design.md` § 8 (règles, états, palette,
+   liste avant chaque nouveau dessin). ⏳ Contraste de chaque partie mesuré avec `app/tool/contrast.py`.
 4. ⏳ Revue des autres écrans, un par un, captures à l'appui.
 
 ## 🔄 2026-11-29 — Innover : niveaux, âges, piano, carte, révision, bilan (demandes d'Antsa)

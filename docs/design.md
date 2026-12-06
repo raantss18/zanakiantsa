@@ -102,3 +102,44 @@ illustrateurs, traducteurs, licence CC BY 4.0, source) — exigés par la licenc
 
 `PlayfulTitle` : contour blanc = 22 % de la taille, ombre décalée de (5 %, 7 %). Logo-texte : `assets/logo/wordmark.svg`
 (en tête de l'accueil, 76 dp de haut) ; icône : `assets/logo/icone.svg`.
+
+## 8. Charte d'illustration (ADR 0105)
+
+Toutes les illustrations de sciences sont **dessinées par l'app** (`CustomPainter`), aucune planche téléchargée
+(choix d'Antsa du 2026-12-06, ADR 0099). Sources de la manière : les détails hors sujet font baisser l'apprentissage
+(https://doi.org/10.1007/s10648-020-09522-4) ; dessins épurés meilleurs chez les lecteurs débutants
+(https://pmc.ncbi.nlm.nih.gov/articles/PMC7522290/). **Supposé** : schéma semi-réaliste épuré, pas de photoréalisme.
+
+**Règles**
+1. **Un système à la fois** sur la même silhouette (ADR 0099) : peau, squelette, organes, nerfs ; ou une vue rapprochée
+   quand la face ne montre pas ce qu'on étudie (bras de côté, visage, cellule).
+2. **Le personnage suit l'enfant** : fille si l'enfant est une fille, garçon sinon (ADR 0100) ; seule une leçon qui doit
+   montrer un sexe précis le fixe elle-même. Peau, cheveux et maillot identiques partout.
+3. **Trait** : aplats, contour de la couleur assombrie (`lerp` vers le noir, 0,4–0,45), épaisseur 0,4–0,7 unité du
+   dessin, jamais moins de 1,2 px ; bouts et angles arrondis. Détails fins (plis, stries) en contour à 50–60 % d'opacité.
+4. **Pas de légende écrite sur le dessin** : le nom se dit et s'écrit dans le bandeau quand on touche (« Ça, c'est le
+   foie »), et la question qui demande un nom ne l'affiche jamais à l'avance.
+5. **États** (jamais la couleur seule) : partie montrée = anneau doré `gold` autour d'elle, découpé à son contour, 14 px
+   sur le grand dessin, 8 px sur une figure ; partie essayée = gris #BFC7C1 **et** croix noire ; articulation = anneau
+   sarcelle #1E8C7E.
+6. **Toucher** : chaque partie se touche dans une zone d'au moins 48 dp ; les petites parties passent avant les grandes ;
+   tests « chaque repère touche sa partie » à 3 ou 4 tailles d'écran, portrait et paysage.
+7. **Figure au-dessus d'une question** (ADR 0103) : au plus 220 dp de haut, pour que la question reste à l'écran ; on
+   n'entoure que des parties déjà proposées en réponse.
+
+**Palette** (contraste des éléments graphiques ≥ 3:1 avec leur contour)
+
+| Élément | Couleur | Élément | Couleur |
+| --- | --- | --- | --- |
+| Peau (dessus) | #D9A273 | Peau (vue de l'intérieur) | #F2DCC8, contour #C29A7A |
+| Cheveux | #2E1F17 | Maillot garçon / fille | #3D8BD4 / #8E44AD |
+| Os | #F7F0DE (fond radiographie #DCE7EE) | Cerveau | #F4B6C2 |
+| Cœur | #D32F2F | Poumons | #F19C9C |
+| Foie | #A0453A | Estomac | #F0A868 |
+| Œsophage | #E59A6E | Intestin grêle / gros | #F6C99A / #C98552 |
+| Nerfs / moelle | #F2C94C / #E0A526 | Muscles | rouge strié, tendons #FBEAE6 |
+| Cellule animale | membrane #C2185B, fond #FCE4EC | Cellule végétale | paroi #7CB342, chloroplastes #2E7D32 |
+| Noyau | #B39DDB, bord #5E35B1 | Partie montrée | `gold` #E08A00 |
+
+**Avant d'ajouter un dessin** : la leçon cite le programme ; capture à l'appui (`docs/captures/`, nom avec le numéro
+d'ADR) ; essai fille et garçon ; Vérifié / Supposé / Reste à tester dans l'ADR.
