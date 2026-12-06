@@ -24,23 +24,23 @@ toutes les illustrations sont des émojis Twemoji.
 **Plan (accord d'Antsa le 2026-12-06 : tout dessiner nous-mêmes, aucun téléchargement)** :
 1. 🔄 Corps humain : ✅ 2026-12-06 (ADR 0099) silhouette d'enfant dessinée par l'app (choix d'Antsa : « Dessine »,
    rien de téléchargé) : cheveux, visage, épaules, mains avec doigts, genoux, chaussures ; vérifié sur l'émulateur
-   (portrait, deux densités), ⏳ tablettes, ⏳ paysage, ⏳ publication. ✅ 2026-12-06 (ADR 0101, « continue la conception
+   (portrait, deux densités), ⏳ tablettes, ⏳ paysage, **publié en 1.2.7** (build 2043, 2026-12-06). ✅ 2026-12-06 (ADR 0101, « continue la conception
    d'abord ») : squelette (leçon CP `squelette-articulations` : crâne, colonne, côtes, bassin, os des bras et des
    jambes, 6 articulations) et organes (leçon CM2 `organes-corps` : cerveau, bouche, œsophage, poumons, cœur, foie,
    estomac, intestin grêle, gros intestin), sur la même silhouette, fille ou garçon ; essayés sur l'émulateur
-   (portrait : erreur grisée + croix, bonne réponse = étoile), ⏳ tablettes, ⏳ paysage, ⏳ publication. ✅ Muscles
+   (portrait : erreur grisée + croix, bonne réponse = étoile), ⏳ tablettes, ⏳ paysage, **publié en 1.2.7** (build 2043, 2026-12-06). ✅ Muscles
    (ADR 0102, « Continue les muscles ») : leçon CE2 `muscles-bras`, un bras vu de côté qu'on plie au doigt, le
    biceps gonfle plié, le triceps tendu ; essayé sur l'émulateur (glisser, erreur, étoile), ⏳ tablettes, ⏳ paysage, ⏳ appareil reproducteur (CM2, à
    montrer selon le sexe demandé par le programme).
    ✅ 2026-12-06 (ADR 0100, demande d'Antsa) : une fille quand l'enfant est une fille (cheveux longs, maillot violet),
    un garçon sinon ; une leçon qui doit montrer un sexe précis le fixera elle-même. Vérifié par tests et image,
-   ✅ vu dans l'app avec un profil fille (émulateur, 2026-12-06), ⏳ tablettes, ⏳ publication. Règle à suivre pour tous les prochains personnages.
+   ✅ vu dans l'app avec un profil fille (émulateur, 2026-12-06), ⏳ tablettes, **publié en 1.2.7** (build 2043, 2026-12-06). Règle à suivre pour tous les prochains personnages.
 2. 🔄 Une image par leçon de sciences de la nature. ✅ 2026-12-06 (ADR 0103, « continue ») : figure `corps` dans les
    quiz, organes entourés d'un anneau doré, fille ou garçon : digestion (4 questions), cœur et souffle (3), effort et
-   respiration (2) ; essayé sur l'émulateur (profil fille, portrait), ⏳ tablettes, ⏳ paysage, ⏳ publication.
+   respiration (2) ; essayé sur l'émulateur (profil fille, portrait), ⏳ tablettes, ⏳ paysage, **publié en 1.2.7** (build 2043, 2026-12-06).
    ✅ 2026-12-06 (ADR 0104, « Continue à dessiner ») : sens (la leçon de MS se joue en touchant un visage dessiné,
    fille ou garçon), système nerveux (vue `nerveux`, 3 questions), cellule (figure `cellule`, 5 questions) ; essayé sur
-   l'émulateur (sens : erreur grisée + croix, étoile ; cellule affichée), ⏳ tablettes, ⏳ paysage, ⏳ publication.
+   l'émulateur (sens : erreur grisée + croix, étoile ; cellule affichée), ⏳ tablettes, ⏳ paysage, **publié en 1.2.7** (build 2043, 2026-12-06).
 3. ⏳ Une charte d'illustration unique (trait, palette, étiquette révélée au toucher), écrite dans `docs/design.md`.
 4. ⏳ Revue des autres écrans, un par un, captures à l'appui.
 
