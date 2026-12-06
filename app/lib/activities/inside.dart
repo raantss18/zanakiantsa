@@ -325,8 +325,10 @@ String? insideHit(String vue, Size size, Offset p, {double bend = armRestBend}) 
 /// Le squelette ou les organes dans la silhouette (ADR 0101). [girl] : la silhouette a les cheveux longs d'une fille
 /// (ADR 0100) ; les os et les organes dessinés sont les mêmes.
 class InsidePainter extends CustomPainter {
-  InsidePainter(this.vue, this.tried, this.target, {this.girl = false, this.bend = armRestBend});
+  InsidePainter(this.vue, this.tried, this.target, {this.girl = false, this.bend = armRestBend, this.shown = const []});
   final String vue;
+  /// Figure de quiz (type `corps`) : les parties mises en valeur, halo doré, sans rien à toucher.
+  final List<String> shown;
   /// Le pli du bras (vue `bras` seulement) : 0 tendu, 1 plié au plus.
   final double bend;
   final Set<String> tried;
@@ -337,7 +339,7 @@ class InsidePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (vue == 'bras') return paintArm(canvas, size, bend, tried, target);
+    if (vue == 'bras') return paintArm(canvas, size, bend, tried, target, shown: shown);
     final pieces = insidePieces(vue, size), anchors = insideAnchors(vue, size);
     final (k, o) = bodyFrame(size);
     Offset p(double x, double y) => o + Offset(x, y) * k;
@@ -378,20 +380,10 @@ class InsidePainter extends CustomPainter {
       canvas.drawPath(b, Paint()..color = skin);
     }
 
-    // Une partie : le halo doré si c'est elle qu'on montre, le contour, puis la couleur (grise si déjà essayée).
+    // Une partie : le contour, puis la couleur (grise si déjà essayée).
     void part(String n, Color c, [void Function(Color c)? details]) {
       final col = colorOf(n, c);
       for (final piece in pieces[n]!) {
-        if (n == target) {
-          canvas.drawPath(
-            piece,
-            Paint()
-              ..color = gold
-              ..style = PaintingStyle.stroke
-              ..strokeJoin = StrokeJoin.round
-              ..strokeWidth = 14,
-          );
-        }
         canvas
           ..drawPath(piece, stroke(edge(col), 0.5))
           ..drawPath(piece, Paint()..color = col);
@@ -552,8 +544,9 @@ class InsidePainter extends CustomPainter {
       // Les articulations : un rond à chaque endroit où le corps plie ou tourne (la forme, pas seulement la couleur).
       for (final n in skeletonJoints) {
         for (final c in anchors[n]!) {
-          if (n == target)
+          if (n == target || shown.contains(n)) {
             canvas.drawCircle(c, 1.6 * k + 7, Paint()..color = gold);
+          }
           final col = tried.contains(n) ? _grey : const Color(0xFF1E8C7E);
           canvas
             ..drawCircle(
@@ -662,6 +655,27 @@ class InsidePainter extends CustomPainter {
         }
       });
       part('bouche', const Color(0xFFC2185B));
+    }
+
+    // La partie montrée : un anneau doré autour d'elle, posé par-dessus le dessin mais jamais sur elle (découpé à son
+    // contour). Dessiné sous les parties, le halo du cœur disparaissait derrière les poumons (figure de quiz, 2026-12-06).
+    // Épaisseur proportionnelle : 14 sur le grand corps de l'activité, plus fine sur la petite figure d'une question.
+    for (final n in {?target, ...shown}) {
+      if (skeletonJoints.contains(n)) continue;
+      for (final piece in pieces[n] ?? const <Path>[]) {
+        canvas
+          ..save()
+          ..clipPath(Path.combine(PathOperation.difference, Path()..addRect(Offset.zero & size), piece))
+          ..drawPath(
+            piece,
+            Paint()
+              ..color = gold
+              ..style = PaintingStyle.stroke
+              ..strokeJoin = StrokeJoin.round
+              ..strokeWidth = (3 * k).clamp(8.0, 14.0),
+          )
+          ..restore();
+      }
     }
 
     // Partie déjà essayée : une croix en plus du gris (jamais la couleur seule, docs/design.md).

@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import '../core/game.dart';
 import '../l10n/l10n.dart';
 import '../ui/chess_play.dart';
+import 'arm.dart';
 import 'carte.dart';
+import 'inside.dart';
 
 
 /// Figures dessinées par l'app pour les questions écrites (ADR 0078) : une question qui parle d'un triangle, d'une droite
@@ -41,13 +43,17 @@ import 'carte.dart';
 /// - `rectangles` : [{nom, l, h, largeur, hauteur}] côte à côte, à l'échelle (un carré : l = h).
 /// - `echiquier` : `fen` (la position, notation FEN), `noirs` true pour voir l'échiquier du côté des Noirs.
 /// - `carte` : vraie carte (monde ou zoom), voir `carte.dart`.
+/// - `corps` (ADR 0103) : le corps dessiné de l'app, fille ou garçon comme l'enfant ; `vue` organes, squelette ou bras ;
+///   `montre` [parties mises en valeur d'un halo doré] ; `plie` (bras, 0 à 1).
 /// - `thales` accepte aussi `papillon: true` et `parallele: false` ; `repere`, `verticales` [x].
 class QuizFigure extends StatelessWidget {
-  const QuizFigure(this.spec, {super.key});
+  const QuizFigure(this.spec, {super.key, this.girl = false});
   final Map<String, dynamic> spec;
+  /// Le personnage du type `corps` : une fille si l'enfant est une fille (ADR 0100).
+  final bool girl;
 
   static const types = {'triangle', 'thales', 'rectangle', 'rectangles', 'cercle', 'droite', 'angle', 'repere', 'barres', 'allumettes',
-    'relief', 'cases', 'grille', 'tableau', 'bande', 'carreaux', 'echiquier', 'perles', 'carte'};
+    'relief', 'cases', 'grille', 'tableau', 'bande', 'carreaux', 'echiquier', 'perles', 'carte', 'corps'};
 
   /// Proportions de la zone de dessin (largeur / hauteur).
   double get aspect => switch (spec['type']) {
@@ -76,6 +82,8 @@ class QuizFigure extends StatelessWidget {
   @override
   Widget build(BuildContext context) => spec['type'] == 'carte'
       ? MapFigure(spec)
+      : spec['type'] == 'corps'
+      ? _body()
       : spec['type'] == 'echiquier'
       // La position décrite en mots (« roi noir en h8… ») sur le vrai échiquier de l'app, sans rien à toucher.
       ? Center(
@@ -95,6 +103,43 @@ class QuizFigure extends StatelessWidget {
           child: CustomPaint(painter: FigurePainter(spec, MediaQuery.textScalerOf(context))),
         ),
       );
+}
+
+extension on QuizFigure {
+  /// Le corps entier en hauteur (organes, squelette) ou le bras couché (vue `bras`), assez petit pour laisser la question
+  /// et les réponses à l'écran.
+  Widget _body() {
+    final vue = spec['vue'] as String? ?? 'organes';
+    final shown = [for (final n in spec['montre'] as List? ?? const []) '$n'];
+    final arm = vue == 'bras';
+    // Les organes tiennent entre la tête et les hanches : on ne montre que ce haut du corps, plus grand. Le corps
+    // entier faisait 280 dp de haut et poussait la question sous le bord de la tablette (émulateur, 2026-12-06).
+    final crop = vue == 'organes' ? 0.66 : 1.0;
+    final height = arm ? 180.0 : 210.0 / crop;
+    final painter = CustomPaint(
+      painter: InsidePainter(
+        vue,
+        const {},
+        null,
+        girl: girl,
+        bend: (spec['plie'] as num?)?.toDouble() ?? armRestBend,
+        shown: shown,
+      ),
+    );
+    return Semantics(
+      image: true,
+      label: 'Schéma du corps',
+      child: Center(
+        child: ClipRect(
+          child: Align(
+            alignment: Alignment.topCenter,
+            heightFactor: crop,
+            child: SizedBox(height: height, width: height * (arm ? 1.25 : 0.62), child: painter),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class FigurePainter extends CustomPainter {

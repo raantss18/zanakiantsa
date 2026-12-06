@@ -7,7 +7,6 @@ import '../l10n/l10n.dart';
 import '../ui/session.dart';
 import '../ui/theme.dart';
 import '../ui/three.dart';
-import '../ui/universe.dart';
 import 'choose.dart';
 import 'arm.dart';
 import 'inside.dart';

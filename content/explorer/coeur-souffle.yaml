@@ -22,6 +22,7 @@ items:
       - { texte: "Plus lentement.", pourquoi: "C'est au repos que la respiration est lente. Après une course, on est essoufflé." }
       - { texte: "Exactement comme au repos.", pourquoi: "Fais l'essai : compte tes respirations avant et après avoir couru." }
   - texte: "Que fait ton cœur quand tu cours ?"
+    figure: { type: corps, vue: organes, montre: [coeur] }
     nom: "Il bat plus vite."
     explication: "Pendant l'effort, le rythme cardiaque augmente : le cœur envoie plus de sang aux muscles."
     pieges:
@@ -34,12 +35,14 @@ items:
       - { texte: "Au bout du nez.", pourquoi: "On ne sent pas le pouls à cet endroit." }
       - { texte: "Sur le genou.", pourquoi: "On le cherche au poignet ou sur le côté du cou." }
   - texte: "Comment s'appelle le moment où l'air entre dans tes poumons ?"
+    figure: { type: corps, vue: organes, montre: [poumons] }
     nom: "L'inspiration."
     explication: "À l'inspiration, l'air entre ; à l'expiration, il ressort."
     pieges:
       - { texte: "L'expiration.", pourquoi: "L'expiration, c'est quand l'air ressort des poumons." }
       - { texte: "La digestion.", pourquoi: "La digestion concerne les aliments, pas l'air." }
   - texte: "Où va l'air que tu respires ?"
+    figure: { type: corps, vue: organes, montre: [poumons, coeur, estomac] }
     nom: "Dans les poumons."
     explication: "L'air passe par le nez ou la bouche, descend par la trachée et arrive dans les poumons."
     pieges:
@@ -83,6 +86,7 @@ en:
         - { texte: "More slowly.", pourquoi: "Breathing is slow when you're resting. After a race, you're out of breath." }
         - { texte: "Just as when resting.", pourquoi: "Try it: count your breaths before and after running." }
     - texte: "What does your heart do when you run?"
+      figure: { type: corps, vue: organes, montre: [coeur] }
       nom: "It beats faster."
       explication: "During exercise, the heart rate goes up: the heart sends more blood to the muscles."
       pieges:
@@ -95,12 +99,14 @@ en:
         - { texte: "On the tip of your nose.", pourquoi: "You can't feel your pulse there." }
         - { texte: "On your knee.", pourquoi: "Look for it at the wrist or the side of the neck." }
     - texte: "What do we call the moment when air goes into your lungs?"
+      figure: { type: corps, vue: organes, montre: [poumons] }
       nom: "Breathing in."
       explication: "When you breathe in, air goes in; when you breathe out, it comes back out."
       pieges:
         - { texte: "Breathing out.", pourquoi: "Breathing out is when air leaves the lungs." }
         - { texte: "Digestion.", pourquoi: "Digestion is about food, not air." }
     - texte: "Where does the air you breathe go?"
+      figure: { type: corps, vue: organes, montre: [poumons, coeur, estomac] }
       nom: "Into the lungs."
       explication: "Air goes in through the nose or mouth, down the windpipe and into the lungs."
       pieges:

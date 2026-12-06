@@ -34,8 +34,11 @@ toutes les illustrations sont des émojis Twemoji.
    montrer selon le sexe demandé par le programme).
    ✅ 2026-12-06 (ADR 0100, demande d'Antsa) : une fille quand l'enfant est une fille (cheveux longs, maillot violet),
    un garçon sinon ; une leçon qui doit montrer un sexe précis le fixera elle-même. Vérifié par tests et image,
-   ⏳ dans l'app avec un profil fille, ⏳ tablettes, ⏳ publication. Règle à suivre pour tous les prochains personnages.
-2. ⏳ Une image par leçon de sciences de la nature, en commençant par digestion, cœur, respiration, sens, cellule.
+   ✅ vu dans l'app avec un profil fille (émulateur, 2026-12-06), ⏳ tablettes, ⏳ publication. Règle à suivre pour tous les prochains personnages.
+2. 🔄 Une image par leçon de sciences de la nature. ✅ 2026-12-06 (ADR 0103, « continue ») : figure `corps` dans les
+   quiz, organes entourés d'un anneau doré, fille ou garçon : digestion (4 questions), cœur et souffle (3), effort et
+   respiration (2) ; essayé sur l'émulateur (profil fille, portrait), ⏳ tablettes, ⏳ paysage, ⏳ publication.
+   ⏳ Sens, cellule, système nerveux : vues à dessiner.
 3. ⏳ Une charte d'illustration unique (trait, palette, étiquette révélée au toucher), écrite dans `docs/design.md`.
 4. ⏳ Revue des autres écrans, un par un, captures à l'appui.
 

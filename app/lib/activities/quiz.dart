@@ -62,7 +62,7 @@ class _QuizActivityState extends State<QuizActivity> {
                 decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(24), border: Border.all(color: const Color(0x401B211D), width: 2)),
                 child: Column(children: [
                   if (item.image != null) Art(item.image!, size: item.figure == null ? 120 : 64),
-                  if (item.figure != null) QuizFigure(item.figure!),
+                  if (item.figure != null) QuizFigure(item.figure!, girl: a.app.boy == false),
                 ]),
               ),
             // L'énoncé reste sous les yeux quand l'aide prend la place du narrateur.

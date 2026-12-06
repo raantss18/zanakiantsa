@@ -141,6 +141,13 @@ void checkItems(String where, String act, List items, {String? vue}) {
       if (it['figure'] != null) {
         final f = it['figure'];
         if (f is! Map || !figureTypes.contains(f['type'])) fail(w, 'figure : type inconnu « ${f is Map ? f['type'] : f} »');
+        if (f is Map && f['type'] == 'corps') {
+          final parts = insideTargets[f['vue'] ?? 'organes'];
+          if (parts == null) fail(w, 'corps : vue inconnue « ${f['vue']} »');
+          for (final n in f['montre'] as List? ?? const []) {
+            if (parts != null && !parts.contains(n)) fail(w, 'corps : partie inconnue « $n »');
+          }
+        }
         if (f is Map && f['type'] == 'carte' && !mapViews.contains(f['vue'] ?? 'monde')) fail(w, 'carte : vue inconnue « ${f['vue']} »');
       }
       for (final t in traps) {
@@ -194,7 +201,7 @@ void checkEnglish(String where, Map<String, dynamic> s) {
     String art(Object? x) => x is List ? '${x[0]}' : '';
     if (art(a['bonne']) != art(b['bonne'])) fail(where, 'en : question ${i + 1}, même image');
     if (a['image'] != b['image'] || a['fen'] != b['fen'] || '${a['coups']}' != '${b['coups']}') fail(where, 'en : question ${i + 1}, même image ou position');
-    String fig(Object? x) => x is Map ? '${x['type']}' : '';
+    String fig(Object? x) => x is Map ? '${x['type']} ${x['vue'] ?? ''} ${x['montre'] ?? ''}' : '';
     if (fig(a['figure']) != fig(b['figure'])) fail(where, 'en : question ${i + 1}, même figure');
   }
 }
@@ -202,7 +209,7 @@ void checkEnglish(String where, Map<String, dynamic> s) {
 /// Types de figure connus de `lib/activities/figure.dart` (QuizFigure.types).
 const figureTypes = {
   'triangle', 'thales', 'rectangle', 'rectangles', 'cercle', 'droite', 'angle', 'repere', 'barres', 'allumettes', 'relief', 'cases',
-  'grille', 'tableau', 'bande', 'carreaux', 'echiquier', 'perles', 'carte',
+  'grille', 'tableau', 'bande', 'carreaux', 'echiquier', 'perles', 'carte', 'corps',
 };
 
 /// Vues de `lib/activities/carte.dart` (MapFigure.views).

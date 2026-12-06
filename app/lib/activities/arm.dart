@@ -178,8 +178,9 @@ void paintArm(
   Size size,
   double bend,
   Set<String> tried,
-  String? target,
-) {
+  String? target, {
+  List<String> shown = const [],
+}) {
   final pieces = armPieces(size, bend: bend),
       anchors = armAnchors(size, bend: bend);
   final (k, o) = armFrame(size);
@@ -245,13 +246,13 @@ void paintArm(
       ..color = gold
       ..style = PaintingStyle.stroke
       ..strokeJoin = StrokeJoin.round
-      ..strokeWidth = 14,
+      ..strokeWidth = (3.2 * k).clamp(6.0, 14.0),
   );
 
   // Les os, sous les muscles.
   for (final n in ['humerus', 'avant-bras']) {
     final path = pieces[n]!.first, c = colorOf(n, bone);
-    if (n == target) halo(path);
+    if (n == target || shown.contains(n)) halo(path);
     canvas
       ..drawPath(path, stroke(edge(c), 0.5))
       ..drawPath(path, Paint()..color = c);
@@ -260,7 +261,7 @@ void paintArm(
   for (final (n, m) in [('biceps', arm.biceps), ('triceps', arm.triceps)]) {
     final path = pieces[n]!.first, c = colorOf(n, muscleRed);
     final (a, a2, b2, b, _, _) = m;
-    if (n == target) halo(path);
+    if (n == target || shown.contains(n)) halo(path);
     for (final (from, to) in [(a, a2), (b2, b)]) {
       canvas
         ..drawLine(p(from), p(to), stroke(const Color(0xFFB07A6E), 0.75))
@@ -284,8 +285,9 @@ void paintArm(
   }
   // Le coude : un anneau (la forme, pas la couleur seule).
   final elbow = p(_elbow);
-  if (target == 'coude')
+  if (target == 'coude' || shown.contains('coude')) {
     canvas.drawCircle(elbow, 2.3 * k + 7, Paint()..color = gold);
+  }
   canvas
     ..drawCircle(
       elbow,

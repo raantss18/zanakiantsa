@@ -15,12 +15,14 @@ phrases:
   bravo: "Oui ! {explication}"
 items:
   - texte: "Dans quel ordre les aliments traversent-ils le tube digestif ?"
+    figure: { type: corps, vue: organes }
     nom: "Bouche, œsophage, estomac, intestin grêle, gros intestin."
     explication: "Le tube digestif est un long tuyau continu, de la bouche à l'anus."
     pieges:
       - { texte: "Bouche, estomac, œsophage, intestin.", pourquoi: "L'œsophage relie la bouche à l'estomac : il vient avant." }
       - { texte: "Bouche, estomac, foie, intestin.", pourquoi: "Le foie participe à la digestion, mais les aliments ne passent pas dedans." }
   - texte: "Où la plupart des nutriments passent-ils dans le sang ?"
+    figure: { type: corps, vue: organes, montre: [bouche, estomac, intestin-grele] }
     nom: "Dans l'intestin grêle."
     explication: "La paroi de l'intestin grêle est très fine et très étendue : les nutriments la traversent pour passer dans le sang. C'est l'absorption."
     pieges:
@@ -34,6 +36,7 @@ items:
       - { texte: "Oui, l'eau va directement dans la vessie.", pourquoi: "C'est une idée courante, mais il n'y a pas de tuyau direct : l'eau passe par l'intestin, puis par le sang, avant d'être filtrée par les reins." }
       - { texte: "Oui, elle va dans les poumons.", pourquoi: "Les poumons reçoivent l'air. Si une boisson y entre, on tousse : c'est une fausse route." }
   - texte: "Mâche longtemps un morceau de pain sans l'avaler. Il devient un peu sucré. Pourquoi ?"
+    figure: { type: corps, vue: organes, montre: [bouche] }
     nom: "La salive commence à transformer l'amidon du pain en sucre."
     explication: "La digestion commence dans la bouche : la salive contient une substance qui découpe l'amidon en sucres. Fais l'essai !"
     pieges:
@@ -53,6 +56,7 @@ items:
       - { texte: "Ils colorent les aliments.", pourquoi: "Leur rôle est chimique : découper les aliments, pas les colorer." }
       - { texte: "Ils rendent les aliments plus gros.", pourquoi: "C'est l'inverse : ils les découpent en éléments très petits." }
   - texte: "Que devient la partie des aliments qui n'est pas absorbée ?"
+    figure: { type: corps, vue: organes, montre: [gros-intestin] }
     nom: "Elle passe dans le gros intestin et forme les excréments."
     explication: "Les déchets non digérés traversent le gros intestin, où de l'eau est récupérée, puis sont rejetés par l'anus."
     pieges:
@@ -83,12 +87,14 @@ en:
     bravo: "Yes! {explication}"
   items:
     - texte: "In what order does food go through the digestive tract?"
+      figure: { type: corps, vue: organes }
       nom: "Mouth, oesophagus, stomach, small intestine, large intestine."
       explication: "The digestive tract is one long continuous tube, from the mouth to the anus."
       pieges:
         - { texte: "Mouth, stomach, oesophagus, intestine.", pourquoi: "The oesophagus links the mouth to the stomach: it comes first." }
         - { texte: "Mouth, stomach, liver, intestine.", pourquoi: "The liver helps digestion, but food doesn't pass through it." }
     - texte: "Where do most nutrients pass into the blood?"
+      figure: { type: corps, vue: organes, montre: [bouche, estomac, intestin-grele] }
       nom: "In the small intestine."
       explication: "The wall of the small intestine is very thin and very large: nutrients cross it into the blood. That's absorption."
       pieges:
@@ -102,6 +108,7 @@ en:
         - { texte: "Yes, water goes straight to the bladder.", pourquoi: "That's a common idea, but there's no direct tube: water goes through the intestine, then the blood, before the kidneys filter it." }
         - { texte: "Yes, it goes to the lungs.", pourquoi: "The lungs take in air. If a drink goes in there, you cough: it's gone down the wrong way." }
     - texte: "Chew a piece of bread for a long time without swallowing. It turns a little sweet. Why?"
+      figure: { type: corps, vue: organes, montre: [bouche] }
       nom: "Saliva starts turning the starch in bread into sugar."
       explication: "Digestion starts in the mouth: saliva contains a substance that breaks starch into sugars. Try it!"
       pieges:
@@ -121,6 +128,7 @@ en:
         - { texte: "They colour the food.", pourquoi: "Their job is chemical: breaking food down, not colouring it." }
         - { texte: "They make food bigger.", pourquoi: "It's the opposite: they break it into very small pieces." }
     - texte: "What happens to the part of food that isn't absorbed?"
+      figure: { type: corps, vue: organes, montre: [gros-intestin] }
       nom: "It goes into the large intestine and becomes faeces."
       explication: "Undigested waste goes through the large intestine, where water is taken back, then leaves through the anus."
       pieges:

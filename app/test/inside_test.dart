@@ -7,6 +7,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zanakiantsa/activities/arm.dart';
 import 'package:zanakiantsa/activities/explore.dart';
+import 'package:zanakiantsa/activities/figure.dart';
 import 'package:zanakiantsa/activities/inside.dart';
 
 // Le squelette et les organes (ADR 0101), sur la SM-X135G en portrait (≈ 430 × 620 dp), en paysage (≈ 740 × 370 dp)
@@ -188,5 +189,42 @@ void main() {
         }
       });
     }
+  }
+
+  // ADR 0103 : le corps comme figure d'une question de sciences, organes mis en valeur, fille ou garçon.
+  for (final girl in [false, true]) {
+    testWidgets('figure « corps » au-dessus d\'une question (${girl ? 'fille' : 'garçon'})', (t) async {
+      final key = GlobalKey();
+      for (final (name, spec) in [
+        ('digestion', {'type': 'corps', 'vue': 'organes', 'montre': ['bouche', 'estomac', 'intestin-grele']}),
+        ('coeur', {'type': 'corps', 'vue': 'organes', 'montre': ['coeur']}),
+        ('bras', {'type': 'corps', 'vue': 'bras', 'plie': 0.8, 'montre': ['biceps']}),
+      ]) {
+        await t.pumpWidget(
+          MaterialApp(
+            home: Center(
+              child: RepaintBoundary(
+                key: key,
+                child: Container(color: Colors.white, width: 480, child: QuizFigure(spec, girl: girl)),
+              ),
+            ),
+          ),
+        );
+        expect(t.takeException(), isNull);
+        // Ce qui se voit (le haut du corps pour les organes) laisse la place à la question sur la tablette.
+        final box = t.getSize(find.byType(ClipRect).last);
+        expect(box.height, lessThanOrEqualTo(220), reason: '$name : laisse la place à la question');
+        expect(box.height, greaterThan(150), reason: name);
+        const dir = String.fromEnvironment('BODY_PNG');
+        if (dir.isNotEmpty) {
+          await t.runAsync(() async {
+            final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+            final image = await boundary.toImage(pixelRatio: 2);
+            final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+            File('$dir/figure-$name-${girl ? 'fille' : 'garcon'}.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+          });
+        }
+      }
+    });
   }
 }
