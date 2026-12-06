@@ -10,6 +10,7 @@ import 'package:zanakiantsa/core/fractions.dart';
 import 'package:zanakiantsa/core/game.dart';
 import 'package:zanakiantsa/activities/arm.dart';
 import 'package:zanakiantsa/activities/face.dart';
+import 'package:zanakiantsa/activities/repro.dart';
 import 'package:zanakiantsa/activities/inside.dart';
 import 'package:zanakiantsa/l10n/en_activites.dart';
 import 'package:zanakiantsa/l10n/l10n.dart';
@@ -44,7 +45,7 @@ Set<String> get indirectKeys => {
       ...bodyParts.values,
       ...skeletonParts.values,
       ...organParts.values,
-      ...armParts.values, ...nerveParts.values, ...faceParts.values,
+      ...armParts.values, ...nerveParts.values, ...faceParts.values, ...reproParts.values,
       for (final p in planets) p.name,
       ...columnNames,
       ...secondGesture.values,

@@ -1,0 +1,107 @@
+id: appareil-reproducteur
+titre: "Les organes reproducteurs"
+niveau: CM2
+prerequis: [organes-corps]
+# Programme de cycle 3 2026 (annexe 2), CM2, « Puberté et reproduction humaine » : « Nommer les organes reproducteurs et
+# les associer à leur fonction » ; « Définir scientifiquement les menstruations (règles) […] renouvèlement périodique de
+# la paroi interne de l'utérus (épaississement puis destruction partielle occasionnant des saignements) » ; trajet de
+# l'ovule et des spermatozoïdes jusqu'à la fécondation, lieu d'implantation de l'embryon. Faits relus le 2026-12-06 :
+# NCI SEER Training, https://training.seer.cancer.gov/anatomy/reproductive/female/ (ovaires, trompes : « fertilization
+# usually occurs in the Fallopian tube », vagin) et https://training.seer.cancer.gov/anatomy/reproductive/male/
+# (testicules, spermiductes, prostate, urètre dans le pénis) ; NICHD, https://www.nichd.nih.gov/health/topics/menstruation/conditioninfo
+# (paroi de l'utérus, implantation, règles par le vagin). Dessin : ADR 0106. Mené en complément des séances d'EVAR.
+programme: { source: c3s, texte: "Nommer les organes reproducteurs et les associer à leur fonction." }
+activite: corps
+parametres: { vue: reproducteur }
+idee: "Chez la femme, les ovaires produisent les ovules ; chez l'homme, les testicules produisent les spermatozoïdes. Quand un ovule et un spermatozoïde se rencontrent, c'est la fécondation."
+phrases:
+  consigne: "Lis la question, puis touche le bon organe sur le dessin."
+  question: "{texte}"
+  indice: "La femme est à gauche, l'homme à droite. Suis le trajet de l'ovule, puis celui des spermatozoïdes."
+  exemple: "Essaie un autre organe."
+  demonstration: "Regarde bien. {explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Où sont produits les ovules ?"
+    cible: ovaires
+    explication: "Les ovaires produisent les ovules. Une femme en a deux, un de chaque côté de l'utérus."
+  - texte: "Touche les ovaires."
+    cible: ovaires
+    explication: "Voici les deux ovaires."
+  - texte: "Par quel conduit l'ovule quitte-t-il l'ovaire ?"
+    cible: trompes
+    explication: "L'ovule passe dans une trompe de l'utérus. C'est là, le plus souvent, qu'a lieu la fécondation."
+  - texte: "Où a lieu, le plus souvent, la fécondation ?"
+    cible: trompes
+    explication: "La fécondation, rencontre d'un ovule et d'un spermatozoïde, a lieu le plus souvent dans une trompe."
+  - texte: "Dans quel organe l'embryon s'installe-t-il et grandit-il ?"
+    cible: uterus
+    explication: "L'embryon s'implante dans la paroi de l'utérus et s'y développe pendant la grossesse."
+  - texte: "Quel organe a une paroi interne qui s'épaissit puis se détruit en partie chaque mois, ce qui donne les règles ?"
+    cible: uterus
+    explication: "Chaque mois, la paroi interne de l'utérus s'épaissit. Sans grossesse, elle se détruit en partie : c'est un saignement, les règles."
+  - texte: "Par quel organe le sang des règles sort-il du corps ?"
+    cible: vagin
+    explication: "Le vagin relie l'utérus à l'extérieur du corps : le sang des règles sort par là."
+  - texte: "Où sont produits les spermatozoïdes ?"
+    cible: testicules
+    explication: "Les testicules produisent les spermatozoïdes. Ils sont dans les bourses, sous le pénis."
+  - texte: "Touche les testicules."
+    cible: testicules
+    explication: "Voici les deux testicules."
+  - texte: "Quels conduits emportent les spermatozoïdes hors des testicules ?"
+    cible: spermiductes
+    explication: "Les spermiductes conduisent les spermatozoïdes des testicules vers l'urètre."
+  - texte: "Quelle glande ajoute un liquide aux spermatozoïdes ?"
+    cible: prostate
+    explication: "La prostate produit une partie du liquide qui forme le sperme avec les spermatozoïdes."
+  - texte: "Par quel organe les spermatozoïdes sortent-ils du corps ?"
+    cible: penis
+    explication: "L'urètre traverse le pénis : le sperme sort par son extrémité."
+en:
+  titre: "The reproductive organs"
+  idee: "In women, the ovaries make egg cells; in men, the testicles make sperm. When an egg cell and a sperm cell meet, it is fertilisation."
+  phrases:
+    consigne: "Read the question, then touch the right organ on the drawing."
+    question: "{texte}"
+    indice: "The woman is on the left, the man on the right. Follow the path of the egg cell, then the path of the sperm."
+    exemple: "Try another organ."
+    demonstration: "Look carefully. {explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "Where are egg cells made?"
+      cible: ovaires
+      explication: "The ovaries make egg cells. A woman has two, one on each side of the uterus."
+    - texte: "Touch the ovaries."
+      cible: ovaires
+      explication: "Here are the two ovaries."
+    - texte: "Through which tube does the egg cell leave the ovary?"
+      cible: trompes
+      explication: "The egg cell goes into a fallopian tube. That is usually where fertilisation happens."
+    - texte: "Where does fertilisation usually happen?"
+      cible: trompes
+      explication: "Fertilisation, when an egg cell and a sperm cell meet, usually happens in a fallopian tube."
+    - texte: "In which organ does the embryo settle and grow?"
+      cible: uterus
+      explication: "The embryo implants in the wall of the uterus and develops there during pregnancy."
+    - texte: "Which organ has an inner lining that thickens, then partly breaks down each month, causing periods?"
+      cible: uterus
+      explication: "Each month, the inner lining of the uterus thickens. Without a pregnancy, part of it breaks down: this bleeding is a period."
+    - texte: "Through which organ does period blood leave the body?"
+      cible: vagin
+      explication: "The vagina connects the uterus to the outside of the body: period blood comes out this way."
+    - texte: "Where is sperm made?"
+      cible: testicules
+      explication: "The testicles make sperm. They sit in the scrotum, under the penis."
+    - texte: "Touch the testicles."
+      cible: testicules
+      explication: "Here are the two testicles."
+    - texte: "Which tubes carry sperm away from the testicles?"
+      cible: spermiductes
+      explication: "The sperm ducts carry sperm from the testicles towards the urethra."
+    - texte: "Which gland adds a liquid to the sperm cells?"
+      cible: prostate
+      explication: "The prostate makes part of the liquid that forms semen together with the sperm cells."
+    - texte: "Through which organ does sperm leave the body?"
+      cible: penis
+      explication: "The urethra runs through the penis: semen comes out at its tip."

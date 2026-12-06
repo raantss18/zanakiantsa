@@ -127,7 +127,7 @@ extension on QuizFigure {
   Widget _body() {
     final vue = spec['vue'] as String? ?? 'organes';
     final shown = [for (final n in spec['montre'] as List? ?? const []) '$n'];
-    final arm = vue == 'bras' || vue == 'visage';
+    final arm = vue == 'bras' || vue == 'visage' || vue == 'reproducteur';
     // Les organes tiennent entre la tête et les hanches : on ne montre que ce haut du corps, plus grand. Le corps
     // entier faisait 280 dp de haut et poussait la question sous le bord de la tablette (émulateur, 2026-12-06).
     final crop = vue == 'organes' ? 0.66 : 1.0;
@@ -140,6 +140,7 @@ extension on QuizFigure {
         girl: girl,
         bend: (spec['plie'] as num?)?.toDouble() ?? armRestBend,
         shown: shown,
+        captions: (t('Femme'), t('Homme')),
       ),
     );
     return Semantics(
@@ -150,7 +151,7 @@ extension on QuizFigure {
           child: Align(
             alignment: Alignment.topCenter,
             heightFactor: crop,
-            child: SizedBox(height: height, width: height * (vue == 'bras' ? 1.25 : vue == 'visage' ? 1.04 : 0.62), child: painter),
+            child: SizedBox(height: height, width: height * (vue == 'bras' ? 1.25 : vue == 'visage' ? 1.04 : vue == 'reproducteur' ? 1.61 : 0.62), child: painter),
           ),
         ),
       ),

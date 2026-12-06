@@ -287,6 +287,17 @@ const enActivites = <String, String>{
   'les oreilles': 'the ears',
   'le nez': 'the nose',
   'la langue': 'the tongue',
+  // activities/repro.dart (ADR 0106)
+  'les ovaires': 'the ovaries',
+  "les trompes de l'utérus": 'the fallopian tubes',
+  "l'utérus": 'the uterus',
+  'le vagin': 'the vagina',
+  'les testicules': 'the testicles',
+  'les spermiductes': 'the sperm ducts',
+  'la prostate': 'the prostate',
+  'le pénis': 'the penis',
+  'Femme': 'Woman',
+  'Homme': 'Man',
   // activities/ce1.dart
   "Il n'y a pas de barre de dix : on écrit 0 au chiffre des dizaines.": 'There is no ten-bar: we write 0 as the tens digit.',
   'Tu as échangé les centaines et les dizaines : les plaques valent cent.': 'You swapped the hundreds and the tens: each flat is worth a hundred.',

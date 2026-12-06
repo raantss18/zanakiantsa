@@ -6,6 +6,7 @@ import '../ui/theme.dart';
 import 'arm.dart';
 import 'explore.dart';
 import 'face.dart';
+import 'repro.dart';
 
 /// Sous la peau (ADR 0101), sur la silhouette du corps (ADR 0099), dessinés par l'app :
 /// - le squelette : programme de CP 2026 (« nommer les principales articulations et quelques os associés du
@@ -51,8 +52,9 @@ const nerveParts = {
 };
 
 /// Les vues possibles (paramètre `vue` de l'activité `corps`) et leurs parties.
-/// `bras` : le bras vu de côté, qu'on plie (ADR 0102, `arm.dart`) ; `visage` : les cinq sens (ADR 0104, `face.dart`).
-const insideViews = {'squelette': skeletonParts, 'organes': organParts, 'nerveux': nerveParts, 'bras': armParts, 'visage': faceParts};
+/// `bras` : le bras vu de côté, qu'on plie (ADR 0102, `arm.dart`) ; `visage` : les cinq sens (ADR 0104, `face.dart`) ;
+/// `reproducteur` : les deux appareils côte à côte (ADR 0106, `repro.dart`).
+const insideViews = {'squelette': skeletonParts, 'organes': organParts, 'nerveux': nerveParts, 'bras': armParts, 'visage': faceParts, 'reproducteur': reproParts};
 
 /// Les articulations, à leur place (x, y dans le cadre du corps, ADR 0099) ; un côté, l'autre est en miroir.
 const _jointsAt = [
@@ -69,6 +71,7 @@ final Set<String> skeletonJoints = {for (final (n, _, _) in _jointsAt) n};
 Map<String, List<Path>> insidePieces(String vue, Size s, {double bend = armRestBend}) {
   if (vue == 'bras') return armPieces(s, bend: bend);
   if (vue == 'visage') return facePieces(s);
+  if (vue == 'reproducteur') return reproPieces(s);
   final (k, o) = bodyFrame(s);
   Offset p(double x, double y) => o + Offset(x, y) * k;
   Path oval(double x, double y, double rx, double ry) => Path()
@@ -259,6 +262,7 @@ Map<String, List<Path>> insidePieces(String vue, Size s, {double bend = armRestB
 Map<String, List<Offset>> insideAnchors(String vue, Size s, {double bend = armRestBend}) {
   if (vue == 'bras') return armAnchors(s, bend: bend);
   if (vue == 'visage') return faceAnchors(s);
+  if (vue == 'reproducteur') return reproAnchors(s);
   final (k, o) = bodyFrame(s);
   Offset p(double x, double y) => o + Offset(x, y) * k;
   List<Offset> both(double x, double y) => [p(-x, y), p(x, y)];
@@ -317,6 +321,7 @@ const _order = {
 String? insideHit(String vue, Size size, Offset p, {double bend = armRestBend}) {
   if (vue == 'bras') return armHit(size, p, bend: bend);
   if (vue == 'visage') return faceHit(size, p);
+  if (vue == 'reproducteur') return reproHit(size, p);
   final pieces = insidePieces(vue, size), anchors = insideAnchors(vue, size);
   final (k, _) = bodyFrame(size);
   String? nearestJoint(double reach) {
@@ -362,7 +367,7 @@ String? insideHit(String vue, Size size, Offset p, {double bend = armRestBend}) 
 /// Le squelette ou les organes dans la silhouette (ADR 0101). [girl] : la silhouette a les cheveux longs d'une fille
 /// (ADR 0100) ; les os et les organes dessinés sont les mêmes.
 class InsidePainter extends CustomPainter {
-  InsidePainter(this.vue, this.tried, this.target, {this.girl = false, this.bend = armRestBend, this.shown = const []});
+  InsidePainter(this.vue, this.tried, this.target, {this.girl = false, this.bend = armRestBend, this.shown = const [], this.captions = ('Femme', 'Homme')});
   final String vue;
   /// Figure de quiz (type `corps`) : les parties mises en valeur, halo doré, sans rien à toucher.
   final List<String> shown;
@@ -371,6 +376,8 @@ class InsidePainter extends CustomPainter {
   final Set<String> tried;
   final String? target;
   final bool girl;
+  /// Les titres des deux planches de la vue `reproducteur`, traduits par l'appelant.
+  final (String, String) captions;
 
   static const _grey = Color(0xFFBFC7C1), _ink = Color(0xFF1B211D);
 
@@ -378,6 +385,7 @@ class InsidePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (vue == 'bras') return paintArm(canvas, size, bend, tried, target, shown: shown);
     if (vue == 'visage') return paintFace(canvas, size, tried, target, girl: girl, shown: shown);
+    if (vue == 'reproducteur') return paintRepro(canvas, size, tried, target, shown: shown, captions: captions);
     final pieces = insidePieces(vue, size), anchors = insideAnchors(vue, size);
     final (k, o) = bodyFrame(size);
     Offset p(double x, double y) => o + Offset(x, y) * k;

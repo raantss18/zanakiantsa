@@ -62,6 +62,8 @@ const insideTargets = {
   // ADR 0104
   'nerveux': {'cerveau', 'moelle', 'nerfs', 'yeux'},
   'visage': {'yeux', 'oreilles', 'nez', 'langue', 'mains'},
+  // ADR 0106
+  'reproducteur': {'ovaires', 'trompes', 'uterus', 'vagin', 'testicules', 'spermiductes', 'prostate', 'penis'},
 };
 const solidIds = {'cube', 'pave', 'boule', 'cylindre', 'cone', 'pyramide'};
 /// Activités dont les questions sont écrites dans `items`.

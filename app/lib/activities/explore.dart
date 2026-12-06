@@ -465,7 +465,7 @@ class _BodyActivityState extends State<BodyActivity> {
                 size: Size.infinite,
                 painter: vue == null
                     ? BodyPainter(tried, (a.demonstrate || a.solved) ? item.target : null, girl: a.app.boy == false)
-                    : InsidePainter(vue!, tried, (a.demonstrate || a.solved) ? item.target : null, girl: a.app.boy == false, bend: bend),
+                    : InsidePainter(vue!, tried, (a.demonstrate || a.solved) ? item.target : null, girl: a.app.boy == false, bend: bend, captions: (t('Femme'), t('Homme'))),
               ),
             );
           }),
