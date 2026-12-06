@@ -15,6 +15,7 @@ phrases:
   bravo: "Oui ! {explication}"
 items:
   - texte: "Qu'ont en commun un chêne, un chat, un champignon et une bactérie ?"
+    figure: { type: cellule, sorte: deux }
     nom: "Ils sont tous faits de cellules."
     explication: "La cellule est l'unité commune à tous les êtres vivants, des plus petits aux plus grands."
     pieges:
@@ -27,12 +28,14 @@ items:
       - { texte: "Une loupe suffit toujours.", pourquoi: "Une loupe grossit trop peu pour voir le détail de la plupart des cellules." }
       - { texte: "Un télescope.", pourquoi: "Le télescope sert à observer des objets très lointains, pas très petits." }
   - texte: "Quelle partie entoure toute cellule et la sépare de l'extérieur ?"
+    figure: { type: cellule, sorte: animale }
     nom: "La membrane."
     explication: "Toute cellule est limitée par une membrane, qui entoure le cytoplasme."
     pieges:
       - { texte: "Le noyau.", pourquoi: "Le noyau est à l'intérieur de la cellule ; il ne l'entoure pas." }
       - { texte: "La paroi.", pourquoi: "La paroi existe chez les cellules végétales, mais pas chez les cellules animales. La membrane, elle, est partout." }
   - texte: "Quelle partie trouve-t-on dans une cellule de feuille, mais pas dans une cellule de ta joue ?"
+    figure: { type: cellule, sorte: deux }
     image: 1f33f
     nom: "La paroi."
     explication: "Les cellules végétales ont une paroi rigide autour de la membrane. Les cellules animales n'en ont pas."
@@ -52,12 +55,14 @@ items:
       - { texte: "Oui, une cellule de la taille du corps.", pourquoi: "Au microscope, une peau ou un muscle montrent beaucoup de petites cellules." }
       - { texte: "Seulement de quelques centaines de cellules.", pourquoi: "C'est beaucoup trop peu : on parle de milliers de milliards." }
   - texte: "Que contient l'intérieur de la cellule, à l'intérieur de la membrane ?"
+    figure: { type: cellule, sorte: animale }
     nom: "Le cytoplasme."
     explication: "Le cytoplasme remplit la cellule, à l'intérieur de la membrane. Le noyau, quand il existe, s'y trouve."
     pieges:
       - { texte: "Du vide.", pourquoi: "Une cellule n'est pas creuse : elle est remplie de cytoplasme." }
       - { texte: "Du sang.", pourquoi: "Le sang contient des cellules, mais l'intérieur d'une cellule, c'est le cytoplasme." }
   - texte: "Les bactéries ont-elles un noyau ?"
+    figure: { type: cellule, sorte: bacterie }
     nom: "Non, leurs cellules n'ont pas de noyau."
     explication: "La cellule d'une bactérie a une membrane et du cytoplasme, mais pas de noyau. Elle est quand même vivante."
     pieges:
@@ -82,6 +87,7 @@ en:
     bravo: "Yes! {explication}"
   items:
     - texte: "What do an oak tree, a cat, a mushroom and a bacterium have in common?"
+      figure: { type: cellule, sorte: deux }
       nom: "They are all made of cells."
       explication: "The cell is the unit shared by all living things, from the smallest to the biggest."
       pieges:
@@ -94,12 +100,14 @@ en:
         - { texte: "A magnifying glass is always enough.", pourquoi: "A magnifying glass doesn't enlarge enough to show most cells in detail." }
         - { texte: "A telescope.", pourquoi: "A telescope is for looking at very distant things, not very small ones." }
     - texte: "Which part surrounds every cell and separates it from the outside?"
+      figure: { type: cellule, sorte: animale }
       nom: "The membrane."
       explication: "Every cell is bounded by a membrane, which surrounds the cytoplasm."
       pieges:
         - { texte: "The nucleus.", pourquoi: "The nucleus is inside the cell; it doesn't surround it." }
         - { texte: "The cell wall.", pourquoi: "Plant cells have a wall, but animal cells don't. Every cell has a membrane." }
     - texte: "Which part is found in a leaf cell, but not in a cell from your cheek?"
+      figure: { type: cellule, sorte: deux }
       image: 1f33f
       nom: "The cell wall."
       explication: "Plant cells have a stiff wall around the membrane. Animal cells don't."
@@ -119,12 +127,14 @@ en:
         - { texte: "Yes, one cell the size of the body.", pourquoi: "Under a microscope, skin or muscle shows lots of small cells." }
         - { texte: "Only a few hundred cells.", pourquoi: "That's far too few: we're talking about thousands of billions." }
     - texte: "What fills the cell, inside the membrane?"
+      figure: { type: cellule, sorte: animale }
       nom: "The cytoplasm."
       explication: "Cytoplasm fills the cell, inside the membrane. The nucleus, when there is one, is found in it."
       pieges:
         - { texte: "Empty space.", pourquoi: "A cell isn't hollow: it's full of cytoplasm." }
         - { texte: "Blood.", pourquoi: "Blood contains cells, but the inside of a cell is cytoplasm." }
     - texte: "Do bacteria have a nucleus?"
+      figure: { type: cellule, sorte: bacterie }
       nom: "No, their cells have no nucleus."
       explication: "A bacterial cell has a membrane and cytoplasm, but no nucleus. It's still alive."
       pieges:

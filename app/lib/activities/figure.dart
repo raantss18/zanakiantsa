@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../ui/chess_play.dart';
 import 'arm.dart';
 import 'carte.dart';
+import 'cell.dart';
 import 'inside.dart';
 
 
@@ -44,7 +45,8 @@ import 'inside.dart';
 /// - `echiquier` : `fen` (la position, notation FEN), `noirs` true pour voir l'échiquier du côté des Noirs.
 /// - `carte` : vraie carte (monde ou zoom), voir `carte.dart`.
 /// - `corps` (ADR 0103) : le corps dessiné de l'app, fille ou garçon comme l'enfant ; `vue` organes, squelette ou bras ;
-///   `montre` [parties mises en valeur d'un halo doré] ; `plie` (bras, 0 à 1).
+///   `montre` [parties mises en valeur d'un halo doré] ; `plie` (bras, 0 à 1). Vues `nerveux` et `visage` : ADR 0104.
+/// - `cellule` (ADR 0104) : `sorte` animale, vegetale, bacterie ou deux (animale et végétale côte à côte).
 /// - `thales` accepte aussi `papillon: true` et `parallele: false` ; `repere`, `verticales` [x].
 class QuizFigure extends StatelessWidget {
   const QuizFigure(this.spec, {super.key, this.girl = false});
@@ -53,7 +55,7 @@ class QuizFigure extends StatelessWidget {
   final bool girl;
 
   static const types = {'triangle', 'thales', 'rectangle', 'rectangles', 'cercle', 'droite', 'angle', 'repere', 'barres', 'allumettes',
-    'relief', 'cases', 'grille', 'tableau', 'bande', 'carreaux', 'echiquier', 'perles', 'carte', 'corps'};
+    'relief', 'cases', 'grille', 'tableau', 'bande', 'carreaux', 'echiquier', 'perles', 'carte', 'corps', 'cellule'};
 
   /// Proportions de la zone de dessin (largeur / hauteur).
   double get aspect => switch (spec['type']) {
@@ -84,6 +86,20 @@ class QuizFigure extends StatelessWidget {
       ? MapFigure(spec)
       : spec['type'] == 'corps'
       ? _body()
+      : spec['type'] == 'cellule'
+      ? Semantics(
+          image: true,
+          label: 'Schéma de cellule',
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 190),
+              child: AspectRatio(
+                aspectRatio: CellPainter.aspectOf(spec['sorte'] as String? ?? 'animale'),
+                child: CustomPaint(painter: CellPainter(spec['sorte'] as String? ?? 'animale')),
+              ),
+            ),
+          ),
+        )
       : spec['type'] == 'echiquier'
       // La position décrite en mots (« roi noir en h8… ») sur le vrai échiquier de l'app, sans rien à toucher.
       ? Center(
@@ -111,7 +127,7 @@ extension on QuizFigure {
   Widget _body() {
     final vue = spec['vue'] as String? ?? 'organes';
     final shown = [for (final n in spec['montre'] as List? ?? const []) '$n'];
-    final arm = vue == 'bras';
+    final arm = vue == 'bras' || vue == 'visage';
     // Les organes tiennent entre la tête et les hanches : on ne montre que ce haut du corps, plus grand. Le corps
     // entier faisait 280 dp de haut et poussait la question sous le bord de la tablette (émulateur, 2026-12-06).
     final crop = vue == 'organes' ? 0.66 : 1.0;
@@ -134,7 +150,7 @@ extension on QuizFigure {
           child: Align(
             alignment: Alignment.topCenter,
             heightFactor: crop,
-            child: SizedBox(height: height, width: height * (arm ? 1.25 : 0.62), child: painter),
+            child: SizedBox(height: height, width: height * (vue == 'bras' ? 1.25 : vue == 'visage' ? 1.04 : 0.62), child: painter),
           ),
         ),
       ),

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../ui/theme.dart';
 import 'arm.dart';
 import 'explore.dart';
+import 'face.dart';
 
 /// Sous la peau (ADR 0101), sur la silhouette du corps (ADR 0099), dessinés par l'app :
 /// - le squelette : programme de CP 2026 (« nommer les principales articulations et quelques os associés du
@@ -40,9 +41,18 @@ const organParts = {
   'gros-intestin': 'le gros intestin',
 };
 
+/// Le système nerveux (ADR 0104) : programme de 4e, « centres nerveux, nerfs » ; les yeux, organe des sens qui
+/// envoie ses messages au cerveau. Schéma de face simplifié : un nerf par membre, ni cervelet ni nerfs crâniens.
+const nerveParts = {
+  'cerveau': 'le cerveau',
+  'moelle': 'la moelle épinière',
+  'nerfs': 'les nerfs',
+  'yeux': 'les yeux',
+};
+
 /// Les vues possibles (paramètre `vue` de l'activité `corps`) et leurs parties.
-/// `bras` : le bras vu de côté, qu'on plie (ADR 0102, `arm.dart`).
-const insideViews = {'squelette': skeletonParts, 'organes': organParts, 'bras': armParts};
+/// `bras` : le bras vu de côté, qu'on plie (ADR 0102, `arm.dart`) ; `visage` : les cinq sens (ADR 0104, `face.dart`).
+const insideViews = {'squelette': skeletonParts, 'organes': organParts, 'nerveux': nerveParts, 'bras': armParts, 'visage': faceParts};
 
 /// Les articulations, à leur place (x, y dans le cadre du corps, ADR 0099) ; un côté, l'autre est en miroir.
 const _jointsAt = [
@@ -58,6 +68,7 @@ final Set<String> skeletonJoints = {for (final (n, _, _) in _jointsAt) n};
 /// Les morceaux de chaque partie : un par côté pour ce qui est en double (côtes, bras, poumons…).
 Map<String, List<Path>> insidePieces(String vue, Size s, {double bend = armRestBend}) {
   if (vue == 'bras') return armPieces(s, bend: bend);
+  if (vue == 'visage') return facePieces(s);
   final (k, o) = bodyFrame(s);
   Offset p(double x, double y) => o + Offset(x, y) * k;
   Path oval(double x, double y, double rx, double ry) => Path()
@@ -116,6 +127,21 @@ Map<String, List<Path>> insidePieces(String vue, Size s, {double bend = armRestB
       ),
       for (final (n, x, y) in _jointsAt)
         n: sides((sx) => oval(x * sx, y, 1.6, 1.6)),
+    };
+  }
+  if (vue == 'nerveux') {
+    Path nerve(List<(double, double)> pts, double sx) => limbPath([for (final (x, y) in pts) (p(x * sx, y), 0.55 * k)]);
+    return {
+      'cerveau': [oval(0, 7, 6.4, 4.7)],
+      'yeux': sides((sx) => oval(3.2 * sx, 13, 1.3, 1)),
+      'moelle': [rrect(-0.9, 11, 0.9, 52, 0.9)],
+      // Un nerf par membre, de la moelle jusqu'au bout des doigts et des pieds, et ses branches aux coudes et genoux.
+      'nerfs': [
+        for (final sx in [-1.0, 1.0]) ...[
+          nerve([(0.9, 24), (8, 25.4), (12.4, 27.6), (14.4, 39.6), (16.8, 51.6), (17.6, 55)], sx),
+          nerve([(0.9, 50), (4.4, 54.6), (5.6, 64), (5.2, 74.4), (5.0, 90.4), (6.6, 94.4)], sx),
+        ],
+      ],
     };
   }
   Path lung(double sx) {
@@ -232,6 +258,7 @@ Map<String, List<Path>> insidePieces(String vue, Size s, {double bend = armRestB
 /// essayée, et où toucher dans les tests.
 Map<String, List<Offset>> insideAnchors(String vue, Size s, {double bend = armRestBend}) {
   if (vue == 'bras') return armAnchors(s, bend: bend);
+  if (vue == 'visage') return faceAnchors(s);
   final (k, o) = bodyFrame(s);
   Offset p(double x, double y) => o + Offset(x, y) * k;
   List<Offset> both(double x, double y) => [p(-x, y), p(x, y)];
@@ -244,6 +271,14 @@ Map<String, List<Offset>> insideAnchors(String vue, Size s, {double bend = armRe
       'os-bras': both(13.8, 33),
       'os-jambes': both(5.9, 65),
       for (final (n, x, y) in _jointsAt) n: both(x, y),
+    };
+  }
+  if (vue == 'nerveux') {
+    return {
+      'cerveau': [p(0, 6.5)],
+      'yeux': both(3.2, 13),
+      'moelle': [p(0, 36)],
+      'nerfs': both(13.6, 34),
     };
   }
   return {
@@ -262,6 +297,7 @@ Map<String, List<Offset>> insideAnchors(String vue, Size s, {double bend = armRe
 /// Les parties touchées d'abord quand plusieurs se recouvrent : les petites avant les grandes.
 const _order = {
   'squelette': ['crane', 'bassin', 'colonne', 'cotes', 'os-bras', 'os-jambes'],
+  'nerveux': ['yeux', 'moelle', 'cerveau', 'nerfs'],
   'organes': [
     'bouche',
     'oesophage',
@@ -280,6 +316,7 @@ const _order = {
 /// sans jamais prendre le toucher exact d'une autre partie.
 String? insideHit(String vue, Size size, Offset p, {double bend = armRestBend}) {
   if (vue == 'bras') return armHit(size, p, bend: bend);
+  if (vue == 'visage') return faceHit(size, p);
   final pieces = insidePieces(vue, size), anchors = insideAnchors(vue, size);
   final (k, _) = bodyFrame(size);
   String? nearestJoint(double reach) {
@@ -340,6 +377,7 @@ class InsidePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (vue == 'bras') return paintArm(canvas, size, bend, tried, target, shown: shown);
+    if (vue == 'visage') return paintFace(canvas, size, tried, target, girl: girl, shown: shown);
     final pieces = insidePieces(vue, size), anchors = insideAnchors(vue, size);
     final (k, o) = bodyFrame(size);
     Offset p(double x, double y) => o + Offset(x, y) * k;
@@ -389,6 +427,37 @@ class InsidePainter extends CustomPainter {
           ..drawPath(piece, Paint()..color = col);
       }
       details?.call(col);
+    }
+
+    // Le cerveau et ses plis (organes, système nerveux).
+    void brain() {
+      part('cerveau', const Color(0xFFF4B6C2), (c) {
+        // Les plis du cerveau et la séparation des deux moitiés.
+        canvas.drawLine(
+          p(0, 2.6),
+          p(0, 11.2),
+          stroke(edge(c).withValues(alpha: 0.6), 0.3),
+        );
+        for (final sx in [-1.0, 1.0]) {
+          for (final (x, y, w) in [
+            (2.6, 4.6, 3.2),
+            (4.2, 7.2, 3.0),
+            (2.4, 9.4, 3.4),
+          ]) {
+            canvas.drawArc(
+              Rect.fromCenter(
+                center: p(x * sx, y),
+                width: w * k,
+                height: 1.6 * k,
+              ),
+              pi,
+              pi,
+              false,
+              stroke(edge(c).withValues(alpha: 0.5), 0.25),
+            );
+          }
+        }
+      });
     }
 
     if (skeleton) {
@@ -557,6 +626,16 @@ class InsidePainter extends CustomPainter {
             ..drawCircle(c, 1.6 * k, stroke(col, 0.45));
         }
       }
+    } else if (vue == 'nerveux') {
+      // Les nerfs jaunes (couleur des planches d'anatomie), la moelle dans le dos, le cerveau, les yeux qui voient.
+      part('nerfs', const Color(0xFFF2C94C));
+      part('moelle', const Color(0xFFE0A526));
+      brain();
+      part('yeux', Colors.white, (c) {
+        for (final e in anchors['yeux']!) {
+          canvas.drawCircle(e, 0.6 * k, Paint()..color = tried.contains('yeux') ? _grey : const Color(0xFF5A3A22));
+        }
+      });
     } else {
       // Les yeux, petits, sous le cerveau : on voit que c'est une tête.
       for (final sx in [-1.0, 1.0]) {
@@ -627,33 +706,7 @@ class InsidePainter extends CustomPainter {
           ..drawPath(a, stroke(edge(c), 1.25))
           ..drawPath(a, stroke(c, 0.9));
       });
-      part('cerveau', const Color(0xFFF4B6C2), (c) {
-        // Les plis du cerveau et la séparation des deux moitiés.
-        canvas.drawLine(
-          p(0, 2.6),
-          p(0, 11.2),
-          stroke(edge(c).withValues(alpha: 0.6), 0.3),
-        );
-        for (final sx in [-1.0, 1.0]) {
-          for (final (x, y, w) in [
-            (2.6, 4.6, 3.2),
-            (4.2, 7.2, 3.0),
-            (2.4, 9.4, 3.4),
-          ]) {
-            canvas.drawArc(
-              Rect.fromCenter(
-                center: p(x * sx, y),
-                width: w * k,
-                height: 1.6 * k,
-              ),
-              pi,
-              pi,
-              false,
-              stroke(edge(c).withValues(alpha: 0.5), 0.25),
-            );
-          }
-        }
-      });
+      brain();
       part('bouche', const Color(0xFFC2185B));
     }
 

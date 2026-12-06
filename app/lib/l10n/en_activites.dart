@@ -280,6 +280,13 @@ const enActivites = <String, String>{
   'le triceps': 'the triceps',
   "l'humérus": 'the humerus',
   "les os de l'avant-bras": 'the forearm bones',
+  // activities/inside.dart, face.dart (ADR 0104)
+  'la moelle épinière': 'the spinal cord',
+  'les nerfs': 'the nerves',
+  'les yeux': 'the eyes',
+  'les oreilles': 'the ears',
+  'le nez': 'the nose',
+  'la langue': 'the tongue',
   // activities/ce1.dart
   "Il n'y a pas de barre de dix : on écrit 0 au chiffre des dizaines.": 'There is no ten-bar: we write 0 as the tens digit.',
   'Tu as échangé les centaines et les dizaines : les plaques valent cent.': 'You swapped the hundreds and the tens: each flat is worth a hundred.',

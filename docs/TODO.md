@@ -38,7 +38,9 @@ toutes les illustrations sont des émojis Twemoji.
 2. 🔄 Une image par leçon de sciences de la nature. ✅ 2026-12-06 (ADR 0103, « continue ») : figure `corps` dans les
    quiz, organes entourés d'un anneau doré, fille ou garçon : digestion (4 questions), cœur et souffle (3), effort et
    respiration (2) ; essayé sur l'émulateur (profil fille, portrait), ⏳ tablettes, ⏳ paysage, ⏳ publication.
-   ⏳ Sens, cellule, système nerveux : vues à dessiner.
+   ✅ 2026-12-06 (ADR 0104, « Continue à dessiner ») : sens (la leçon de MS se joue en touchant un visage dessiné,
+   fille ou garçon), système nerveux (vue `nerveux`, 3 questions), cellule (figure `cellule`, 5 questions) ; essayé sur
+   l'émulateur (sens : erreur grisée + croix, étoile ; cellule affichée), ⏳ tablettes, ⏳ paysage, ⏳ publication.
 3. ⏳ Une charte d'illustration unique (trait, palette, étiquette révélée au toucher), écrite dans `docs/design.md`.
 4. ⏳ Revue des autres écrans, un par un, captures à l'appui.
 

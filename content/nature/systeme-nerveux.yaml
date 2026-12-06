@@ -25,12 +25,14 @@ items:
       - { texte: "Les globules rouges.", pourquoi: "Les globules rouges transportent le dioxygène dans le sang ; ils ne transmettent pas de messages nerveux." }
       - { texte: "Les cellules des muscles.", pourquoi: "Elles reçoivent des messages et se contractent, mais ce sont les neurones qui les transmettent." }
   - texte: "Quels organes forment le système nerveux central ?"
+    figure: { type: corps, vue: nerveux }
     nom: "Le cerveau et la moelle épinière."
     explication: "Le système nerveux central comprend le cerveau et la moelle épinière ; les nerfs les relient au reste du corps."
     pieges:
       - { texte: "Le cœur et les poumons.", pourquoi: "Ce sont les organes de la circulation et de la respiration, pas du système nerveux." }
       - { texte: "Les yeux et les oreilles.", pourquoi: "Ce sont des organes des sens : ils captent des informations et les envoient au système nerveux central." }
   - texte: "Tu vois un ballon arriver. Quel trajet suit l'information ?"
+    figure: { type: corps, vue: nerveux, montre: [yeux, cerveau] }
     image: 26bd
     nom: "De l'œil au cerveau, par des neurones sensoriels."
     explication: "Les neurones sensoriels transportent l'information des organes des sens, comme les yeux, jusqu'au cerveau."
@@ -45,6 +47,7 @@ items:
       - { texte: "Les lobes frontaux, derrière le front.", pourquoi: "Ils servent surtout à planifier, imaginer et raisonner ; les images sont traitées à l'arrière du cerveau." }
       - { texte: "Le cervelet.", pourquoi: "Le cervelet coordonne les mouvements ; il ne traite pas les images." }
   - texte: "Quand tu décides de lever le bras, qui commande le muscle ?"
+    figure: { type: corps, vue: nerveux, montre: [cerveau, yeux] }
     image: 270b
     nom: "Le cerveau, par des neurones moteurs."
     explication: "Une zone du cerveau, le cortex moteur, prépare le mouvement ; des neurones moteurs portent le message du cerveau jusqu'aux muscles."
@@ -89,12 +92,14 @@ en:
         - { texte: "Red blood cells.", pourquoi: "Red blood cells carry oxygen in the blood; they don't pass on nerve messages." }
         - { texte: "Muscle cells.", pourquoi: "They receive messages and contract, but neurons are what pass the messages on." }
     - texte: "Which organs make up the central nervous system?"
+      figure: { type: corps, vue: nerveux }
       nom: "The brain and the spinal cord."
       explication: "The central nervous system is the brain and the spinal cord; nerves link them to the rest of the body."
       pieges:
         - { texte: "The heart and the lungs.", pourquoi: "Those are the organs of circulation and breathing, not of the nervous system." }
         - { texte: "The eyes and the ears.", pourquoi: "Those are sense organs: they pick up information and send it to the central nervous system." }
     - texte: "You see a ball coming. What path does the information take?"
+      figure: { type: corps, vue: nerveux, montre: [yeux, cerveau] }
       image: 26bd
       nom: "From the eye to the brain, through sensory neurons."
       explication: "Sensory neurons carry information from the sense organs, such as the eyes, to the brain."
@@ -109,6 +114,7 @@ en:
         - { texte: "The frontal lobes, behind the forehead.", pourquoi: "They mostly help you plan, imagine and reason; images are processed at the back of the brain." }
         - { texte: "The cerebellum.", pourquoi: "The cerebellum coordinates movement; it doesn't process images." }
     - texte: "When you decide to raise your arm, what controls the muscle?"
+      figure: { type: corps, vue: nerveux, montre: [cerveau, yeux] }
       image: 270b
       nom: "The brain, through motor neurons."
       explication: "A part of the brain, the motor cortex, plans the movement; motor neurons carry the message from the brain to the muscles."

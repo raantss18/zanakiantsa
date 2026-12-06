@@ -43,7 +43,7 @@ void main() {
   test('les organes et les os restent dans la silhouette du corps', () {
     const size = Size(430, 620);
     final body = bodyPaths(size).values;
-    for (final vue in ['squelette', 'organes']) {
+    for (final vue in ['squelette', 'organes', 'nerveux']) {
       for (final MapEntry(key: k, value: points) in insideAnchors(vue, size).entries) {
         for (final at in points) {
           expect(body.any((b) => b.contains(at)), isTrue, reason: '$vue/$k');
@@ -191,7 +191,7 @@ void main() {
     }
   }
 
-  // ADR 0103 : le corps comme figure d'une question de sciences, organes mis en valeur, fille ou garçon.
+  // ADR 0103 et 0104 : le corps et la cellule comme figure d'une question de sciences, organes mis en valeur, fille ou garçon.
   for (final girl in [false, true]) {
     testWidgets('figure « corps » au-dessus d\'une question (${girl ? 'fille' : 'garçon'})', (t) async {
       final key = GlobalKey();
@@ -199,6 +199,8 @@ void main() {
         ('digestion', {'type': 'corps', 'vue': 'organes', 'montre': ['bouche', 'estomac', 'intestin-grele']}),
         ('coeur', {'type': 'corps', 'vue': 'organes', 'montre': ['coeur']}),
         ('bras', {'type': 'corps', 'vue': 'bras', 'plie': 0.8, 'montre': ['biceps']}),
+        ('nerveux', {'type': 'corps', 'vue': 'nerveux', 'montre': ['yeux', 'cerveau']}),
+        for (final sorte in ['animale', 'vegetale', 'bacterie', 'deux']) ('cellule-$sorte', {'type': 'cellule', 'sorte': sorte}),
       ]) {
         await t.pumpWidget(
           MaterialApp(
@@ -212,9 +214,9 @@ void main() {
         );
         expect(t.takeException(), isNull);
         // Ce qui se voit (le haut du corps pour les organes) laisse la place à la question sur la tablette.
-        final box = t.getSize(find.byType(ClipRect).last);
+        final box = t.getSize(find.byType(spec['type'] == 'cellule' ? AspectRatio : ClipRect).last);
         expect(box.height, lessThanOrEqualTo(220), reason: '$name : laisse la place à la question');
-        expect(box.height, greaterThan(150), reason: name);
+        expect(box.height, greaterThan(120), reason: name);
         const dir = String.fromEnvironment('BODY_PNG');
         if (dir.isNotEmpty) {
           await t.runAsync(() async {

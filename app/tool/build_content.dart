@@ -59,6 +59,9 @@ const insideTargets = {
   'squelette': {'crane', 'colonne', 'cotes', 'bassin', 'os-bras', 'os-jambes', 'epaule', 'coude', 'poignet', 'hanche', 'genou', 'cheville'},
   'bras': {'biceps', 'triceps', 'humerus', 'avant-bras', 'coude'},
   'organes': {'cerveau', 'bouche', 'oesophage', 'poumons', 'coeur', 'foie', 'estomac', 'intestin-grele', 'gros-intestin'},
+  // ADR 0104
+  'nerveux': {'cerveau', 'moelle', 'nerfs', 'yeux'},
+  'visage': {'yeux', 'oreilles', 'nez', 'langue', 'mains'},
 };
 const solidIds = {'cube', 'pave', 'boule', 'cylindre', 'cone', 'pyramide'};
 /// Activités dont les questions sont écrites dans `items`.
@@ -148,6 +151,9 @@ void checkItems(String where, String act, List items, {String? vue}) {
             if (parts != null && !parts.contains(n)) fail(w, 'corps : partie inconnue « $n »');
           }
         }
+        if (f is Map && f['type'] == 'cellule' && !{'animale', 'vegetale', 'bacterie', 'deux'}.contains(f['sorte'])) {
+          fail(w, 'cellule : sorte inconnue « ${f['sorte']} »');
+        }
         if (f is Map && f['type'] == 'carte' && !mapViews.contains(f['vue'] ?? 'monde')) fail(w, 'carte : vue inconnue « ${f['vue']} »');
       }
       for (final t in traps) {
@@ -209,7 +215,7 @@ void checkEnglish(String where, Map<String, dynamic> s) {
 /// Types de figure connus de `lib/activities/figure.dart` (QuizFigure.types).
 const figureTypes = {
   'triangle', 'thales', 'rectangle', 'rectangles', 'cercle', 'droite', 'angle', 'repere', 'barres', 'allumettes', 'relief', 'cases',
-  'grille', 'tableau', 'bande', 'carreaux', 'echiquier', 'perles', 'carte', 'corps',
+  'grille', 'tableau', 'bande', 'carreaux', 'echiquier', 'perles', 'carte', 'corps', 'cellule',
 };
 
 /// Vues de `lib/activities/carte.dart` (MapFigure.views).
