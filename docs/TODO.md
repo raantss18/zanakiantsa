@@ -3,7 +3,7 @@
 > Une seule liste, tenue à jour à chaque tâche. Statuts : ✅ fait · 🔄 en cours · ⏳ à faire · ❓ décision d'Antsa.
 > Une tâche n'est ✅ qu'après tests + essai réel sur les tablettes (`CLAUDE.md`).
 
-## ❓ 2026-12-06 — Interface : corps humain plus réaliste, modernisation, convivialité pédagogique (demande d'Antsa)
+## 🔄 2026-12-06 — Interface : corps humain plus réaliste, modernisation, convivialité pédagogique (demande d'Antsa)
 
 Demande : « le corps humain n'est pas assez réaliste », et beaucoup d'autres écrans à étudier pour moderniser.
 
@@ -21,9 +21,11 @@ toutes les illustrations sont des émojis Twemoji.
   schémas semi-réalistes épurés, un système à la fois ; pas de photoréalisme médical.
 - 3D : paquets Flutter en WebView ou « pre-1.0 », non testés sur la SM-X135G : repoussé.
 
-**Plan proposé (❓ accord d'Antsa, dont le téléchargement des planches)** :
-1. ⏳ Corps humain : silhouette d'enfant en SVG par calques (articulations, mains, pieds, visage), zones tactiles par
-   partie ; puis squelette, muscles, organes sur la même silhouette.
+**Plan (accord d'Antsa le 2026-12-06 : tout dessiner nous-mêmes, aucun téléchargement)** :
+1. 🔄 Corps humain : ✅ 2026-12-06 (ADR 0099) silhouette d'enfant dessinée par l'app (choix d'Antsa : « Dessine »,
+   rien de téléchargé) : cheveux, visage, épaules, mains avec doigts, genoux, chaussures ; vérifié sur l'émulateur
+   (portrait, deux densités), ⏳ tablettes, ⏳ paysage, ⏳ publication. ⏳ Squelette, muscles, organes sur la même
+   silhouette.
 2. ⏳ Une image par leçon de sciences de la nature, en commençant par digestion, cœur, respiration, sens, cellule.
 3. ⏳ Une charte d'illustration unique (trait, palette, étiquette révélée au toucher), écrite dans `docs/design.md`.
 4. ⏳ Revue des autres écrans, un par un, captures à l'appui.

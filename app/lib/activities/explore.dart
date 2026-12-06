@@ -273,26 +273,114 @@ class _SolarPainter extends CustomPainter {
   bool shouldRepaint(_SolarPainter old) => true;
 }
 
-/// Les parties du corps (programme de maternelle : bras, mains, jambes, tête, cou, tronc… ; pieds ajoutés) dessinées
-/// en formes simples, chacune touchable.
+/// Les parties du corps (programme de maternelle : bras, mains, jambes, tête, cou, tronc… ; pieds ajoutés), chacune
+/// touchable.
 const bodyParts = {
   'tete': 'la tête', 'cou': 'le cou', 'tronc': 'le tronc', 'bras': 'les bras', 'mains': 'les mains', 'jambes': 'les jambes', 'pieds': 'les pieds',
 };
 
+/// L'échelle et l'origine du dessin : le corps tient dans 100 unités de haut (ADR 0099), centré dans [s].
+(double, Offset) _bodyFrame(Size s) {
+  final k = min(s.width / 56, s.height / 106);
+  return (k, Offset(s.width / 2, (s.height - 98 * k) / 2));
+}
+
+/// Plusieurs formes posées l'une sur l'autre en une seule partie. Toutes tournent dans le même sens et le remplissage
+/// est « non nul » : là où elles se recouvrent, pas de trou (les unions de `Path.combine` laissaient des demi-lunes
+/// blanches aux coudes et aux genoux sur l'émulateur, 2026-12-06).
+Path _together(Iterable<Path> shapes) {
+  final out = Path()..fillType = PathFillType.nonZero;
+  for (final sh in shapes) {
+    out.addPath(sh, Offset.zero);
+  }
+  return out;
+}
+
+/// Un membre : des segments qui s'affinent, arrondis aux articulations ([pts] : centre et demi-largeur de chacune).
+Path _limb(List<(Offset, double)> pts) => _together([
+      Path()..addOval(Rect.fromCircle(center: pts.first.$1, radius: pts.first.$2)),
+      for (var i = 0; i + 1 < pts.length; i++) ...[
+        _quad(pts[i], pts[i + 1]),
+        Path()..addOval(Rect.fromCircle(center: pts[i + 1].$1, radius: pts[i + 1].$2)),
+      ],
+    ]);
+
+/// Le segment entre deux articulations, tracé dans le sens des aiguilles d'une montre comme les ovales.
+Path _quad((Offset, double) from, (Offset, double) to) {
+  final (a, ra) = from;
+  final (b, rb) = to;
+  final d = b - a, n = Offset(-d.dy, d.dx) / d.distance;
+  var q = [a + n * ra, b + n * rb, b - n * rb, a - n * ra];
+  var area = 0.0;
+  for (var i = 0; i < 4; i++) {
+    area += q[i].dx * q[(i + 1) % 4].dy - q[(i + 1) % 4].dx * q[i].dy;
+  }
+  if (area < 0) q = q.reversed.toList();
+  return Path()..addPolygon(q, true);
+}
+
+/// Les parties du corps d'un enfant vu de face (ADR 0099), dessinées par l'app : épaules, coudes, mains avec leurs
+/// doigts, genoux, pieds chaussés. Proportions : environ six têtes de haut. Chaque partie est une zone à toucher.
 Map<String, Path> bodyPaths(Size s) {
-  final w = s.width, h = s.height;
-  final cx = w / 2, u = min(w / 6, h / 10);
-  Path rr(double l, double t, double ww, double hh, double r) => Path()..addRRect(RRect.fromLTRBR(l, t, l + ww, t + hh, Radius.circular(r)));
-  final top = (h - 9.4 * u) / 2;
+  final (k, o) = _bodyFrame(s);
+  Offset p(double x, double y) => o + Offset(x, y) * k;
+  Path oval(double x, double y, double rx, double ry) =>
+      Path()..addOval(Rect.fromCenter(center: p(x, y), width: 2 * rx * k, height: 2 * ry * k));
+  Path both(Path Function(double sx) f) => _together([f(-1), f(1)]);
+  Path hand(double sx) => _together([
+        oval(17.9 * sx, 55.2, 2.7, 3.3),
+        for (final (dx, y, ry) in [(-1.85, 58.5, 1.5), (-0.62, 58.9, 1.75), (0.62, 58.9, 1.75), (1.85, 58.4, 1.45)])
+          oval((17.9 + dx) * sx, y, 0.66, ry),
+        // Le pouce, du côté du corps.
+        oval(15.2 * sx, 54.9, 0.95, 2.1),
+      ]);
+
+  final torso = Path()
+    ..moveTo(p(-3.2, 22.6).dx, p(-3.2, 22.6).dy)
+    ..quadraticBezierTo(p(-9, 22.3).dx, p(-9, 22.3).dy, p(-13.4, 25.8).dx, p(-13.4, 25.8).dy)
+    ..lineTo(p(-10.8, 32).dx, p(-10.8, 32).dy)
+    ..quadraticBezierTo(p(-9.2, 42).dx, p(-9.2, 42).dy, p(-10.4, 55.5).dx, p(-10.4, 55.5).dy)
+    ..quadraticBezierTo(p(0, 57.2).dx, p(0, 57.2).dy, p(10.4, 55.5).dx, p(10.4, 55.5).dy)
+    ..quadraticBezierTo(p(9.2, 42).dx, p(9.2, 42).dy, p(10.8, 32).dx, p(10.8, 32).dy)
+    ..lineTo(p(13.4, 25.8).dx, p(13.4, 25.8).dy)
+    ..quadraticBezierTo(p(9, 22.3).dx, p(9, 22.3).dy, p(3.2, 22.6).dx, p(3.2, 22.6).dy)
+    ..quadraticBezierTo(p(0, 26).dx, p(0, 26).dy, p(-3.2, 22.6).dx, p(-3.2, 22.6).dy)
+    ..close();
+  final shoes = both((sx) => Path()
+    ..addRRect(RRect.fromRectAndCorners(
+      Rect.fromPoints(p(2.8 * sx, 91.2), p(11.4 * sx, 97.4)),
+      topLeft: Radius.circular((sx < 0 ? 3.4 : 1.8) * k),
+      bottomLeft: Radius.circular((sx < 0 ? 2.6 : 1.4) * k),
+      topRight: Radius.circular((sx < 0 ? 1.8 : 3.4) * k),
+      bottomRight: Radius.circular((sx < 0 ? 1.4 : 2.6) * k),
+    )));
   return {
-    'tete': Path()..addOval(Rect.fromCenter(center: Offset(cx, top + u), width: 1.9 * u, height: 2 * u)),
-    'cou': rr(cx - 0.35 * u, top + 1.9 * u, 0.7 * u, 0.6 * u, 0.2 * u),
-    'tronc': rr(cx - 1.2 * u, top + 2.45 * u, 2.4 * u, 3.3 * u, 0.6 * u),
-    'bras': rr(cx - 2.1 * u, top + 2.6 * u, 0.75 * u, 2.9 * u, 0.35 * u)..addPath(rr(cx + 1.35 * u, top + 2.6 * u, 0.75 * u, 2.9 * u, 0.35 * u), Offset.zero),
-    'mains': (Path()..addOval(Rect.fromCenter(center: Offset(cx - 1.72 * u, top + 5.85 * u), width: 0.9 * u, height: 0.8 * u)))
-      ..addOval(Rect.fromCenter(center: Offset(cx + 1.72 * u, top + 5.85 * u), width: 0.9 * u, height: 0.8 * u)),
-    'jambes': rr(cx - 1.05 * u, top + 5.7 * u, 0.9 * u, 3.1 * u, 0.4 * u)..addPath(rr(cx + 0.15 * u, top + 5.7 * u, 0.9 * u, 3.1 * u, 0.4 * u), Offset.zero),
-    'pieds': rr(cx - 1.5 * u, top + 8.75 * u, 1.35 * u, 0.6 * u, 0.3 * u)..addPath(rr(cx + 0.15 * u, top + 8.75 * u, 1.35 * u, 0.6 * u, 0.3 * u), Offset.zero),
+    'tete': _together([oval(0, 10.2, 8, 9.3), both((sx) => oval(8.1 * sx, 11.6, 1.4, 2.1))]),
+    'cou': Path()..addPolygon([p(-2.7, 18.6), p(2.7, 18.6), p(3.5, 24.4), p(-3.5, 24.4)], true),
+    'tronc': torso,
+    'bras': both((sx) => _limb([(p(12.2 * sx, 27), 3.3 * k), (p(15.2 * sx, 39.5), 2.7 * k), (p(17.2 * sx, 51), 2.1 * k)])),
+    'mains': both(hand),
+    'jambes': _together([
+      both((sx) => _limb([(p(5.2 * sx, 57.5), 4.7 * k), (p(5.4 * sx, 74), 3.5 * k), (p(5.5 * sx, 90), 2.6 * k)])),
+      Path()..addRect(Rect.fromPoints(p(-5, 54), p(5, 61))),
+    ]),
+    'pieds': shoes,
+  };
+}
+
+/// Un point sûr au milieu de chaque partie (une par côté pour les bras, les mains, les jambes et les pieds) : où
+/// poser la croix d'une partie déjà essayée, et où toucher dans les tests.
+Map<String, List<Offset>> bodyAnchors(Size s) {
+  final (k, o) = _bodyFrame(s);
+  Offset p(double x, double y) => o + Offset(x, y) * k;
+  return {
+    'tete': [p(0, 10.2)],
+    'cou': [p(0, 21)],
+    'tronc': [p(0, 40)],
+    'bras': [p(-14.4, 36), p(14.4, 36)],
+    'mains': [p(-17.9, 55.2), p(17.9, 55.2)],
+    'jambes': [p(-5.4, 76), p(5.4, 76)],
+    'pieds': [p(-7, 94.4), p(7, 94.4)],
   };
 }
 
@@ -301,15 +389,20 @@ Map<String, Path> bodyPaths(Size s) {
 /// le tronc, compté comme une erreur (revue du 2026-11-14).
 String? bodyHit(Size size, Offset p) {
   final paths = bodyPaths(size);
-  final u = min(size.width / 6, size.height / 10);
-  const order = ['mains', 'cou', 'pieds', 'tete', 'bras', 'jambes', 'tronc'];
+  final (k, _) = _bodyFrame(size);
+  // Le tronc avant les jambes : le haut des jambes passe sous le bas du maillot.
+  const order = ['mains', 'cou', 'pieds', 'tete', 'bras', 'tronc', 'jambes'];
   // D'abord ce qui est touché exactement ; la zone élargie d'une petite partie ne prend jamais le toucher d'une autre partie.
-  final exact = order.where((k) => paths[k]!.contains(p)).firstOrNull;
+  final exact = order.where((n) => paths[n]!.contains(p)).firstOrNull;
   if (exact != null) return exact;
-  for (final k in const ['cou', 'mains', 'pieds']) {
-    final b = paths[k]!.getBounds();
-    final grow = max(0.0, (48 - min(b.width, b.height)) / 2).clamp(0.0, 0.35 * u);
-    if (b.inflate(grow).contains(p)) return k;
+  // Chaque main, chaque pied a sa propre zone (les deux ensemble couvriraient tout le bas du corps).
+  final anchors = bodyAnchors(size);
+  for (final (n, half) in const [('cou', (3.5, 2.9)), ('mains', (3.3, 4.6)), ('pieds', (4.4, 3.2))]) {
+    for (final c in anchors[n]!) {
+      final b = Rect.fromCenter(center: c, width: 2 * half.$1 * k, height: 2 * half.$2 * k);
+      final grow = max(0.0, (48 - min(b.width, b.height)) / 2).clamp(0.0, 3.6 * k);
+      if (b.inflate(grow).contains(p)) return n;
+    }
   }
   return null;
 }
@@ -377,51 +470,136 @@ class _BodyPainter extends CustomPainter {
   final String? target;
   final Universe universe;
 
+  static const _skin = Color(0xFFD9A273), _hair = Color(0xFF2E1F17), _shirt = Color(0xFF3D8BD4);
+  static const _shorts = Color(0xFF2F4A6B), _shoe = Color(0xFFE4572E), _grey = Color(0xFFBFC7C1);
+
   @override
   void paint(Canvas canvas, Size size) {
-    final paths = bodyPaths(size);
-    const skin = Color(0xFFF2C29B), clothes = Color(0xFF4F86C6);
-    final colors = {'tronc': clothes, 'jambes': const Color(0xFF3A5A8C), 'pieds': const Color(0xFF6B4226), 'bras': clothes};
-    final outline = Paint()
-      ..color = const Color(0xFF5F4632)
+    final paths = bodyPaths(size), anchors = bodyAnchors(size);
+    final (k, o) = _bodyFrame(size);
+    Offset p(double x, double y) => o + Offset(x, y) * k;
+    Rect band(double y0, double y1) => Rect.fromPoints(p(-30, y0), p(30, y1));
+    Paint stroke(Color c, [double w = 0.4]) => Paint()
+      ..color = c
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.5;
-    for (final k in ['bras', 'jambes', 'pieds', 'tronc', 'cou', 'tete', 'mains']) {
-      final p = paths[k]!;
-      final base = tried.contains(k) ? const Color(0xFFBFC7C1) : (colors[k] ?? skin);
-      final b = p.getBounds();
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..strokeWidth = max(1.4, w * k);
+    Color edge(Color c) => Color.lerp(c, Colors.black, 0.45)!;
+    // Une partie : sa couleur (grise si déjà essayée), un léger dégradé de haut en bas, puis ses habits.
+    void part(String n, Color base, [void Function()? clothes]) {
+      final path = paths[n]!, gone = tried.contains(n), c = gone ? _grey : base;
+      // Le contour d'abord, deux fois plus épais, puis la couleur par-dessus : les traits intérieurs d'une partie faite
+      // de plusieurs formes (bras, main) disparaissent, il ne reste que le tour.
+      // La partie montrée : un halo doré épais derrière elle (en plus de la voix qui la nomme).
+      if (n == target) {
+        canvas.drawPath(path, Paint()
+          ..color = gold
+          ..style = PaintingStyle.stroke
+          ..strokeJoin = StrokeJoin.round
+          ..strokeWidth = 14);
+      }
       canvas
-        ..drawPath(p, Paint()..shader = LinearGradient(colors: [Color.lerp(base, Colors.white, 0.25)!, base, Color.lerp(base, Colors.black, 0.2)!]).createShader(b))
-        ..drawPath(p, outline);
-      // Partie déjà essayée : une croix en plus du gris (jamais la couleur seule, docs/design.md).
-      if (tried.contains(k)) {
-        final c = b.center, r = min(b.width, b.height) * 0.3;
-        final cross = Paint()
-          ..color = const Color(0xFF1B211D)
-          ..strokeWidth = 3.5
-          ..strokeCap = StrokeCap.round;
+        ..drawPath(path, stroke(edge(c), 0.8))
+        ..drawPath(
+          path,
+          Paint()
+            ..shader = LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color.lerp(c, Colors.white, 0.12)!, c, Color.lerp(c, Colors.black, 0.08)!],
+            ).createShader(path.getBounds()),
+        );
+      if (!gone && clothes != null) {
+        canvas
+          ..save()
+          ..clipPath(path);
+        clothes();
+        canvas.restore();
+      }
+    }
+
+    // Une ombre douce sous les pieds : le personnage est posé, pas flottant.
+    canvas.drawOval(Rect.fromCenter(center: p(0, 97.6), width: 30 * k, height: 3 * k), Paint()..color = const Color(0x22000000));
+    part('jambes', _skin, () {
+      canvas
+        ..drawRect(band(50, 67.5), Paint()..color = _shorts)
+        ..drawRect(band(85.5, 100), Paint()..color = Colors.white)
+        ..drawLine(p(-30, 67.5), p(30, 67.5), stroke(edge(_shorts), 0.3));
+    });
+    if (!tried.contains('jambes')) {
+      // Les genoux : un petit pli, pour que la jambe se lise comme une jambe qui plie.
+      for (final sx in [-1.0, 1.0]) {
+        canvas.drawArc(Rect.fromCenter(center: p(5.4 * sx, 73.6), width: 4.2 * k, height: 2.4 * k), 0.3, pi - 0.6, false, stroke(edge(_skin), 0.3));
+      }
+    }
+    part('pieds', _shoe, () {
+      canvas.drawRect(band(96, 100), Paint()..color = Colors.white);
+      for (final sx in [-1.0, 1.0]) {
+        for (final y in [92.6, 93.9]) {
+          canvas.drawLine(p(5.2 * sx, y), p(7.6 * sx, y), stroke(Colors.white, 0.35));
+        }
+      }
+    });
+    part('cou', Color.lerp(_skin, Colors.black, 0.06)!);
+    part('tronc', _shirt);
+    if (!tried.contains('tronc')) {
+      // Le col du maillot.
+      canvas.drawPath(
+        Path()
+          ..moveTo(p(-3.6, 22.8).dx, p(-3.6, 22.8).dy)
+          ..quadraticBezierTo(p(0, 27).dx, p(0, 27).dy, p(3.6, 22.8).dx, p(3.6, 22.8).dy),
+        stroke(Color.lerp(_shirt, Colors.white, 0.55)!, 0.7),
+      );
+    }
+    part('bras', _skin, () {
+      canvas
+        ..drawRect(band(20, 34.5), Paint()..color = _shirt)
+        ..drawLine(p(-30, 34.5), p(30, 34.5), stroke(edge(_shirt), 0.3));
+    });
+    part('mains', _skin);
+    part('tete', _skin);
+    // Les cheveux : une calotte courte avec une frange, au-dessus du visage.
+    final hair = Path.combine(
+      PathOperation.intersect,
+      Path()..addOval(Rect.fromCenter(center: p(0, 9.8), width: 17.6 * k, height: 20.2 * k)),
+      Path()
+        ..moveTo(p(-12, -3).dx, p(-12, -3).dy)
+        ..lineTo(p(12, -3).dx, p(12, -3).dy)
+        ..lineTo(p(9.4, 11.4).dx, p(9.4, 11.4).dy)
+        ..quadraticBezierTo(p(7.6, 4.6).dx, p(7.6, 4.6).dy, p(1.5, 5.4).dx, p(1.5, 5.4).dy)
+        ..quadraticBezierTo(p(-5.6, 3.6).dx, p(-5.6, 3.6).dy, p(-9.4, 11.4).dx, p(-9.4, 11.4).dy)
+        ..close(),
+    );
+    final headGone = tried.contains('tete');
+    canvas.drawPath(hair, Paint()..color = headGone ? const Color(0xFF7B837E) : _hair);
+    if (!headGone) {
+      // Le visage : sourcils, yeux avec un reflet, nez, sourire et joues.
+      final ink = Paint()..color = const Color(0xFF1B211D);
+      for (final sx in [-1.0, 1.0]) {
+        canvas
+          ..drawCircle(p(5.2 * sx, 14.3), 1.5 * k, Paint()..color = const Color(0x40E0607A))
+          ..drawArc(Rect.fromCenter(center: p(3.2 * sx, 9.6), width: 3 * k, height: 1.6 * k), pi + 0.4, pi - 0.8, false, stroke(_hair, 0.4))
+          ..drawOval(Rect.fromCenter(center: p(3.2 * sx, 11.6), width: 1.9 * k, height: 2.3 * k), ink)
+          ..drawCircle(p(3.2 * sx + 0.3, 11.1), 0.38 * k, Paint()..color = Colors.white);
+      }
+      canvas
+        ..drawArc(Rect.fromCenter(center: p(0, 13.5), width: 1.8 * k, height: 1.4 * k), 0.3, pi - 0.6, false, stroke(edge(_skin), 0.3))
+        ..drawArc(Rect.fromCenter(center: p(0, 15), width: 5 * k, height: 3.2 * k), 0.25, pi - 0.5, false, stroke(const Color(0xFF8C2F39), 0.55));
+    }
+    // Partie déjà essayée : une croix en plus du gris (jamais la couleur seule, docs/design.md), sur chaque côté.
+    for (final n in tried) {
+      final cross = Paint()
+        ..color = const Color(0xFF1B211D)
+        ..strokeWidth = 3.5
+        ..strokeCap = StrokeCap.round;
+      for (final c in anchors[n] ?? const <Offset>[]) {
+        final r = 1.5 * k;
         canvas
           ..drawLine(c + Offset(-r, -r), c + Offset(r, r), cross)
           ..drawLine(c + Offset(r, -r), c + Offset(-r, r), cross);
       }
-      if (k == target) {
-        canvas.drawPath(p, Paint()
-          ..color = gold
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 7);
-      }
     }
-    // Un visage souriant, pour que ce soit un enfant et pas une silhouette.
-    final head = paths['tete']!.getBounds();
-    final eye = Paint()..color = const Color(0xFF1B211D);
-    canvas
-      ..drawCircle(head.center + Offset(-head.width * 0.18, -head.height * 0.05), head.width * 0.06, eye)
-      ..drawCircle(head.center + Offset(head.width * 0.18, -head.height * 0.05), head.width * 0.06, eye)
-      ..drawArc(Rect.fromCenter(center: head.center + Offset(0, head.height * 0.12), width: head.width * 0.4, height: head.height * 0.25), 0.2, pi - 0.4, false,
-          Paint()
-            ..color = const Color(0xFF8C2F39)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 3);
   }
 
   @override
