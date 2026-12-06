@@ -177,7 +177,7 @@ const melodyTitles = {
 ///   portées, ADR 0091) ; à l'écran, les notes d'un moment se jouent ensemble ou l'une après l'autre, dans n'importe
 ///   quel ordre.
 class PianoTask {
-  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups, this.fingers, this.flats = const {}, this.rests = const {}])
+  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups, this.fingers, this.flats = const {}, this.rests = const {}, this.meter, this.bars = const {}])
       : beats = beats ?? [for (final _ in notes) 1.0],
         groups = groups ?? [for (var i = 0; i < notes.length; i++) i];
   final String mode;
@@ -193,6 +193,13 @@ class PianoTask {
 
   /// Les silences (ADR 0097) : la durée en temps du silence écrit après la note [i] (mode `rythme`).
   final Map<int, double> rests;
+
+  /// La mesure (ADR 0098) : le nombre de temps de chaque mesure (2, 3 ou 4, chiffrage 2/4, 3/4, 4/4) ; null : pas de
+  /// mesure écrite.
+  final int? meter;
+
+  /// Les barres de mesure (ADR 0098) : une barre après la note [i] (et le silence qui la suit).
+  final Set<int> bars;
 
   /// Le temps entre la note [i] et la suivante : sa durée, plus le silence qui la suit.
   double gapAfter(int i) => beats[i] + (rests[i] ?? 0);
@@ -236,25 +243,47 @@ PianoTask pianoTask(String mode, String cible) => switch (mode) {
     };
 
 /// Un rythme : des durées en temps ; « s1 » (soupir) ou « s2 » (demi-pause) : un silence après la note d'avant.
+/// Mesures (ADR 0098) : un chiffrage facultatif en tête (« 3/4 ») et « | » pour chaque barre de mesure.
 PianoTask _rhythmTask(String cible) {
-  final beats = <double>[], rests = <int, double>{};
+  final beats = <double>[], rests = <int, double>{}, bars = <int>{};
+  int? meter;
   for (final d in cible.split(' ')) {
-    if (d.startsWith('s')) {
+    if (d.contains('/')) {
+      meter = int.parse(d.split('/').first);
+    } else if (d == '|') {
+      if (beats.isEmpty) throw FormatException('une barre avant la première note : « $cible »');
+      bars.add(beats.length - 1);
+    } else if (d.startsWith('s')) {
       if (beats.isEmpty) throw FormatException('un silence avant la première note : « $cible »');
       rests[beats.length - 1] = (rests[beats.length - 1] ?? 0) + double.parse(d.substring(1));
     } else {
       beats.add(double.parse(d));
     }
   }
-  return PianoTask('rythme', [for (final _ in beats) 60], beats, null, null, const {}, rests);
+  return PianoTask('rythme', [for (final _ in beats) 60], beats, null, null, const {}, rests, meter, bars);
+}
+
+/// Les mesures d'un rythme (ADR 0098) : la durée de chacune, silences compris (« 4/4 2 1 1 | 4 » → [4, 4]).
+List<double> rhythmBars(String cible) {
+  final out = <double>[0];
+  for (final d in cible.split(' ')) {
+    if (d.contains('/')) continue;
+    if (d == '|') {
+      out.add(0);
+    } else {
+      out.last += double.parse(d.startsWith('s') ? d.substring(1) : d);
+    }
+  }
+  return out;
 }
 
 /// Les figures d'un rythme, dans l'ordre, silences compris (« noire, soupir, blanche »).
 List<String> rhythmWords(String cible, {bool english = false}) => [
       for (final d in cible.split(' '))
-        d.startsWith('s')
-            ? (english ? restNames[double.parse(d.substring(1))]!.$2 : restNames[double.parse(d.substring(1))]!.$1)
-            : (english ? rhythmNames[double.parse(d)]!.$2 : rhythmNames[double.parse(d)]!.$1),
+        if (d != '|' && !d.contains('/'))
+          d.startsWith('s')
+              ? (english ? restNames[double.parse(d.substring(1))]!.$2 : restNames[double.parse(d.substring(1))]!.$1)
+              : (english ? rhythmNames[double.parse(d)]!.$2 : rhythmNames[double.parse(d)]!.$1),
     ];
 
 /// Noms des silences (durée en temps) : https://fr.wikipedia.org/wiki/Silence_en_musique (ADR 0097).

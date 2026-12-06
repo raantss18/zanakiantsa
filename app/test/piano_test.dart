@@ -387,6 +387,8 @@ void main() {
           (s) =>
               !'${s['id']}'.startsWith('arpeges') &&
               s['id'] != 'basse-alberti' &&
+              // Le doigté « do4/1 » est en mode suite ; « 4/4 » est un chiffrage de rythme (ADR 0098).
+              s['parametres']['mode'] == 'suite' &&
               (s['parametres']['cibles'] as List).any(
                 (c) => '$c'.contains('/'),
               ),
@@ -625,6 +627,62 @@ void main() {
     expect(rests[0]! - ys[0], greaterThanOrEqualTo(25 + 45 + 18));
     expect(ys[1] - rests[0]!, greaterThanOrEqualTo(45 + 30 + 18));
     expect(end, greaterThan(ys[1]));
+  });
+
+  test('mesures : chiffrage, barres, et chaque mesure remplit le chiffrage', () {
+    final t = pianoTask('rythme', '3/4 2 s1 | 1 1 1');
+    expect(t.meter, 3);
+    expect(t.bars, {0});
+    expect(t.notes.length, 4);
+    expect(t.gapAfter(0), 3.0);
+    expect(pianoVars('rythme', '3/4 2 s1 | 1 1 1')['mot'], 'blanche, soupir, noire, noire, noire');
+    expect(rhythmBars('4/4 2 1 1 | 3 s1'), [4.0, 4.0]);
+    expect(() => pianoTask('rythme', '| 1 1'), throwsFormatException);
+    final s = skills.firstWhere((s) => s['id'] == 'rythme-mesures');
+    final meters = <int>{};
+    for (final c in s['parametres']['cibles'] as List) {
+      final task = pianoTask('rythme', c as String);
+      meters.add(task.meter!);
+      expect(task.bars, isNotEmpty, reason: c);
+      expect(rhythmBars(c).every((b) => b == task.meter), isTrue, reason: c);
+    }
+    expect(meters, {2, 3, 4});
+  });
+
+  testWidgets('mesures dessinées : chiffrage et barres, étroit et large', (t) async {
+    final task = pianoTask('rythme', '4/4 1 s1 2 | 3 1 | 4');
+    for (final w in [360.0, 1100.0]) {
+      await t.pumpWidget(
+        MaterialApp(
+          home: Center(
+            child: SizedBox(
+              width: w,
+              height: 210,
+              child: CustomPaint(
+                painter: ScorePainter(
+                  notes: task.notes,
+                  beats: task.beats,
+                  done: 1,
+                  rhythmOnly: true,
+                  rests: task.rests,
+                  meter: task.meter,
+                  bars: task.bars,
+                  labels: [for (final b in task.beats) rhythmNames[b]!.$1],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(t.takeException(), isNull);
+    }
+  });
+
+  test('partition : une barre de mesure prend sa place entre deux mesures', () {
+    final (xs, _, end) = scoreLayout(start: 0, widths: [40, 40, 40], halves: [0, 0, 0], bars: {0}, barWidth: 20);
+    expect(xs[1] - xs[0], 60);
+    expect(xs[2] - xs[1], 40);
+    expect(end, 140);
   });
 
   test('quintes : la main gauche tient une quinte juste (7 demi-tons) sous la mélodie', () {

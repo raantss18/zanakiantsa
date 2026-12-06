@@ -410,6 +410,8 @@ class _PianoActivityState extends State<PianoActivity> {
                           task.notes.reduce(max) < 60,
                       rhythmOnly: mode == 'rythme',
                       rests: task.rests,
+                      meter: task.meter,
+                      bars: task.bars,
                       restLabels: mode == 'rythme'
                           ? {
                               for (final e in task.rests.entries)
@@ -1073,12 +1075,18 @@ class ScorePainter extends CustomPainter {
     this.flats = const {},
     this.rests = const {},
     this.restLabels = const {},
+    this.meter,
+    this.bars = const {},
   });
 
   /// Les silences (ADR 0097) : après la note [i], un silence de [rests][i] temps (soupir 1, demi-pause 2), écrit à sa
   /// place avec son nom dessous ([restLabels]).
   final Map<int, double> rests;
   final Map<int, String> restLabels;
+
+  /// La mesure (ADR 0098) : le chiffrage [meter]/4 écrit au début, et une barre de mesure après chaque note de [bars].
+  final int? meter;
+  final Set<int> bars;
 
   /// Touches noires écrites en bémol (ADR 0093) : à la place de la note d'au-dessus, avec ♭.
   final Set<int> flats;
@@ -1182,6 +1190,8 @@ class ScorePainter extends CustomPainter {
           if (rests[firsts[g]] case final r?)
             g: (max(gap * 3.4, r * gap * 2.4), restHalf(firsts[g])),
       },
+      bars: {for (var g = 0; g < steps; g++) if (bars.contains(firsts[g])) g},
+      barWidth: gap * 3,
     );
     xs.addAll(stepXs);
     for (final MapEntry(key: g, value: rx) in restXs.entries) {
@@ -1441,7 +1451,30 @@ class ScorePainter extends CustomPainter {
         tp.paint(c, box.center - Offset(tp.width / 2, tp.height / 2));
       }
     }
+    // Les barres de mesure (ADR 0098) : un trait vertical au milieu de la place gardée avant la mesure suivante.
+    for (var g = 0; g + 1 < xs.length; g++) {
+      if (!bars.contains(firsts[g])) continue;
+      final bx = xs[g + 1] - gap * 2.2;
+      final (top, bottom) = rhythmOnly
+          ? (topBottom - 3.5 * gap, topBottom - 0.5 * gap)
+          : (topBottom - 4 * gap, grand ? lowBottom : topBottom);
+      c.drawLine(Offset(bx, top), Offset(bx, bottom), Paint()..color = ink..strokeWidth = 2);
+    }
     c.restore();
+    // Le chiffrage (ADR 0098), à la place de la clé en rythme : le nombre de temps sur 4 (la noire).
+    if (meter case final m? when rhythmOnly) {
+      final mid = topBottom - 2 * gap;
+      for (final (t, dy) in [('$m', -1.0), ('4', 1.0)]) {
+        final tp = TextPainter(
+          text: TextSpan(
+            text: t,
+            style: TextStyle(fontFamily: 'Andika', fontSize: gap * 1.9, fontWeight: FontWeight.w700, color: ink, height: 1),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        tp.paint(c, Offset(clefW / 2 - tp.width / 2, mid + dy * gap * 0.95 - tp.height / 2));
+      }
+    }
     if (!rhythmOnly) {
       if (grand) {
         drawTrebleClef(c, Offset(gap * 1.5, topBottom - gap), gap);
@@ -1481,12 +1514,15 @@ class ScorePainter extends CustomPainter {
 /// Où se placent les moments d'une partition (et les silences après certains), à partir de [start] : chacun prend au
 /// moins sa largeur ([widths], selon sa durée), et deux noms voisins (moitiés de largeur [halves]) ne se touchent jamais
 /// (« ré » contre « do-sol-mi », « noire » contre « demi-pause », émulateur 2026-12-04). [rests] : après le moment g,
-/// un silence (sa largeur, la moitié de son nom). Rend les x des moments, ceux des silences, et la fin.
+/// un silence (sa largeur, la moitié de son nom). [bars] : après le moment g (et son silence), une barre de mesure qui
+/// prend [barWidth] de plus (ADR 0098). Rend les x des moments, ceux des silences, et la fin.
 (List<double>, Map<int, double>, double) scoreLayout({
   required double start,
   required List<double> widths,
   required List<double> halves,
   Map<int, (double, double)> rests = const {},
+  Set<int> bars = const {},
+  double barWidth = 0,
 }) {
   double h(int g) => g < halves.length ? halves[g] : 0;
   final xs = <double>[], restXs = <int, double>{};
@@ -1501,6 +1537,7 @@ class ScorePainter extends CustomPainter {
       restXs[g] = x;
       x += max(rest.$1, rest.$2 + h(g + 1) + 18);
     }
+    if (bars.contains(g)) x += barWidth;
   }
   return (xs, restXs, x);
 }

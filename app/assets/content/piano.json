@@ -77,7 +77,8 @@
     "alberti": "https://fr.wikipedia.org/wiki/Basse_d%27Alberti",
     "dictee": "https://fr.wikipedia.org/wiki/Dict%C3%A9e_musicale",
     "quinte": "https://fr.wikipedia.org/wiki/Quinte",
-    "silences": "https://fr.wikipedia.org/wiki/Silence_en_musique"
+    "silences": "https://fr.wikipedia.org/wiki/Silence_en_musique",
+    "mesure": "https://fr.wikipedia.org/wiki/Mesure_(musique)"
   },
   "hors_ecole": true,
   "competences": [
@@ -686,6 +687,52 @@
           "exemple": "Listen to the model: during the rest nothing sounds, but time goes by.",
           "demonstration": "Listen carefully: {rep}. Then tap it.",
           "bravo": "Well done! You waited well during the rests."
+        }
+      }
+    },
+    {
+      "id": "rythme-mesures",
+      "titre": "Les mesures : 2, 3 ou 4 temps",
+      "niveau": "CP",
+      "prerequis": [
+        "rythme-silences"
+      ],
+      "programme": {
+        "source": "mesure",
+        "texte": "Mesure : des barres verticales partagent la musique en parties de même durée ; le chiffre du haut compte les temps."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "rythme",
+        "cibles": [
+          "4/4 1 1 1 1 | 2 2",
+          "4/4 2 1 1 | 4",
+          "3/4 1 1 1 | 3",
+          "3/4 2 1 | 1 1 1 | 3",
+          "2/4 1 1 | 2 | 1 1",
+          "4/4 1 s1 2 | 3 1",
+          "3/4 2 s1 | 1 1 1"
+        ]
+      },
+      "idee": "Une barre de mesure coupe la musique en petites boîtes de même durée : les mesures. Au début, deux chiffres : celui du haut dit combien de temps dans chaque mesure, celui du bas, 4, dit que le temps est une noire.",
+      "phrases": {
+        "consigne": "Frappe le rythme à ta vitesse ; compte les temps de chaque mesure et recommence à « un » après chaque barre.",
+        "question": "Frappe : {mot}.",
+        "indice": "Regarde le chiffre du haut : 2, 3 ou 4. Compte « un, deux, trois… » jusqu'à lui, puis la barre, et « un » de nouveau.",
+        "exemple": "Écoute le modèle : chaque mesure dure le même temps.",
+        "demonstration": "Écoute bien : {rep}. Puis frappe-le.",
+        "bravo": "Bravo ! Tu as compté chaque mesure."
+      },
+      "en": {
+        "titre": "Bars: 2, 3 or 4 beats",
+        "idee": "A bar line cuts the music into small boxes of the same length: the bars. At the start, two numbers: the top one says how many beats in each bar, the bottom one, 4, says the beat is a quarter note.",
+        "phrases": {
+          "consigne": "Tap the rhythm at your own speed; count the beats of each bar and start again at \"one\" after each bar line.",
+          "question": "Tap: {mot}.",
+          "indice": "Look at the top number: 2, 3 or 4. Count \"one, two, three…\" up to it, then the bar line, and \"one\" again.",
+          "exemple": "Listen to the model: every bar lasts the same time.",
+          "demonstration": "Listen carefully: {rep}. Then tap it.",
+          "bravo": "Well done! You counted every bar."
         }
       }
     },

@@ -120,7 +120,7 @@
    notes ; vérifié sur l'émulateur (gammes jouées jusqu'à l'étoile), **publié en 1.2.3** (build 2039), ⏳ tablettes.
    ✅ 2026-11-30 (ADR 0093) : bémols sur la portée et à la voix (« si bémol », « fa dièse »), gammes de fa et si♭,
    arpèges (do, fa, sol, la mineur) ; vérifié sur l'émulateur, **publié en 1.2.4** (build 2040, 2026-12-01), ⏳ tablettes. Reste : lecture sur deux portées et lecture rapide ; silences (soupir et demi-pause faits ; pause, demi-soupir),
-   mesures 2/4 3/4 4/4, liaisons, triolets ; oreille (intervalles, dictée écrite ; rejouer à l'oreille fait) ; accords (septièmes
+   liaisons, triolets (mesures 2/4 3/4 4/4 faites) ; oreille (intervalles, dictée écrite ; rejouer à l'oreille fait) ; accords (septièmes
    autres que sol 7) ; arpèges sur deux octaves ; gamme mineure mélodique ;
    deux mains (quintes et basse d'Alberti faites) ; nuances, legato, staccato ; niveau au-dessus (esprit Czerny
    op. 599, Petit livre d'Anna Magdalena, Burgmüller op. 100).
@@ -132,6 +132,8 @@
    gauche (do-sol-mi-sol, fa, sol) ; vérifié sur l'émulateur, **publié en 1.2.5** (build 2041, 2026-12-06), ⏳ tablettes.
    ✅ 2026-12-04 (ADR 0097) : silences (soupir, demi-pause) dans les rythmes ; quintes main gauche sous la mélodie ;
    noms qui se touchaient sous la partition corrigés ; vérifié sur l'émulateur, **publié en 1.2.5** (build 2041, 2026-12-06), ⏳ tablettes.
+  ✅ 2026-12-06 (ADR 0098) : mesures (chiffrage 2/4, 3/4, 4/4 et barres de mesure) dans les rythmes ; vérifié sur
+  l'émulateur, ⏳ tablettes, ⏳ publication.
 4. ⏳ **Approches par âge** pour échecs, code et dessin (≤ 7, 8–11, 12+ : jeu et voix / défis courts / théorie).
 5. ✅ **Carte de progression** (ADR 0089) : « Ma carte » dans chaque domaine, chemin classe par classe, « Tu es ici »,
    classe suivante en pointillé ; toucher une étape lance la leçon. Vérifié sur l'émulateur.

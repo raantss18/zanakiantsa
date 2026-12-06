@@ -283,10 +283,7 @@ Map<String, dynamic> buildTheme(Directory dir) {
         if (cibles.isEmpty) fail(where, 'piano : au moins une cible');
         for (final c in cibles) {
           final ok = params['mode'] == 'rythme'
-              // ADR 0097 : « s1 » soupir, « s2 » demi-pause, jamais en premier ni en dernier (pas d'écart à mesurer).
-              ? '$c'.split(' ').every((d) => const {'0.5', '1', '2', '3', '4', 's1', 's2'}.contains(d)) &&
-                  !'$c'.startsWith('s') &&
-                  !'$c'.split(' ').last.startsWith('s')
+              ? rhythmOk('$c')
               : params['mode'] == 'air'
               ? RegExp('^(${pianoMelodies.join('|')})(:[12])?(@(do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\\d)?\$').hasMatch('$c')
               : params['mode'] == 'accord'
@@ -476,4 +473,24 @@ void main(List<String> args) {
     }
   });
   if (stale) exit(1);
+}
+
+/// Une cible de rythme valide. ADR 0097 : « s1 » soupir, « s2 » demi-pause, jamais en premier ni en dernier (pas
+/// d'écart à mesurer). ADR 0098 : un chiffrage facultatif en tête (2/4, 3/4, 4/4) et « | » entre les mesures ; chaque
+/// mesure, silences compris, remplit exactement le chiffrage, et il y en a au moins deux ; pas de silence en début de
+/// mesure.
+bool rhythmOk(String c) {
+  var t = c.split(' ');
+  final meter = const {'2/4', '3/4', '4/4'}.contains(t.first) ? int.parse(t.first[0]) : null;
+  if (meter != null) t = t.sublist(1);
+  if (t.isEmpty || !t.every((d) => const {'0.5', '1', '2', '3', '4', 's1', 's2', '|'}.contains(d))) return false;
+  if (const {'s', '|'}.contains(t.first[0]) || const {'s', '|'}.contains(t.last[0])) return false;
+  if (!t.contains('|')) return meter == null;
+  // Un silence juste après une barre se dessinerait avant elle (il suit la note d'avant) : refusé.
+  if (meter == null || t.join(' ').contains('| |') || t.join(' ').contains('| s')) return false;
+  final bars = <double>[0];
+  for (final d in t) {
+    d == '|' ? bars.add(0) : bars.last += double.parse(d.startsWith('s') ? d.substring(1) : d);
+  }
+  return bars.length >= 2 && bars.every((b) => b == meter);
 }
