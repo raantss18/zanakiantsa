@@ -254,7 +254,7 @@ void paintRepro(
     )
     ..drawOval(
       Rect.fromCenter(center: p(75, 24.6), width: 11 * k, height: 9 * k),
-      stroke(const Color(0xFFCDBF7A), 0.3),
+      stroke(const Color(0xFF99883F), 0.3),
     );
   part('spermiductes', const Color(0xFF7986CB));
   part('prostate', const Color(0xFFB98A5E));
@@ -277,24 +277,7 @@ void paintRepro(
   // La partie montrée : un anneau doré autour d'elle, découpé à son contour (ADR 0103).
   for (final n in {?target, ...shown}) {
     for (final piece in pieces[n] ?? const <Path>[]) {
-      canvas
-        ..save()
-        ..clipPath(
-          Path.combine(
-            PathOperation.difference,
-            Path()..addRect(Offset.zero & size),
-            piece,
-          ),
-        )
-        ..drawPath(
-          piece,
-          Paint()
-            ..color = gold
-            ..style = PaintingStyle.stroke
-            ..strokeJoin = StrokeJoin.round
-            ..strokeWidth = (2.4 * k).clamp(8.0, 14.0),
-        )
-        ..restore();
+      paintHalo(canvas, size, piece, (2.4 * k).clamp(8.0, 14.0));
     }
   }
   // Partie déjà essayée : une croix en plus du gris (jamais la couleur seule).

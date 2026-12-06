@@ -57,4 +57,45 @@ void main() {
     }
     expect(bad, isEmpty);
   });
+
+  // Dessins de sciences (ADR 0107, WCAG 1.4.11 : éléments graphiques ≥ 3:1) : chaque partie se détache de son fond par
+  // son contour (la couleur assombrie, comme dans le code), et l'anneau doré par son bord brun.
+  test('les contours des dessins et l\'anneau doré se voient sur leur fond', () {
+    Color edge(Color c, double t) => Color.lerp(c, Colors.black, t)!;
+    const skin = Color(0xFFF2DCC8), xray = Color(0xFFDCE7EE), scrotum = Color(0xFFF3D9CF);
+    final parts = <String, (Color, Color, double)>{
+      for (final (n, c) in [
+        ('cerveau', 0xFFF4B6C2), ('poumons', 0xFFF19C9C), ('foie', 0xFFA0453A), ('gros intestin', 0xFFC98552),
+        ('intestin grêle', 0xFFF6C99A), ('estomac', 0xFFF0A868), ('œsophage', 0xFFE59A6E), ('cœur', 0xFFD32F2F),
+        ('nerfs', 0xFFF2C94C), ('moelle', 0xFFE0A526), ('essayé', 0xFFBFC7C1),
+      ])
+        n: (Color(c), skin, 0.45),
+      'os': (const Color(0xFFF7F0DE), xray, 0.5),
+      'os essayé': (const Color(0xFFBFC7C1), xray, 0.5),
+      for (final (n, c) in [
+        ('vagin', 0xFFEF9A9A), ('trompes', 0xFFF4A6B0), ('utérus', 0xFFE57373), ('ovaires', 0xFFF6C177),
+        ('spermiductes', 0xFF7986CB), ('prostate', 0xFFB98A5E), ('planche essayé', 0xFFBFC7C1),
+      ])
+        n: (Color(c), surface, 0.4),
+      'testicules': (const Color(0xFFE8B4C8), scrotum, 0.4),
+      'pénis': (const Color(0xFFE6A6A0), scrotum, 0.4),
+    };
+    for (final MapEntry(key: n, value: (c, bg, t)) in parts.entries) {
+      expect(contrastRatio(edge(c, t), bg), greaterThanOrEqualTo(3), reason: n);
+    }
+    for (final bg in [surface, skin, xray]) {
+      expect(contrastRatio(goldEdge, bg), greaterThanOrEqualTo(3), reason: 'anneau sur $bg');
+    }
+    final cell = {
+      'paroi': (const Color(0xFF558B2F), surface),
+      'membrane': (const Color(0xFFC2185B), surface),
+      'vacuole': (const Color(0xFF4E7FA0), const Color(0xFFEFF7E1)),
+      'chloroplaste': (const Color(0xFF2E7D32), const Color(0xFFEFF7E1)),
+      'bactérie': (const Color(0xFFA1887F), surface),
+      'vessie': (const Color(0xFF99883F), surface),
+    };
+    for (final MapEntry(key: n, value: (c, bg)) in cell.entries) {
+      expect(contrastRatio(c, bg), greaterThanOrEqualTo(3), reason: n);
+    }
+  });
 }

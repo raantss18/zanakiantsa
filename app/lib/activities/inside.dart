@@ -395,9 +395,10 @@ class InsidePainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
       ..strokeWidth = max(1.2, w * k);
-    Color edge(Color c) => Color.lerp(c, Colors.black, 0.45)!;
-    Color colorOf(String n, Color c) => tried.contains(n) ? _grey : c;
     final skeleton = vue == 'squelette';
+    // Sur le fond bleuté de la radiographie, l'os pâle demande un contour un peu plus sombre (3:1, ADR 0107).
+    Color edge(Color c) => Color.lerp(c, Colors.black, skeleton ? 0.5 : 0.45)!;
+    Color colorOf(String n, Color c) => tried.contains(n) ? _grey : c;
 
     // La silhouette : pâle et bleutée comme une radiographie pour le squelette, couleur de peau claire pour les organes.
     final skin = skeleton ? const Color(0xFFDCE7EE) : const Color(0xFFF2DCC8);
@@ -724,18 +725,7 @@ class InsidePainter extends CustomPainter {
     for (final n in {?target, ...shown}) {
       if (skeletonJoints.contains(n)) continue;
       for (final piece in pieces[n] ?? const <Path>[]) {
-        canvas
-          ..save()
-          ..clipPath(Path.combine(PathOperation.difference, Path()..addRect(Offset.zero & size), piece))
-          ..drawPath(
-            piece,
-            Paint()
-              ..color = gold
-              ..style = PaintingStyle.stroke
-              ..strokeJoin = StrokeJoin.round
-              ..strokeWidth = (3 * k).clamp(8.0, 14.0),
-          )
-          ..restore();
+        paintHalo(canvas, size, piece, (3 * k).clamp(8.0, 14.0));
       }
     }
 

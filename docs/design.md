@@ -120,7 +120,7 @@ Toutes les illustrations de sciences sont **dessinées par l'app** (`CustomPaint
 4. **Pas de légende écrite sur le dessin** : le nom se dit et s'écrit dans le bandeau quand on touche (« Ça, c'est le
    foie »), et la question qui demande un nom ne l'affiche jamais à l'avance.
 5. **États** (jamais la couleur seule) : partie montrée = anneau doré `gold` autour d'elle, découpé à son contour, 14 px
-   sur le grand dessin, 8 px sur une figure ; partie essayée = gris #BFC7C1 **et** croix noire ; articulation = anneau
+   sur le grand dessin, 8 px sur une figure, bordé de brun (`paintHalo`) ; partie essayée = gris #BFC7C1 **et** croix noire ; articulation = anneau
    sarcelle #1E8C7E.
 6. **Toucher** : chaque partie se touche dans une zone d'au moins 48 dp ; les petites parties passent avant les grandes ;
    tests « chaque repère touche sa partie » à 3 ou 4 tailles d'écran, portrait et paysage.
@@ -139,7 +139,11 @@ Toutes les illustrations de sciences sont **dessinées par l'app** (`CustomPaint
 | Œsophage | #E59A6E | Intestin grêle / gros | #F6C99A / #C98552 |
 | Nerfs / moelle | #F2C94C / #E0A526 | Muscles | rouge strié, tendons #FBEAE6 |
 | Cellule animale | membrane #C2185B, fond #FCE4EC | Cellule végétale | paroi #7CB342, chloroplastes #2E7D32 |
-| Noyau | #B39DDB, bord #5E35B1 | Partie montrée | `gold` #E08A00 |
+| Noyau | #B39DDB, bord #5E35B1 | Partie montrée | `gold` #E08A00 bordé de `goldEdge` #865300 |
+
+**Contraste** (ADR 0107, mesuré par `app/test/contrast_test.dart`) : le **contour** de chaque partie fait au moins 3:1 avec
+son fond (os : contour assombri à 0,5 sur la radiographie) ; l'anneau doré tient par son bord brun ; un remplissage pâle
+est permis tant que son contour passe.
 
 **Avant d'ajouter un dessin** : la leçon cite le programme ; capture à l'appui (`docs/captures/`, nom avec le numéro
 d'ADR) ; essai fille et garçon ; Vérifié / Supposé / Reste à tester dans l'ADR.

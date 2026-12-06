@@ -13,6 +13,30 @@ const ink = Color(0xFF1B211D);
 const surface = Color(0xFFFFFFFF);
 const gold = Color(0xFFE08A00);
 
+/// Le bord brun de l'anneau doré des dessins (ADR 0107) : l'or seul n'a que 2 à 2,7:1 sur les fonds clairs.
+const goldEdge = Color(0xFF865300);
+
+/// L'anneau doré autour d'une partie montrée (ADR 0103), bordé de [goldEdge]. [clip] : découpé au contour de la partie
+/// (sinon, à dessiner avant la partie, qui le recouvre).
+void paintHalo(Canvas canvas, Size size, Path piece, double width, {bool clip = true}) {
+  Paint ring(Color c, double w) => Paint()
+    ..color = c
+    ..style = PaintingStyle.stroke
+    ..strokeJoin = StrokeJoin.round
+    ..strokeWidth = w;
+  if (clip) {
+    canvas
+      ..save()
+      ..clipPath(Path.combine(PathOperation.difference, Path()..addRect(Offset.zero & size), piece));
+  }
+  canvas
+    ..drawPath(piece, ring(goldEdge, width + 4))
+    ..drawPath(piece, ring(gold, width));
+  if (clip) {
+    canvas.restore();
+  }
+}
+
 /// Fond de la bulle d'aide (ampoule) : un jaune très pâle, texte [ink] (contraste vérifié par `test/contrast_test.dart`).
 const helpBubble = Color(0xFFFFF4DE);
 

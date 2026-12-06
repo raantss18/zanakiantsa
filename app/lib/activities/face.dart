@@ -293,24 +293,7 @@ void paintFace(
   // La partie montrée : un anneau doré autour d'elle, découpé à son contour (ADR 0103).
   for (final n in {?target, ...shown}) {
     for (final piece in pieces[n] ?? const <Path>[]) {
-      canvas
-        ..save()
-        ..clipPath(
-          Path.combine(
-            PathOperation.difference,
-            Path()..addRect(Offset.zero & size),
-            piece,
-          ),
-        )
-        ..drawPath(
-          piece,
-          Paint()
-            ..color = gold
-            ..style = PaintingStyle.stroke
-            ..strokeJoin = StrokeJoin.round
-            ..strokeWidth = (3 * k).clamp(8.0, 14.0),
-        )
-        ..restore();
+      paintHalo(canvas, size, piece, (3 * k).clamp(8.0, 14.0));
     }
   }
   // Partie déjà essayée : une croix en plus du gris (jamais la couleur seule).

@@ -109,10 +109,16 @@ class CellPainter extends CustomPainter {
     final box = Rect.fromCenter(center: r.center, width: w, height: h);
     final wall = max(4.0, w * 0.05);
     // La paroi, épaisse et rigide, autour de la membrane.
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(box, Radius.circular(w * 0.08)),
-      Paint()..color = const Color(0xFF7CB342),
-    );
+    // Bord extérieur plus foncé : le vert de la paroi seul n'a que 2,5:1 sur le blanc (ADR 0107).
+    canvas
+      ..drawRRect(
+        RRect.fromRectAndRadius(box, Radius.circular(w * 0.08)),
+        Paint()..color = const Color(0xFF7CB342),
+      )
+      ..drawRRect(
+        RRect.fromRectAndRadius(box, Radius.circular(w * 0.08)),
+        _stroke(const Color(0xFF558B2F), max(1.5, w * 0.012)),
+      );
     final inside = RRect.fromRectAndRadius(
       box.deflate(wall),
       Radius.circular(w * 0.06),
@@ -138,7 +144,7 @@ class CellPainter extends CustomPainter {
           Rect.fromCenter(center: v, width: w * 0.5, height: h * 0.5),
           Radius.circular(h * 0.22),
         ),
-        _stroke(const Color(0xFF7FAFC8), max(1.2, w * 0.008)),
+        _stroke(const Color(0xFF4E7FA0), max(1.2, w * 0.008)),
       );
     _nucleus(canvas, box.centerLeft + Offset(w * 0.17, -h * 0.08), w * 0.085);
     final chloro = Paint()..color = const Color(0xFF2E7D32);

@@ -240,14 +240,8 @@ void paintArm(
     );
   }
 
-  void halo(Path path) => canvas.drawPath(
-    path,
-    Paint()
-      ..color = gold
-      ..style = PaintingStyle.stroke
-      ..strokeJoin = StrokeJoin.round
-      ..strokeWidth = (3.2 * k).clamp(6.0, 14.0),
-  );
+  void halo(Path path) =>
+      paintHalo(canvas, size, path, (3.2 * k).clamp(6.0, 14.0), clip: false);
 
   // Les os, sous les muscles.
   for (final n in ['humerus', 'avant-bras']) {
@@ -286,7 +280,9 @@ void paintArm(
   // Le coude : un anneau (la forme, pas la couleur seule).
   final elbow = p(_elbow);
   if (target == 'coude' || shown.contains('coude')) {
-    canvas.drawCircle(elbow, 2.3 * k + 7, Paint()..color = gold);
+    canvas
+      ..drawCircle(elbow, 2.3 * k + 9, Paint()..color = goldEdge)
+      ..drawCircle(elbow, 2.3 * k + 7, Paint()..color = gold);
   }
   canvas
     ..drawCircle(
