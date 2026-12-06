@@ -9,6 +9,7 @@ import '../ui/theme.dart';
 import '../ui/three.dart';
 import '../ui/universe.dart';
 import 'choose.dart';
+import 'inside.dart';
 
 /// Explorer (ADR 0024) : des scènes qu'on tourne et qu'on touche — un solide en 3D à nommer, le système solaire, le
 /// corps humain. Une question écrite et dite ; toucher la bonne chose = réussi.
@@ -280,7 +281,7 @@ const bodyParts = {
 };
 
 /// L'échelle et l'origine du dessin : le corps tient dans 100 unités de haut (ADR 0099), centré dans [s].
-(double, Offset) _bodyFrame(Size s) {
+(double, Offset) bodyFrame(Size s) {
   final k = min(s.width / 56, s.height / 106);
   return (k, Offset(s.width / 2, (s.height - 98 * k) / 2));
 }
@@ -288,7 +289,7 @@ const bodyParts = {
 /// Plusieurs formes posées l'une sur l'autre en une seule partie. Toutes tournent dans le même sens et le remplissage
 /// est « non nul » : là où elles se recouvrent, pas de trou (les unions de `Path.combine` laissaient des demi-lunes
 /// blanches aux coudes et aux genoux sur l'émulateur, 2026-12-06).
-Path _together(Iterable<Path> shapes) {
+Path togetherPath(Iterable<Path> shapes) {
   final out = Path()..fillType = PathFillType.nonZero;
   for (final sh in shapes) {
     out.addPath(sh, Offset.zero);
@@ -297,7 +298,7 @@ Path _together(Iterable<Path> shapes) {
 }
 
 /// Un membre : des segments qui s'affinent, arrondis aux articulations ([pts] : centre et demi-largeur de chacune).
-Path _limb(List<(Offset, double)> pts) => _together([
+Path limbPath(List<(Offset, double)> pts) => togetherPath([
       Path()..addOval(Rect.fromCircle(center: pts.first.$1, radius: pts.first.$2)),
       for (var i = 0; i + 1 < pts.length; i++) ...[
         _quad(pts[i], pts[i + 1]),
@@ -322,12 +323,12 @@ Path _quad((Offset, double) from, (Offset, double) to) {
 /// Les parties du corps d'un enfant vu de face (ADR 0099), dessinées par l'app : épaules, coudes, mains avec leurs
 /// doigts, genoux, pieds chaussés. Proportions : environ six têtes de haut. Chaque partie est une zone à toucher.
 Map<String, Path> bodyPaths(Size s) {
-  final (k, o) = _bodyFrame(s);
+  final (k, o) = bodyFrame(s);
   Offset p(double x, double y) => o + Offset(x, y) * k;
   Path oval(double x, double y, double rx, double ry) =>
       Path()..addOval(Rect.fromCenter(center: p(x, y), width: 2 * rx * k, height: 2 * ry * k));
-  Path both(Path Function(double sx) f) => _together([f(-1), f(1)]);
-  Path hand(double sx) => _together([
+  Path both(Path Function(double sx) f) => togetherPath([f(-1), f(1)]);
+  Path hand(double sx) => togetherPath([
         oval(17.9 * sx, 55.2, 2.7, 3.3),
         for (final (dx, y, ry) in [(-1.85, 58.5, 1.5), (-0.62, 58.9, 1.75), (0.62, 58.9, 1.75), (1.85, 58.4, 1.45)])
           oval((17.9 + dx) * sx, y, 0.66, ry),
@@ -355,13 +356,13 @@ Map<String, Path> bodyPaths(Size s) {
       bottomRight: Radius.circular((sx < 0 ? 1.4 : 2.6) * k),
     )));
   return {
-    'tete': _together([oval(0, 10.2, 8, 9.3), both((sx) => oval(8.1 * sx, 11.6, 1.4, 2.1))]),
+    'tete': togetherPath([oval(0, 10.2, 8, 9.3), both((sx) => oval(8.1 * sx, 11.6, 1.4, 2.1))]),
     'cou': Path()..addPolygon([p(-2.7, 18.6), p(2.7, 18.6), p(3.5, 24.4), p(-3.5, 24.4)], true),
     'tronc': torso,
-    'bras': both((sx) => _limb([(p(12.2 * sx, 27), 3.3 * k), (p(15.2 * sx, 39.5), 2.7 * k), (p(17.2 * sx, 51), 2.1 * k)])),
+    'bras': both((sx) => limbPath([(p(12.2 * sx, 27), 3.3 * k), (p(15.2 * sx, 39.5), 2.7 * k), (p(17.2 * sx, 51), 2.1 * k)])),
     'mains': both(hand),
-    'jambes': _together([
-      both((sx) => _limb([(p(5.2 * sx, 57.5), 4.7 * k), (p(5.4 * sx, 74), 3.5 * k), (p(5.5 * sx, 90), 2.6 * k)])),
+    'jambes': togetherPath([
+      both((sx) => limbPath([(p(5.2 * sx, 57.5), 4.7 * k), (p(5.4 * sx, 74), 3.5 * k), (p(5.5 * sx, 90), 2.6 * k)])),
       Path()..addRect(Rect.fromPoints(p(-5, 54), p(5, 61))),
     ]),
     'pieds': shoes,
@@ -371,7 +372,7 @@ Map<String, Path> bodyPaths(Size s) {
 /// Un point sûr au milieu de chaque partie (une par côté pour les bras, les mains, les jambes et les pieds) : où
 /// poser la croix d'une partie déjà essayée, et où toucher dans les tests.
 Map<String, List<Offset>> bodyAnchors(Size s) {
-  final (k, o) = _bodyFrame(s);
+  final (k, o) = bodyFrame(s);
   Offset p(double x, double y) => o + Offset(x, y) * k;
   return {
     'tete': [p(0, 10.2)],
@@ -389,7 +390,7 @@ Map<String, List<Offset>> bodyAnchors(Size s) {
 /// le tronc, compté comme une erreur (revue du 2026-11-14).
 String? bodyHit(Size size, Offset p) {
   final paths = bodyPaths(size);
-  final (k, _) = _bodyFrame(size);
+  final (k, _) = bodyFrame(size);
   // Le tronc avant les jambes : le haut des jambes passe sous le bas du maillot.
   const order = ['mains', 'cou', 'pieds', 'tete', 'bras', 'tronc', 'jambes'];
   // D'abord ce qui est touché exactement ; la zone élargie d'une petite partie ne prend jamais le toucher d'une autre partie.
@@ -417,6 +418,8 @@ class BodyActivity extends StatefulWidget {
 class _BodyActivityState extends State<BodyActivity> {
   Attempt get a => widget.attempt;
   late final Item item = a.skill.items[a.question.n];
+  /// Sous la peau (ADR 0101) : `squelette` ou `organes` ; sans vue, le corps habillé (ADR 0099).
+  late final String? vue = a.skill.params['vue'] as String?;
   final tried = <String>{};
   Size _size = Size.zero;
 
@@ -438,11 +441,12 @@ class _BodyActivityState extends State<BodyActivity> {
   void _tap(Offset p) {
     if (a.busy || a.finished) return;
     // Les petites parties (mains, cou) d'abord : elles sont posées au bord des grandes.
-    final hit = bodyHit(_size, p);
+    final v = vue;
+    final hit = v == null ? bodyHit(_size, p) : insideHit(v, _size, p);
     if (hit == null || tried.contains(hit)) return;
     final ok = hit == item.target;
     if (!ok) setState(() => tried.add(hit));
-    a.submit(ok, why: ok ? null : thatIs(t(bodyParts[hit]!)));
+    a.submit(ok, why: ok ? null : thatIs(t((v == null ? bodyParts : insideViews[v]!)[hit]!)));
   }
 
   @override
@@ -456,7 +460,9 @@ class _BodyActivityState extends State<BodyActivity> {
               onTapUp: (d) => _tap(d.localPosition),
               child: CustomPaint(
                 size: Size.infinite,
-                painter: BodyPainter(tried, (a.demonstrate || a.solved) ? item.target : null, girl: a.app.boy == false),
+                painter: vue == null
+                    ? BodyPainter(tried, (a.demonstrate || a.solved) ? item.target : null, girl: a.app.boy == false)
+                    : InsidePainter(vue!, tried, (a.demonstrate || a.solved) ? item.target : null, girl: a.app.boy == false),
               ),
             );
           }),
@@ -479,7 +485,7 @@ class BodyPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paths = bodyPaths(size), anchors = bodyAnchors(size);
-    final (k, o) = _bodyFrame(size);
+    final (k, o) = bodyFrame(size);
     Offset p(double x, double y) => o + Offset(x, y) * k;
     Rect band(double y0, double y1) => Rect.fromPoints(p(-30, y0), p(30, y1));
     Paint stroke(Color c, [double w = 0.4]) => Paint()

@@ -1,0 +1,145 @@
+id: squelette-articulations
+titre: "Le squelette et les articulations"
+niveau: CP
+prerequis: [corps-parties]
+# Programme de CP 2026 (cycle 2, annexe 1, « Croissance et mouvement ») ; rotation (épaule, poignet, cheville…) et
+# flexion/extension (coude, genou) : même page. Dessin : ADR 0101.
+programme: { source: c2s, texte: "Décrire le schéma corporel et nommer les principales articulations et quelques os associés du squelette, en enrichissant le vocabulaire anatomique." }
+activite: corps
+parametres: { vue: squelette }
+idee: "Sous la peau, des os forment le squelette. Là où deux os se rejoignent, une articulation permet de plier ou de tourner."
+phrases:
+  consigne: "Écoute bien, puis touche la partie du squelette demandée."
+  question: "{texte}"
+  indice: "Cherche-la d'abord sur toi : tu sens l'os sous la peau."
+  exemple: "Plie ton bras : l'endroit qui plie est une articulation, le coude."
+  demonstration: "Regarde : {explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Touche le crâne."
+    cible: crane
+    explication: "Voici le crâne : une boîte d'os qui protège le cerveau."
+  - texte: "Touche la colonne vertébrale."
+    cible: colonne
+    explication: "Voici la colonne vertébrale : de petits os empilés, les vertèbres, qui tiennent le dos droit."
+  - texte: "Touche les côtes."
+    cible: cotes
+    explication: "Voici les côtes : elles forment une cage qui protège le cœur et les poumons."
+  - texte: "Touche le bassin."
+    cible: bassin
+    explication: "Voici le bassin : les jambes y sont attachées."
+  - texte: "Touche les os du bras."
+    cible: os-bras
+    explication: "Voici les os du bras : un en haut, deux sous le coude."
+  - texte: "Touche les os de la jambe."
+    cible: os-jambes
+    explication: "Voici les os de la jambe. Celui de la cuisse, le fémur, est le plus long du corps."
+  - texte: "Touche le coude."
+    cible: coude
+    explication: "Voici le coude : le bras s'y plie et s'y tend."
+  - texte: "Touche le genou."
+    cible: genou
+    explication: "Voici le genou : la jambe s'y plie et s'y tend."
+  - texte: "Touche l'épaule."
+    cible: epaule
+    explication: "Voici l'épaule : le bras peut y tourner, comme un moulin."
+  - texte: "Touche le poignet."
+    cible: poignet
+    explication: "Voici le poignet : la main peut y tourner."
+  - texte: "Touche la cheville."
+    cible: cheville
+    explication: "Voici la cheville : le pied peut y tourner."
+  - texte: "Touche la hanche."
+    cible: hanche
+    explication: "Voici la hanche : elle relie la jambe au bassin."
+  # À quoi sert chaque articulation, chaque os : la même notion, posée par l'usage (ADR 0037).
+  - texte: "Où se plie ton bras quand tu manges ?"
+    cible: coude
+    explication: "Le bras se plie au coude."
+  - texte: "Où se plie ta jambe quand tu t'accroupis ?"
+    cible: genou
+    explication: "La jambe se plie au genou."
+  - texte: "Tu dessines un rond avec ton pied. Où tourne-t-il ?"
+    cible: cheville
+    explication: "Le pied tourne à la cheville."
+  - texte: "Tu fais un grand moulin avec ton bras. Où tourne-t-il ?"
+    cible: epaule
+    explication: "Le bras tourne à l'épaule."
+  - texte: "Où porte-t-on une montre ?"
+    cible: poignet
+    explication: "La montre se porte au poignet, là où la main tourne."
+  - texte: "Quel os protège ton cerveau ?"
+    cible: crane
+    explication: "Le crâne protège le cerveau."
+  - texte: "Qu'est-ce qui protège ton cœur et tes poumons ?"
+    cible: cotes
+    explication: "Les côtes protègent le cœur et les poumons."
+
+en:
+  titre: "The skeleton and the joints"
+  idee: "Under the skin, bones make up the skeleton. Where two bones meet, a joint lets the body bend or turn."
+  phrases:
+    consigne: "Listen carefully, then touch the part of the skeleton I ask for."
+    question: "{texte}"
+    indice: "Find it on yourself first: you can feel the bone under your skin."
+    exemple: "Bend your arm: the place where it bends is a joint, the elbow."
+    demonstration: "Look: {explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "Touch the skull."
+      cible: crane
+      explication: "Here is the skull: a box of bone that protects the brain."
+    - texte: "Touch the spine."
+      cible: colonne
+      explication: "Here is the spine: small bones stacked up, the vertebrae, that hold your back straight."
+    - texte: "Touch the ribs."
+      cible: cotes
+      explication: "Here are the ribs: they make a cage that protects the heart and the lungs."
+    - texte: "Touch the pelvis."
+      cible: bassin
+      explication: "Here is the pelvis: the legs are joined to it."
+    - texte: "Touch the arm bones."
+      cible: os-bras
+      explication: "Here are the arm bones: one at the top, two below the elbow."
+    - texte: "Touch the leg bones."
+      cible: os-jambes
+      explication: "Here are the leg bones. The thigh bone, the femur, is the longest bone in the body."
+    - texte: "Touch the elbow."
+      cible: coude
+      explication: "Here is the elbow: the arm bends and straightens there."
+    - texte: "Touch the knee."
+      cible: genou
+      explication: "Here is the knee: the leg bends and straightens there."
+    - texte: "Touch the shoulder."
+      cible: epaule
+      explication: "Here is the shoulder: the arm can turn there, like a windmill."
+    - texte: "Touch the wrist."
+      cible: poignet
+      explication: "Here is the wrist: the hand can turn there."
+    - texte: "Touch the ankle."
+      cible: cheville
+      explication: "Here is the ankle: the foot can turn there."
+    - texte: "Touch the hip."
+      cible: hanche
+      explication: "Here is the hip: it joins the leg to the pelvis."
+    - texte: "Where does your arm bend when you eat?"
+      cible: coude
+      explication: "The arm bends at the elbow."
+    - texte: "Where does your leg bend when you squat?"
+      cible: genou
+      explication: "The leg bends at the knee."
+    - texte: "You draw a circle with your foot. Where does it turn?"
+      cible: cheville
+      explication: "The foot turns at the ankle."
+    - texte: "You make a big windmill with your arm. Where does it turn?"
+      cible: epaule
+      explication: "The arm turns at the shoulder."
+    - texte: "Where do you wear a watch?"
+      cible: poignet
+      explication: "A watch goes on the wrist, where the hand turns."
+    - texte: "Which bone protects your brain?"
+      cible: crane
+      explication: "The skull protects the brain."
+    - texte: "What protects your heart and your lungs?"
+      cible: cotes
+      explication: "The ribs protect the heart and the lungs."

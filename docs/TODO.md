@@ -24,8 +24,13 @@ toutes les illustrations sont des émojis Twemoji.
 **Plan (accord d'Antsa le 2026-12-06 : tout dessiner nous-mêmes, aucun téléchargement)** :
 1. 🔄 Corps humain : ✅ 2026-12-06 (ADR 0099) silhouette d'enfant dessinée par l'app (choix d'Antsa : « Dessine »,
    rien de téléchargé) : cheveux, visage, épaules, mains avec doigts, genoux, chaussures ; vérifié sur l'émulateur
-   (portrait, deux densités), ⏳ tablettes, ⏳ paysage, ⏳ publication. ⏳ Squelette, muscles, organes sur la même
-   silhouette.
+   (portrait, deux densités), ⏳ tablettes, ⏳ paysage, ⏳ publication. ✅ 2026-12-06 (ADR 0101, « continue la conception
+   d'abord ») : squelette (leçon CP `squelette-articulations` : crâne, colonne, côtes, bassin, os des bras et des
+   jambes, 6 articulations) et organes (leçon CM2 `organes-corps` : cerveau, bouche, œsophage, poumons, cœur, foie,
+   estomac, intestin grêle, gros intestin), sur la même silhouette, fille ou garçon ; essayés sur l'émulateur
+   (portrait : erreur grisée + croix, bonne réponse = étoile), ⏳ tablettes, ⏳ paysage, ⏳ publication. ⏳ Muscles
+   (biceps, triceps : leçon `muscles-articulations`, encore en questions écrites), ⏳ appareil reproducteur (CM2, à
+   montrer selon le sexe demandé par le programme).
    ✅ 2026-12-06 (ADR 0100, demande d'Antsa) : une fille quand l'enfant est une fille (cheveux longs, maillot violet),
    un garçon sinon ; une leçon qui doit montrer un sexe précis le fixera elle-même. Vérifié par tests et image,
    ⏳ dans l'app avec un profil fille, ⏳ tablettes, ⏳ publication. Règle à suivre pour tous les prochains personnages.

@@ -28,7 +28,7 @@ const activities = {
   // ADR 0024
   'solide': {'solides'},
   'planetes': <String>{},
-  'corps': <String>{},
+  'corps': <String>{}, // `vue` facultative : squelette | organes (ADR 0101)
   // ADR 0031
   'syllabes': <String>{},
   'lettre': {'mode'},
@@ -53,6 +53,11 @@ const activities = {
 const sceneTargets = {
   'planetes': {'mercure', 'venus', 'terre', 'mars', 'jupiter', 'saturne', 'uranus', 'neptune'},
   'corps': {'tete', 'cou', 'tronc', 'bras', 'mains', 'jambes', 'pieds'},
+};
+/// ADR 0101 : les vues sous la peau de l'activité `corps` (comme `insideViews` de lib/activities/inside.dart).
+const insideTargets = {
+  'squelette': {'crane', 'colonne', 'cotes', 'bassin', 'os-bras', 'os-jambes', 'epaule', 'coude', 'poignet', 'hanche', 'genou', 'cheville'},
+  'organes': {'cerveau', 'bouche', 'oesophage', 'poumons', 'coeur', 'foie', 'estomac', 'intestin-grele', 'gros-intestin'},
 };
 const solidIds = {'cube', 'pave', 'boule', 'cylindre', 'cone', 'pyramide'};
 /// Activités dont les questions sont écrites dans `items`.
@@ -82,7 +87,7 @@ void checkArt(String where, String code) {
   if (!File('assets/art/$code.svg').existsSync()) fail(where, 'image absente : assets/art/$code.svg');
 }
 
-void checkItems(String where, String act, List items) {
+void checkItems(String where, String act, List items, {String? vue}) {
   if (items.isEmpty) fail(where, 'items : au moins une question');
   for (final (i, raw) in items.indexed) {
     final it = Map<String, dynamic>.from(raw as Map);
@@ -99,7 +104,9 @@ void checkItems(String where, String act, List items) {
       if (syl.isEmpty || syl.length > 4) fail(w, 'syllabes : de 1 à 4');
     }
     if (sceneTargets.containsKey(act)) {
-      if (!sceneTargets[act]!.contains(it['cible'])) fail(w, 'cible inconnue « ${it['cible']} »');
+      // ADR 0101 : le squelette et les organes ont leurs propres parties.
+      final targets = vue == null ? sceneTargets[act]! : insideTargets[vue] ?? const <String>{};
+      if (!targets.contains(it['cible'])) fail(w, 'cible inconnue « ${it['cible']} »');
       if (it['explication'] is! String) fail(w, 'explication manquante');
     }
     if (act == 'probleme') {
@@ -251,7 +258,10 @@ Map<String, dynamic> buildTheme(Directory dir) {
     } else {
       final missing = activities[act]!.difference(params.keys.toSet());
       if (missing.isNotEmpty) fail(where, 'paramètres manquants : ${missing.join(', ')}');
-      if (withItems.contains(act)) checkItems(where, act as String, s['items'] as List? ?? const []);
+      if (act == 'corps' && params['vue'] != null && !insideTargets.containsKey(params['vue'])) {
+        fail(where, 'corps : vue ${insideTargets.keys.join('|')}');
+      }
+      if (withItems.contains(act)) checkItems(where, act as String, s['items'] as List? ?? const [], vue: (s['parametres'] as Map?)?['vue'] as String?);
       if (act == 'ecouter' && (!dimensions.contains(params['dimension']) || (params['mots'] as List?)?.length != 2)) {
         fail(where, 'ecouter : dimension ${dimensions.join('|')} et deux mots');
       }

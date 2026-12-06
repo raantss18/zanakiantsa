@@ -1,0 +1,128 @@
+id: organes-corps
+titre: "Les organes à l'intérieur du corps"
+niveau: CM2
+prerequis: [corps-parties]
+# Programme de cycle 3 2026 (annexe 2) : CM2, « Alimentation humaine » (organes du système digestif, circulation) ;
+# CM1, « Le cerveau » (« Localiser le cerveau et l'identifier comme un organe impliqué dans […] perception sensorielle,
+# élaboration de la commande motrice »). Dessin : ADR 0101.
+programme: { source: c3s, texte: "Nommer et localiser les différents organes du système digestif, en les associant à leur fonction." }
+activite: corps
+parametres: { vue: organes }
+idee: "Chaque organe a sa place : le cerveau dans la tête, le cœur et les poumons dans la poitrine, les organes de la digestion dans le ventre."
+phrases:
+  consigne: "Lis la question, puis touche le bon organe sur le dessin."
+  question: "{texte}"
+  indice: "Suis le trajet des aliments : bouche, œsophage, estomac, intestin grêle, gros intestin."
+  exemple: "Pose ta main sur ta poitrine, un peu à gauche : tu sens ton cœur battre."
+  demonstration: "Regarde : {explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Touche le cerveau."
+    cible: cerveau
+    explication: "Voici le cerveau, dans la tête : il reçoit ce que sentent les sens et commande les mouvements."
+  - texte: "Touche le cœur."
+    cible: coeur
+    explication: "Voici le cœur, entre les deux poumons : il fait circuler le sang dans tout le corps."
+  - texte: "Touche les poumons."
+    cible: poumons
+    explication: "Voici les poumons : l'air y entre quand on inspire."
+  - texte: "Touche la bouche."
+    cible: bouche
+    explication: "Voici la bouche : les dents y mâchent les aliments."
+  - texte: "Touche l'œsophage."
+    cible: oesophage
+    explication: "Voici l'œsophage : le tuyau qui descend de la bouche à l'estomac."
+  - texte: "Touche l'estomac."
+    cible: estomac
+    explication: "Voici l'estomac : il brasse les aliments, qui deviennent une bouillie."
+  - texte: "Touche l'intestin grêle."
+    cible: intestin-grele
+    explication: "Voici l'intestin grêle, long et replié : les nutriments y passent dans le sang."
+  - texte: "Touche le gros intestin."
+    cible: gros-intestin
+    explication: "Voici le gros intestin : ce qui n'est pas digéré le traverse jusqu'à l'anus."
+  - texte: "Touche le foie."
+    cible: foie
+    explication: "Voici le foie, à droite de ton corps : il aide à digérer, mais les aliments ne passent pas dedans."
+  # Le trajet des aliments et le rôle des organes, posés par l'usage (ADR 0037).
+  - texte: "Où les aliments sont-ils mâchés ?"
+    cible: bouche
+    explication: "Les aliments sont mâchés dans la bouche, par les dents."
+  - texte: "Après la bouche, par où passe une bouchée de pain ?"
+    cible: oesophage
+    explication: "Avalée, la bouchée descend par l'œsophage jusqu'à l'estomac."
+  - texte: "Où les aliments sont-ils brassés en bouillie ?"
+    cible: estomac
+    explication: "L'estomac brasse les aliments en bouillie."
+  - texte: "Où la plupart des nutriments passent-ils dans le sang ?"
+    cible: intestin-grele
+    explication: "Dans l'intestin grêle : sa paroi très fine laisse passer les nutriments dans le sang."
+  - texte: "Quel organe bat plus vite quand tu cours ?"
+    cible: coeur
+    explication: "Pendant l'effort, le cœur bat plus vite : il envoie plus de sang aux muscles."
+  - texte: "Quel organe commande tes muscles ?"
+    cible: cerveau
+    explication: "Le cerveau commande les muscles, par les nerfs."
+  - texte: "Où va l'air que tu respires ?"
+    cible: poumons
+    explication: "L'air que tu inspires va dans les poumons."
+
+en:
+  titre: "The organs inside the body"
+  idee: "Each organ has its place: the brain in the head, the heart and the lungs in the chest, the digestive organs in the belly."
+  phrases:
+    consigne: "Read the question, then touch the right organ on the drawing."
+    question: "{texte}"
+    indice: "Follow the path of food: mouth, oesophagus, stomach, small intestine, large intestine."
+    exemple: "Put your hand on your chest, a little to the left: you can feel your heart beating."
+    demonstration: "Look: {explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "Touch the brain."
+      cible: cerveau
+      explication: "Here is the brain, in the head: it receives what the senses feel and controls movement."
+    - texte: "Touch the heart."
+      cible: coeur
+      explication: "Here is the heart, between the two lungs: it pumps blood all around the body."
+    - texte: "Touch the lungs."
+      cible: poumons
+      explication: "Here are the lungs: air goes into them when you breathe in."
+    - texte: "Touch the mouth."
+      cible: bouche
+      explication: "Here is the mouth: the teeth chew food there."
+    - texte: "Touch the oesophagus."
+      cible: oesophage
+      explication: "Here is the oesophagus: the tube that goes down from the mouth to the stomach."
+    - texte: "Touch the stomach."
+      cible: estomac
+      explication: "Here is the stomach: it churns food into a mush."
+    - texte: "Touch the small intestine."
+      cible: intestin-grele
+      explication: "Here is the small intestine, long and folded: nutrients pass into the blood there."
+    - texte: "Touch the large intestine."
+      cible: gros-intestin
+      explication: "Here is the large intestine: what is not digested goes through it to the anus."
+    - texte: "Touch the liver."
+      cible: foie
+      explication: "Here is the liver, on the right side of your body: it helps digestion, but food does not go through it."
+    - texte: "Where is food chewed?"
+      cible: bouche
+      explication: "Food is chewed in the mouth, by the teeth."
+    - texte: "After the mouth, where does a bite of bread go?"
+      cible: oesophage
+      explication: "Once swallowed, the bite goes down the oesophagus to the stomach."
+    - texte: "Where is food churned into a mush?"
+      cible: estomac
+      explication: "The stomach churns food into a mush."
+    - texte: "Where do most nutrients pass into the blood?"
+      cible: intestin-grele
+      explication: "In the small intestine: its very thin wall lets nutrients pass into the blood."
+    - texte: "Which organ beats faster when you run?"
+      cible: coeur
+      explication: "During exercise, the heart beats faster: it sends more blood to the muscles."
+    - texte: "Which organ controls your muscles?"
+      cible: cerveau
+      explication: "The brain controls the muscles, through the nerves."
+    - texte: "Where does the air you breathe go?"
+      cible: poumons
+      explication: "The air you breathe in goes into the lungs."
