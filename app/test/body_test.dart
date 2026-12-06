@@ -1,4 +1,8 @@
-import 'dart:ui';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zanakiantsa/activities/explore.dart';
@@ -52,4 +56,44 @@ void main() {
     expect(total / head, inInclusiveRange(4.8, 6.5));
     expect(paths['mains']!.getBounds().center.dy, lessThan(paths['jambes']!.getBounds().center.dy));
   });
+
+  // ADR 0100 : une fille quand l'enfant est une fille. Le dessin se fait sans erreur dans tous les états ; avec
+  // --dart-define=BODY_PNG=<dossier>, l'image est écrite pour la regarder.
+  for (final girl in [false, true]) {
+    testWidgets('le corps se dessine (${girl ? 'fille' : 'garçon'}), parties essayées et partie montrée', (t) async {
+      final key = GlobalKey();
+      for (final (tried, target) in [(<String>{}, null), ({'tete', 'bras', 'pieds'}, 'mains'), (bodyParts.keys.toSet(), 'cou')]) {
+        await t.pumpWidget(
+          Center(
+            child: RepaintBoundary(
+              key: key,
+              child: Container(
+                color: Colors.white,
+                width: 430,
+                height: 620,
+                child: CustomPaint(painter: BodyPainter(tried, target, girl: girl)),
+              ),
+            ),
+          ),
+        );
+        expect(t.takeException(), isNull);
+      }
+      const dir = String.fromEnvironment('BODY_PNG');
+      if (dir.isNotEmpty) {
+        await t.pumpWidget(
+          Center(
+            child: RepaintBoundary(
+              key: key,
+              child: Container(color: Colors.white, width: 430, height: 620, child: CustomPaint(painter: BodyPainter(const {}, null, girl: girl))),
+            ),
+          ),
+        );
+        await t.runAsync(() async {
+          final img = await (key.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 2);
+          final data = await img.toByteData(format: ui.ImageByteFormat.png);
+          File('$dir/corps-${girl ? 'fille' : 'garcon'}.png').writeAsBytesSync(data!.buffer.asUint8List());
+        });
+      }
+    });
+  }
 }

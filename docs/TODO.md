@@ -26,6 +26,9 @@ toutes les illustrations sont des émojis Twemoji.
    rien de téléchargé) : cheveux, visage, épaules, mains avec doigts, genoux, chaussures ; vérifié sur l'émulateur
    (portrait, deux densités), ⏳ tablettes, ⏳ paysage, ⏳ publication. ⏳ Squelette, muscles, organes sur la même
    silhouette.
+   ✅ 2026-12-06 (ADR 0100, demande d'Antsa) : une fille quand l'enfant est une fille (cheveux longs, maillot violet),
+   un garçon sinon ; une leçon qui doit montrer un sexe précis le fixera elle-même. Vérifié par tests et image,
+   ⏳ dans l'app avec un profil fille, ⏳ tablettes, ⏳ publication. Règle à suivre pour tous les prochains personnages.
 2. ⏳ Une image par leçon de sciences de la nature, en commençant par digestion, cœur, respiration, sens, cellule.
 3. ⏳ Une charte d'illustration unique (trait, palette, étiquette révélée au toucher), écrite dans `docs/design.md`.
 4. ⏳ Revue des autres écrans, un par un, captures à l'appui.

@@ -456,7 +456,7 @@ class _BodyActivityState extends State<BodyActivity> {
               onTapUp: (d) => _tap(d.localPosition),
               child: CustomPaint(
                 size: Size.infinite,
-                painter: _BodyPainter(tried, (a.demonstrate || a.solved) ? item.target : null, a.app.universe),
+                painter: BodyPainter(tried, (a.demonstrate || a.solved) ? item.target : null, girl: a.app.boy == false),
               ),
             );
           }),
@@ -464,13 +464,16 @@ class _BodyActivityState extends State<BodyActivity> {
       );
 }
 
-class _BodyPainter extends CustomPainter {
-  _BodyPainter(this.tried, this.target, this.universe);
+/// Le corps à toucher (ADR 0099). [girl] : une fille quand l'enfant est une fille, un garçon sinon (demande d'Antsa,
+/// ADR 0100) ; les zones à toucher sont les mêmes, seuls les cheveux et la couleur du maillot changent.
+class BodyPainter extends CustomPainter {
+  BodyPainter(this.tried, this.target, {this.girl = false});
   final Set<String> tried;
   final String? target;
-  final Universe universe;
+  final bool girl;
 
-  static const _skin = Color(0xFFD9A273), _hair = Color(0xFF2E1F17), _shirt = Color(0xFF3D8BD4);
+  static const _skin = Color(0xFFD9A273), _hair = Color(0xFF2E1F17);
+  static const _hairGone = Color(0xFF7B837E);
   static const _shorts = Color(0xFF2F4A6B), _shoe = Color(0xFFE4572E), _grey = Color(0xFFBFC7C1);
 
   @override
@@ -486,6 +489,8 @@ class _BodyPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..strokeWidth = max(1.4, w * k);
     Color edge(Color c) => Color.lerp(c, Colors.black, 0.45)!;
+    final shirt = girl ? const Color(0xFF8E44AD) : const Color(0xFF3D8BD4);
+    final headGone = tried.contains('tete');
     // Une partie : sa couleur (grise si déjà essayée), un léger dégradé de haut en bas, puis ses habits.
     void part(String n, Color base, [void Function()? clothes]) {
       final path = paths[n]!, gone = tried.contains(n), c = gone ? _grey : base;
@@ -541,21 +546,34 @@ class _BodyPainter extends CustomPainter {
         }
       }
     });
+    if (girl) {
+      // Les cheveux longs, derrière le cou et jusqu'aux épaules : le cou reste visible au milieu, à toucher.
+      canvas.drawRRect(
+        RRect.fromRectAndCorners(
+          Rect.fromPoints(p(-10.4, 3), p(10.4, 29)),
+          topLeft: Radius.circular(10 * k),
+          topRight: Radius.circular(10 * k),
+          bottomLeft: Radius.circular(4 * k),
+          bottomRight: Radius.circular(4 * k),
+        ),
+        Paint()..color = headGone ? _hairGone : _hair,
+      );
+    }
     part('cou', Color.lerp(_skin, Colors.black, 0.06)!);
-    part('tronc', _shirt);
+    part('tronc', shirt);
     if (!tried.contains('tronc')) {
       // Le col du maillot.
       canvas.drawPath(
         Path()
           ..moveTo(p(-3.6, 22.8).dx, p(-3.6, 22.8).dy)
           ..quadraticBezierTo(p(0, 27).dx, p(0, 27).dy, p(3.6, 22.8).dx, p(3.6, 22.8).dy),
-        stroke(Color.lerp(_shirt, Colors.white, 0.55)!, 0.7),
+        stroke(Color.lerp(shirt, Colors.white, 0.55)!, 0.7),
       );
     }
     part('bras', _skin, () {
       canvas
-        ..drawRect(band(20, 34.5), Paint()..color = _shirt)
-        ..drawLine(p(-30, 34.5), p(30, 34.5), stroke(edge(_shirt), 0.3));
+        ..drawRect(band(20, 34.5), Paint()..color = shirt)
+        ..drawLine(p(-30, 34.5), p(30, 34.5), stroke(edge(shirt), 0.3));
     });
     part('mains', _skin);
     part('tete', _skin);
@@ -571,8 +589,7 @@ class _BodyPainter extends CustomPainter {
         ..quadraticBezierTo(p(-5.6, 3.6).dx, p(-5.6, 3.6).dy, p(-9.4, 11.4).dx, p(-9.4, 11.4).dy)
         ..close(),
     );
-    final headGone = tried.contains('tete');
-    canvas.drawPath(hair, Paint()..color = headGone ? const Color(0xFF7B837E) : _hair);
+    canvas.drawPath(hair, Paint()..color = headGone ? _hairGone : _hair);
     if (!headGone) {
       // Le visage : sourcils, yeux avec un reflet, nez, sourire et joues.
       final ink = Paint()..color = const Color(0xFF1B211D);
@@ -603,5 +620,5 @@ class _BodyPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_BodyPainter old) => true;
+  bool shouldRepaint(BodyPainter old) => true;
 }
