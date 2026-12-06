@@ -1174,14 +1174,7 @@ class DayEnd extends StatelessWidget {
           Text(label, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: ink)),
           if (detail != null) Text(detail, style: const TextStyle(fontSize: 15, color: Color(0xFF4A554E))),
         ]);
-    return Center(
-      child: SingleChildScrollView(
-        child: Container(
-          margin: const EdgeInsets.all(24),
-          padding: const EdgeInsets.all(24),
-          constraints: const BoxConstraints(maxWidth: 640),
-          decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(28), boxShadow: cardShadow),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
+    final info = <Widget>[
             PlayfulTitle(t('Bravo !'), size: 40),
             const SizedBox(height: 12),
             child,
@@ -1215,12 +1208,46 @@ class DayEnd extends StatelessWidget {
                 ),
               ]),
             ],
-            const SizedBox(height: 24),
-            Wrap(spacing: 32, runSpacing: 16, alignment: WrapAlignment.center, children: [
-              if (!done && again != null) round(Icons.arrow_forward_rounded, t('Continuer'), again!, detail: t('nouvelles questions')),
-              round(Icons.home_rounded, t('Accueil'), () => Navigator.of(context).pop(), primary: done || again == null),
-            ]),
-          ]),
+    ];
+    final buttons = [
+      if (!done && again != null) round(Icons.arrow_forward_rounded, t('Continuer'), again!, detail: t('nouvelles questions')),
+      round(Icons.home_rounded, t('Accueil'), () => Navigator.of(context).pop(), primary: done || again == null),
+    ];
+    return EndCardLayout(info: info, buttons: buttons);
+  }
+}
+
+/// La mise en page de la carte de fin. En paysage, en une colonne, elle dépassait le bas de l'écran : les noms des
+/// boutons étaient coupés (revue des écrans, 2026-12-07). Écran en paysage : le message à gauche, les boutons l'un
+/// sous l'autre à droite.
+class EndCardLayout extends StatelessWidget {
+  const EndCardLayout({super.key, required this.info, required this.buttons});
+  final List<Widget> info;
+  final List<Widget> buttons;
+
+  @override
+  Widget build(BuildContext context) {
+    final wide = isLandscape(MediaQuery.sizeOf(context));
+    return Center(
+      child: SingleChildScrollView(
+        child: Container(
+          margin: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(24),
+          constraints: BoxConstraints(maxWidth: wide ? 960 : 640),
+          decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(28), boxShadow: cardShadow),
+          child: wide
+              ? Row(children: [
+                  Expanded(child: Column(mainAxisSize: MainAxisSize.min, children: info)),
+                  const SizedBox(width: 32),
+                  Column(mainAxisSize: MainAxisSize.min, children: [
+                    for (final (i, b) in buttons.indexed) ...[if (i > 0) const SizedBox(height: 20), b],
+                  ]),
+                ])
+              : Column(mainAxisSize: MainAxisSize.min, children: [
+                  ...info,
+                  const SizedBox(height: 24),
+                  Wrap(spacing: 32, runSpacing: 16, alignment: WrapAlignment.center, children: buttons),
+                ]),
         ),
       ),
     );

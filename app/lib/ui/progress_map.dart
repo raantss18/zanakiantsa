@@ -24,11 +24,18 @@ class ProgressMapPage extends StatefulWidget {
 
 enum _Step { done, here, open, started, locked }
 
+/// Le nom d'une étape sur la carte : plus large et sur quatre lignes au plus sur tablette, où les noms longs (jusqu'à
+/// 63 lettres) tiennent en entier ; trois lignes sur téléphone (revue des écrans, 2026-12-07).
+double mapLabelWidth(double mapWidth) => mapWidth >= 560 ? 190 : 160;
+int mapLabelLines(double mapWidth) => mapWidth >= 560 ? 4 : 3;
+
 class _ProgressMapPageState extends State<ProgressMapPage> {
   final _scroll = ScrollController();
   bool _scrolled = false;
 
-  static const _rowH = 128.0, _bandH = 56.0;
+  // 160 : place pour un nom sur trois ou quatre lignes sous le rond (« Comment se déplacent les ani… » était coupé, revue des
+  // écrans du 2026-12-07).
+  static const _rowH = 160.0, _bandH = 56.0;
 
   @override
   void dispose() {
@@ -179,12 +186,13 @@ class _ProgressMapPageState extends State<ProgressMapPage> {
                                 ),
                               for (final (s, at, st) in nodes)
                                 Positioned(
-                                  left: at.dx - 80,
+                                  left: at.dx - mapLabelWidth(w) / 2,
                                   top: at.dy - 38,
-                                  width: 160,
+                                  width: mapLabelWidth(w),
                                   child: _Node(
                                     skill: s,
                                     state: st,
+                                    mapWidth: w,
                                     onTap: st == _Step.locked
                                         ? null
                                         : () => _open(app, s),
@@ -207,8 +215,9 @@ class _ProgressMapPageState extends State<ProgressMapPage> {
 }
 
 class _Node extends StatelessWidget {
-  const _Node({required this.skill, required this.state, this.onTap});
+  const _Node({required this.skill, required this.state, required this.mapWidth, this.onTap});
   final Skill skill;
+  final double mapWidth;
   final _Step state;
   final VoidCallback? onTap;
 
@@ -288,7 +297,7 @@ class _Node extends StatelessWidget {
                     child: Text(
                       skill.title,
                       textAlign: TextAlign.center,
-                      maxLines: 2,
+                      maxLines: mapLabelLines(mapWidth),
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: 'Andika',

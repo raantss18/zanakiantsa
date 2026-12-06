@@ -47,9 +47,16 @@ toutes les illustrations sont des émojis Twemoji.
 3. ✅ 2026-12-06 (ADR 0105, « enchaine les deux ») : charte d'illustration dans `docs/design.md` § 8 (règles, états, palette,
    liste avant chaque nouveau dessin). ✅ 2026-12-07 (ADR 0107, « Oui, continue ») : contraste mesuré, os, anneau doré,
    paroi, vacuole et vessie corrigés, gardé par `test/contrast_test.dart`, **publié en 1.2.8** (build 2044). ⏳ Tablettes.
-4. ⏳ Revue des autres écrans, un par un, captures à l'appui.
-   Vu en paysage (2026-12-07) : le bouton « passer » d'une leçon mord le coin du dessin ; sur l'écran « Bravo »,
-   « Continuer » et « Accueil » touchent le bas de la carte.
+4. 🔄 Revue des autres écrans, un par un, captures à l'appui. 2026-12-07 (« Revue des écrans »), tablette B en paysage
+   (émulateur, sw601) : accueil, tout explorer, album, bibliothèque, mondes, menu d'un domaine, carte, choisir ma
+   leçon, je sais déjà, séances (lire, vivant), intros (dessin, piano), vidéos, porte et espace parent.
+   ✅ Écran « Bravo » : en paysage, message à gauche et boutons à droite (« Continuer » et « Accueil » étaient coupés en
+   bas), `test/end_card_test.dart`, `docs/captures/revue-bravo-paysage.png`.
+   ✅ « Ma carte » : noms d'étapes coupés (« Comment se déplacent les ani… ») ; étiquette de 190 dp et 4 lignes sur tablette,
+   3 sur téléphone, étapes plus espacées ; `test/progress_map_label_test.dart` mesure les 470 noms dans la vraie police.
+   ✅ Pas un défaut : le bouton « passer » sur le coin du dessin n'existe que dans les versions d'essai (DEV_SKILL).
+   ⏳ Syllabes en paysage : l'activité n'occupe que le haut de l'écran. ⏳ Espace parent : « 0 minutes » (écrire « 0 minute »).
+   ⏳ Même revue en portrait sur la SM-X135G, et au format téléphone.
 
 ## 🔄 2026-11-29 — Innover : niveaux, âges, piano, carte, révision, bilan (demandes d'Antsa)
 
