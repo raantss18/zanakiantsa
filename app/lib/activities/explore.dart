@@ -9,6 +9,7 @@ import '../ui/theme.dart';
 import '../ui/three.dart';
 import '../ui/universe.dart';
 import 'choose.dart';
+import 'arm.dart';
 import 'inside.dart';
 
 /// Explorer (ADR 0024) : des scènes qu'on tourne et qu'on touche — un solide en 3D à nommer, le système solaire, le
@@ -420,6 +421,8 @@ class _BodyActivityState extends State<BodyActivity> {
   late final Item item = a.skill.items[a.question.n];
   /// Sous la peau (ADR 0101) : `squelette` ou `organes` ; sans vue, le corps habillé (ADR 0099).
   late final String? vue = a.skill.params['vue'] as String?;
+  /// Le pli du bras (vue `bras`, ADR 0102), qu'on change en glissant le doigt.
+  double bend = armRestBend;
   final tried = <String>{};
   Size _size = Size.zero;
 
@@ -442,7 +445,7 @@ class _BodyActivityState extends State<BodyActivity> {
     if (a.busy || a.finished) return;
     // Les petites parties (mains, cou) d'abord : elles sont posées au bord des grandes.
     final v = vue;
-    final hit = v == null ? bodyHit(_size, p) : insideHit(v, _size, p);
+    final hit = v == null ? bodyHit(_size, p) : insideHit(v, _size, p, bend: bend);
     if (hit == null || tried.contains(hit)) return;
     final ok = hit == item.target;
     if (!ok) setState(() => tried.add(hit));
@@ -458,11 +461,12 @@ class _BodyActivityState extends State<BodyActivity> {
             _size = Size(k.maxWidth, k.maxHeight);
             return GestureDetector(
               onTapUp: (d) => _tap(d.localPosition),
+              onPanUpdate: vue == 'bras' ? (d) => setState(() => bend = armBendAt(_size, d.localPosition)) : null,
               child: CustomPaint(
                 size: Size.infinite,
                 painter: vue == null
                     ? BodyPainter(tried, (a.demonstrate || a.solved) ? item.target : null, girl: a.app.boy == false)
-                    : InsidePainter(vue!, tried, (a.demonstrate || a.solved) ? item.target : null, girl: a.app.boy == false),
+                    : InsidePainter(vue!, tried, (a.demonstrate || a.solved) ? item.target : null, girl: a.app.boy == false, bend: bend),
               ),
             );
           }),

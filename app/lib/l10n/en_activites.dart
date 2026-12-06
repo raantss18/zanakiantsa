@@ -275,6 +275,11 @@ const enActivites = <String, String>{
   "l'estomac": 'the stomach',
   "l'intestin grêle": 'the small intestine',
   'le gros intestin': 'the large intestine',
+  // activities/arm.dart (ADR 0102)
+  'le biceps': 'the biceps',
+  'le triceps': 'the triceps',
+  "l'humérus": 'the humerus',
+  "les os de l'avant-bras": 'the forearm bones',
   // activities/ce1.dart
   "Il n'y a pas de barre de dix : on écrit 0 au chiffre des dizaines.": 'There is no ten-bar: we write 0 as the tens digit.',
   'Tu as échangé les centaines et les dizaines : les plaques valent cent.': 'You swapped the hundreds and the tens: each flat is worth a hundred.',

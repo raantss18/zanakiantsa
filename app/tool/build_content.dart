@@ -57,6 +57,7 @@ const sceneTargets = {
 /// ADR 0101 : les vues sous la peau de l'activité `corps` (comme `insideViews` de lib/activities/inside.dart).
 const insideTargets = {
   'squelette': {'crane', 'colonne', 'cotes', 'bassin', 'os-bras', 'os-jambes', 'epaule', 'coude', 'poignet', 'hanche', 'genou', 'cheville'},
+  'bras': {'biceps', 'triceps', 'humerus', 'avant-bras', 'coude'},
   'organes': {'cerveau', 'bouche', 'oesophage', 'poumons', 'coeur', 'foie', 'estomac', 'intestin-grele', 'gros-intestin'},
 };
 const solidIds = {'cube', 'pave', 'boule', 'cylindre', 'cone', 'pyramide'};

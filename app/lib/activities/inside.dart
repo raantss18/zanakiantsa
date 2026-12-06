@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../ui/theme.dart';
+import 'arm.dart';
 import 'explore.dart';
 
 /// Sous la peau (ADR 0101), sur la silhouette du corps (ADR 0099), dessinés par l'app :
@@ -40,7 +41,8 @@ const organParts = {
 };
 
 /// Les vues possibles (paramètre `vue` de l'activité `corps`) et leurs parties.
-const insideViews = {'squelette': skeletonParts, 'organes': organParts};
+/// `bras` : le bras vu de côté, qu'on plie (ADR 0102, `arm.dart`).
+const insideViews = {'squelette': skeletonParts, 'organes': organParts, 'bras': armParts};
 
 /// Les articulations, à leur place (x, y dans le cadre du corps, ADR 0099) ; un côté, l'autre est en miroir.
 const _jointsAt = [
@@ -54,7 +56,8 @@ const _jointsAt = [
 final Set<String> skeletonJoints = {for (final (n, _, _) in _jointsAt) n};
 
 /// Les morceaux de chaque partie : un par côté pour ce qui est en double (côtes, bras, poumons…).
-Map<String, List<Path>> insidePieces(String vue, Size s) {
+Map<String, List<Path>> insidePieces(String vue, Size s, {double bend = armRestBend}) {
+  if (vue == 'bras') return armPieces(s, bend: bend);
   final (k, o) = bodyFrame(s);
   Offset p(double x, double y) => o + Offset(x, y) * k;
   Path oval(double x, double y, double rx, double ry) => Path()
@@ -227,7 +230,8 @@ Map<String, List<Path>> insidePieces(String vue, Size s) {
 
 /// Un point sûr sur chaque partie (un par côté pour ce qui est en double) : où poser la croix d'une partie déjà
 /// essayée, et où toucher dans les tests.
-Map<String, List<Offset>> insideAnchors(String vue, Size s) {
+Map<String, List<Offset>> insideAnchors(String vue, Size s, {double bend = armRestBend}) {
+  if (vue == 'bras') return armAnchors(s, bend: bend);
   final (k, o) = bodyFrame(s);
   Offset p(double x, double y) => o + Offset(x, y) * k;
   List<Offset> both(double x, double y) => [p(-x, y), p(x, y)];
@@ -274,7 +278,8 @@ const _order = {
 /// La partie touchée en [p], null à côté. Une articulation se touche dans un rond de 48 dp autour d'elle ; tout près
 /// d'elle, elle passe avant l'os qui la porte. Une petite partie (bouche, œsophage) se touche aussi un peu à côté,
 /// sans jamais prendre le toucher exact d'une autre partie.
-String? insideHit(String vue, Size size, Offset p) {
+String? insideHit(String vue, Size size, Offset p, {double bend = armRestBend}) {
+  if (vue == 'bras') return armHit(size, p, bend: bend);
   final pieces = insidePieces(vue, size), anchors = insideAnchors(vue, size);
   final (k, _) = bodyFrame(size);
   String? nearestJoint(double reach) {
@@ -320,8 +325,10 @@ String? insideHit(String vue, Size size, Offset p) {
 /// Le squelette ou les organes dans la silhouette (ADR 0101). [girl] : la silhouette a les cheveux longs d'une fille
 /// (ADR 0100) ; les os et les organes dessinés sont les mêmes.
 class InsidePainter extends CustomPainter {
-  InsidePainter(this.vue, this.tried, this.target, {this.girl = false});
+  InsidePainter(this.vue, this.tried, this.target, {this.girl = false, this.bend = armRestBend});
   final String vue;
+  /// Le pli du bras (vue `bras` seulement) : 0 tendu, 1 plié au plus.
+  final double bend;
   final Set<String> tried;
   final String? target;
   final bool girl;
@@ -330,6 +337,7 @@ class InsidePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (vue == 'bras') return paintArm(canvas, size, bend, tried, target);
     final pieces = insidePieces(vue, size), anchors = insideAnchors(vue, size);
     final (k, o) = bodyFrame(size);
     Offset p(double x, double y) => o + Offset(x, y) * k;
