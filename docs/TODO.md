@@ -34,7 +34,7 @@ toutes les illustrations sont des émojis Twemoji.
    `appareil-reproducteur`, les deux appareils côte à côte ; essayée sur l'émulateur (erreur grisée + croix, étoile),
    ✅ paysage (émulateur, sw601, 2026-12-07 : question à gauche, dessin à droite, erreur grisée + croix, étoile ;
    `docs/captures/paysage-0106.png`), ✅ présentation validée par Antsa (« Oui, continue », 2026-12-07),
-   ⏳ tablettes, ⏳ relecture enseignant, ⏳ publication.
+   ⏳ tablettes, ⏳ relecture enseignant, **publié en 1.2.8** (build 2044, 2026-12-07).
    ✅ 2026-12-06 (ADR 0100, demande d'Antsa) : une fille quand l'enfant est une fille (cheveux longs, maillot violet),
    un garçon sinon ; une leçon qui doit montrer un sexe précis le fixera elle-même. Vérifié par tests et image,
    ✅ vu dans l'app avec un profil fille (émulateur, 2026-12-06), ⏳ tablettes, **publié en 1.2.7** (build 2043, 2026-12-06). Règle à suivre pour tous les prochains personnages.
@@ -46,7 +46,7 @@ toutes les illustrations sont des émojis Twemoji.
    l'émulateur (sens : erreur grisée + croix, étoile ; cellule affichée), ⏳ tablettes, ⏳ paysage, **publié en 1.2.7** (build 2043, 2026-12-06).
 3. ✅ 2026-12-06 (ADR 0105, « enchaine les deux ») : charte d'illustration dans `docs/design.md` § 8 (règles, états, palette,
    liste avant chaque nouveau dessin). ✅ 2026-12-07 (ADR 0107, « Oui, continue ») : contraste mesuré, os, anneau doré,
-   paroi, vacuole et vessie corrigés, gardé par `test/contrast_test.dart`. ⏳ Tablettes, paysage, publication.
+   paroi, vacuole et vessie corrigés, gardé par `test/contrast_test.dart`, **publié en 1.2.8** (build 2044). ⏳ Tablettes.
 4. ⏳ Revue des autres écrans, un par un, captures à l'appui.
    Vu en paysage (2026-12-07) : le bouton « passer » d'une leçon mord le coin du dessin ; sur l'écran « Bravo »,
    « Continuer » et « Accueil » touchent le bas de la carte.
