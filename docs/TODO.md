@@ -125,13 +125,13 @@
    deux mains (quintes et basse d'Alberti faites) ; nuances, legato, staccato ; niveau au-dessus (esprit Czerny
    op. 599, Petit livre d'Anna Magdalena, Burgmüller op. 100).
    ✅ 2026-12-01 (ADR 0094) : gammes mineures (la mineur deux mains, mi et ré mineur harmoniques) ; ♯ qui disparaissait sous la clé
-   en paysage corrigé ; vérifié sur l'émulateur, ⏳ tablettes, ⏳ publication.
+   en paysage corrigé ; vérifié sur l'émulateur, **publié en 1.2.5** (build 2041, 2026-12-06), ⏳ tablettes.
    ✅ 2026-12-01 (ADR 0095) : arpèges main gauche (5 4 2 1), renversements, accord de sol 7 vers do ; secondes d'un
-   accord qui se recouvraient corrigées ; vérifié sur l'émulateur, ⏳ tablettes, ⏳ publication.
+   accord qui se recouvraient corrigées ; vérifié sur l'émulateur, **publié en 1.2.5** (build 2041, 2026-12-06), ⏳ tablettes.
    ✅ 2026-12-02 (ADR 0096) : rejouer à l'oreille (nouveau mode, notes cachées, départ sur do) ; basse d'Alberti main
-   gauche (do-sol-mi-sol, fa, sol) ; vérifié sur l'émulateur, ⏳ tablettes, ⏳ publication.
+   gauche (do-sol-mi-sol, fa, sol) ; vérifié sur l'émulateur, **publié en 1.2.5** (build 2041, 2026-12-06), ⏳ tablettes.
    ✅ 2026-12-04 (ADR 0097) : silences (soupir, demi-pause) dans les rythmes ; quintes main gauche sous la mélodie ;
-   noms qui se touchaient sous la partition corrigés ; vérifié sur l'émulateur, ⏳ tablettes, ⏳ publication.
+   noms qui se touchaient sous la partition corrigés ; vérifié sur l'émulateur, **publié en 1.2.5** (build 2041, 2026-12-06), ⏳ tablettes.
 4. ⏳ **Approches par âge** pour échecs, code et dessin (≤ 7, 8–11, 12+ : jeu et voix / défis courts / théorie).
 5. ✅ **Carte de progression** (ADR 0089) : « Ma carte » dans chaque domaine, chemin classe par classe, « Tu es ici »,
    classe suivante en pointillé ; toucher une étape lance la leçon. Vérifié sur l'émulateur.
