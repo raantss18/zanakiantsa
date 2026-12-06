@@ -32,7 +32,9 @@ toutes les illustrations sont des émojis Twemoji.
    (ADR 0102, « Continue les muscles ») : leçon CE2 `muscles-bras`, un bras vu de côté qu'on plie au doigt, le
    biceps gonfle plié, le triceps tendu ; essayé sur l'émulateur (glisser, erreur, étoile), ⏳ tablettes, ⏳ paysage, ✅ appareil reproducteur (ADR 0106, « enchaine les deux ») : leçon CM2
    `appareil-reproducteur`, les deux appareils côte à côte ; essayée sur l'émulateur (erreur grisée + croix, étoile),
-   ⏳ tablettes, ⏳ paysage, ⏳ relecture enseignant, ⏳ publication.
+   ✅ paysage (émulateur, sw601, 2026-12-07 : question à gauche, dessin à droite, erreur grisée + croix, étoile ;
+   `docs/captures/paysage-0106.png`), ✅ présentation validée par Antsa (« Oui, continue », 2026-12-07),
+   ⏳ tablettes, ⏳ relecture enseignant, ⏳ publication.
    ✅ 2026-12-06 (ADR 0100, demande d'Antsa) : une fille quand l'enfant est une fille (cheveux longs, maillot violet),
    un garçon sinon ; une leçon qui doit montrer un sexe précis le fixera elle-même. Vérifié par tests et image,
    ✅ vu dans l'app avec un profil fille (émulateur, 2026-12-06), ⏳ tablettes, **publié en 1.2.7** (build 2043, 2026-12-06). Règle à suivre pour tous les prochains personnages.
@@ -46,6 +48,8 @@ toutes les illustrations sont des émojis Twemoji.
    liste avant chaque nouveau dessin). ✅ 2026-12-07 (ADR 0107, « Oui, continue ») : contraste mesuré, os, anneau doré,
    paroi, vacuole et vessie corrigés, gardé par `test/contrast_test.dart`. ⏳ Tablettes, paysage, publication.
 4. ⏳ Revue des autres écrans, un par un, captures à l'appui.
+   Vu en paysage (2026-12-07) : le bouton « passer » d'une leçon mord le coin du dessin ; sur l'écran « Bravo »,
+   « Continuer » et « Accueil » touchent le bas de la carte.
 
 ## 🔄 2026-11-29 — Innover : niveaux, âges, piano, carte, révision, bilan (demandes d'Antsa)
 
