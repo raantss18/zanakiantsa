@@ -116,6 +116,7 @@ class _SyllablesActivityState extends State<SyllablesActivity> {
               size: 84,
               value: k,
               highlight: shown && k == right,
+              tried: tried.contains(k),
               onPressed: a.busy || a.finished || tried.contains(k)
                   ? null
                   : () {

@@ -61,10 +61,9 @@ class Dashboard extends StatelessWidget {
             children: [
               _Line(
                 Icons.calendar_today_rounded,
-                tf(
-                  st.daysPlayed <= 1 ? '{name} a joué {days} jour sur 7, {minutes} minutes en tout.' : '{name} a joué {days} jours sur 7, {minutes} minutes en tout.',
-                  {'name': name, 'days': st.daysPlayed, 'minutes': total},
-                ),
+                // « 0 minute », pas « 0 minutes » (revue des écrans, 2026-12-07) : deux morceaux, chacun à son nombre.
+                '${tf(singular(st.daysPlayed) ? '{name} a joué {days} jour sur 7' : '{name} a joué {days} jours sur 7', {'name': name, 'days': st.daysPlayed})}, '
+                '${tf(singular(total) ? '{minutes} minute en tout.' : '{minutes} minutes en tout.', {'minutes': total})}',
               ),
               if (streak.days >= 2)
                 _Line(

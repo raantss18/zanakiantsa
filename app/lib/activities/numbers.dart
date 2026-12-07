@@ -75,6 +75,7 @@ class _NumberChoicesState extends State<NumberChoices> {
           NumberButton(
             value: v,
             highlight: (a.demonstrate || a.solved) && v == widget.right,
+            tried: tried.contains(v),
             onPressed: a.busy || a.finished || tried.contains(v)
                 ? null
                 : () {

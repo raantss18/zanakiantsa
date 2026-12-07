@@ -14,6 +14,9 @@ bool get english => appLang == 'en';
 /// Le texte dans la langue de l'app.
 String t(String fr) => english ? (en[fr] ?? enActivites[fr] ?? fr) : fr;
 
+/// Le singulier pour ce nombre : 0 et 1 en français (« 0 minute »), 1 seul en anglais (« 0 minutes »).
+bool singular(int n) => english ? n == 1 : n <= 1;
+
 /// Avec des valeurs : `tf('Version {v} disponible.', {'v': '1.0.0'})`.
 String tf(String fr, Map<String, Object> values) {
   var s = t(fr);

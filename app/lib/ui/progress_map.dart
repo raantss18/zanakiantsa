@@ -88,7 +88,7 @@ class _ProgressMapPageState extends State<ProgressMapPage> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
-                  tf('{done} étapes sur {total} : continue le chemin !', {
+                  tf(singular(done) ? '{done} étape sur {total} : continue le chemin !' : '{done} étapes sur {total} : continue le chemin !', {
                     'done': done,
                     'total': shown.length,
                   }),

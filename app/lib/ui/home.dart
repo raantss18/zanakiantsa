@@ -624,8 +624,9 @@ class DayCard extends StatelessWidget {
       button: true,
       // Sans limite (ADR 0090) : le temps joué, sans « sur » ni « fini ».
       label: (item.target.inDays >= 1
-              ? tf('{name}, {minutes} minutes', {'name': topic.name, 'minutes': minutes})
-              : tf('{name}, {minutes} minutes sur {target}', {'name': topic.name, 'minutes': minutes, 'target': item.target.inMinutes})) +
+              ? tf(singular(minutes) ? '{name}, {minutes} minute' : '{name}, {minutes} minutes', {'name': topic.name, 'minutes': minutes})
+              : tf(singular(minutes) ? '{name}, {minutes} minute sur {target}' : '{name}, {minutes} minutes sur {target}',
+                  {'name': topic.name, 'minutes': minutes, 'target': item.target.inMinutes})) +
           (done ? t(', fini') : ''),
       excludeSemantics: true,
       child: Material(

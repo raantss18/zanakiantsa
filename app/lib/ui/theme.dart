@@ -133,8 +133,10 @@ class _PlayScrollState extends State<PlayScroll> {
         child: SingleChildScrollView(
           controller: controller,
           padding: widget.padding,
+          // Toute la largeur, même sans hauteur à remplir : dans la pile, la zone se réduisait à son contenu et l'activité se
+          // collait à gauche (les syllabes, tablette en portrait, 2026-12-07).
           child: room == null
-              ? widget.child
+              ? SizedBox(width: double.infinity, child: widget.child)
               : ConstrainedBox(
                   constraints: BoxConstraints(minHeight: (room - widget.padding.vertical).clamp(0.0, double.infinity)),
                   child: Center(child: SizedBox(width: double.infinity, child: widget.child)),
@@ -262,10 +264,14 @@ ThemeData buildTheme(Universe u) {
 
 /// Bouton-nombre de 104 dp. Pendant une démonstration, la bonne réponse porte un contour et une ✔ (forme + couleur).
 class NumberButton extends StatelessWidget {
-  const NumberButton({super.key, required this.value, required this.onPressed, this.highlight = false, this.size = 104});
+  const NumberButton({super.key, required this.value, required this.onPressed, this.highlight = false, this.tried = false, this.size = 104});
   final int value;
   final VoidCallback? onPressed;
   final bool highlight;
+
+  /// Déjà essayé : gris et barré d'une croix, comme [PicButton] (le gris seul ne se distinguait pas d'un bouton en
+  /// attente : revue des écrans, 2026-12-07).
+  final bool tried;
 
   /// 104 dp par défaut ; 84 quand quatre boutons doivent tenir sur une rangée de téléphone (cible ≥ 48 dp).
   final double size;
@@ -286,9 +292,11 @@ class NumberButton extends StatelessWidget {
               side: highlight ? const BorderSide(color: gold, width: 6) : null,
             ),
             onPressed: onPressed,
-            child: Text('$value'),
+            child: Opacity(opacity: tried ? 0.45 : 1, child: Text('$value')),
           ),
         ),
+        if (tried)
+          Center(child: IgnorePointer(child: Icon(Icons.close_rounded, size: size * 0.7, color: const Color(0xFF5F6B63)))),
         if (highlight)
           const Positioned(
             right: -8,
