@@ -292,11 +292,16 @@ class NumberButton extends StatelessWidget {
               side: highlight ? const BorderSide(color: gold, width: 6) : null,
             ),
             onPressed: onPressed,
-            child: Opacity(opacity: tried ? 0.45 : 1, child: Text('$value')),
+            child: Text('$value'),
           ),
         ),
+        // Une pastille dans le coin, comme la coche de la bonne réponse : le chiffre reste lisible.
         if (tried)
-          Center(child: IgnorePointer(child: Icon(Icons.close_rounded, size: size * 0.7, color: const Color(0xFF5F6B63)))),
+          const Positioned(
+            right: -8,
+            top: -8,
+            child: CircleAvatar(radius: 18, backgroundColor: Color(0xFF5F6B63), child: Icon(Icons.close_rounded, color: Colors.white)),
+          ),
         if (highlight)
           const Positioned(
             right: -8,

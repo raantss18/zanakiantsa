@@ -137,7 +137,7 @@ const en = <String, String>{
   'Les leçons': 'The lessons',
   'Apprendre': 'Learn',
   'La suite de ce que tu apprends.': 'Carry on with what you’re learning.',
-  'Reprendre où tu t\'es arrêté : question {n} sur {total}.': 'Carry on where you stopped: question {n} of {total}.',
+  'Reprendre là où tu en étais : question {n} sur {total}.': 'Carry on where you stopped: question {n} of {total}.',
   'Je sais déjà': 'I already know',
   'Un petit test pour sauter ce que tu sais : {n} compétences, deux questions chacune. Il s\'arrête dès que tu hésites.': 'A little test to skip what you know: {n} skills, two questions each. It stops as soon as you’re unsure.',
   'Le défi': 'The challenge',

@@ -55,8 +55,14 @@ toutes les illustrations sont des émojis Twemoji.
    ✅ « Ma carte » : noms d'étapes coupés (« Comment se déplacent les ani… ») ; étiquette de 190 dp et 4 lignes sur tablette,
    3 sur téléphone, étapes plus espacées ; `test/progress_map_label_test.dart` mesure les 470 noms dans la vraie police.
    ✅ Pas un défaut : le bouton « passer » sur le coin du dessin n'existe que dans les versions d'essai (DEV_SKILL).
-   ⏳ Syllabes en paysage : l'activité n'occupe que le haut de l'écran. ⏳ Espace parent : « 0 minutes » (écrire « 0 minute »).
-   ⏳ Même revue en portrait sur la SM-X135G, et au format téléphone.
+   ✅ 2026-12-07 (« vas-y continue ») : même revue en portrait (format SM-X135G) et au format téléphone (1080 × 2400, 440,
+   texte à 115 %). Corrigé, un test chacun : activité collée à gauche en portrait (`play_scroll_center_test`) ; chiffre
+   essayé seulement gris → pastille ✕ (`number_button_tried_test`) ; « 0 minute », « 0 étape » (`singular_test`) ;
+   « Lire et écrire » coupé en « Lire et » sur la carte d'accueil (`home_name_width_test`) ; série seule écrite « 2 » →
+   « 2 jours » (`streak_label_test`) ; syllabes 1 à 4 sur une rangée au téléphone (`syllable_buttons_test`) ;
+   « 0 / 109 » sur deux lignes dans l'espace parent (`domain_bar_test`) ; « Reprendre où tu t'es arrêté » → « là où tu
+   en étais » (sans accord). Syllabes en paysage : centrées à côté de la consigne. Captures : `docs/captures/revue-*.png`.
+   ⏳ Essai sur les vraies tablettes ; publication quand Antsa le demande.
 
 ## 🔄 2026-11-29 — Innover : niveaux, âges, piano, carte, révision, bilan (demandes d'Antsa)
 

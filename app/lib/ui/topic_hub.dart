@@ -87,7 +87,7 @@ class _TopicHubState extends State<TopicHub> {
                     echecs ? t('Les leçons') : t('Apprendre'),
                     resume == null
                         ? t('La suite de ce que tu apprends.')
-                        : tf('Reprendre où tu t\'es arrêté : question {n} sur {total}.', {'n': resume!.index + 1, 'total': resume!.plan.length}),
+                        : tf('Reprendre là où tu en étais : question {n} sur {total}.', {'n': resume!.index + 1, 'total': resume!.plan.length}),
                     () => _go(SessionPage(topic: widget.topic, resume: resume)),
                   ),
                   // La carte de progression (ADR 0089) : le chemin des leçons, classe par classe.

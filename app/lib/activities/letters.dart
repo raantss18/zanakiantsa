@@ -110,10 +110,11 @@ class _SyllablesActivityState extends State<SyllablesActivity> {
           label: Text(t('Écoute en syllabes')),
         ),
         const SizedBox(height: 16),
-        Wrap(spacing: 12, runSpacing: 12, alignment: WrapAlignment.center, children: [
+        // Les quatre sur une rangée, même au téléphone (3 + 1 au format 1080 × 2400, revue des écrans 2026-12-07).
+        LayoutBuilder(builder: (_, box) => Wrap(spacing: 12, runSpacing: 12, alignment: WrapAlignment.center, children: [
           for (var k = 1; k <= 4; k++)
             NumberButton(
-              size: 84,
+              size: syllableButtonSize(box.maxWidth),
               value: k,
               highlight: shown && k == right,
               tried: tried.contains(k),
@@ -125,11 +126,14 @@ class _SyllablesActivityState extends State<SyllablesActivity> {
                           why: k == right ? null : (k > right ? t('Il y a moins de morceaux : écoute-le en syllabes.') : t('Il y a plus de morceaux : écoute-le en syllabes.')));
                     },
             ),
-        ]),
+        ])),
       ]),
     );
   }
 }
+
+/// Côté des boutons 1 à 4 : 84 dp, moins quand la rangée est étroite, jamais sous 64 (cible ≥ 48 dp).
+double syllableButtonSize(double width) => width.isFinite ? ((width - 3 * 12) / 4).clamp(64.0, 84.0) : 84;
 
 /// Reconnaître : une lettre dite (nom), la minuscule d'une capitale (casse), la cursive d'une script (cursive), la
 /// première lettre d'un mot illustré (initiale), une syllabe dite (syllabe). Trois réponses, dont des lettres qui se

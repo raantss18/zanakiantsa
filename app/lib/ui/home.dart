@@ -377,7 +377,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
         HomePill(
           icon: Icons.local_fire_department_rounded,
           color: const Color(0xFFB3400F),
-          label: narrow ? '${streak.days}' : tf('{n} jours', {'n': streak.days}),
+          label: streakLabel(streak.days, short: narrow && (due.isNotEmpty || daily != null)),
           semantics: tf('Série : {n} jours de jeu', {'n': streak.days}),
         ),
       if (due.isNotEmpty)
@@ -605,18 +605,22 @@ class DayCard extends StatelessWidget {
         color: ink);
     final name = LayoutBuilder(builder: (context, box) {
       final scaler = MediaQuery.textScalerOf(context);
+      // Le style réel du texte (le thème y ajoute l'espacement des lettres) : mesuré sans lui, « Lire et écrire » passait
+      // encore sur trois lignes au format téléphone (revue des écrans, 2026-12-07).
+      final real = DefaultTextStyle.of(context).style.merge(nameStyle);
       var widest = 0.0;
       for (final word in topic.name.split(' ')) {
-        final tp = TextPainter(text: TextSpan(text: word, style: nameStyle), textDirection: TextDirection.ltr, textScaler: scaler)
+        final tp = TextPainter(text: TextSpan(text: word, style: real), textDirection: TextDirection.ltr, textScaler: scaler)
           ..layout();
         widest = max(widest, tp.width);
       }
       // Marge : la cursive déborde un peu de la largeur mesurée (« Les nombre » sans son s, émulateur 2026-11-30).
       final text = Text(topic.name, maxLines: 2, textAlign: wide ? TextAlign.center : TextAlign.start, style: nameStyle);
+      if (!box.maxWidth.isFinite) return text;
       return FittedBox(
         fit: BoxFit.scaleDown,
         alignment: wide ? Alignment.center : Alignment.centerLeft,
-        child: box.maxWidth.isFinite ? SizedBox(width: max(box.maxWidth, widest * 1.1 + 6), child: text) : text,
+        child: SizedBox(width: nameWidth(topic.name, real, scaler, max(box.maxWidth, widest * 1.1 + 6)), child: text),
       );
     });
     final minutes = item.done.inMinutes;
@@ -1048,3 +1052,22 @@ class HomePill extends StatelessWidget {
         ),
       );
 }
+
+/// La largeur où [name] tient en deux lignes au plus, à partir de [from] : sans elle, « Lire et écrire » passait sur trois
+/// lignes au format téléphone et la troisième (« écrire ») disparaissait (revue des écrans, 2026-12-07). La boîte réduit
+/// ensuite le nom à la place qu'elle a.
+double nameWidth(String name, TextStyle style, TextScaler scaler, double from) {
+  var w = from;
+  for (var i = 0; i < 40; i++) {
+    final tp = TextPainter(
+        text: TextSpan(text: name, style: style), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: 2)
+      ..layout(maxWidth: w);
+    if (!tp.didExceedMaxLines) break;
+    w *= 1.05;
+  }
+  return w;
+}
+
+/// La pastille de la série : le chiffre seul quand d'autres pastilles partagent une rangée étroite ([short]) ; seule,
+/// « 2 » ne disait rien (revue des écrans, 2026-12-07).
+String streakLabel(int days, {required bool short}) => short ? '$days' : tf('{n} jours', {'n': days});

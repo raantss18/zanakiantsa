@@ -126,7 +126,7 @@ class Dashboard extends StatelessWidget {
             children: [
               for (final t in app.topics)
                 if (t.skills.isNotEmpty)
-                  _Bar(
+                  DomainBar(
                     label: t.name,
                     done: [
                       for (final s in t.skills)
@@ -452,8 +452,9 @@ class _FirstTry extends StatelessWidget {
   }
 }
 
-class _Bar extends StatelessWidget {
-  const _Bar({required this.label, required this.done, required this.total});
+/// Une ligne de « Progrès par domaine » : le nom, la barre, et « acquises / total » écrit (pas seulement la barre).
+class DomainBar extends StatelessWidget {
+  const DomainBar({super.key, required this.label, required this.done, required this.total});
   final String label;
   final int done, total;
 
@@ -483,11 +484,13 @@ class _Bar extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        SizedBox(
-          width: 56,
+        // Largeur minimale, jamais coupé : « 0 / 109 » passait sur deux lignes au format téléphone (revue, 2026-12-07).
+        ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 56),
           child: Text(
             '$done / $total',
             textAlign: TextAlign.right,
+            softWrap: false,
             style: _small,
           ),
         ),
