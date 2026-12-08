@@ -358,6 +358,8 @@ Map<String, String> pianoVars(String mode, String cible, {bool english = false})
     'air' => {'mot': _airTitle(cible, english), 'rep': names},
     // Lire et l'oreille : la question ne donne jamais les notes, ce sont elles qu'on cherche.
     'lire' || 'oreille' => {'mot': '', 'rep': names},
+    // Plusieurs notes lues : séparées par des virgules, la voix marque la pause (« do, mi, sol »).
+    'lecture' => {'mot': '', 'rep': [for (final m in task.notes) task.nameOf(m, english: english)].join(', ')},
     'rythme' => {
         'mot': rhythmWords(cible, english: english).join(', '),
         'rep': rhythmWords(cible, english: english).join(', '),

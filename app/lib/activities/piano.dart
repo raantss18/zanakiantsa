@@ -308,8 +308,10 @@ class _PianoActivityState extends State<PianoActivity> {
     final reveal = a.demonstrate || a.solved || a.example;
     // Lire et trouver : c'est la portée ou les touches noires qu'on regarde, pas un nom écrit (sinon la réponse est
     // donnée) ; les noms reviennent pendant le cours et la correction.
-    final hint = mode == 'lire' || mode == 'trouver';
-    final names = hint ? reveal && mode != 'lire' : (!_big || reveal);
+    // Lecture (ADR 0109) : des notes à la suite sur la partition, sans leur nom, comme « lire » mais plusieurs.
+    final reading = mode == 'lire' || mode == 'lecture';
+    final hint = reading || mode == 'trouver';
+    final names = hint ? reveal && !reading : (!_big || reveal);
     return LayoutBuilder(
       builder: (_, k) {
         final wide = k.maxWidth >= 600;
@@ -437,7 +439,7 @@ class _PianoActivityState extends State<PianoActivity> {
                                     ? rhythmNames[b]!.$2
                                     : rhythmNames[b]!.$1,
                             ]
-                          : (!_big || reveal
+                          : ((mode == 'lecture' ? reveal : !_big || reveal)
                                 ? [
                                     // Un accord : ses notes écrites ensemble sous la première (« do-mi-sol »).
                                     for (final (i, m) in task.notes.indexed)
@@ -451,7 +453,7 @@ class _PianoActivityState extends State<PianoActivity> {
                                           : '',
                                   ]
                                 : null),
-                      labelColors: _small && mode != 'rythme'
+                      labelColors: _small && mode != 'rythme' && (mode != 'lecture' || reveal)
                           ? [for (final m in task.notes) noteColors[m % 12]]
                           : null,
                     ),
@@ -530,7 +532,7 @@ class _PianoActivityState extends State<PianoActivity> {
                 low: low,
                 high: high,
                 names: names,
-                colors: _small && (!hint || reveal && mode != 'lire'),
+                colors: _small && (!hint || reveal && !reading),
                 english: english,
                 lit: {...shown, ?pressed, for (final i in got) task.notes[i]},
                 wrong: wrong,

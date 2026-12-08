@@ -839,4 +839,34 @@ void main() {
       expect(up || down, isTrue);
     });
   });
+
+  test('lecture (ADR 0109) : la question ne donne pas les notes ; deux portées quand elles vont des deux côtés', () {
+    expect(pianoVars('lecture', 'do3 mi4'), {'mot': '', 'rep': 'do, mi'});
+    final deux = skills.firstWhere((s) => s['id'] == 'lire-deux-portees');
+    for (final c in deux['parametres']['cibles'] as List) {
+      final t = pianoTask('lecture', c as String);
+      expect(t.grandStaff, isTrue, reason: c);
+      // Seulement les notes déjà lues : do3–sol3 en clé de fa, do4–sol4 en clé de sol.
+      expect(t.notes.every((m) => (m >= 48 && m <= 55) || (m >= 60 && m <= 67)), isTrue, reason: c);
+    }
+    final suite = skills.firstWhere((s) => s['id'] == 'lire-a-la-suite');
+    for (final c in suite['parametres']['cibles'] as List) {
+      final t = pianoTask('lecture', c as String);
+      expect(t.notes.length, 6, reason: c);
+      expect(t.grandStaff, isFalse, reason: c);
+      expect(t.notes.every((m) => m >= 60 && m <= 74 && !isBlack(m)), isTrue, reason: c);
+    }
+  });
+
+  // Émulateur, 2026-12-08 : « Lire en clé de fa » disait le sol « sur la 1re ligne », mais le sol lu (sol3) est dans
+  // l'interligne du haut, au-dessus du fa (le sol de la 1re ligne est sol2).
+  test('clé de fa : fa3 sur la 4e ligne, sol3 juste au-dessus, et le texte de la leçon le dit', () {
+    expect(bassStep(parseNote('fa3')), 6); // lignes : 0, 2, 4, 6, 8
+    expect(bassStep(parseNote('sol3')), 7);
+    expect(bassStep(parseNote('sol2')), 0);
+    final s = skills.firstWhere((s) => s['id'] == 'lire-cle-fa');
+    final text = jsonEncode(s);
+    expect(text.contains('1re ligne'), isFalse);
+    expect(text.contains('interligne au-dessus du fa'), isTrue);
+  });
 }

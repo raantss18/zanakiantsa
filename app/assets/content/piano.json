@@ -805,25 +805,116 @@
           "sol3"
         ]
       },
-      "idee": "La clé de fa sert à la main gauche. Ses deux points entourent la ligne du fa, la 4e ligne. Le sol est sur la ligne du bas.",
+      "idee": "La clé de fa sert à la main gauche. Ses deux points entourent la ligne du fa, la 4e ligne. Juste au-dessus, dans l'interligne du haut, c'est le sol.",
       "phrases": {
         "consigne": "Lis la note en clé de fa, puis joue-la.",
         "question": "Quelle note est sur la portée ? Joue-la.",
-        "indice": "Repère le fa, entre les deux points de la clé. Descends : mi, ré, do ; monte : sol est tout en bas, sur la 1re ligne.",
+        "indice": "Repère le fa, entre les deux points de la clé. Descends : mi, ré, do ; monte d'un cran : sol, dans l'interligne au-dessus du fa.",
         "exemple": "Regarde où est la note, puis compte depuis le fa, entre les deux points de la clé.",
         "demonstration": "C'était un {rep}. Joue-le.",
         "bravo": "Oui ! C'est un {rep}."
       },
       "en": {
         "titre": "Reading the bass clef",
-        "idee": "The bass clef is for the left hand. Its two dots surround the F line, the 4th line. G is on the bottom line.",
+        "idee": "The bass clef is for the left hand. Its two dots surround the F line, the 4th line. Just above it, in the top space, is G.",
         "phrases": {
           "consigne": "Read the note in bass clef, then play it.",
           "question": "Which note is on the staff? Play it.",
-          "indice": "Find F, between the clef's two dots. Go down: E, D, C; G is right at the bottom, on the 1st line.",
+          "indice": "Find F, between the clef's two dots. Go down: E, D, C; go up one step: G, in the space above F.",
           "exemple": "Look where the note is, then count from F, between the clef's two dots.",
           "demonstration": "It was {rep}. Play it.",
           "bravo": "Yes! It's {rep}."
+        }
+      }
+    },
+    {
+      "id": "lire-deux-portees",
+      "titre": "Lire sur deux portées",
+      "niveau": "CE1",
+      "prerequis": [
+        "lire-cle-sol",
+        "lire-cle-fa"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "Double portée : clé de sol pour la main droite au-dessus, clé de fa pour la main gauche en dessous."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "lecture",
+        "cibles": [
+          "do3 do4",
+          "sol3 sol4",
+          "mi3 mi4 do3",
+          "fa3 ré4 sol3",
+          "do4 sol3 mi4 ré3",
+          "ré3 fa4 mi3 sol4"
+        ]
+      },
+      "idee": "Au piano, on lit deux portées à la fois. En haut, la clé de sol : les notes de la main droite. En bas, la clé de fa : celles de la main gauche, plus graves.",
+      "phrases": {
+        "consigne": "Lis chaque note, en haut ou en bas, et joue-les dans l'ordre.",
+        "question": "Quelles notes sont sur les deux portées ? Joue-les.",
+        "indice": "Regarde d'abord la portée : en haut, compte depuis le sol de la 2e ligne ; en bas, depuis le fa entre les deux points. Une note du bas se joue à gauche du do du milieu.",
+        "exemple": "Regarde la portée de chaque note avant de chercher la touche.",
+        "demonstration": "C'était : {rep}. Joue-les.",
+        "bravo": "Bravo ! Tu lis les deux portées."
+      },
+      "en": {
+        "titre": "Reading two staves",
+        "idee": "At the piano you read two staves at once. At the top, the treble clef: the right hand's notes. At the bottom, the bass clef: the left hand's, lower down.",
+        "phrases": {
+          "consigne": "Read each note, top or bottom, and play them in order.",
+          "question": "Which notes are on the two staves? Play them.",
+          "indice": "First look at the staff: at the top, count from G on the 2nd line; at the bottom, from F between the two dots. A bottom note is played left of middle C.",
+          "exemple": "Look at each note's staff before looking for the key.",
+          "demonstration": "It was: {rep}. Play them.",
+          "bravo": "Well done! You can read both staves."
+        }
+      }
+    },
+    {
+      "id": "lire-a-la-suite",
+      "titre": "Lire des notes à la suite",
+      "niveau": "CE1",
+      "prerequis": [
+        "lire-cle-sol-2",
+        "lire-deux-portees"
+      ],
+      "programme": {
+        "source": "progression",
+        "texte": "Lecture : lire plusieurs notes à la suite, sans leur nom écrit."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "lecture",
+        "cibles": [
+          "do4 mi4 sol4 fa4 ré4 do4",
+          "sol4 la4 si4 do5 ré5 sol4",
+          "mi4 sol4 si4 ré5 do5 la4",
+          "ré5 si4 sol4 mi4 do4 ré4",
+          "fa4 la4 do5 si4 sol4 mi4"
+        ]
+      },
+      "idee": "Pour lire vite, on ne recompte pas chaque note depuis la clé : on regarde l'écart avec la note d'avant. Elle monte ou elle descend ? D'une ligne à l'interligne d'à côté, c'est la touche voisine.",
+      "phrases": {
+        "consigne": "Lis les notes l'une après l'autre et joue-les sans t'arrêter longtemps.",
+        "question": "Lis et joue les six notes.",
+        "indice": "Regarde la note d'avant : la suivante monte ou descend ? D'une ligne à l'interligne voisin, c'est la touche d'à côté ; d'une ligne à la ligne suivante, on saute une touche.",
+        "exemple": "Écoute et regarde : chaque note part de la précédente.",
+        "demonstration": "C'était : {rep}. Joue-les.",
+        "bravo": "Bravo ! Tu as lu toute la suite."
+      },
+      "en": {
+        "titre": "Reading notes in a row",
+        "idee": "To read fast, you don't count every note from the clef again: you look at the gap from the note before. Does it go up or down? From a line to the space next to it, it's the next key.",
+        "phrases": {
+          "consigne": "Read the notes one after another and play them without stopping for long.",
+          "question": "Read and play the six notes.",
+          "indice": "Look at the note before: does the next one go up or down? From a line to the next space, it's the key next door; from one line to the next line, skip a key.",
+          "exemple": "Listen and look: each note starts from the one before.",
+          "demonstration": "It was: {rep}. Play them.",
+          "bravo": "Well done! You read the whole row."
         }
       }
     },
