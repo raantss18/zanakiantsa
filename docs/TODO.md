@@ -196,9 +196,9 @@ toutes les illustrations sont des émojis Twemoji.
   ✅ 2026-12-06 (ADR 0098) : mesures (chiffrage 2/4, 3/4, 4/4 et barres de mesure) dans les rythmes ; vérifié sur
   l'émulateur, **publié en 1.2.6** (build 2042, 2026-12-06), ⏳ tablettes.
   ✅ 2026-12-08 (ADR 0108) : pause et demi-soupir (leçon CE1 après les croches) ; débordement des cartes de l'accueil
-  au format SM-X135G corrigé ; vérifié sur l'émulateur, pas encore publié, ⏳ tablettes.
+  au format SM-X135G corrigé ; vérifié sur l'émulateur, publié en 1.3.0 le 2026-12-08, ⏳ tablettes.
   ✅ 2026-12-08 (ADR 0109) : lire sur deux portées, lire des notes à la suite (mode `lecture`) ; texte du sol en clé
-  de fa corrigé ; vérifié sur l'émulateur, pas encore publié, ⏳ tablettes.
+  de fa corrigé ; vérifié sur l'émulateur, publié en 1.3.0 le 2026-12-08, ⏳ tablettes.
 4. ⏳ **Approches par âge** pour échecs, code et dessin (≤ 7, 8–11, 12+ : jeu et voix / défis courts / théorie).
 5. ✅ **Carte de progression** (ADR 0089) : « Ma carte » dans chaque domaine, chemin classe par classe, « Tu es ici »,
    classe suivante en pointillé ; toucher une étape lance la leçon. Vérifié sur l'émulateur.
