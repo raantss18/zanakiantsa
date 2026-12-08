@@ -62,7 +62,7 @@ toutes les illustrations sont des émojis Twemoji.
    « 2 jours » (`streak_label_test`) ; syllabes 1 à 4 sur une rangée au téléphone (`syllable_buttons_test`) ;
    « 0 / 109 » sur deux lignes dans l'espace parent (`domain_bar_test`) ; « Reprendre où tu t'es arrêté » → « là où tu
    en étais » (sans accord). Syllabes en paysage : centrées à côté de la consigne. Captures : `docs/captures/revue-*.png`.
-   ⏳ Essai sur les vraies tablettes ; publication quand Antsa le demande.
+   ✅ Publié en 1.2.9 le 2026-12-08. ⏳ Essai sur les vraies tablettes.
 
 ## 🔄 2026-11-29 — Innover : niveaux, âges, piano, carte, révision, bilan (demandes d'Antsa)
 
