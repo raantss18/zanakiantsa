@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -800,5 +801,42 @@ void main() {
       );
     }
     expect(resolved, isTrue);
+  });
+
+  test('pause et demi-soupir (ADR 0108) : lus, nommés, et l\'attente suit leur durée', () {
+    final t = pianoTask('rythme', '0.5 s0.5 1 2 s4 1');
+    expect(t.rests, {0: 0.5, 2: 4.0});
+    expect([for (var i = 0; i < 4; i++) t.gapAfter(i)], [1.0, 1.0, 6.0, 1.0]);
+    expect(pianoVars('rythme', '0.5 s0.5 1 2 s4 1')['mot'], 'croche, demi-soupir, noire, blanche, pause, noire');
+    expect(rhythmWords('2 s4 1 s0.5 1', english: true), ['half note', 'whole rest', 'quarter note', 'eighth rest', 'quarter note']);
+    // Frappé sans attendre la pause : faux ; en l'attendant : juste.
+    final g = [for (var i = 0; i < 4; i++) t.gapAfter(i)];
+    expect(rhythmOk(g, [0, 500, 1000, 4000]), isTrue);
+    expect(rhythmOk(g, [0, 500, 1000, 2000]), isFalse);
+    final s = skills.firstWhere((s) => s['id'] == 'rythme-pause-demi-soupir');
+    final cibles = [for (final c in s['parametres']['cibles'] as List) c as String];
+    for (final c in cibles) {
+      expect(pianoTask('rythme', c).rests, isNotEmpty, reason: c);
+    }
+    expect(cibles.any((c) => c.contains('s4')), isTrue);
+    expect(cibles.any((c) => c.contains('s0.5')), isTrue);
+  });
+
+  testWidgets('pause suspendue sous la ligne, demi-pause posée dessus, demi-soupir dessiné', (t) async {
+    Future<(bool, bool)> fill(double beats) async {
+      final rec = ui.PictureRecorder();
+      drawRest(Canvas(rec), const Offset(50, 50), 10, beats, const Color(0xFF000000));
+      final img = await rec.endRecording().toImage(100, 100);
+      final data = (await img.toByteData())!;
+      bool at(int x, int y) => data.getUint8((y * 100 + x) * 4 + 3) > 0;
+      return (at(50, 47), at(50, 53)); // au-dessus de la ligne, au-dessous
+    }
+
+    await t.runAsync(() async {
+      expect(await fill(4), (false, true));
+      expect(await fill(2), (true, false));
+      final (up, down) = await fill(0.5);
+      expect(up || down, isTrue);
+    });
   });
 }

@@ -1542,12 +1542,13 @@ class ScorePainter extends CustomPainter {
   return (xs, restXs, x);
 }
 
-/// Un silence dessiné sur la ligne du milieu [mid] (ADR 0097) : la demi-pause (2 temps), un petit rectangle posé sur la
-/// ligne ; le soupir (1 temps), un trait en zigzag terminé par un crochet.
+/// Un silence dessiné sur la ligne du milieu [mid] (ADR 0097, 0108) : la pause (4 temps), un petit rectangle suspendu
+/// sous la ligne ; la demi-pause (2 temps), le même posé dessus ; le soupir (1 temps), un trait en zigzag terminé par un
+/// crochet ; le demi-soupir (½ temps), un rond plein relié à un trait penché.
 void drawRest(Canvas c, Offset mid, double gap, double beats, Color color) {
   if (beats >= 2) {
     c.drawRect(
-      Rect.fromLTWH(mid.dx - gap * 0.75, mid.dy - gap * 0.6, gap * 1.5, gap * 0.6),
+      Rect.fromLTWH(mid.dx - gap * 0.75, beats >= 4 ? mid.dy : mid.dy - gap * 0.6, gap * 1.5, gap * 0.6),
       Paint()..color = color,
     );
     c.drawLine(
@@ -1560,6 +1561,22 @@ void drawRest(Canvas c, Offset mid, double gap, double beats, Color color) {
     return;
   }
   final g = gap;
+  if (beats < 1) {
+    final stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = g * 0.22
+      ..strokeCap = StrokeCap.round;
+    c.drawCircle(Offset(mid.dx - g * 0.35, mid.dy - g * 0.75), g * 0.3, Paint()..color = color);
+    c.drawPath(
+      Path()
+        ..moveTo(mid.dx - g * 0.35, mid.dy - g * 0.5)
+        ..quadraticBezierTo(mid.dx + g * 0.1, mid.dy - g * 0.35, mid.dx + g * 0.45, mid.dy - g * 1.0)
+        ..lineTo(mid.dx - g * 0.05, mid.dy + g * 1.0),
+      stroke..strokeJoin = StrokeJoin.round,
+    );
+    return;
+  }
   c.drawPath(
     Path()
       ..moveTo(mid.dx - g * 0.35, mid.dy - g * 1.6)

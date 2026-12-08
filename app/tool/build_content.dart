@@ -501,7 +501,7 @@ void main(List<String> args) {
   if (stale) exit(1);
 }
 
-/// Une cible de rythme valide. ADR 0097 : « s1 » soupir, « s2 » demi-pause, jamais en premier ni en dernier (pas
+/// Une cible de rythme valide. ADR 0097 et 0108 : « s0.5 » demi-soupir, « s1 » soupir, « s2 » demi-pause, « s4 » pause, jamais en premier ni en dernier (pas
 /// d'écart à mesurer). ADR 0098 : un chiffrage facultatif en tête (2/4, 3/4, 4/4) et « | » entre les mesures ; chaque
 /// mesure, silences compris, remplit exactement le chiffrage, et il y en a au moins deux ; pas de silence en début de
 /// mesure.
@@ -509,7 +509,7 @@ bool rhythmOk(String c) {
   var t = c.split(' ');
   final meter = const {'2/4', '3/4', '4/4'}.contains(t.first) ? int.parse(t.first[0]) : null;
   if (meter != null) t = t.sublist(1);
-  if (t.isEmpty || !t.every((d) => const {'0.5', '1', '2', '3', '4', 's1', 's2', '|'}.contains(d))) return false;
+  if (t.isEmpty || !t.every((d) => const {'0.5', '1', '2', '3', '4', 's0.5', 's1', 's2', 's4', '|'}.contains(d))) return false;
   if (const {'s', '|'}.contains(t.first[0]) || const {'s', '|'}.contains(t.last[0])) return false;
   if (!t.contains('|')) return meter == null;
   // Un silence juste après une barre se dessinerait avant elle (il suit la note d'avant) : refusé.

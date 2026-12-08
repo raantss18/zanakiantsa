@@ -242,7 +242,8 @@ PianoTask pianoTask(String mode, String cible) => switch (mode) {
       _ => _noteTask(mode, cible),
     };
 
-/// Un rythme : des durées en temps ; « s1 » (soupir) ou « s2 » (demi-pause) : un silence après la note d'avant.
+/// Un rythme : des durées en temps ; « s0.5 » (demi-soupir), « s1 » (soupir), « s2 » (demi-pause) ou « s4 » (pause) :
+/// un silence après la note d'avant (ADR 0097, 0108).
 /// Mesures (ADR 0098) : un chiffrage facultatif en tête (« 3/4 ») et « | » pour chaque barre de mesure.
 PianoTask _rhythmTask(String cible) {
   final beats = <double>[], rests = <int, double>{}, bars = <int>{};
@@ -288,8 +289,10 @@ List<String> rhythmWords(String cible, {bool english = false}) => [
 
 /// Noms des silences (durée en temps) : https://fr.wikipedia.org/wiki/Silence_en_musique (ADR 0097).
 final restNames = <double, (String, String)>{
+  0.5: ('demi-soupir', 'eighth rest'),
   1.0: ('soupir', 'quarter rest'),
   2.0: ('demi-pause', 'half rest'),
+  4.0: ('pause', 'whole rest'),
 };
 
 /// Des notes séparées par des espaces, chacune avec son doigt facultatif après « / » (« do4/1 ré4/2 fa4/1 »).
