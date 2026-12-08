@@ -647,7 +647,7 @@ class DayCard extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.all(compact ? 12 : 16),
             child: wide
-                ? Column(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [icon, name, bar, action])
+                ? wideCardColumn(icon: icon, name: name, bar: bar, action: action)
                 : Row(children: [
                     icon,
                     SizedBox(width: compact ? 10 : 16),
@@ -1052,6 +1052,11 @@ class HomePill extends StatelessWidget {
         ),
       );
 }
+
+/// Carte large (tablette en portrait) : le nom prend la place qui reste et rétrécit si elle manque. Sur deux lignes à
+/// pleine taille, il poussait le bouton hors de la carte (« débordement de 24 pixels », émulateur SM-X135G, 2026-12-08).
+Widget wideCardColumn({required Widget icon, required Widget name, required Widget bar, required Widget action}) =>
+    Column(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [icon, Flexible(child: name), bar, action]);
 
 /// La largeur où [name] tient en deux lignes au plus, à partir de [from] : sans elle, « Lire et écrire » passait sur trois
 /// lignes au format téléphone et la troisième (« écrire ») disparaissait (revue des écrans, 2026-12-07). La boîte réduit
