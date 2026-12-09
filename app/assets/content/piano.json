@@ -1188,6 +1188,52 @@
       }
     },
     {
+      "id": "rythme-pause-mesure",
+      "titre": "La pause qui remplit une mesure",
+      "niveau": "CE1",
+      "prerequis": [
+        "rythme-pause-demi-soupir",
+        "rythme-mesures"
+      ],
+      "programme": {
+        "source": "silences",
+        "texte": "Silences : la pause, seule dans une mesure, fait taire toute la mesure, quel que soit le chiffrage."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "rythme",
+        "cibles": [
+          "4/4 2 2 | s4 | 4",
+          "2/4 1 1 | s4 | 2",
+          "3/4 1 1 1 | s4 | 3",
+          "4/4 1 1 2 | s4 | 2 2",
+          "3/4 2 1 | s4 | 1 1 1",
+          "2/4 2 | s4 | 1 1"
+        ]
+      },
+      "idee": "Quand la pause est seule entre deux barres, elle fait taire toute la mesure. En 4/4, c'est quatre temps ; en 3/4, trois temps ; en 2/4, deux temps. Le chiffre en haut dit combien compter.",
+      "phrases": {
+        "consigne": "Frappe les notes ; pendant la mesure de silence, ne frappe pas et compte ses temps dans ta tête.",
+        "question": "Frappe : {mot}.",
+        "indice": "Regarde le chiffre du haut : c'est le nombre de temps de chaque mesure. La pause seule dans sa mesure dure tous ces temps.",
+        "exemple": "Écoute le modèle : toute une mesure sans son, puis on rejoue.",
+        "demonstration": "Écoute bien : {rep}. Puis frappe-le.",
+        "bravo": "Bravo ! Tu as compté toute la mesure de silence."
+      },
+      "en": {
+        "titre": "The rest that fills a bar",
+        "idee": "When the whole rest is alone between two bar lines, it silences the whole bar. In 4/4 that's four beats; in 3/4, three beats; in 2/4, two beats. The top number tells you how many to count.",
+        "phrases": {
+          "consigne": "Tap the notes; during the silent bar, don't tap and count its beats in your head.",
+          "question": "Tap: {mot}.",
+          "indice": "Look at the top number: it's the number of beats in each bar. The whole rest alone in its bar lasts all those beats.",
+          "exemple": "Listen to the model: a whole bar without sound, then we play again.",
+          "demonstration": "Listen carefully: {rep}. Then tap it.",
+          "bravo": "Well done! You counted the whole silent bar."
+        }
+      }
+    },
+    {
       "id": "accords-do-fa-sol",
       "titre": "Les accords de do, fa et sol",
       "niveau": "CE2",

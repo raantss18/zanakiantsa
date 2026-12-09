@@ -9,6 +9,8 @@ import 'package:zanakiantsa/activities/piano.dart';
 import 'package:zanakiantsa/audio/piano_sound.dart';
 import 'package:zanakiantsa/core/piano.dart';
 
+import '../tool/build_content.dart' as build;
+
 /// Le piano (ADR 0082).
 void main() {
   test('noms et hauteurs des notes', () {
@@ -677,6 +679,81 @@ void main() {
       );
       expect(t.takeException(), isNull);
     }
+  });
+
+  test('pause d\'une mesure entière : « | s4 | » dure tout le chiffrage, entre deux barres', () {
+    final t = pianoTask('rythme', '3/4 1 1 1 | s4 | 3');
+    expect(t.bars, {2});
+    expect(t.measureRests, {2: 3.0});
+    expect(t.rests, isEmpty);
+    expect(t.gapAfter(2), 4.0); // la noire, puis trois temps de silence
+    expect(rhythmBars('3/4 1 1 1 | s4 | 3'), [3.0, 3.0, 3.0]);
+    expect(rhythmBars('4/4 2 2 | s4 | 4'), [4.0, 4.0, 4.0]);
+    expect(pianoVars('rythme', '2/4 1 1 | s4 | 2')['mot'], 'noire, noire, pause, blanche');
+    // Ailleurs, « s4 » reste une pause de quatre temps après la note.
+    expect(pianoTask('rythme', '4 s4 2 2').rests, {0: 4.0});
+    expect(() => pianoTask('rythme', '1 | s4 | 1'), throwsFormatException);
+    // Le contrôle du contenu : seule dans sa mesure, jamais deux de suite, jamais un autre silence en début de mesure.
+    expect(build.rhythmOk('3/4 1 1 1 | s4 | 3'), isTrue);
+    expect(build.rhythmOk('2/4 2 | s4 | s4 | 2'), isFalse);
+    expect(build.rhythmOk('4/4 2 2 | s4 2 | 4'), isFalse);
+    expect(build.rhythmOk('4/4 2 2 | s2 2 | 4'), isFalse);
+    final s = skills.firstWhere((s) => s['id'] == 'rythme-pause-mesure');
+    final meters = <int>{};
+    for (final c in s['parametres']['cibles'] as List) {
+      final task = pianoTask('rythme', c as String);
+      meters.add(task.meter!);
+      expect(task.measureRests.values.single, task.meter, reason: c);
+      expect(rhythmBars(c).every((b) => b == task.meter), isTrue, reason: c);
+    }
+    expect(meters, {2, 3, 4});
+  });
+
+  test('partition : la mesure de silence a deux barres, la pause entre elles', () {
+    final bars = <(int, double)>[], measures = <int, double>{};
+    final (xs, _, end) = scoreLayout(
+      start: 0,
+      widths: [40, 40],
+      halves: [0, 0],
+      bars: {0},
+      barWidth: 30,
+      measures: {0: (60, 0)},
+      barsOut: bars,
+      measuresOut: measures,
+    );
+    expect(bars, [(0, 40.0), (0, 130.0)]);
+    expect(xs[1], 160);
+    expect(measures[0]!, greaterThan(70));
+    expect(measures[0]!, lessThan(130));
+    expect(end, 200);
+  });
+
+  testWidgets('pause d\'une mesure dessinée : noire au milieu de la ligne, sans erreur', (t) async {
+    final task = pianoTask('rythme', '4/4 2 2 | s4 | 4');
+    await t.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: SizedBox(
+            width: 800,
+            height: 210,
+            child: CustomPaint(
+              painter: ScorePainter(
+                notes: task.notes,
+                beats: task.beats,
+                done: 0,
+                rhythmOnly: true,
+                meter: task.meter,
+                bars: task.bars,
+                measureRests: task.measureRests,
+                measureRestLabel: 'pause',
+                labels: [for (final b in task.beats) rhythmNames[b]!.$1],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(t.takeException(), isNull);
   });
 
   test('partition : une barre de mesure prend sa place entre deux mesures', () {

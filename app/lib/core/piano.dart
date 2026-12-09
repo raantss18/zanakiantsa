@@ -177,7 +177,7 @@ const melodyTitles = {
 ///   portées, ADR 0091) ; à l'écran, les notes d'un moment se jouent ensemble ou l'une après l'autre, dans n'importe
 ///   quel ordre.
 class PianoTask {
-  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups, this.fingers, this.flats = const {}, this.rests = const {}, this.meter, this.bars = const {}])
+  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups, this.fingers, this.flats = const {}, this.rests = const {}, this.meter, this.bars = const {}, this.measureRests = const {}])
       : beats = beats ?? [for (final _ in notes) 1.0],
         groups = groups ?? [for (var i = 0; i < notes.length; i++) i];
   final String mode;
@@ -201,8 +201,12 @@ class PianoTask {
   /// Les barres de mesure (ADR 0098) : une barre après la note [i] (et le silence qui la suit).
   final Set<int> bars;
 
-  /// Le temps entre la note [i] et la suivante : sa durée, plus le silence qui la suit.
-  double gapAfter(int i) => beats[i] + (rests[i] ?? 0);
+  /// La pause d'une mesure entière (ADR 0111) : après la note [i] et sa barre, une mesure de silence (le chiffrage en
+  /// temps), puis une autre barre. Écrite « | s4 | » : la pause vaut toute la mesure, même en 3/4.
+  final Map<int, double> measureRests;
+
+  /// Le temps entre la note [i] et la suivante : sa durée, plus les silences qui la suivent.
+  double gapAfter(int i) => beats[i] + (rests[i] ?? 0) + (measureRests[i] ?? 0);
 
   /// Le nom d'une note de la tâche, en bémol si elle est écrite ainsi.
   String nameOf(int midi, {bool english = false}) => noteName(midi, english: english, flat: flats.contains(midi));
@@ -245,15 +249,23 @@ PianoTask pianoTask(String mode, String cible) => switch (mode) {
 /// Un rythme : des durées en temps ; « s0.5 » (demi-soupir), « s1 » (soupir), « s2 » (demi-pause) ou « s4 » (pause) :
 /// un silence après la note d'avant (ADR 0097, 0108).
 /// Mesures (ADR 0098) : un chiffrage facultatif en tête (« 3/4 ») et « | » pour chaque barre de mesure.
+/// « | s4 | » : la pause d'une mesure entière (ADR 0111), qui dure tout le chiffrage.
 PianoTask _rhythmTask(String cible) {
-  final beats = <double>[], rests = <int, double>{}, bars = <int>{};
+  final beats = <double>[], rests = <int, double>{}, bars = <int>{}, measureRests = <int, double>{};
   int? meter;
+  String? prev;
   for (final d in cible.split(' ')) {
+    final before = prev;
+    prev = d;
     if (d.contains('/')) {
       meter = int.parse(d.split('/').first);
     } else if (d == '|') {
       if (beats.isEmpty) throw FormatException('une barre avant la première note : « $cible »');
-      bars.add(beats.length - 1);
+      // La barre qui ferme une mesure de silence est déjà comptée avec elle.
+      if (before != 's4' || !measureRests.containsKey(beats.length - 1)) bars.add(beats.length - 1);
+    } else if (d == 's4' && before == '|') {
+      if (meter == null) throw FormatException('une pause de mesure sans chiffrage : « $cible »');
+      measureRests[beats.length - 1] = meter.toDouble();
     } else if (d.startsWith('s')) {
       if (beats.isEmpty) throw FormatException('un silence avant la première note : « $cible »');
       rests[beats.length - 1] = (rests[beats.length - 1] ?? 0) + double.parse(d.substring(1));
@@ -261,19 +273,25 @@ PianoTask _rhythmTask(String cible) {
       beats.add(double.parse(d));
     }
   }
-  return PianoTask('rythme', [for (final _ in beats) 60], beats, null, null, const {}, rests, meter, bars);
+  return PianoTask('rythme', [for (final _ in beats) 60], beats, null, null, const {}, rests, meter, bars, measureRests);
 }
 
 /// Les mesures d'un rythme (ADR 0098) : la durée de chacune, silences compris (« 4/4 2 1 1 | 4 » → [4, 4]).
 List<double> rhythmBars(String cible) {
   final out = <double>[0];
+  int? meter;
+  String? prev;
   for (final d in cible.split(' ')) {
-    if (d.contains('/')) continue;
-    if (d == '|') {
+    if (d.contains('/')) {
+      meter = int.parse(d.split('/').first);
+    } else if (d == '|') {
       out.add(0);
+    } else if (d == 's4' && prev == '|' && meter != null) {
+      out.last += meter; // la pause d'une mesure entière (ADR 0111)
     } else {
       out.last += double.parse(d.startsWith('s') ? d.substring(1) : d);
     }
+    prev = d;
   }
   return out;
 }

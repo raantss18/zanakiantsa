@@ -513,11 +513,13 @@ bool rhythmOk(String c) {
   if (t.isEmpty || !t.every((d) => const {'0.5', '1', '2', '3', '4', 's0.5', 's1', 's2', 's4', '|'}.contains(d))) return false;
   if (const {'s', '|'}.contains(t.first[0]) || const {'s', '|'}.contains(t.last[0])) return false;
   if (!t.contains('|')) return meter == null;
-  // Un silence juste après une barre se dessinerait avant elle (il suit la note d'avant) : refusé.
-  if (meter == null || t.join(' ').contains('| |') || t.join(' ').contains('| s')) return false;
+  // Un silence en début de mesure se dessinerait avant la barre (il suit la note d'avant) : refusé, sauf la pause d'une
+  // mesure entière, seule entre deux barres (« | s4 | », ADR 0111), jamais deux de suite.
+  final j = t.join(' ').replaceAll('| s4 |', '| M |');
+  if (meter == null || j.contains('| |') || j.contains('| s') || j.contains('M | M')) return false;
   final bars = <double>[0];
-  for (final d in t) {
-    d == '|' ? bars.add(0) : bars.last += double.parse(d.startsWith('s') ? d.substring(1) : d);
+  for (final d in j.split(' ')) {
+    d == '|' ? bars.add(0) : bars.last += d == 'M' ? meter : double.parse(d.startsWith('s') ? d.substring(1) : d);
   }
   return bars.length >= 2 && bars.every((b) => b == meter);
 }

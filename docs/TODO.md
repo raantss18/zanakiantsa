@@ -180,7 +180,7 @@ toutes les illustrations sont des émojis Twemoji.
    ✅ 2026-11-30 (ADR 0092) : passage du pouce, gammes de do (deux mains), sol et ré majeur, doigté écrit au-dessus des
    notes ; vérifié sur l'émulateur (gammes jouées jusqu'à l'étoile), **publié en 1.2.3** (build 2039), ⏳ tablettes.
    ✅ 2026-11-30 (ADR 0093) : bémols sur la portée et à la voix (« si bémol », « fa dièse »), gammes de fa et si♭,
-   arpèges (do, fa, sol, la mineur) ; vérifié sur l'émulateur, **publié en 1.2.4** (build 2040, 2026-12-01), ⏳ tablettes. Reste : silences (soupir, demi-pause, pause et demi-soupir faits ; pause d'une mesure entière),
+   arpèges (do, fa, sol, la mineur) ; vérifié sur l'émulateur, **publié en 1.2.4** (build 2040, 2026-12-01), ⏳ tablettes. Reste : 
    liaisons, triolets (mesures 2/4 3/4 4/4 faites) ; oreille (intervalles, dictée écrite ; rejouer à l'oreille fait) ; accords (septièmes
    autres que sol 7) ; arpèges sur deux octaves ; gamme mineure mélodique ;
    deux mains (quintes et basse d'Alberti faites) ; nuances, legato, staccato ; niveau au-dessus (esprit Czerny
@@ -201,6 +201,8 @@ toutes les illustrations sont des émojis Twemoji.
   de fa corrigé ; vérifié sur l'émulateur, publié en 1.3.0 le 2026-12-08, ⏳ tablettes.
   ✅ 2026-12-09 (ADR 0110) : lire vite, contre la montre (chrono et record par enfant, sans punition) ; vérifié sur
   l'émulateur, pas encore publié, ⏳ tablettes.
+  ✅ 2026-12-09 (ADR 0111) : la pause qui remplit une mesure (« | s4 | », 2/4, 3/4, 4/4) ; vérifié sur l'émulateur,
+  pas encore publié, ⏳ tablettes.
 4. ⏳ **Approches par âge** pour échecs, code et dessin (≤ 7, 8–11, 12+ : jeu et voix / défis courts / théorie).
 5. ✅ **Carte de progression** (ADR 0089) : « Ma carte » dans chaque domaine, chemin classe par classe, « Tu es ici »,
    classe suivante en pointillé ; toucher une étape lance la leçon. Vérifié sur l'émulateur.

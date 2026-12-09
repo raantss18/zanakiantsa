@@ -504,6 +504,8 @@ class _PianoActivityState extends State<PianoActivity> {
                       rests: task.rests,
                       meter: task.meter,
                       bars: task.bars,
+                      measureRests: task.measureRests,
+                      measureRestLabel: mode == 'rythme' ? (english ? restNames[4.0]!.$2 : restNames[4.0]!.$1) : '',
                       restLabels: mode == 'rythme'
                           ? {
                               for (final e in task.rests.entries)
@@ -1171,7 +1173,14 @@ class ScorePainter extends CustomPainter {
     this.restLabels = const {},
     this.meter,
     this.bars = const {},
+    this.measureRests = const {},
+    this.measureRestLabel = '',
   });
+
+  /// La pause d'une mesure entière (ADR 0111) : après la note [i] et sa barre, une mesure vide avec la pause au milieu,
+  /// puis une barre ; [measureRestLabel] écrit dessous.
+  final Map<int, double> measureRests;
+  final String measureRestLabel;
 
   /// Les silences (ADR 0097) : après la note [i], un silence de [rests][i] temps (soupir 1, demi-pause 2), écrit à sa
   /// place avec son nom dessous ([restLabels]).
@@ -1275,6 +1284,7 @@ class ScorePainter extends CustomPainter {
       return name.isEmpty ? 0 : _text(name, labelZone).width / 2;
     }
     if (steps > 0 && half(0) > 0) x = max(x, clefW + half(0) + 12);
+    final barXs = <(int, double)>[], measureXs = <int, double>{};
     final (stepXs, restXs, end) = scoreLayout(
       start: x,
       widths: [for (final i in firsts) max(gap * 3.4, beats[i] * gap * 2.4)],
@@ -1286,6 +1296,13 @@ class ScorePainter extends CustomPainter {
       },
       bars: {for (var g = 0; g < steps; g++) if (bars.contains(firsts[g])) g},
       barWidth: gap * 3,
+      measures: {
+        for (var g = 0; g < steps; g++)
+          if (measureRests.containsKey(firsts[g]))
+            g: (gap * 6, labels != null && measureRestLabel.isNotEmpty ? _text(measureRestLabel, labelZone).width / 2 : 0.0),
+      },
+      barsOut: barXs,
+      measuresOut: measureXs,
     );
     xs.addAll(stepXs);
     for (final MapEntry(key: g, value: rx) in restXs.entries) {
@@ -1546,9 +1563,26 @@ class ScorePainter extends CustomPainter {
       }
     }
     // Les barres de mesure (ADR 0098) : un trait vertical au milieu de la place gardée avant la mesure suivante.
-    for (var g = 0; g + 1 < xs.length; g++) {
-      if (!bars.contains(firsts[g])) continue;
-      final bx = xs[g + 1] - gap * 2.2;
+    // La pause d'une mesure entière (ADR 0111), au milieu de sa mesure, son nom dessous.
+    for (final MapEntry(key: g, value: mx) in measureXs.entries) {
+      final color = g < done || finished ? green : ink;
+      drawRest(c, Offset(mx, topBottom - 2 * gap), gap, 4, color);
+      if (labels != null && measureRestLabel.isNotEmpty) {
+        final tp = _text(measureRestLabel, labelZone, color: color);
+        final box = Rect.fromCenter(
+          center: Offset(mx, size.height - labelZone / 2),
+          width: tp.width + 14,
+          height: tp.height + 6,
+        );
+        if (box.left - scroll >= clefW) {
+          c.drawRRect(RRect.fromRectAndRadius(box, const Radius.circular(8)), Paint()..color = const Color(0xFFF1F1EC));
+          tp.paint(c, box.center - Offset(tp.width / 2, tp.height / 2));
+        }
+      }
+    }
+    for (final (g, start) in barXs) {
+      if (g + 1 >= xs.length) continue;
+      final bx = start + gap * 0.8;
       final (top, bottom) = rhythmOnly
           ? (topBottom - 3.5 * gap, topBottom - 0.5 * gap)
           : (topBottom - 4 * gap, grand ? lowBottom : topBottom);
@@ -1617,6 +1651,9 @@ class ScorePainter extends CustomPainter {
   Map<int, (double, double)> rests = const {},
   Set<int> bars = const {},
   double barWidth = 0,
+  Map<int, (double, double)> measures = const {},
+  List<(int, double)>? barsOut,
+  Map<int, double>? measuresOut,
 }) {
   double h(int g) => g < halves.length ? halves[g] : 0;
   final xs = <double>[], restXs = <int, double>{};
@@ -1631,7 +1668,18 @@ class ScorePainter extends CustomPainter {
       restXs[g] = x;
       x += max(rest.$1, rest.$2 + h(g + 1) + 18);
     }
-    if (bars.contains(g)) x += barWidth;
+    if (bars.contains(g)) {
+      barsOut?.add((g, x));
+      x += barWidth;
+    }
+    // Une mesure de silence (ADR 0111) : la pause au milieu, puis la barre qui la ferme.
+    if (measures[g] case (final w, final half)) {
+      final mw = max(w, half * 2 + 18);
+      measuresOut?[g] = x + mw / 2 - barWidth * 0.233; // entre les deux barres (dessinées à 0,8 interligne du début de leur place)
+      x += mw;
+      barsOut?.add((g, x));
+      x += barWidth;
+    }
   }
   return (xs, restXs, x);
 }
