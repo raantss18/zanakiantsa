@@ -510,7 +510,7 @@ bool rhythmOk(String c) {
   var t = c.split(' ');
   final meter = const {'2/4', '3/4', '4/4'}.contains(t.first) ? int.parse(t.first[0]) : null;
   if (meter != null) t = t.sublist(1);
-  if (t.isEmpty || !t.every((d) => const {'0.5', '1', '1.5', '2', '3', '4', 's0.5', 's1', 's2', 's4', '|'}.contains(d))) return false;
+  if (t.isEmpty || !t.every((d) => const {'t', '0.5', '1', '1.5', '2', '3', '4', 's0.5', 's1', 's2', 's4', '|'}.contains(d))) return false;
   if (const {'s', '|'}.contains(t.first[0]) || const {'s', '|'}.contains(t.last[0])) return false;
   if (!t.contains('|')) return meter == null;
   // Un silence en début de mesure se dessinerait avant la barre (il suit la note d'avant) : refusé, sauf la pause d'une
@@ -519,7 +519,7 @@ bool rhythmOk(String c) {
   if (meter == null || j.contains('| |') || j.contains('| s') || j.contains('M | M')) return false;
   final bars = <double>[0];
   for (final d in j.split(' ')) {
-    d == '|' ? bars.add(0) : bars.last += d == 'M' ? meter : double.parse(d.startsWith('s') ? d.substring(1) : d);
+    d == '|' ? bars.add(0) : bars.last += d == 'M' ? meter : d == 't' ? 1 : double.parse(d.startsWith('s') ? d.substring(1) : d);
   }
   return bars.length >= 2 && bars.every((b) => b == meter);
 }

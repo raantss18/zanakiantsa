@@ -249,7 +249,8 @@ PianoTask pianoTask(String mode, String cible) => switch (mode) {
 /// Un rythme : des durées en temps ; « s0.5 » (demi-soupir), « s1 » (soupir), « s2 » (demi-pause) ou « s4 » (pause) :
 /// un silence après la note d'avant (ADR 0097, 0108).
 /// Mesures (ADR 0098) : un chiffrage facultatif en tête (« 3/4 ») et « | » pour chaque barre de mesure.
-/// « | s4 | » : la pause d'une mesure entière (ADR 0111), qui dure tout le chiffrage.
+/// « | s4 | » : la pause d'une mesure entière (ADR 0111), qui dure tout le chiffrage. « t » : un triolet de croches,
+/// trois notes dans un temps (ADR 0114).
 PianoTask _rhythmTask(String cible) {
   final beats = <double>[], rests = <int, double>{}, bars = <int>{}, measureRests = <int, double>{};
   int? meter;
@@ -266,6 +267,8 @@ PianoTask _rhythmTask(String cible) {
     } else if (d == 's4' && before == '|') {
       if (meter == null) throw FormatException('une pause de mesure sans chiffrage : « $cible »');
       measureRests[beats.length - 1] = meter.toDouble();
+    } else if (d == 't') {
+      beats.addAll(const [tripletBeat, tripletBeat, tripletBeat]); // un triolet de croches (ADR 0114)
     } else if (d.startsWith('s')) {
       if (beats.isEmpty) throw FormatException('un silence avant la première note : « $cible »');
       rests[beats.length - 1] = (rests[beats.length - 1] ?? 0) + double.parse(d.substring(1));
@@ -289,7 +292,7 @@ List<double> rhythmBars(String cible) {
     } else if (d == 's4' && prev == '|' && meter != null) {
       out.last += meter; // la pause d'une mesure entière (ADR 0111)
     } else {
-      out.last += double.parse(d.startsWith('s') ? d.substring(1) : d);
+      out.last += d == 't' ? 1 : double.parse(d.startsWith('s') ? d.substring(1) : d);
     }
     prev = d;
   }
@@ -300,7 +303,9 @@ List<double> rhythmBars(String cible) {
 List<String> rhythmWords(String cible, {bool english = false}) => [
       for (final d in cible.split(' '))
         if (d != '|' && !d.contains('/'))
-          d.startsWith('s')
+          d == 't'
+              ? (english ? 'triplet' : 'triolet')
+              : d.startsWith('s')
               ? (english ? restNames[double.parse(d.substring(1))]!.$2 : restNames[double.parse(d.substring(1))]!.$1)
               : (english ? rhythmNames[double.parse(d)]!.$2 : rhythmNames[double.parse(d)]!.$1),
     ];
@@ -342,8 +347,42 @@ PianoTask _chordTask(String cible) {
   return PianoTask('accord', notes, beats, groups, null, flats);
 }
 
+/// La croche de triolet (ADR 0114) : trois croches dans le temps d'une noire, écrites « t » dans une cible de rythme.
+/// https://fr.wikipedia.org/wiki/Triolet_(musique) : « trois en l'espace de deux », signalé par un « 3 ».
+const tripletBeat = 1 / 3;
+
+/// Ce qu'on écrit sous chaque note d'un rythme : le nom de la figure, ou une syllabe pour les croches de triolet,
+/// « tri-o-let » (« trip-a-let » en anglais : syllabes de comptage, choix de l'app, **Supposé**).
+List<String> rhythmLabels(List<double> beats, {bool english = false}) {
+  final out = <String>[];
+  var k = 0;
+  for (final b in beats) {
+    if (b == tripletBeat) {
+      out.add((english ? const ['trip', 'a', 'let'] : const ['tri', 'o', 'let'])[k % 3]);
+      k++;
+    } else {
+      k = 0;
+      out.add(english ? rhythmNames[b]!.$2 : rhythmNames[b]!.$1);
+    }
+  }
+  return out;
+}
+
+/// Le « 3 » au-dessus de la note du milieu de chaque triolet (ADR 0114), null ailleurs.
+List<String?> tripletMarks(List<double> beats) {
+  final out = <String?>[];
+  var k = 0;
+  for (final b in beats) {
+    final t = b == tripletBeat;
+    out.add(t && k % 3 == 1 ? '3' : null);
+    k = t ? k + 1 : 0;
+  }
+  return out;
+}
+
 /// Noms des figures de note (durée en temps).
 final rhythmNames = <double, (String, String)>{
+  tripletBeat: ('croche de triolet', 'triplet eighth note'),
   0.5: ('croche', 'eighth note'),
   1.0: ('noire', 'quarter note'),
   1.5: ('noire pointée', 'dotted quarter note'),

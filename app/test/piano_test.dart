@@ -984,4 +984,24 @@ void main() {
       expect(pianoTask('rythme', c).beats.contains(1.5), isTrue, reason: c);
     }
   });
+  // ADR 0114 : le triolet « t », trois croches dans un temps, « 3 » au-dessus de la note du milieu, « tri-o-let » dessous.
+  test('triolets : lecture, mesures, syllabes, rythme frappé', () {
+    final t = pianoTask('rythme', '2/4 t 1 | 2');
+    expect(t.beats, [tripletBeat, tripletBeat, tripletBeat, 1.0, 2.0]);
+    expect(t.bars, {3});
+    expect(rhythmBars('2/4 t 1 | t t'), [2.0, 2.0]);
+    expect(build.rhythmOk('2/4 t 1 | t t'), isTrue);
+    expect(build.rhythmOk('2/4 t t t | 2'), isFalse);
+    expect(rhythmLabels(t.beats), ['tri', 'o', 'let', 'noire', 'blanche']);
+    expect(rhythmLabels(pianoTask('rythme', 't t').beats, english: true), ['trip', 'a', 'let', 'trip', 'a', 'let']);
+    expect(tripletMarks(pianoTask('rythme', '1 t t').beats), [null, null, '3', null, null, '3', null]);
+    expect(rhythmWords('t 1'), ['triolet', 'noire']);
+    // 600 ms le temps : trois notes à 200 ms, juste ; le triolet frappé en noires (aussi long que la noire), faux.
+    expect(rhythmOk(t.beats, [0, 200, 400, 600, 1200]), isTrue);
+    expect(rhythmOk(t.beats, [0, 600, 1200, 1800, 2400]), isFalse);
+    final s = skills.firstWhere((s) => s['id'] == 'rythme-triolets');
+    for (final c in s['parametres']['cibles'] as List) {
+      expect(build.rhythmOk(c as String), isTrue, reason: c);
+    }
+  });
 }

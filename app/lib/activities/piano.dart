@@ -517,20 +517,18 @@ class _PianoActivityState extends State<PianoActivity> {
                       // Le doigté au-dessus de la portée (ADR 0092) : 1 = pouce.
                       fingering: task.fingers != null,
                       flats: task.flats,
-                      above: [
-                        for (final f in task.fingers ?? const <int?>[])
-                          f?.toString(),
-                      ],
+                      // Le doigté au-dessus de la portée, ou le « 3 » des triolets (ADR 0114).
+                      above: mode == 'rythme'
+                          ? tripletMarks(task.beats)
+                          : [
+                              for (final f in task.fingers ?? const <int?>[])
+                                f?.toString(),
+                            ],
                       wrong: wrong != null,
                       lit: shown.isEmpty ? -1 : _demoIndex,
                       finished: a.solved,
                       labels: mode == 'rythme'
-                          ? [
-                              for (final b in task.beats)
-                                english
-                                    ? rhythmNames[b]!.$2
-                                    : rhythmNames[b]!.$1,
-                            ]
+                          ? rhythmLabels(task.beats, english: english)
                           : ((mode == 'lecture' ? reveal : !_big || reveal)
                                 ? [
                                     // Un accord : ses notes écrites ensemble sous la première (« do-mi-sol »).
@@ -1003,7 +1001,7 @@ class NoteFigurePainter extends CustomPainter {
     if (beats < 4) {
       final x = head.dx + 10;
       c.drawLine(Offset(x, head.dy - 2), Offset(x, 6), stroke);
-      if (beats == 0.5) {
+      if (beats == 0.5 || beats == tripletBeat) {
         c.drawPath(
           Path()
             ..moveTo(x, 6)
@@ -1441,7 +1439,7 @@ class ScorePainter extends CustomPainter {
             ..color = color
             ..strokeWidth = gap * 0.13,
         );
-        if (b == 0.5) {
+        if (b == 0.5 || b == tripletBeat) {
           c.drawPath(
             Path()
               ..moveTo(sx, end)
