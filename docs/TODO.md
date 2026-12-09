@@ -151,7 +151,7 @@ toutes les illustrations sont des émojis Twemoji.
    françaises retirées ; métropolisation sans la France. ⏳ Exemples d'Antananarivo (chiffres à sourcer) ; relecture
    par un enseignant malgache. ✅ **Tranche 3** (2026-12-09, « complète les cours », ADR 0112) : 9 leçons, CP à 5e (avant-après,
    autrefois, Préhistoire, habiter, se déplacer, inventions, Grèce-Rome, littoral, océan Indien) ; vérifié sur l'émulateur,
-   pas encore publié, ⏳ tablettes. Plan d'origine :
+   publié en 1.3.1 le 2026-12-09, ⏳ tablettes. Plan d'origine :
    - **Remplacer** (même classe) : `france-carte` (CE1) → Madagascar sur une carte ; `france-outre-mer` (3e) → les
      régions de Madagascar et ses voisins ; `laicite-republique` (3e) → les symboles et institutions de la République
      de Madagascar ; `moyen-age` (5e) → peuplement de Madagascar et premiers royaumes ; `republique-xixe` (4e) → le
@@ -202,9 +202,9 @@ toutes les illustrations sont des émojis Twemoji.
   ✅ 2026-12-08 (ADR 0109) : lire sur deux portées, lire des notes à la suite (mode `lecture`) ; texte du sol en clé
   de fa corrigé ; vérifié sur l'émulateur, publié en 1.3.0 le 2026-12-08, ⏳ tablettes.
   ✅ 2026-12-09 (ADR 0110) : lire vite, contre la montre (chrono et record par enfant, sans punition) ; vérifié sur
-  l'émulateur, pas encore publié, ⏳ tablettes.
+  l'émulateur, publié en 1.3.1 le 2026-12-09, ⏳ tablettes.
   ✅ 2026-12-09 (ADR 0111) : la pause qui remplit une mesure (« | s4 | », 2/4, 3/4, 4/4) ; vérifié sur l'émulateur,
-  pas encore publié, ⏳ tablettes.
+  publié en 1.3.1 le 2026-12-09, ⏳ tablettes.
 4. ⏳ **Approches par âge** pour échecs, code et dessin (≤ 7, 8–11, 12+ : jeu et voix / défis courts / théorie).
 5. ✅ **Carte de progression** (ADR 0089) : « Ma carte » dans chaque domaine, chemin classe par classe, « Tu es ici »,
    classe suivante en pointillé ; toucher une étape lance la leçon. Vérifié sur l'émulateur.
