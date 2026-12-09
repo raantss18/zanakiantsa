@@ -346,6 +346,7 @@ PianoTask _chordTask(String cible) {
 final rhythmNames = <double, (String, String)>{
   0.5: ('croche', 'eighth note'),
   1.0: ('noire', 'quarter note'),
+  1.5: ('noire pointée', 'dotted quarter note'),
   2.0: ('blanche', 'half note'),
   3.0: ('blanche pointée', 'dotted half note'),
   4.0: ('ronde', 'whole note'),

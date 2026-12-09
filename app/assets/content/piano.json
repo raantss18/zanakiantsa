@@ -78,7 +78,8 @@
     "dictee": "https://fr.wikipedia.org/wiki/Dict%C3%A9e_musicale",
     "quinte": "https://fr.wikipedia.org/wiki/Quinte",
     "silences": "https://fr.wikipedia.org/wiki/Silence_en_musique",
-    "mesure": "https://fr.wikipedia.org/wiki/Mesure_(musique)"
+    "mesure": "https://fr.wikipedia.org/wiki/Mesure_(musique)",
+    "point": "https://fr.wikipedia.org/wiki/Point_de_prolongation"
   },
   "hors_ecole": true,
   "competences": [
@@ -1230,6 +1231,52 @@
           "exemple": "Listen to the model: a whole bar without sound, then we play again.",
           "demonstration": "Listen carefully: {rep}. Then tap it.",
           "bravo": "Well done! You counted the whole silent bar."
+        }
+      }
+    },
+    {
+      "id": "rythme-noire-pointee",
+      "titre": "La noire pointée et la croche",
+      "niveau": "CE1",
+      "prerequis": [
+        "rythme-croches",
+        "rythme-mesures"
+      ],
+      "programme": {
+        "source": "point",
+        "texte": "Point de prolongation : placé après une note, le point l'allonge de la moitié de sa durée."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "rythme",
+        "cibles": [
+          "1.5 0.5 2",
+          "1.5 0.5 1 1",
+          "2/4 1.5 0.5 | 2",
+          "3/4 1.5 0.5 1 | 3",
+          "4/4 1 1 1.5 0.5 | 4",
+          "2/4 1.5 0.5 | 1 1 | 1.5 0.5 | 2"
+        ]
+      },
+      "idee": "Le point après une note l'allonge de la moitié de sa durée. La noire dure un temps : pointée, elle dure un temps et demi. La croche qui suit finit le deuxième temps.",
+      "phrases": {
+        "consigne": "Frappe le rythme sur une touche, à ta vitesse : une note par figure. Tiens bien la noire pointée.",
+        "question": "Frappe : {mot}.",
+        "indice": "Compte « un, deux-et » : la noire pointée tient sur « un, deux », la croche tombe sur « et ».",
+        "exemple": "Écoute le modèle : une note longue, une note courte, « taaa-ti ».",
+        "demonstration": "Écoute bien : {rep}. Puis frappe-le.",
+        "bravo": "Bravo ! La noire pointée a tenu tout son temps et demi."
+      },
+      "en": {
+        "titre": "The dotted quarter and the eighth note",
+        "idee": "A dot after a note makes it half as long again. A quarter note lasts one beat: dotted, it lasts one and a half beats. The eighth note that follows finishes the second beat.",
+        "phrases": {
+          "consigne": "Tap the rhythm on any key, at your own speed: one note per figure. Hold the dotted quarter.",
+          "question": "Tap: {mot}.",
+          "indice": "Count “one, two-and”: the dotted quarter lasts through “one, two”, the eighth note falls on “and”.",
+          "exemple": "Listen to the model: one long note, one short note, “taaa-ti”.",
+          "demonstration": "Listen carefully: {rep}. Then tap it.",
+          "bravo": "Well done! The dotted quarter lasted its full beat and a half."
         }
       }
     },

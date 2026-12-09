@@ -967,4 +967,21 @@ void main() {
     expect(text.contains('1re ligne'), isFalse);
     expect(text.contains('interligne au-dessus du fa'), isTrue);
   });
+  // ADR 0113 : la noire pointée dure un temps et demi ; le point se dessine et se nomme, la mesure se compte.
+  test('noire pointée : nom, mesures, rythme frappé', () {
+    expect(rhythmNames[1.5], ('noire pointée', 'dotted quarter note'));
+    expect(build.rhythmOk('2/4 1.5 0.5 | 2'), isTrue);
+    expect(build.rhythmOk('3/4 1.5 0.5 1 | 3'), isTrue);
+    expect(build.rhythmOk('2/4 1.5 1 | 2'), isFalse);
+    expect(build.rhythmOk('1.25 0.5'), isFalse);
+    expect(rhythmBars('2/4 1.5 0.5 | 1 1'), [2.0, 2.0]);
+    // Tempo de l'enfant : 500 ms le temps. Noire pointée 750 ms, croche 250 ms, juste ; deux noires égales, faux.
+    expect(rhythmOk([1.5, 0.5, 2], [0, 750, 1000]), isTrue);
+    expect(rhythmOk([1.5, 0.5, 2], [0, 500, 1000]), isFalse);
+    final s = skills.firstWhere((s) => s['id'] == 'rythme-noire-pointee');
+    for (final c in s['parametres']['cibles'] as List) {
+      expect(build.rhythmOk(c as String), isTrue, reason: c);
+      expect(pianoTask('rythme', c).beats.contains(1.5), isTrue, reason: c);
+    }
+  });
 }

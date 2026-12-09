@@ -979,7 +979,7 @@ class StaffPainter extends CustomPainter {
 }
 
 /// Dessin d'une figure de note : tête vide (ronde, blanche) ou pleine (noire, croche), hampe sauf pour la ronde,
-/// crochet pour la croche, point pour la blanche pointée.
+/// crochet pour la croche, point pour la blanche pointée et la noire pointée (ADR 0113).
 class NoteFigurePainter extends CustomPainter {
   NoteFigurePainter(this.beats);
   final double beats;
@@ -1012,7 +1012,7 @@ class NoteFigurePainter extends CustomPainter {
         );
       }
     }
-    if (beats == 3) {
+    if (beats == 3 || beats == 1.5) {
       c.drawCircle(head + const Offset(19, 0), 3, Paint()..color = ink);
     }
   }
@@ -1458,7 +1458,8 @@ class ScorePainter extends CustomPainter {
           );
         }
       }
-      if (b == 3) {
+      // Le point allonge la note de la moitié de sa durée (ADR 0113).
+      if (b == 3 || b == 1.5) {
         c.drawCircle(Offset(hx + gap * 1.05, y - gap * 0.2), gap * 0.18, head);
       }
       // Une altération à moitié sous la clé (la portée a défilé) : on ne la montre pas.
