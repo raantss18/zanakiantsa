@@ -1004,4 +1004,30 @@ void main() {
       expect(build.rhythmOk(c as String), isTrue, reason: c);
     }
   });
+  // ADR 0115 : la liaison « 2~ », la note suivante n'est pas refrappée, sa durée s'ajoute, même après une barre.
+  test('liaisons : lecture, écarts de frappe, contrôle, mots', () {
+    final t = pianoTask('rythme', '4/4 1 1 2~ | 2 2');
+    expect(t.beats, [1.0, 1.0, 2.0, 2.0, 2.0]);
+    expect(t.ties, {2});
+    expect(t.bars, {2});
+    expect(t.tapGaps, [1.0, 1.0, 4.0, 2.0]);
+    expect(rhythmBars('4/4 1 1 2~ | 2 2'), [4.0, 4.0]);
+    expect(build.rhythmOk('4/4 1 1 2~ | 2 2'), isTrue);
+    expect(build.rhythmOk('1 1~'), isFalse); // rien à lier
+    expect(build.rhythmOk('1~ s1 1'), isFalse); // un silence ne se lie pas
+    expect(build.rhythmOk('1~ t 1'), isFalse);
+    expect(rhythmWords('1 1~ 1'), ['noire', 'noire liée', 'noire']);
+    expect(rhythmWords('2~ 1', english: true), ['half note tied', 'quarter note']);
+    // 500 ms le temps : quatre frappes (la note liée ne se frappe pas), la tenue de quatre temps, juste ; cinq frappes
+    // régulières comptées sur quatre écarts, faux.
+    expect(rhythmOk(t.tapGaps, [0, 500, 1000, 3000]), isTrue);
+    expect(rhythmOk(t.tapGaps, [0, 500, 1000, 2000]), isFalse);
+    final s = skills.firstWhere((s) => s['id'] == 'rythme-liaisons');
+    for (final c in s['parametres']['cibles'] as List) {
+      expect(build.rhythmOk(c as String), isTrue, reason: c);
+      expect(pianoTask('rythme', c).ties, isNotEmpty, reason: c);
+      // Au moins trois frappes : avec deux, un seul écart, n'importe quel tempo passerait.
+      expect(pianoTask('rythme', c).tapGaps.length, greaterThanOrEqualTo(3), reason: c);
+    }
+  });
 }

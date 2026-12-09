@@ -80,7 +80,8 @@
     "silences": "https://fr.wikipedia.org/wiki/Silence_en_musique",
     "mesure": "https://fr.wikipedia.org/wiki/Mesure_(musique)",
     "point": "https://fr.wikipedia.org/wiki/Point_de_prolongation",
-    "triolet": "https://fr.wikipedia.org/wiki/Triolet_(musique)"
+    "triolet": "https://fr.wikipedia.org/wiki/Triolet_(musique)",
+    "liaison": "https://fr.wikipedia.org/wiki/Liaison_de_prolongation"
   },
   "hors_ecole": true,
   "competences": [
@@ -1323,6 +1324,52 @@
           "exemple": "Listen to the model: three even notes, “trip-a-let”, in the time of one quarter note.",
           "demonstration": "Listen carefully: {rep}. Then tap it.",
           "bravo": "Well done! Your triplet is nice and even."
+        }
+      }
+    },
+    {
+      "id": "rythme-liaisons",
+      "titre": "Les liaisons",
+      "niveau": "CE1",
+      "prerequis": [
+        "rythme-noire-pointee",
+        "rythme-mesures"
+      ],
+      "programme": {
+        "source": "liaison",
+        "texte": "Liaison de prolongation : un arc relie deux notes de même hauteur ; la deuxième n'est pas rejouée, les durées s'additionnent, même par-dessus la barre de mesure."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "rythme",
+        "cibles": [
+          "1 1~ 1 1",
+          "2/4 1 1~ | 1 1",
+          "4/4 1 1 2~ | 2 2",
+          "3/4 2 1~ | 1 2",
+          "4/4 2 2~ | 1 1 2",
+          "4/4 4~ | 2 1 1"
+        ]
+      },
+      "idee": "Un arc relie deux notes : c'est une liaison. On joue la première et on la tient pendant la deuxième, sans la refrapper. Les durées s'ajoutent, même par-dessus la barre de mesure.",
+      "phrases": {
+        "consigne": "Frappe le rythme sur une touche, à ta vitesse. Sous l'arc, ne frappe pas la deuxième note : tiens la première.",
+        "question": "Frappe : {mot}.",
+        "indice": "Une note liée continue la note d'avant : compte ses temps dans ta tête, sans frapper.",
+        "exemple": "Écoute le modèle : la note liée ne sonne pas une deuxième fois, elle dure plus longtemps.",
+        "demonstration": "Écoute bien : {rep}. Puis frappe-le.",
+        "bravo": "Bravo ! Tu as tenu la note liée sans la refrapper."
+      },
+      "en": {
+        "titre": "Ties",
+        "idee": "An arc joins two notes: that's a tie. You play the first one and hold it through the second, without tapping again. The lengths add up, even across the bar line.",
+        "phrases": {
+          "consigne": "Tap the rhythm on any key, at your own speed. Under the arc, don't tap the second note: hold the first.",
+          "question": "Tap: {mot}.",
+          "indice": "A tied note continues the one before: count its beats in your head, without tapping.",
+          "exemple": "Listen to the model: the tied note doesn't sound a second time, it just lasts longer.",
+          "demonstration": "Listen carefully: {rep}. Then tap it.",
+          "bravo": "Well done! You held the tied note without tapping it again."
         }
       }
     },

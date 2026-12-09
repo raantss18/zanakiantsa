@@ -510,7 +510,18 @@ bool rhythmOk(String c) {
   var t = c.split(' ');
   final meter = const {'2/4', '3/4', '4/4'}.contains(t.first) ? int.parse(t.first[0]) : null;
   if (meter != null) t = t.sublist(1);
-  if (t.isEmpty || !t.every((d) => const {'t', '0.5', '1', '1.5', '2', '3', '4', 's0.5', 's1', 's2', 's4', '|'}.contains(d))) return false;
+  const figures = {'0.5', '1', '1.5', '2', '3', '4'};
+  if (t.isEmpty ||
+      !t.every((d) => {'t', ...figures, for (final f in figures) '$f~', 's0.5', 's1', 's2', 's4', '|'}.contains(d))) {
+    return false;
+  }
+  // Une liaison (ADR 0115) va vers une note (pas un silence, pas un triolet), une barre au plus entre les deux.
+  for (var i = 0; i < t.length; i++) {
+    if (!t[i].endsWith('~')) continue;
+    final next = i + 1 < t.length && t[i + 1] == '|' ? i + 2 : i + 1;
+    if (next >= t.length || !figures.contains(t[next].replaceAll('~', ''))) return false;
+  }
+  t = [for (final d in t) d.replaceAll('~', '')];
   if (const {'s', '|'}.contains(t.first[0]) || const {'s', '|'}.contains(t.last[0])) return false;
   if (!t.contains('|')) return meter == null;
   // Un silence en début de mesure se dessinerait avant la barre (il suit la note d'avant) : refusé, sauf la pause d'une

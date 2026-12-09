@@ -177,7 +177,7 @@ const melodyTitles = {
 ///   portées, ADR 0091) ; à l'écran, les notes d'un moment se jouent ensemble ou l'une après l'autre, dans n'importe
 ///   quel ordre.
 class PianoTask {
-  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups, this.fingers, this.flats = const {}, this.rests = const {}, this.meter, this.bars = const {}, this.measureRests = const {}])
+  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups, this.fingers, this.flats = const {}, this.rests = const {}, this.meter, this.bars = const {}, this.measureRests = const {}, this.ties = const {}])
       : beats = beats ?? [for (final _ in notes) 1.0],
         groups = groups ?? [for (var i = 0; i < notes.length; i++) i];
   final String mode;
@@ -204,6 +204,19 @@ class PianoTask {
   /// La pause d'une mesure entière (ADR 0111) : après la note [i] et sa barre, une mesure de silence (le chiffrage en
   /// temps), puis une autre barre. Écrite « | s4 | » : la pause vaut toute la mesure, même en 3/4.
   final Map<int, double> measureRests;
+
+  /// Les liaisons de prolongation (ADR 0115) : la note [i] est liée à la suivante, de même hauteur ; la suivante n'est pas
+  /// rejouée, sa durée s'ajoute. https://fr.wikipedia.org/wiki/Liaison_de_prolongation
+  final Set<int> ties;
+
+  /// Les écarts entre frappes d'un rythme (ADR 0115) : une note liée à la suivante tient jusqu'à la fin de celle-ci.
+  List<double> get tapGaps {
+    final out = <double>[];
+    for (var i = 0; i < beats.length; i++) {
+      ties.contains(i - 1) ? out.last += gapAfter(i) : out.add(gapAfter(i));
+    }
+    return out;
+  }
 
   /// Le temps entre la note [i] et la suivante : sa durée, plus les silences qui la suivent.
   double gapAfter(int i) => beats[i] + (rests[i] ?? 0) + (measureRests[i] ?? 0);
@@ -250,9 +263,9 @@ PianoTask pianoTask(String mode, String cible) => switch (mode) {
 /// un silence après la note d'avant (ADR 0097, 0108).
 /// Mesures (ADR 0098) : un chiffrage facultatif en tête (« 3/4 ») et « | » pour chaque barre de mesure.
 /// « | s4 | » : la pause d'une mesure entière (ADR 0111), qui dure tout le chiffrage. « t » : un triolet de croches,
-/// trois notes dans un temps (ADR 0114).
+/// trois notes dans un temps (ADR 0114). « 2~ » : la note liée à la suivante, qu'on ne refrappe pas (ADR 0115).
 PianoTask _rhythmTask(String cible) {
-  final beats = <double>[], rests = <int, double>{}, bars = <int>{}, measureRests = <int, double>{};
+  final beats = <double>[], rests = <int, double>{}, bars = <int>{}, measureRests = <int, double>{}, ties = <int>{};
   int? meter;
   String? prev;
   for (final d in cible.split(' ')) {
@@ -272,11 +285,15 @@ PianoTask _rhythmTask(String cible) {
     } else if (d.startsWith('s')) {
       if (beats.isEmpty) throw FormatException('un silence avant la première note : « $cible »');
       rests[beats.length - 1] = (rests[beats.length - 1] ?? 0) + double.parse(d.substring(1));
+    } else if (d.endsWith('~')) {
+      ties.add(beats.length); // liée à la note suivante (ADR 0115)
+      beats.add(double.parse(d.substring(0, d.length - 1)));
     } else {
       beats.add(double.parse(d));
     }
   }
-  return PianoTask('rythme', [for (final _ in beats) 60], beats, null, null, const {}, rests, meter, bars, measureRests);
+  return PianoTask('rythme', [for (final _ in beats) 60], beats, null, null, const {}, rests, meter, bars, measureRests,
+      ties);
 }
 
 /// Les mesures d'un rythme (ADR 0098) : la durée de chacune, silences compris (« 4/4 2 1 1 | 4 » → [4, 4]).
@@ -292,7 +309,7 @@ List<double> rhythmBars(String cible) {
     } else if (d == 's4' && prev == '|' && meter != null) {
       out.last += meter; // la pause d'une mesure entière (ADR 0111)
     } else {
-      out.last += d == 't' ? 1 : double.parse(d.startsWith('s') ? d.substring(1) : d);
+      out.last += d == 't' ? 1 : double.parse(d.startsWith('s') ? d.substring(1) : d.replaceAll('~', ''));
     }
     prev = d;
   }
@@ -307,6 +324,10 @@ List<String> rhythmWords(String cible, {bool english = false}) => [
               ? (english ? 'triplet' : 'triolet')
               : d.startsWith('s')
               ? (english ? restNames[double.parse(d.substring(1))]!.$2 : restNames[double.parse(d.substring(1))]!.$1)
+              : d.endsWith('~')
+              ? (english
+                  ? '${rhythmNames[double.parse(d.substring(0, d.length - 1))]!.$2} tied'
+                  : '${rhythmNames[double.parse(d.substring(0, d.length - 1))]!.$1} liée')
               : (english ? rhythmNames[double.parse(d)]!.$2 : rhythmNames[double.parse(d)]!.$1),
     ];
 

@@ -240,8 +240,11 @@ class _PianoActivityState extends State<PianoActivity> {
           shown = see ? ms.toSet() : const {};
           _demoIndex = see ? g : -1;
         });
-        for (final m in ms) {
-          PianoSound.play(m, a.speech.playWav);
+        // La note liée à celle d'avant tient sans être rejouée (ADR 0115).
+        if (!task.ties.contains(g - 1)) {
+          for (final m in ms) {
+            PianoSound.play(m, a.speech.playWav);
+          }
         }
         _hush((beat * 480).round() + 700);
         await Future<void>.delayed(
@@ -272,11 +275,15 @@ class _PianoActivityState extends State<PianoActivity> {
     if (mode == 'rythme') {
       // Rythme : n'importe quelle touche ; c'est l'écart entre les frappes qui compte.
       taps.add(DateTime.now().millisecondsSinceEpoch);
-      setState(() => done++);
+      setState(() {
+        done++;
+        // Une note liée ne se refrappe pas (ADR 0115) : elle passe avec celle qui la porte.
+        while (done < task.notes.length && task.ties.contains(done - 1)) {
+          done++;
+        }
+      });
       if (done == task.notes.length) {
-        final ok = rhythmOk([
-          for (var i = 0; i < task.notes.length; i++) task.gapAfter(i),
-        ], taps);
+        final ok = rhythmOk(task.tapGaps, taps);
         if (!ok) {
           setState(() {
             done = 0;
@@ -505,6 +512,7 @@ class _PianoActivityState extends State<PianoActivity> {
                       meter: task.meter,
                       bars: task.bars,
                       measureRests: task.measureRests,
+                      ties: task.ties,
                       measureRestLabel: mode == 'rythme' ? (english ? restNames[4.0]!.$2 : restNames[4.0]!.$1) : '',
                       restLabels: mode == 'rythme'
                           ? {
@@ -1173,7 +1181,11 @@ class ScorePainter extends CustomPainter {
     this.bars = const {},
     this.measureRests = const {},
     this.measureRestLabel = '',
+    this.ties = const {},
   });
+
+  /// Les liaisons (ADR 0115) : un arc au-dessus, de la note [i] à la suivante.
+  final Set<int> ties;
 
   /// La pause d'une mesure entière (ADR 0111) : après la note [i] et sa barre, une mesure vide avec la pause au milieu,
   /// puis une barre ; [measureRestLabel] écrit dessous.
@@ -1360,6 +1372,20 @@ class ScorePainter extends CustomPainter {
       final color = isNow && wrong && !isDone
           ? red
           : (isDone ? green : (isNow || g == lit ? blue : ink));
+      // La liaison (ADR 0115) : un arc au-dessus des têtes, de la note d'avant à celle-ci, à travers la barre s'il y en a.
+      if (ties.contains(i - 1) && i > 0) {
+        final px = xs[_g(i - 1)];
+        c.drawPath(
+          Path()
+            ..moveTo(px + gap * 0.5, y - gap * 0.9)
+            ..quadraticBezierTo((px + nx) / 2, y - gap * 2.6, nx - gap * 0.5, y - gap * 0.9),
+          Paint()
+            ..color = color
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = max(2.0, gap * 0.16)
+            ..strokeCap = StrokeCap.round,
+        );
+      }
       if (isNow || g == lit) {
         c.drawCircle(
           Offset(nx, y),
