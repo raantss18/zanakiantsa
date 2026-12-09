@@ -1,0 +1,124 @@
+id: habiter-madagascar
+titre: "Habiter à Madagascar : la ville et la campagne"
+niveau: CM1
+prerequis: [madagascar-relief-climat]
+programme: { source: mg, texte: "Programme du cycle 3 (c3hg), CM1, « Découvrir le(s) lieu(x) où j'habite » et « Se loger, travailler » ; adapté à Madagascar (choix d'Antsa du 2026-11-29)." }
+activite: quiz
+parametres: {}
+idee: "En 2018, Madagascar comptait environ 25,7 millions d'habitants, dont 8 sur 10 à la campagne. Antananarivo est la plus grande ville. Beaucoup cultivent la terre, élèvent ou pêchent."
+phrases:
+  consigne: "Écoute ou lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Pense au recensement de 2018 : la plupart des Malgaches vivent à la campagne."
+  exemple: "Exemple : en 2018, environ 8 Malgaches sur 10 vivaient à la campagne."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Au recensement de 2018, où vivait la plupart des habitants de Madagascar ?"
+    image: 1f33f
+    nom: "À la campagne"
+    explication: "En 2018, environ 8 habitants sur 10 (80,7 %) vivaient à la campagne, et 2 sur 10 en ville."
+    pieges:
+      - { texte: "En ville", pourquoi: "Seulement 2 habitants sur 10 environ (19,3 %) vivaient en ville en 2018." }
+      - { texte: "Sur des bateaux", pourquoi: "La plupart des Malgaches vivent à la campagne, sur la terre ferme." }
+  - texte: "Combien d'habitants Madagascar comptait-il au recensement de 2018 ?"
+    nom: "Environ 25,7 millions"
+    explication: "Le recensement de 2018 a compté 25 674 196 habitants."
+    pieges:
+      - { texte: "Environ 2 millions", pourquoi: "C'est beaucoup plus : environ 25,7 millions." }
+      - { texte: "Environ 2 milliards", pourquoi: "C'est beaucoup trop : toute l'Afrique n'a pas autant d'habitants. Madagascar en comptait 25,7 millions." }
+  - texte: "Quelle est la plus grande ville de Madagascar ?"
+    figure: { type: carte, vue: madagascar, points: [{ lon: 47.52, lat: -18.91, texte: "?" }] }
+    nom: "Antananarivo"
+    explication: "La commune d'Antananarivo comptait 1 274 225 habitants en 2018 : un citadin malgache sur quatre environ."
+    pieges:
+      - { texte: "Toamasina", pourquoi: "Toamasina est le grand port de la côte est ; la plus grande ville est Antananarivo." }
+      - { texte: "Nairobi", pourquoi: "Nairobi est la capitale du Kenya, en Afrique de l'Est." }
+  - texte: "En 2018, dans quoi travaillaient environ trois Malgaches sur quatre qui avaient un emploi ?"
+    image: 1f69c
+    nom: "L'agriculture, l'élevage et la pêche"
+    explication: "74,7 % des personnes qui travaillaient étaient dans l'agriculture, l'élevage ou la pêche."
+    pieges:
+      - { texte: "Les usines", pourquoi: "Les usines emploient bien moins de monde : trois travailleurs sur quatre sont dans l'agriculture, l'élevage ou la pêche." }
+      - { texte: "Les bureaux en ville", pourquoi: "La plupart des gens vivent et travaillent à la campagne." }
+  - texte: "Sur les pentes des Hautes Terres, comment cultive-t-on souvent le riz ?"
+    image: 1f3d4
+    nom: "En terrasses, comme des marches d'escalier"
+    explication: "Sur les Hautes Terres, les rizières sont aménagées en terrasses, jusqu'à 1 900 m d'altitude."
+    pieges:
+      - { texte: "Dans le sable du désert", pourquoi: "Le riz a besoin d'eau : on le cultive dans des rizières, souvent en terrasses." }
+      - { texte: "Sous la neige", pourquoi: "Le riz pousse dans des rizières pleines d'eau, pas sous la neige." }
+  - texte: "Sur la côte est, avec quelles feuilles couvre-t-on traditionnellement le toit des maisons ?"
+    image: 1f334
+    nom: "Des feuilles de ravinala"
+    explication: "Sur la côte est, les maisons traditionnelles sont en matériaux végétaux, avec un toit en feuilles de ravinala."
+    pieges:
+      - { texte: "Des plaques de glace", pourquoi: "Il fait chaud sur la côte est : on utilise des feuilles de ravinala." }
+      - { texte: "Des feuilles de papier", pourquoi: "Le papier ne protégerait pas de la pluie : on utilise des feuilles de ravinala." }
+  - texte: "Sur les Hautes Terres, en quoi construit-on beaucoup de maisons depuis le XIXe siècle ?"
+    image: 1f3e0
+    nom: "En brique"
+    explication: "Sous Ranavalona II (1868-1883), les Hautes Terres passent à la construction en brique."
+    pieges:
+      - { texte: "En feuilles de ravinala", pourquoi: "Les maisons en feuilles de ravinala sont surtout sur la côte est." }
+      - { texte: "En verre", pourquoi: "Les maisons des Hautes Terres sont en brique ou en terre." }
+
+en:
+  titre: "Living in Madagascar: town and countryside"
+  idee: "In the 2018 census, Madagascar had about 25.7 million people; 8 in 10 lived in the countryside. Antananarivo is the biggest city. Many people farm, raise animals or fish."
+  phrases:
+    consigne: "Listen to or read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Think of the 2018 census: most Malagasy people live in the countryside."
+    exemple: "Example: in 2018, about 8 Malagasy people in 10 lived in the countryside."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "In the 2018 census, where did most people in Madagascar live?"
+      image: 1f33f
+      nom: "In the countryside"
+      explication: "In 2018, about 8 people in 10 (80.7%) lived in the countryside, and 2 in 10 in towns."
+      pieges:
+        - { texte: "In towns", pourquoi: "Only about 2 people in 10 (19.3%) lived in towns in 2018." }
+        - { texte: "On boats", pourquoi: "Most Malagasy people live in the countryside, on dry land." }
+    - texte: "How many people did Madagascar have in the 2018 census?"
+      nom: "About 25.7 million"
+      explication: "The 2018 census counted 25,674,196 people."
+      pieges:
+        - { texte: "About 2 million", pourquoi: "It's many more: about 25.7 million." }
+        - { texte: "About 2 billion", pourquoi: "That's far too many: all of Africa doesn't have that many people. Madagascar had 25.7 million." }
+    - texte: "What is the biggest city in Madagascar?"
+      figure: { type: carte, vue: madagascar, points: [{ lon: 47.52, lat: -18.91, texte: "?" }] }
+      nom: "Antananarivo"
+      explication: "The municipality of Antananarivo had 1,274,225 people in 2018: about one Malagasy town-dweller in four."
+      pieges:
+        - { texte: "Toamasina", pourquoi: "Toamasina is the big port on the east coast; the biggest city is Antananarivo." }
+        - { texte: "Nairobi", pourquoi: "Nairobi is the capital of Kenya, in East Africa." }
+    - texte: "In 2018, what did about three in four Malagasy people with a job work in?"
+      image: 1f69c
+      nom: "Farming, livestock and fishing"
+      explication: "74.7% of working people were in farming, livestock or fishing."
+      pieges:
+        - { texte: "Factories", pourquoi: "Factories employ far fewer people: three workers in four are in farming, livestock or fishing." }
+        - { texte: "Offices in town", pourquoi: "Most people live and work in the countryside." }
+    - texte: "On the slopes of the Highlands, how is rice often grown?"
+      image: 1f3d4
+      nom: "In terraces, like steps"
+      explication: "In the Highlands, rice fields are built as terraces, up to 1,900 m high."
+      pieges:
+        - { texte: "In desert sand", pourquoi: "Rice needs water: it's grown in paddies, often in terraces." }
+        - { texte: "Under snow", pourquoi: "Rice grows in paddies full of water, not under snow." }
+    - texte: "On the east coast, what leaves are traditionally used to cover house roofs?"
+      image: 1f334
+      nom: "Ravinala leaves"
+      explication: "On the east coast, traditional houses are made of plant materials, with a roof of ravinala leaves."
+      pieges:
+        - { texte: "Sheets of ice", pourquoi: "It's hot on the east coast: ravinala leaves are used." }
+        - { texte: "Sheets of paper", pourquoi: "Paper wouldn't keep the rain out: ravinala leaves are used." }
+    - texte: "In the Highlands, what have many houses been built of since the 19th century?"
+      image: 1f3e0
+      nom: "Brick"
+      explication: "Under Ranavalona II (1868-1883), the Highlands switched to building in brick."
+      pieges:
+        - { texte: "Ravinala leaves", pourquoi: "Houses of ravinala leaves are mostly on the east coast." }
+        - { texte: "Glass", pourquoi: "Highland houses are made of brick or earth." }

@@ -1,0 +1,122 @@
+id: prehistoire-afrique
+titre: "La Préhistoire : l'Afrique, berceau de l'humanité"
+niveau: CM1
+prerequis: [grandes-periodes]
+programme: { source: c3hg, texte: "CM1, « Et avant la France ? » : les traces d'une occupation ancienne. Adapté (choix d'Antsa du 2026-11-29) : les premiers humains, en Afrique." }
+activite: quiz
+parametres: {}
+idee: "Les plus anciennes traces humaines sont en Afrique : Lucy en Éthiopie, les premiers outils de pierre au Kenya, les plus anciens Homo sapiens au Maroc. Bien plus tard, on se met à cultiver."
+phrases:
+  consigne: "Écoute ou lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "La Préhistoire est très longue : on compte en milliers et même en millions d'années."
+  exemple: "Exemple : Lucy, découverte en Éthiopie en 1974, a vécu il y a environ 3,2 millions d'années."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Où a-t-on trouvé les plus anciens Homo sapiens connus, nos ancêtres directs ?"
+    figure: { type: carte, points: [{ lon: -8.87, lat: 31.85, texte: "?" }] }
+    nom: "Au Maroc, à Jebel Irhoud"
+    explication: "Les fossiles de Jebel Irhoud, au Maroc, sont les plus anciens Homo sapiens datés."
+    pieges:
+      - { texte: "En Europe", pourquoi: "Les plus anciens Homo sapiens connus ont été trouvés en Afrique, au Maroc." }
+      - { texte: "En Amérique", pourquoi: "Les humains sont arrivés en Amérique bien plus tard ; les plus anciens sont en Afrique." }
+  - texte: "Quel âge ont ces fossiles de Jebel Irhoud ?"
+    nom: "Environ 300 000 ans"
+    explication: "Ils ont environ 300 000 ans, environ 100 000 ans de plus que ceux qu'on connaissait avant."
+    pieges:
+      - { texte: "Environ 2 000 ans", pourquoi: "Il y a 2 000 ans, c'était l'Antiquité ; ces fossiles sont bien plus vieux." }
+      - { texte: "Environ 30 ans", pourquoi: "30 ans, c'est l'âge d'un adulte : ces fossiles ont environ 300 000 ans." }
+  - texte: "Lucy, trouvée en Éthiopie en 1974, a vécu il y a environ…"
+    nom: "3,2 millions d'années"
+    explication: "Lucy, une australopithèque, a vécu il y a environ 3,2 millions d'années, à Hadar, en Éthiopie."
+    pieges:
+      - { texte: "3 200 ans", pourquoi: "C'est bien plus ancien : environ 3,2 millions d'années." }
+      - { texte: "32 ans", pourquoi: "Lucy est un fossile très ancien, d'environ 3,2 millions d'années." }
+  - texte: "Où a-t-on trouvé les plus anciens outils de pierre connus, vieux d'environ 3,3 millions d'années ?"
+    figure: { type: carte, points: [{ lon: 35.9, lat: 3.9, texte: "?" }] }
+    nom: "Au Kenya, à Lomekwi"
+    explication: "À Lomekwi, au Kenya, des outils de pierre d'environ 3,3 millions d'années ont été trouvés : les plus anciens connus."
+    pieges:
+      - { texte: "Au Groenland", pourquoi: "Les plus anciens outils de pierre connus viennent d'Afrique, au Kenya." }
+      - { texte: "En Australie", pourquoi: "Les plus anciens outils de pierre connus viennent d'Afrique, au Kenya." }
+  - texte: "Pourquoi dit-on que l'Afrique est le « berceau de l'humanité » ?"
+    image: 1f30d
+    nom: "Les plus anciennes traces humaines y ont été trouvées"
+    explication: "Lucy, les premiers outils de pierre et les plus anciens Homo sapiens ont tous été trouvés en Afrique."
+    pieges:
+      - { texte: "Parce que c'est le plus grand continent", pourquoi: "Le plus grand continent est l'Asie ; c'est à cause des plus anciennes traces humaines." }
+      - { texte: "Parce que personne n'y a jamais vécu", pourquoi: "C'est le contraire : les plus anciennes traces humaines y ont été trouvées." }
+  - texte: "Il y a environ 12 000 ans, au Proche-Orient, qu'ont commencé à faire les humains ?"
+    image: 1f331
+    nom: "Cultiver des plantes et élever des animaux"
+    explication: "Au Néolithique, dans le Croissant fertile, les humains commencent à cultiver et à élever des animaux."
+    pieges:
+      - { texte: "Écrire des livres", pourquoi: "L'écriture est apparue bien plus tard, vers 3300 avant J.-C." }
+      - { texte: "Construire des voitures", pourquoi: "Les voitures sont très récentes : elles n'existaient pas il y a 12 000 ans." }
+  - texte: "Au Tassili n'Ajjer, en Algérie, qu'ont laissé les humains d'autrefois ?"
+    image: 1f3a8
+    nom: "Des milliers de dessins et de gravures sur les rochers"
+    explication: "Le Tassili n'Ajjer, au patrimoine mondial depuis 1982, compte plus de 15 000 dessins et gravures sur la roche."
+    pieges:
+      - { texte: "Des photos", pourquoi: "La photographie n'existait pas : ce sont des dessins et des gravures sur la roche." }
+      - { texte: "Des statues en plastique", pourquoi: "Le plastique est très récent : ce sont des dessins et des gravures sur la roche." }
+
+en:
+  titre: "Prehistory: Africa, the cradle of humankind"
+  idee: "The oldest human traces are in Africa: Lucy in Ethiopia, the first stone tools in Kenya, the oldest Homo sapiens in Morocco. Much later, people began farming."
+  phrases:
+    consigne: "Listen to or read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Prehistory is very long: we count in thousands and even millions of years."
+    exemple: "Example: Lucy, found in Ethiopia in 1974, lived about 3.2 million years ago."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "Where were the oldest known Homo sapiens, our direct ancestors, found?"
+      figure: { type: carte, points: [{ lon: -8.87, lat: 31.85, texte: "?" }] }
+      nom: "In Morocco, at Jebel Irhoud"
+      explication: "The Jebel Irhoud fossils, in Morocco, are the oldest dated Homo sapiens."
+      pieges:
+        - { texte: "In Europe", pourquoi: "The oldest known Homo sapiens were found in Africa, in Morocco." }
+        - { texte: "In America", pourquoi: "Humans reached America much later; the oldest are in Africa." }
+    - texte: "How old are these Jebel Irhoud fossils?"
+      nom: "About 300,000 years"
+      explication: "They are about 300,000 years old, about 100,000 years older than those known before."
+      pieges:
+        - { texte: "About 2,000 years", pourquoi: "2,000 years ago was Antiquity; these fossils are much older." }
+        - { texte: "About 30 years", pourquoi: "30 is the age of an adult: these fossils are about 300,000 years old." }
+    - texte: "Lucy, found in Ethiopia in 1974, lived about…"
+      nom: "3.2 million years ago"
+      explication: "Lucy, an australopith, lived about 3.2 million years ago, at Hadar, in Ethiopia."
+      pieges:
+        - { texte: "3,200 years ago", pourquoi: "It is much older: about 3.2 million years." }
+        - { texte: "32 years ago", pourquoi: "Lucy is a very old fossil, about 3.2 million years old." }
+    - texte: "Where were the oldest known stone tools, about 3.3 million years old, found?"
+      figure: { type: carte, points: [{ lon: 35.9, lat: 3.9, texte: "?" }] }
+      nom: "In Kenya, at Lomekwi"
+      explication: "At Lomekwi, in Kenya, stone tools about 3.3 million years old were found: the oldest known."
+      pieges:
+        - { texte: "In Greenland", pourquoi: "The oldest known stone tools come from Africa, in Kenya." }
+        - { texte: "In Australia", pourquoi: "The oldest known stone tools come from Africa, in Kenya." }
+    - texte: "Why is Africa called the \"cradle of humankind\"?"
+      image: 1f30d
+      nom: "The oldest human traces were found there"
+      explication: "Lucy, the first stone tools and the oldest Homo sapiens were all found in Africa."
+      pieges:
+        - { texte: "Because it is the biggest continent", pourquoi: "The biggest continent is Asia; it's because of the oldest human traces." }
+        - { texte: "Because nobody ever lived there", pourquoi: "It's the opposite: the oldest human traces were found there." }
+    - texte: "About 12,000 years ago, in the Near East, what did humans start doing?"
+      image: 1f331
+      nom: "Growing plants and raising animals"
+      explication: "In the Neolithic, in the Fertile Crescent, humans began farming and raising animals."
+      pieges:
+        - { texte: "Writing books", pourquoi: "Writing appeared much later, around 3300 BC." }
+        - { texte: "Building cars", pourquoi: "Cars are very recent: they didn't exist 12,000 years ago." }
+    - texte: "At Tassili n'Ajjer, in Algeria, what did people long ago leave behind?"
+      image: 1f3a8
+      nom: "Thousands of drawings and engravings on the rocks"
+      explication: "Tassili n'Ajjer, a World Heritage site since 1982, has more than 15,000 drawings and engravings on rock."
+      pieges:
+        - { texte: "Photos", pourquoi: "Photography didn't exist: they are drawings and engravings on rock." }
+        - { texte: "Plastic statues", pourquoi: "Plastic is very recent: they are drawings and engravings on rock." }

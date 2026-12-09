@@ -1,0 +1,122 @@
+id: temps-inventions
+titre: "Le temps des inventions : vapeur, électricité, avion, Web"
+niveau: CM2
+prerequis: [grandes-periodes]
+programme: { source: c3hg, texte: "CM2, « L'âge industriel » : énergies et machines. Ici, les grandes inventions qui ont changé les déplacements et la vie de tous les jours, dans le monde." }
+activite: quiz
+parametres: {}
+idee: "Depuis environ 250 ans, des inventions ont changé la vie : la machine à vapeur, le train, le téléphone, la lampe électrique, l'avion, puis le Web. Chacune a une date et un inventeur."
+phrases:
+  consigne: "Écoute ou lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Range les inventions dans l'ordre : la vapeur d'abord, le Web en dernier."
+  exemple: "Exemple : le 17 décembre 1903, les frères Wright réussissent le premier vol en avion à moteur : 12 secondes."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "En 1769, quel inventeur fait breveter une amélioration décisive de la machine à vapeur ?"
+    image: "2699"
+    nom: "James Watt"
+    explication: "En 1769, James Watt fait breveter son condenseur séparé, qui rend la machine à vapeur bien plus efficace."
+    pieges:
+      - { texte: "Thomas Edison", pourquoi: "Thomas Edison est connu pour sa lampe électrique, en 1879." }
+      - { texte: "Les frères Wright", pourquoi: "Les frères Wright ont fait voler le premier avion à moteur, en 1903." }
+  - texte: "En 1825, en Angleterre, qu'ouvre la ligne Stockton-Darlington ?"
+    image: 1f686
+    nom: "Le premier chemin de fer public avec une locomotive à vapeur"
+    explication: "Le 27 septembre 1825, un train à vapeur roule pour la première fois sur une ligne publique."
+    pieges:
+      - { texte: "La première ligne d'avion", pourquoi: "Le premier avion à moteur n'a volé qu'en 1903." }
+      - { texte: "La première autoroute", pourquoi: "C'est une ligne de chemin de fer, pour des trains à vapeur." }
+  - texte: "Quelle invention Graham Bell fait-il breveter le 7 mars 1876 ?"
+    nom: "Le téléphone"
+    explication: "Le 7 mars 1876, Alexander Graham Bell obtient le brevet du téléphone."
+    pieges:
+      - { texte: "La télévision", pourquoi: "La télévision est venue bien plus tard ; en 1876, c'est le téléphone." }
+      - { texte: "Le vélo", pourquoi: "Graham Bell est l'inventeur du téléphone." }
+  - texte: "Que présente Thomas Edison au public en décembre 1879 ?"
+    image: 1f4a1
+    nom: "Une lampe électrique qui brille pendant des heures"
+    explication: "Sa lampe à filament brûle plus de 13 heures ; il la montre au public en décembre 1879."
+    pieges:
+      - { texte: "Une machine à vapeur", pourquoi: "La machine à vapeur avait été améliorée par James Watt, dès 1769." }
+      - { texte: "Un avion", pourquoi: "Le premier avion à moteur a volé en 1903, avec les frères Wright." }
+  - texte: "Qui réussit, le 17 décembre 1903, le premier vol en avion à moteur ?"
+    image: "2708"
+    nom: "Les frères Wright"
+    explication: "À Kitty Hawk, aux États-Unis, Orville Wright vole 12 secondes : c'est le premier vol en avion à moteur."
+    pieges:
+      - { texte: "James Watt", pourquoi: "James Watt a amélioré la machine à vapeur, en 1769." }
+      - { texte: "Graham Bell", pourquoi: "Graham Bell a inventé le téléphone, en 1876." }
+  - texte: "Qui invente le Web au CERN, entre 1989 et 1991 ?"
+    image: 1f4bb
+    nom: "Tim Berners-Lee"
+    explication: "Tim Berners-Lee propose le Web en 1989 et le rend public en 1991. Internet, le réseau, existait déjà avant."
+    pieges:
+      - { texte: "Thomas Edison", pourquoi: "Edison est mort bien avant : il est connu pour sa lampe électrique de 1879." }
+      - { texte: "James Watt", pourquoi: "James Watt vivait au XVIIIe siècle ; il a amélioré la machine à vapeur." }
+  - texte: "Laquelle de ces suites va de la plus ancienne invention à la plus récente ?"
+    nom: "Machine à vapeur, téléphone, avion, Web"
+    explication: "Machine à vapeur (1769), téléphone (1876), avion (1903), Web (1989-1991)."
+    pieges:
+      - { texte: "Avion, machine à vapeur, Web, téléphone", pourquoi: "L'avion (1903) est plus récent que la machine à vapeur (1769) et le téléphone (1876)." }
+      - { texte: "Web, avion, téléphone, machine à vapeur", pourquoi: "C'est l'ordre inverse : de la plus récente à la plus ancienne." }
+
+en:
+  titre: "The age of inventions: steam, electricity, plane, Web"
+  idee: "For about 250 years, inventions have changed life: the steam engine, the train, the telephone, the electric lamp, the plane, then the Web. Each one has a date and an inventor."
+  phrases:
+    consigne: "Listen to or read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Put the inventions in order: steam first, the Web last."
+    exemple: "Example: on 17 December 1903, the Wright brothers made the first powered aeroplane flight: 12 seconds."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "In 1769, which inventor patented a key improvement to the steam engine?"
+      image: "2699"
+      nom: "James Watt"
+      explication: "In 1769, James Watt patented his separate condenser, which made the steam engine much more efficient."
+      pieges:
+        - { texte: "Thomas Edison", pourquoi: "Thomas Edison is known for his electric lamp, in 1879." }
+        - { texte: "The Wright brothers", pourquoi: "The Wright brothers flew the first powered aeroplane, in 1903." }
+    - texte: "In 1825, in England, what did the Stockton-Darlington line open?"
+      image: 1f686
+      nom: "The first public railway with a steam locomotive"
+      explication: "On 27 September 1825, a steam train ran on a public line for the first time."
+      pieges:
+        - { texte: "The first airline", pourquoi: "The first powered aeroplane only flew in 1903." }
+        - { texte: "The first motorway", pourquoi: "It is a railway line, for steam trains." }
+    - texte: "Which invention did Graham Bell patent on 7 March 1876?"
+      nom: "The telephone"
+      explication: "On 7 March 1876, Alexander Graham Bell got the patent for the telephone."
+      pieges:
+        - { texte: "Television", pourquoi: "Television came much later; in 1876, it's the telephone." }
+        - { texte: "The bicycle", pourquoi: "Graham Bell is the inventor of the telephone." }
+    - texte: "What did Thomas Edison show the public in December 1879?"
+      image: 1f4a1
+      nom: "An electric lamp that shines for hours"
+      explication: "His filament lamp burned for more than 13 hours; he showed it to the public in December 1879."
+      pieges:
+        - { texte: "A steam engine", pourquoi: "The steam engine had been improved by James Watt, as early as 1769." }
+        - { texte: "A plane", pourquoi: "The first powered plane flew in 1903, with the Wright brothers." }
+    - texte: "Who made the first powered aeroplane flight, on 17 December 1903?"
+      image: "2708"
+      nom: "The Wright brothers"
+      explication: "At Kitty Hawk, in the United States, Orville Wright flew for 12 seconds: the first powered aeroplane flight."
+      pieges:
+        - { texte: "James Watt", pourquoi: "James Watt improved the steam engine, in 1769." }
+        - { texte: "Graham Bell", pourquoi: "Graham Bell invented the telephone, in 1876." }
+    - texte: "Who invented the Web at CERN, between 1989 and 1991?"
+      image: 1f4bb
+      nom: "Tim Berners-Lee"
+      explication: "Tim Berners-Lee proposed the Web in 1989 and made it public in 1991. The Internet, the network, already existed before."
+      pieges:
+        - { texte: "Thomas Edison", pourquoi: "Edison died long before: he is known for his 1879 electric lamp." }
+        - { texte: "James Watt", pourquoi: "James Watt lived in the 18th century; he improved the steam engine." }
+    - texte: "Which list goes from the oldest invention to the most recent?"
+      nom: "Steam engine, telephone, plane, Web"
+      explication: "Steam engine (1769), telephone (1876), plane (1903), Web (1989-1991)."
+      pieges:
+        - { texte: "Plane, steam engine, Web, telephone", pourquoi: "The plane (1903) is more recent than the steam engine (1769) and the telephone (1876)." }
+        - { texte: "Web, plane, telephone, steam engine", pourquoi: "That's the reverse order: from most recent to oldest." }

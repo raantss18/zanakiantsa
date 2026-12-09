@@ -1,0 +1,112 @@
+id: se-deplacer
+titre: "Se déplacer à Madagascar et dans le monde"
+niveau: CM2
+prerequis: [habiter-madagascar, lire-carte]
+programme: { source: mg, texte: "Programme du cycle 3 (c3hg), CM2, « Se déplacer » ; adapté à Madagascar (choix d'Antsa du 2026-11-29)." }
+activite: quiz
+parametres: {}
+idee: "À Madagascar, on se déplace par la route (la RN7 est la plus longue), par le train (TCE et FCE), en pousse-pousse en ville, et par la mer depuis les ports comme Toamasina. Pour aller loin vite, on prend l'avion."
+phrases:
+  consigne: "Écoute ou lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Regarde la carte de Madagascar : Antananarivo au centre, Toamasina à l'est, Toliara au sud-ouest."
+  exemple: "Exemple : la RN7 relie Antananarivo à Toliara, sur 980 km."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Quelle route relie Antananarivo à Toliara, sur 980 km ?"
+    figure: { type: carte, vue: madagascar, points: [{ lon: 47.52, lat: -18.91, texte: "Antananarivo" }, { lon: 43.67, lat: -23.35, texte: "Toliara" }] }
+    nom: "La RN7"
+    explication: "La route nationale 7, ou RN7, relie Antananarivo à Toliara : c'est la plus longue route nationale du pays."
+    pieges:
+      - { texte: "Le canal du Mozambique", pourquoi: "Le canal du Mozambique est un bras de mer, à l'ouest de l'île, pas une route." }
+      - { texte: "Le Nil", pourquoi: "Le Nil est un fleuve d'Afrique, loin de Madagascar." }
+  - texte: "Quel train relie Fianarantsoa à Manakara, sur la côte est ?"
+    image: 1f686
+    nom: "Le FCE (Fianarantsoa-Côte Est)"
+    explication: "La ligne FCE, ouverte en 1936, relie Fianarantsoa à Manakara sur 163 km."
+    pieges:
+      - { texte: "Le TCE", pourquoi: "Le TCE relie Antananarivo à Toamasina ; vers Manakara, c'est le FCE." }
+      - { texte: "Un bateau", pourquoi: "Fianarantsoa est dans les terres : c'est un train, le FCE." }
+  - texte: "La ligne de train TCE, terminée en 1913, relie Antananarivo à quel port ?"
+    figure: { type: carte, vue: madagascar, points: [{ lon: 49.4, lat: -18.15, texte: "?" }] }
+    nom: "Toamasina"
+    explication: "Le TCE (Tananarive-Côte Est) relie Antananarivo à Toamasina, sur 376 km."
+    pieges:
+      - { texte: "Toliara", pourquoi: "Toliara est au sud-ouest ; on y va par la RN7." }
+      - { texte: "Manakara", pourquoi: "Manakara est reliée à Fianarantsoa par le FCE." }
+  - texte: "Quel est le premier port de Madagascar ?"
+    image: 1f6a2
+    nom: "Toamasina"
+    explication: "Toamasina, sur la côte est, est le premier port du pays : environ 245 000 conteneurs y passent chaque année."
+    pieges:
+      - { texte: "Antananarivo", pourquoi: "Antananarivo est sur les Hautes Terres, loin de la mer : ce n'est pas un port." }
+      - { texte: "Antsirabe", pourquoi: "Antsirabe est sur les Hautes Terres, loin de la mer." }
+  - texte: "Quelle ville est surnommée la « capitale des pousse-pousse » ?"
+    image: 1f6de
+    nom: "Antsirabe"
+    explication: "À Antsirabe, plus de 5 600 pousse-pousse ont été recensés en 2006."
+    pieges:
+      - { texte: "Toamasina", pourquoi: "La « capitale des pousse-pousse », c'est Antsirabe, sur les Hautes Terres." }
+      - { texte: "Toliara", pourquoi: "La « capitale des pousse-pousse », c'est Antsirabe, sur les Hautes Terres." }
+  - texte: "Pour aller de Madagascar en Europe en moins d'une journée, que prend-on ?"
+    image: "2708"
+    nom: "L'avion"
+    explication: "Seul l'avion permet de traverser une si longue distance en quelques heures."
+    pieges:
+      - { texte: "La pirogue", pourquoi: "Une pirogue sert à pêcher près des côtes ; elle ne traverse pas jusqu'en Europe en un jour." }
+      - { texte: "La charrette à zébus", pourquoi: "La charrette avance lentement, sur terre : elle ne traverse pas l'océan." }
+
+en:
+  titre: "Getting around in Madagascar and the world"
+  idee: "In Madagascar, people travel by road (the RN7 is the longest), by train (TCE and FCE), by pousse-pousse in town, and by sea from ports like Toamasina. To go far fast, people fly."
+  phrases:
+    consigne: "Listen to or read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Look at the map of Madagascar: Antananarivo in the centre, Toamasina in the east, Toliara in the south-west."
+    exemple: "Example: the RN7 links Antananarivo to Toliara, over 980 km."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "Which road links Antananarivo to Toliara, over 980 km?"
+      figure: { type: carte, vue: madagascar, points: [{ lon: 47.52, lat: -18.91, texte: "Antananarivo" }, { lon: 43.67, lat: -23.35, texte: "Toliara" }] }
+      nom: "The RN7"
+      explication: "National road 7, the RN7, links Antananarivo to Toliara: it is the country's longest national road."
+      pieges:
+        - { texte: "The Mozambique Channel", pourquoi: "The Mozambique Channel is an arm of the sea, west of the island, not a road." }
+        - { texte: "The Nile", pourquoi: "The Nile is a river in Africa, far from Madagascar." }
+    - texte: "Which train links Fianarantsoa to Manakara, on the east coast?"
+      image: 1f686
+      nom: "The FCE (Fianarantsoa-East Coast)"
+      explication: "The FCE line, opened in 1936, links Fianarantsoa to Manakara over 163 km."
+      pieges:
+        - { texte: "The TCE", pourquoi: "The TCE links Antananarivo to Toamasina; to Manakara, it's the FCE." }
+        - { texte: "A boat", pourquoi: "Fianarantsoa is inland: it's a train, the FCE." }
+    - texte: "The TCE railway, finished in 1913, links Antananarivo to which port?"
+      figure: { type: carte, vue: madagascar, points: [{ lon: 49.4, lat: -18.15, texte: "?" }] }
+      nom: "Toamasina"
+      explication: "The TCE (Tananarive-East Coast) links Antananarivo to Toamasina, over 376 km."
+      pieges:
+        - { texte: "Toliara", pourquoi: "Toliara is in the south-west; you get there by the RN7." }
+        - { texte: "Manakara", pourquoi: "Manakara is linked to Fianarantsoa by the FCE." }
+    - texte: "What is Madagascar's main port?"
+      image: 1f6a2
+      nom: "Toamasina"
+      explication: "Toamasina, on the east coast, is the country's main port: about 245,000 containers pass through it each year."
+      pieges:
+        - { texte: "Antananarivo", pourquoi: "Antananarivo is in the Highlands, far from the sea: it isn't a port." }
+        - { texte: "Antsirabe", pourquoi: "Antsirabe is in the Highlands, far from the sea." }
+    - texte: "Which town is nicknamed the \"pousse-pousse capital\"?"
+      image: 1f6de
+      nom: "Antsirabe"
+      explication: "In Antsirabe, more than 5,600 pousse-pousses were counted in 2006."
+      pieges:
+        - { texte: "Toamasina", pourquoi: "The \"pousse-pousse capital\" is Antsirabe, in the Highlands." }
+        - { texte: "Toliara", pourquoi: "The \"pousse-pousse capital\" is Antsirabe, in the Highlands." }
+    - texte: "To go from Madagascar to Europe in less than a day, what do you take?"
+      image: "2708"
+      nom: "The plane"
+      explication: "Only a plane can cross such a long distance in a few hours."
+      pieges:
+        - { texte: "The pirogue", pourquoi: "A pirogue is for fishing near the coast; it can't reach Europe in a day." }
+        - { texte: "The zebu cart", pourquoi: "A cart moves slowly, on land: it can't cross the ocean." }

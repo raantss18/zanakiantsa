@@ -1,0 +1,92 @@
+id: avant-apres
+titre: "Avant, après : hier, aujourd'hui, demain"
+niveau: CP
+prerequis: [jour-semaine-saisons]
+programme: { source: c2qm, texte: "Se situer dans le temps : l’alternance jour/nuit ; le caractère cyclique des jours, des semaines, des mois, des saisons ; prendre conscience que le temps qui passe est irréversible." }
+activite: choisir
+parametres: {}
+idee: "Les choses arrivent dans un ordre : d'abord, puis, ensuite. Hier, c'est le jour d'avant ; demain, le jour d'après ; aujourd'hui, c'est maintenant."
+phrases:
+  consigne: "Écoute la question, puis touche la bonne image."
+  question: "{texte}"
+  indice: "Demande-toi : qu'est-ce qui arrive d'abord, et qu'est-ce qui arrive après ?"
+  exemple: "Essaie une autre image."
+  demonstration: "Regarde : c'est {bonne}. {explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Qu'est-ce qui vient en premier : l'œuf, le poussin ou la poule ?"
+    bonne: ["1f95a", "l'œuf"]
+    autres: [["1f423", "le poussin"], ["1f414", "la poule"]]
+    explication: "D'abord l'œuf ; puis le poussin sort de l'œuf ; ensuite il grandit et devient une poule."
+  - texte: "On plante une graine. Qu'est-ce qui pousse en premier ?"
+    bonne: ["1f331", "une petite pousse"]
+    autres: [["1f333", "un grand arbre"], ["1f34e", "une pomme"]]
+    explication: "D'abord une petite pousse ; bien plus tard, un arbre ; et après encore, des fruits."
+  - texte: "Que fait-on le matin, avant d'aller à l'école ?"
+    bonne: ["2615", "le petit déjeuner"]
+    autres: [["1f6cf", "aller au lit"], ["1f319", "regarder la Lune"]]
+    explication: "On se lève, on prend le petit déjeuner, puis on part à l'école. Le lit, c'est le soir."
+  - texte: "Qu'est-ce qui vient après le soir ?"
+    bonne: ["1f319", "la nuit"]
+    autres: [["2600", "le midi"], ["2615", "le matin"]]
+    explication: "Le matin, le midi, le soir, puis la nuit. Après la nuit, un nouveau matin commence."
+  - texte: "Aujourd'hui, nous sommes le 3. Demain, nous serons le combien ?"
+    bonne: ["34-20e3", "le 4"]
+    autres: [["32-20e3", "le 2"], ["37-20e3", "le 7"]]
+    explication: "Demain, c'est le jour d'après : après le 3 vient le 4."
+  - texte: "Aujourd'hui, nous sommes le 3. Hier, nous étions le combien ?"
+    bonne: ["32-20e3", "le 2"]
+    autres: [["34-20e3", "le 4"], ["31-20e3", "le 1"]]
+    explication: "Hier, c'est le jour d'avant : avant le 3 vient le 2."
+  - texte: "Hier, aujourd'hui et demain : combien de jours cela fait-il ?"
+    bonne: ["33-20e3", "trois"]
+    autres: [["31-20e3", "un"], ["37-20e3", "sept"]]
+    explication: "Hier, aujourd'hui, demain : trois jours qui se suivent."
+  - texte: "Après avoir été un bébé, que devient-on ?"
+    bonne: ["1f9d2", "un enfant"]
+    autres: [["1f476", "un bébé"], ["1f95a", "un œuf"]]
+    explication: "On naît bébé, puis on devient un enfant, plus tard un adulte. Le temps qui passe ne revient pas en arrière."
+
+en:
+  titre: "Before, after: yesterday, today, tomorrow"
+  idee: "Things happen in an order: first, then, next. Yesterday is the day before; tomorrow is the day after; today is now."
+  phrases:
+    consigne: "Listen to the question, then touch the right picture."
+    question: "{texte}"
+    indice: "Ask yourself: what happens first, and what happens after?"
+    exemple: "Try another picture."
+    demonstration: "Look: it's {bonne}. {explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "What comes first: the egg, the chick or the hen?"
+      bonne: ["1f95a", "the egg"]
+      autres: [["1f423", "the chick"], ["1f414", "the hen"]]
+      explication: "First the egg; then the chick comes out of the egg; next it grows and becomes a hen."
+    - texte: "We plant a seed. What grows first?"
+      bonne: ["1f331", "a little shoot"]
+      autres: [["1f333", "a big tree"], ["1f34e", "an apple"]]
+      explication: "First a little shoot; much later, a tree; and later still, fruit."
+    - texte: "What do we do in the morning, before going to school?"
+      bonne: ["2615", "breakfast"]
+      autres: [["1f6cf", "go to bed"], ["1f319", "look at the Moon"]]
+      explication: "We get up, have breakfast, then go to school. Bed is for the evening."
+    - texte: "What comes after the evening?"
+      bonne: ["1f319", "the night"]
+      autres: [["2600", "midday"], ["2615", "the morning"]]
+      explication: "Morning, midday, evening, then night. After the night, a new morning begins."
+    - texte: "Today is the 3rd. What will tomorrow be?"
+      bonne: ["34-20e3", "the 4th"]
+      autres: [["32-20e3", "the 2nd"], ["37-20e3", "the 7th"]]
+      explication: "Tomorrow is the day after: after the 3rd comes the 4th."
+    - texte: "Today is the 3rd. What was yesterday?"
+      bonne: ["32-20e3", "the 2nd"]
+      autres: [["34-20e3", "the 4th"], ["31-20e3", "the 1st"]]
+      explication: "Yesterday is the day before: before the 3rd comes the 2nd."
+    - texte: "Yesterday, today and tomorrow: how many days is that?"
+      bonne: ["33-20e3", "three"]
+      autres: [["31-20e3", "one"], ["37-20e3", "seven"]]
+      explication: "Yesterday, today, tomorrow: three days in a row."
+    - texte: "After being a baby, what do you become?"
+      bonne: ["1f9d2", "a child"]
+      autres: [["1f476", "a baby"], ["1f95a", "an egg"]]
+      explication: "We are born as babies, then become children, and later adults. Time that passes never goes backwards."

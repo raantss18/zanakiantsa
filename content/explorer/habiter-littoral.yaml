@@ -1,0 +1,126 @@
+id: habiter-littoral
+titre: "Habiter un littoral : les côtes de Madagascar"
+niveau: 6e
+prerequis: [habiter-metropole]
+programme: { source: mg, texte: "Programme du cycle 3 (c3hg), 6e, « Habiter les littoraux » : un littoral industrialo-portuaire, un littoral touristique ; exemples malgaches (choix d'Antsa du 2026-11-29)." }
+activite: quiz
+parametres: {}
+idee: "Sur les côtes de Madagascar, on pêche (les Vezo au sud-ouest), on fait du commerce (le port de Toamasina), on accueille des touristes (Nosy Be). Mais la côte est fragile : mangroves à protéger, érosion, cyclones."
+phrases:
+  consigne: "Écoute ou lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Un littoral, c'est la bande de terre au bord de la mer. Pense à ce qu'on y fait : pêcher, transporter, visiter."
+  exemple: "Exemple : à Morondava, la côte recule d'environ 4 mètres par an."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Comment s'appellent les pêcheurs du sud-ouest de Madagascar, dont certains partent loin en pirogue pendant des semaines ?"
+    figure: { type: carte, vue: madagascar, points: [{ lon: 43.6, lat: -22.1, texte: "?" }] }
+    nom: "Les Vezo"
+    explication: "Les Vezo sont des pêcheurs de la côte sud-ouest ; certains, semi-nomades, partent pêcher jusqu'aux îles Barren."
+    pieges:
+      - { texte: "Les Vikings", pourquoi: "Les Vikings étaient des navigateurs de Scandinavie, au Moyen Âge, très loin de Madagascar." }
+      - { texte: "Les Inuits", pourquoi: "Les Inuits vivent dans l'Arctique, où il fait très froid." }
+  - texte: "Avec quel bateau traditionnel les Vezo pêchent-ils ?"
+    image: 1f6f6
+    nom: "La pirogue"
+    explication: "Les Vezo pêchent sur des pirogues de conception traditionnelle."
+    pieges:
+      - { texte: "Le paquebot", pourquoi: "Un paquebot est un énorme navire pour passagers, pas un bateau de pêche traditionnel." }
+      - { texte: "Le sous-marin", pourquoi: "Les Vezo pêchent en pirogue, à la surface de la mer." }
+  - texte: "Sur quelle côte de Madagascar se trouvent presque toutes les mangroves ?"
+    image: 1f333
+    nom: "La côte ouest"
+    explication: "Environ 98 % des mangroves de Madagascar sont sur la côte ouest, au bord du canal du Mozambique."
+    pieges:
+      - { texte: "La côte est", pourquoi: "Presque toutes les mangroves (98 %) sont sur la côte ouest." }
+      - { texte: "Sur les Hautes Terres", pourquoi: "Les mangroves poussent au bord de la mer, pas en altitude." }
+  - texte: "Quel grand port de la côte est voit passer environ 245 000 conteneurs par an ?"
+    image: 1f6a2
+    nom: "Toamasina"
+    explication: "Toamasina est le premier port du pays : un littoral de commerce et d'industrie."
+    pieges:
+      - { texte: "Antsirabe", pourquoi: "Antsirabe est sur les Hautes Terres, loin de la mer." }
+      - { texte: "Fianarantsoa", pourquoi: "Fianarantsoa est sur les Hautes Terres, loin de la mer." }
+  - texte: "Quelle île du nord-ouest de Madagascar accueille de plus en plus de touristes ?"
+    image: 1f3dd
+    nom: "Nosy Be"
+    explication: "Environ 160 000 touristes sont venus à Nosy Be de janvier à septembre 2025, 30 % de plus qu'avant."
+    pieges:
+      - { texte: "Le Groenland", pourquoi: "Le Groenland est une grande île glacée près de l'Arctique." }
+      - { texte: "L'Islande", pourquoi: "L'Islande est une île de l'Atlantique Nord, loin de Madagascar." }
+  - texte: "À Morondava, sur la côte ouest, de combien la côte recule-t-elle chaque année ?"
+    image: 1f30a
+    nom: "D'environ 4 mètres"
+    explication: "À Morondava, le trait de côte recule d'environ 4 mètres par an : la mer gagne sur la terre."
+    pieges:
+      - { texte: "Elle ne bouge jamais", pourquoi: "Elle recule d'environ 4 mètres par an : la côte change." }
+      - { texte: "D'environ 4 kilomètres", pourquoi: "C'est beaucoup moins : environ 4 mètres par an, ce qui est déjà beaucoup." }
+  - texte: "Qu'est-ce qui fait reculer la côte à Morondava ?"
+    image: 1f32c
+    nom: "Les houles, les cyclones et les constructions"
+    explication: "La houle et les cyclones attaquent la côte, et l'urbanisation la fragilise."
+    pieges:
+      - { texte: "La neige", pourquoi: "Il ne neige pas à Morondava : ce sont la houle, les cyclones et les constructions." }
+      - { texte: "Les étoiles", pourquoi: "Les étoiles n'agissent pas sur la côte : ce sont la houle, les cyclones et les constructions." }
+
+en:
+  titre: "Living on a coast: the shores of Madagascar"
+  idee: "On Madagascar's coasts, people fish (the Vezo in the south-west), trade (the port of Toamasina) and welcome tourists (Nosy Be). But the coast is fragile: mangroves to protect, erosion, cyclones."
+  phrases:
+    consigne: "Listen to or read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "A coast is the strip of land by the sea. Think of what people do there: fish, ship goods, visit."
+    exemple: "Example: at Morondava, the coastline moves back about 4 metres a year."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "What are the fishing people of south-west Madagascar called, some of whom travel far by pirogue for weeks?"
+      figure: { type: carte, vue: madagascar, points: [{ lon: 43.6, lat: -22.1, texte: "?" }] }
+      nom: "The Vezo"
+      explication: "The Vezo are fishing people of the south-west coast; some, semi-nomadic, go fishing as far as the Barren Islands."
+      pieges:
+        - { texte: "The Vikings", pourquoi: "The Vikings were seafarers from Scandinavia, in the Middle Ages, very far from Madagascar." }
+        - { texte: "The Inuit", pourquoi: "The Inuit live in the Arctic, where it is very cold." }
+    - texte: "What traditional boat do the Vezo fish from?"
+      image: 1f6f6
+      nom: "The pirogue"
+      explication: "The Vezo fish from pirogues of traditional design."
+      pieges:
+        - { texte: "The ocean liner", pourquoi: "An ocean liner is a huge passenger ship, not a traditional fishing boat." }
+        - { texte: "The submarine", pourquoi: "The Vezo fish in pirogues, on the surface of the sea." }
+    - texte: "On which coast of Madagascar are almost all the mangroves?"
+      image: 1f333
+      nom: "The west coast"
+      explication: "About 98% of Madagascar's mangroves are on the west coast, along the Mozambique Channel."
+      pieges:
+        - { texte: "The east coast", pourquoi: "Almost all the mangroves (98%) are on the west coast." }
+        - { texte: "In the Highlands", pourquoi: "Mangroves grow by the sea, not high up." }
+    - texte: "Which big east-coast port handles about 245,000 containers a year?"
+      image: 1f6a2
+      nom: "Toamasina"
+      explication: "Toamasina is the country's main port: a coast of trade and industry."
+      pieges:
+        - { texte: "Antsirabe", pourquoi: "Antsirabe is in the Highlands, far from the sea." }
+        - { texte: "Fianarantsoa", pourquoi: "Fianarantsoa is in the Highlands, far from the sea." }
+    - texte: "Which island in north-west Madagascar welcomes more and more tourists?"
+      image: 1f3dd
+      nom: "Nosy Be"
+      explication: "About 160,000 tourists came to Nosy Be from January to September 2025, 30% more than before."
+      pieges:
+        - { texte: "Greenland", pourquoi: "Greenland is a big icy island near the Arctic." }
+        - { texte: "Iceland", pourquoi: "Iceland is an island in the North Atlantic, far from Madagascar." }
+    - texte: "At Morondava, on the west coast, how far does the coast move back each year?"
+      image: 1f30a
+      nom: "About 4 metres"
+      explication: "At Morondava, the coastline moves back about 4 metres a year: the sea takes over the land."
+      pieges:
+        - { texte: "It never moves", pourquoi: "It moves back about 4 metres a year: the coast changes." }
+        - { texte: "About 4 kilometres", pourquoi: "Much less: about 4 metres a year, which is already a lot." }
+    - texte: "What makes the coast move back at Morondava?"
+      image: 1f32c
+      nom: "Swell, cyclones and building"
+      explication: "Swell and cyclones attack the coast, and urban growth weakens it."
+      pieges:
+        - { texte: "Snow", pourquoi: "It doesn't snow at Morondava: it's swell, cyclones and building." }
+        - { texte: "The stars", pourquoi: "Stars don't act on the coast: it's swell, cyclones and building." }

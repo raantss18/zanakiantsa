@@ -149,7 +149,9 @@ toutes les illustrations sont des émojis Twemoji.
    peuplement et royaumes (5e), royaume au XIXe (4e), symboles de la République (3e), colonisation-1947-indépendance
    (1re), économie (1re), Républiques depuis 1960 (Tle), empires d'Afrique (2de), UA-SADC-océan Indien (Tle) ; 8 leçons
    françaises retirées ; métropolisation sans la France. ⏳ Exemples d'Antananarivo (chiffres à sourcer) ; relecture
-   par un enseignant malgache. Plan d'origine :
+   par un enseignant malgache. ✅ **Tranche 3** (2026-12-09, « complète les cours », ADR 0112) : 9 leçons, CP à 5e (avant-après,
+   autrefois, Préhistoire, habiter, se déplacer, inventions, Grèce-Rome, littoral, océan Indien) ; vérifié sur l'émulateur,
+   pas encore publié, ⏳ tablettes. Plan d'origine :
    - **Remplacer** (même classe) : `france-carte` (CE1) → Madagascar sur une carte ; `france-outre-mer` (3e) → les
      régions de Madagascar et ses voisins ; `laicite-republique` (3e) → les symboles et institutions de la République
      de Madagascar ; `moyen-age` (5e) → peuplement de Madagascar et premiers royaumes ; `republique-xixe` (4e) → le
