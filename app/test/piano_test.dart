@@ -858,6 +858,27 @@ void main() {
     }
   });
 
+  test('lecture chronométrée : temps au dixième, record seulement sans aide, leçon lire-vite', () {
+    expect(chronoText(7449), '7,4 s');
+    expect(chronoText(7451, english: true), '7.5 s');
+    expect(chronoText(12000), '12,0 s');
+    // Premier temps sans aide : c'est le record ; plus lent : le record reste ; avec aide : jamais de record.
+    expect(chronoRecord(9000, null, helped: false), (best: 9000, beaten: true));
+    expect(chronoRecord(9500, 9000, helped: false), (best: 9000, beaten: false));
+    expect(chronoRecord(8000, 9000, helped: false), (best: 8000, beaten: true));
+    expect(chronoRecord(5000, 9000, helped: true), (best: 9000, beaten: false));
+    expect(chronoRecord(5000, null, helped: true), (best: null, beaten: false));
+    final vite = skills.firstWhere((s) => s['id'] == 'lire-vite');
+    expect(vite['parametres']['mode'], 'lecture');
+    expect(vite['parametres']['chrono'], isTrue);
+    for (final c in vite['parametres']['cibles'] as List) {
+      final t = pianoTask('lecture', c as String);
+      expect(t.notes.length, 8, reason: c);
+      // Seulement des notes déjà lues : do3–sol3 (clé de fa), do4–ré5 (clé de sol), touches blanches.
+      expect(t.notes.every((m) => !isBlack(m) && ((m >= 48 && m <= 55) || (m >= 60 && m <= 74))), isTrue, reason: c);
+    }
+  });
+
   // Émulateur, 2026-12-08 : « Lire en clé de fa » disait le sol « sur la 1re ligne », mais le sol lu (sol3) est dans
   // l'interligne du haut, au-dessus du fa (le sol de la 1re ligne est sol2).
   test('clé de fa : fa3 sur la 4e ligne, sol3 juste au-dessus, et le texte de la leçon le dit', () {

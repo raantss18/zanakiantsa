@@ -381,3 +381,18 @@ String _airTitle(String cible, bool english) {
   final which = part.first == '1' ? (english ? 'the beginning' : 'le début') : (english ? 'the end' : 'la fin');
   return english ? '$which of $title' : '$which de « $title »';
 }
+
+/// Lecture chronométrée (ADR 0110) : le temps d'une suite lue, au dixième de seconde (« 7,4 s », « 7.4 s » en anglais).
+String chronoText(int ms, {bool english = false}) {
+  final s = (ms / 100).round() / 10;
+  final txt = s.toStringAsFixed(1);
+  return '${english ? txt : txt.replaceAll('.', ',')} s';
+}
+
+/// Le record d'une leçon chronométrée : seulement un temps sans aide (ni correction ni démonstration), et plus court.
+/// Jamais de temps « raté » : le chrono ne fait que comparer l'enfant à lui-même.
+({int? best, bool beaten}) chronoRecord(int ms, int? best, {required bool helped}) {
+  if (helped) return (best: best, beaten: false);
+  if (best == null || ms < best) return (best: ms, beaten: true);
+  return (best: best, beaten: false);
+}

@@ -4,6 +4,13 @@ const enActivites = <String, String>{
   // Piano (ADR 0082)
   'Une note sur la portée, en clé de sol': 'A note on the staff, treble clef',
   'Écouter le modèle': 'Listen to the model',
+  '{n} notes en {t}': '{n} notes in {t}',
+  'Nouveau record !': 'New record!',
+  'Ton premier record !': 'Your first record!',
+  'Ton record : {t}': 'Your record: {t}',
+  'Le chrono tourne : lis tranquillement, sans te presser.': 'The timer is running: read calmly, no rush.',
+  'Le chrono part à ta première note.': 'The timer starts on your first note.',
+  'Le chrono part à ta première note. Ton record : {t}': 'The timer starts on your first note. Your record: {t}',
   'La partition à jouer': 'The score to play',
   'J\'écoute ton piano… (arrêter)': 'Listening to your piano… (stop)',
   'Jouer sur mon vrai piano': 'Play on my real piano',

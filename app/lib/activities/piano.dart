@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -48,6 +49,15 @@ class _PianoActivityState extends State<PianoActivity> {
   late final PianoTask task = pianoTask(mode, cible);
   int done = 0, errors = 0;
   final taps = <int>[];
+
+  /// Lecture chronométrée (ADR 0110) : le chrono part à la première note jouée et s'arrête à la dernière ; aucun temps
+  /// n'est « raté », l'enfant ne se compare qu'à son record (gardé par enfant, sans aide seulement).
+  late final bool chrono = a.skill.params['chrono'] == true;
+  final _watch = Stopwatch();
+  bool _helped = false, _beaten = false;
+  int? _ms, _best, _before;
+  static const _recordsKey = 'records_piano';
+
   int? pressed, wrong;
 
   /// Les touches allumées par le modèle (plusieurs pour un accord).
@@ -72,6 +82,7 @@ class _PianoActivityState extends State<PianoActivity> {
   void initState() {
     super.initState();
     a.addListener(_changed);
+    if (chrono) _loadRecord();
     // Les notes de l'exercice (et de tout le clavier montré) sont préparées dès l'ouverture : la première touche sonne
     // tout de suite.
     final lo = task.notes.reduce(min), hi = task.notes.reduce(max);
@@ -182,7 +193,29 @@ class _PianoActivityState extends State<PianoActivity> {
     });
   }
 
+  Future<void> _loadRecord() async {
+    final raw = await a.app.store.get(_recordsKey);
+    final all = raw == null ? const {} : jsonDecode(raw) as Map;
+    if (mounted) setState(() => _best = _before = all[a.skill.id] as int?);
+  }
+
+  Future<void> _saveRecord(int ms) async {
+    final r = chronoRecord(ms, _best, helped: _helped);
+    setState(() {
+      _ms = ms;
+      _beaten = r.beaten;
+      _best = r.best;
+    });
+    if (!r.beaten) return;
+    final raw = await a.app.store.get(_recordsKey);
+    final all = raw == null ? <String, dynamic>{} : Map<String, dynamic>.from(jsonDecode(raw) as Map);
+    all[a.skill.id] = ms;
+    await a.app.store.set(_recordsKey, jsonEncode(all));
+  }
+
   void _changed() {
+    // Après une démonstration, le temps n'entre plus au record.
+    if (a.demonstrate) _helped = true;
     if (a.example && a.exampleDone && !_examplePlayed) {
       _examplePlayed = true;
       _demo();
@@ -235,6 +268,7 @@ class _PianoActivityState extends State<PianoActivity> {
       if (mounted && pressed == m) setState(() => pressed = null);
     });
     if (a.busy || a.finished || _playing || a.example && !a.exampleDone) return;
+    if (chrono && !a.example && !_watch.isRunning && done == 0) _watch.start();
     if (mode == 'rythme') {
       // Rythme : n'importe quelle touche ; c'est l'écart entre les frappes qui compte.
       taps.add(DateTime.now().millisecondsSinceEpoch);
@@ -285,6 +319,10 @@ class _PianoActivityState extends State<PianoActivity> {
     errors++;
     if (errors >= 3) {
       a.submit(false);
+      _watch
+        ..stop()
+        ..reset();
+      _helped = true;
       setState(() {
         done = 0;
         errors = 0;
@@ -299,7 +337,59 @@ class _PianoActivityState extends State<PianoActivity> {
       got.clear();
       wrong = null;
     });
-    if (done == task.steps) a.submit(true);
+    if (done == task.steps) {
+      if (chrono && _watch.isRunning) {
+        _watch.stop();
+        _saveRecord(_watch.elapsedMilliseconds);
+      }
+      a.submit(true);
+    }
+  }
+
+  /// Sous la partition chronométrée : avant, d'où part le chrono ; après, le temps et le record (une icône et des mots,
+  /// jamais la couleur seule).
+  Widget _chronoBar(bool english, bool landscape) {
+    final style = TextStyle(fontFamily: 'Andika', fontSize: landscape ? 16 : 20, fontWeight: FontWeight.w700, color: ink);
+    final String text;
+    IconData icon = Icons.timer_outlined;
+    if (_ms != null) {
+      final time = tf('{n} notes en {t}', {'n': task.notes.length, 't': chronoText(_ms!, english: english)});
+      if (_beaten && _before != null) {
+        icon = Icons.emoji_events_rounded;
+        text = '$time · ${t('Nouveau record !')}';
+      } else if (_beaten) {
+        text = '$time · ${t('Ton premier record !')}';
+        icon = Icons.emoji_events_rounded;
+      } else {
+        text = '$time · ${tf('Ton record : {t}', {'t': chronoText(_best!, english: english)})}';
+      }
+    } else if (_watch.isRunning) {
+      text = t('Le chrono tourne : lis tranquillement, sans te presser.');
+    } else {
+      text = _best == null
+          ? t('Le chrono part à ta première note.')
+          : tf('Le chrono part à ta première note. Ton record : {t}', {'t': chronoText(_best!, english: english)});
+    }
+    return Semantics(
+      liveRegion: _ms != null,
+      child: Container(
+        margin: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: const Color(0xFF8A938D)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: landscape ? 24 : 30, color: ink),
+            const SizedBox(width: 8),
+            Flexible(child: Text(text, style: style, textAlign: TextAlign.center)),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -511,7 +601,7 @@ class _PianoActivityState extends State<PianoActivity> {
               if (landscape)
                 Row(
                   children: [
-                    Expanded(child: top()),
+                    Expanded(child: chrono ? Column(children: [top(), _chronoBar(english, landscape)]) : top()),
                     const SizedBox(width: 12),
                     Column(
                       mainAxisSize: MainAxisSize.min,
@@ -525,8 +615,10 @@ class _PianoActivityState extends State<PianoActivity> {
                     ),
                   ],
                 )
-              else
+              else ...[
                 top(),
+                if (chrono) _chronoBar(english, landscape),
+              ],
               SizedBox(height: landscape ? 10 : 20),
               PianoKeyboard(
                 low: low,
