@@ -1,0 +1,139 @@
+id: ombres
+titre: "Les ombres et la lumière"
+niveau: CM1
+prerequis: [materiaux]
+# Programme de sciences et technologie du cycle 3 (BO n° 24 du 11 juin 2026, annexe 2), CM1, « Signaux », Lumière, lu le
+# 2026-12-10 : objectif cité ci-dessous ; voisins : « Observer et classer des matériaux selon qu'ils sont transparents,
+# opaques à la lumière ou translucides » ; « Produire des ombres et associer leurs positions et leurs tailles à celles de
+# la source lumineuse et de l'objet opaque ». Le même texte : l'ombre propre est la « partie non éclairée » de l'objet.
+# Faits lus le 2026-12-10 : fiche « Ombres et lumière » cycle 3 (académie de Lyon, M. Ramos) : « Seuls les objets opaques
+# ne laissent pas passer la lumière » ; il faut une source, un objet opaque et un écran ; l'ombre portée n'a « ni les
+# couleurs, ni les détails de l'objet » ; « Plus la source lumineuse est haute, plus l'ombre de l'objet est courte ».
+# Sujet d'étude « Ombres et lumière » (La main à la pâte, Nogent-sur-Oise, 2016) : « L'ombre est toujours du côté opposé
+# à la source lumineuse » ; « plus la lampe est basse, sur le côté, plus l'ombre est grande ». Wikipédia « Translucidité » :
+# translucide, « laisse passer la lumière sans permettre de distinguer nettement les objets ». Non utilisé : la taille de
+# l'ombre selon la distance lampe-objet, que les deux fiches ne disent pas de la même façon selon le montage.
+programme: { source: c3s, texte: "Produire expérimentalement une ombre (déficit de lumière associé à une source) à l’aide d’un objet opaque et distinguer ombre propre et ombre portée (sur le sol ou sur un écran)." }
+activite: quiz
+parametres: {}
+idee: "Un objet opaque arrête la lumière : derrière lui, de l'autre côté de la lampe, se forme son ombre portée. Sa partie non éclairée, c'est son ombre propre. Plus la lumière est haute, plus l'ombre est courte."
+phrases:
+  consigne: "Lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Pense au chemin de la lumière : elle va tout droit, depuis la lampe ou le Soleil, et l'objet opaque l'arrête."
+  exemple: "Exemple : le Soleil est à ta gauche. Ton ombre portée est sur le sol, à ta droite, du côté opposé au Soleil."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Pour faire une ombre portée, de quoi a-t-on besoin ?"
+    image: "1f4a1"
+    nom: "D'une source de lumière, d'un objet opaque et d'un écran ou du sol."
+    explication: "La lampe éclaire, l'objet opaque arrête la lumière, et l'ombre se voit sur l'écran ou sur le sol."
+    pieges:
+      - { texte: "D'un objet opaque seulement.", pourquoi: "Sans lumière, il n'y a pas d'ombre : il faut une source de lumière." }
+      - { texte: "D'une lampe et d'une vitre.", pourquoi: "La vitre est transparente : elle laisse passer la lumière et ne fait presque pas d'ombre." }
+  - texte: "Un ballon est éclairé par une lampe. Comment s'appelle la partie du ballon qui n'est pas éclairée ?"
+    nom: "Son ombre propre."
+    explication: "L'ombre propre est la partie de l'objet lui-même qui n'est pas éclairée."
+    pieges:
+      - { texte: "Son ombre portée.", pourquoi: "L'ombre portée est sur le sol ou sur l'écran, pas sur l'objet lui-même." }
+      - { texte: "Sa couleur.", pourquoi: "La couleur ne change pas. C'est une partie du ballon que la lumière n'atteint pas." }
+  - texte: "La lampe est à droite de la bouteille. De quel côté est l'ombre portée ?"
+    nom: "À gauche, du côté opposé à la lampe."
+    explication: "L'ombre est toujours du côté opposé à la source de lumière, par rapport à l'objet."
+    pieges:
+      - { texte: "À droite, du côté de la lampe.", pourquoi: "Du côté de la lampe, tout est éclairé : l'ombre est de l'autre côté." }
+      - { texte: "Partout autour de la bouteille.", pourquoi: "La lumière vient d'un seul côté : l'ombre n'est que du côté opposé." }
+  - texte: "Que voit-on dans l'ombre portée d'un jouet rouge et bleu ?"
+    nom: "Sa silhouette, sans couleurs ni détails."
+    explication: "L'ombre portée n'a ni les couleurs, ni les détails de l'objet : on reconnaît seulement son contour."
+    pieges:
+      - { texte: "Le jouet en rouge et bleu.", pourquoi: "Là où l'objet arrête la lumière, il n'y a pas de couleur : l'ombre est sombre." }
+      - { texte: "Les détails du jouet, en plus sombre.", pourquoi: "On ne voit que le contour : les détails ne passent pas." }
+  - texte: "Un carton ne laisse pas du tout passer la lumière. Comment dit-on ?"
+    nom: "Il est opaque."
+    explication: "Un objet opaque ne laisse pas passer la lumière : c'est lui qui fait une ombre bien nette."
+    pieges:
+      - { texte: "Il est transparent.", pourquoi: "Transparent veut dire qu'on voit nettement à travers, comme une vitre." }
+      - { texte: "Il est translucide.", pourquoi: "Translucide laisse passer un peu de lumière. Le carton n'en laisse pas passer." }
+  - texte: "Un matériau laisse passer la lumière, mais on ne voit pas nettement les objets à travers. Comment dit-on ?"
+    nom: "Il est translucide."
+    explication: "Translucide : la lumière passe, mais on ne distingue pas nettement ce qu'il y a derrière."
+    pieges:
+      - { texte: "Il est transparent.", pourquoi: "À travers un matériau transparent, on voit nettement les objets." }
+      - { texte: "Il est opaque.", pourquoi: "Un matériau opaque ne laisse pas passer la lumière du tout." }
+  - texte: "À midi, le Soleil est très haut dans le ciel. Comment est ton ombre ?"
+    image: "2600"
+    nom: "Courte."
+    explication: "Plus la source de lumière est haute, plus l'ombre est courte."
+    pieges:
+      - { texte: "Très longue.", pourquoi: "L'ombre est longue quand le Soleil est bas, le matin ou le soir." }
+      - { texte: "Toujours de la même taille.", pourquoi: "Elle change pendant la journée, selon la hauteur du Soleil." }
+  - texte: "Tu veux l'ombre la plus longue possible d'une figurine avec une lampe sur le côté. Où mets-tu la lampe ?"
+    nom: "Bas, sur le côté."
+    explication: "Plus la lampe est basse, sur le côté, plus l'ombre est grande."
+    pieges:
+      - { texte: "Juste au-dessus de la figurine.", pourquoi: "Juste au-dessus, il n'y a presque plus d'ombre autour d'elle." }
+      - { texte: "Ça ne change rien.", pourquoi: "Si : changer la place de la lampe change la taille de l'ombre." }
+
+en:
+  titre: "Shadows and light"
+  idee: "An opaque object stops light: behind it, on the far side from the lamp, its cast shadow forms. Its unlit part is its own shadow. The higher the light, the shorter the shadow."
+  phrases:
+    consigne: "Read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Think about the path of light: it travels straight from the lamp or the Sun, and the opaque object stops it."
+    exemple: "Example: the Sun is on your left. Your cast shadow is on the ground, on your right, opposite the Sun."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "What do you need to make a cast shadow?"
+      image: "1f4a1"
+      nom: "A light source, an opaque object and a screen or the ground."
+      explication: "The lamp shines, the opaque object stops the light, and the shadow shows on the screen or the ground."
+      pieges:
+        - { texte: "Just an opaque object.", pourquoi: "Without light there is no shadow: you need a light source." }
+        - { texte: "A lamp and a window pane.", pourquoi: "Glass is transparent: it lets light through and makes almost no shadow." }
+    - texte: "A ball is lit by a lamp. What is the part of the ball that is not lit called?"
+      nom: "Its own shadow."
+      explication: "The own shadow is the part of the object itself that is not lit."
+      pieges:
+        - { texte: "Its cast shadow.", pourquoi: "The cast shadow is on the ground or the screen, not on the object itself." }
+        - { texte: "Its colour.", pourquoi: "The colour doesn't change. It is a part of the ball the light doesn't reach." }
+    - texte: "The lamp is to the right of the bottle. Which side is the cast shadow on?"
+      nom: "On the left, opposite the lamp."
+      explication: "The shadow is always on the opposite side of the object from the light source."
+      pieges:
+        - { texte: "On the right, the lamp's side.", pourquoi: "On the lamp's side everything is lit: the shadow is on the other side." }
+        - { texte: "All around the bottle.", pourquoi: "The light comes from one side only: the shadow is only on the opposite side." }
+    - texte: "What do you see in the cast shadow of a red and blue toy?"
+      nom: "Its outline, without colours or details."
+      explication: "A cast shadow has neither the colours nor the details of the object: you only recognise its outline."
+      pieges:
+        - { texte: "The toy in red and blue.", pourquoi: "Where the object stops the light, there is no colour: the shadow is dark." }
+        - { texte: "The toy's details, but darker.", pourquoi: "You only see the outline: details don't come through." }
+    - texte: "Cardboard doesn't let any light through. What do we call it?"
+      nom: "It is opaque."
+      explication: "An opaque object doesn't let light through: it makes a clear shadow."
+      pieges:
+        - { texte: "It is transparent.", pourquoi: "Transparent means you can see clearly through it, like a window." }
+        - { texte: "It is translucent.", pourquoi: "Translucent lets a little light through. Cardboard lets none through." }
+    - texte: "A material lets light through, but you can't see objects clearly through it. What do we call it?"
+      nom: "It is translucent."
+      explication: "Translucent: light gets through, but you can't make out clearly what is behind."
+      pieges:
+        - { texte: "It is transparent.", pourquoi: "Through a transparent material, you see objects clearly." }
+        - { texte: "It is opaque.", pourquoi: "An opaque material doesn't let any light through." }
+    - texte: "At midday, the Sun is very high in the sky. What is your shadow like?"
+      image: "2600"
+      nom: "Short."
+      explication: "The higher the light source, the shorter the shadow."
+      pieges:
+        - { texte: "Very long.", pourquoi: "Shadows are long when the Sun is low, in the morning or evening." }
+        - { texte: "Always the same size.", pourquoi: "It changes during the day, with the height of the Sun." }
+    - texte: "You want the longest possible shadow of a figurine with a lamp at the side. Where do you put the lamp?"
+      nom: "Low, at the side."
+      explication: "The lower the lamp, at the side, the bigger the shadow."
+      pieges:
+        - { texte: "Right above the figurine.", pourquoi: "Right above, there is almost no shadow around it." }
+        - { texte: "It makes no difference.", pourquoi: "It does: moving the lamp changes the size of the shadow." }

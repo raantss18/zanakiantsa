@@ -1,0 +1,144 @@
+id: phases-lune
+titre: "Les phases de la Lune"
+niveau: CM1
+prerequis: [ombres]
+# Programme de sciences et technologie du cycle 3 (BO n° 24 du 11 juin 2026, annexe 2), CM1, « Signaux », Lumière, lu le
+# 2026-12-10 (objectif cité ci-dessous ; l'élève « constate l'existence d'un cycle et nomme les différentes phases »).
+# Faits lus le 2026-12-10 sur Wikipédia « Phase de la Lune » : la phase est la « portion de Lune illuminée par le Soleil
+# et vue depuis la Terre » ; cycle d'une lunaison, « environ 29,5 jours » ; ordre : nouvelle lune, premier croissant,
+# premier quartier (« demi-Lune »), gibbeuse croissante, pleine lune, gibbeuse décroissante, dernier quartier, dernier
+# croissant ; à la nouvelle lune, la Lune est entre le Soleil et la Terre ; les phases « ne sont pas causées par l'ombre
+# de la Terre sur la Lune » ; premier quartier vu « dans l'hémisphère sud comme un C » et dans le nord « comme un D ».
+# Madagascar est dans l'hémisphère sud : les dessins (sud: true) montrent la Lune vue de là.
+programme: { source: c3s, texte: "Observer, schématiser et nommer les phases de la Lune." }
+activite: quiz
+parametres: {}
+idee: "La Lune tourne autour de la Terre. Le Soleil en éclaire toujours une moitié, que l'on voit plus ou moins : nouvelle lune, premier quartier, pleine lune, dernier quartier, puis on recommence, en 29 jours et demi."
+phrases:
+  consigne: "Regarde la Lune, lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Après la nouvelle lune, la partie éclairée grandit jusqu'à la pleine lune, puis elle diminue."
+  exemple: "Exemple : ce soir, la Lune est un disque entièrement éclairé. C'est la pleine lune. Environ 29 jours et demi plus tard, il y aura de nouveau une pleine lune."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Vue de Madagascar, la Lune est entièrement éclairée. Comment s'appelle cette phase ?"
+    figure: { type: lune, phases: [pleine], sud: true }
+    nom: "La pleine lune."
+    explication: "Toute la face tournée vers nous est éclairée par le Soleil : c'est la pleine lune."
+    pieges:
+      - { texte: "La nouvelle lune.", pourquoi: "À la nouvelle lune, on ne voit pas la partie éclairée : la Lune est presque invisible." }
+      - { texte: "Le premier quartier.", pourquoi: "Au premier quartier, on ne voit qu'une moitié éclairée." }
+  - texte: "On ne voit presque pas la Lune : sa face tournée vers nous n'est pas éclairée. Comment s'appelle cette phase ?"
+    figure: { type: lune, phases: [nouvelle], sud: true }
+    nom: "La nouvelle lune."
+    explication: "À la nouvelle lune, la Lune est entre le Soleil et la Terre : sa moitié éclairée est tournée de l'autre côté."
+    pieges:
+      - { texte: "La pleine lune.", pourquoi: "À la pleine lune, au contraire, toute la face visible est éclairée." }
+      - { texte: "La Lune a disparu.", pourquoi: "Elle est toujours là ; c'est sa partie éclairée qu'on ne voit pas." }
+  - texte: "Vue de Madagascar, la Lune est une moitié de disque éclairée, après la nouvelle lune. Comment s'appelle cette phase ?"
+    figure: { type: lune, phases: [premier-quartier], sud: true }
+    nom: "Le premier quartier."
+    explication: "Le premier quartier est une demi-Lune, entre la nouvelle lune et la pleine lune."
+    pieges:
+      - { texte: "La pleine lune.", pourquoi: "À la pleine lune, tout le disque est éclairé, pas la moitié." }
+      - { texte: "Le premier croissant.", pourquoi: "Le croissant est plus fin qu'une moitié de disque." }
+  - texte: "Dans quel ordre viennent ces phases ?"
+    figure: { type: lune, phases: [nouvelle, premier-quartier, pleine, dernier-quartier], sud: true }
+    nom: "Nouvelle lune, premier quartier, pleine lune, dernier quartier."
+    explication: "La partie éclairée grandit de la nouvelle lune à la pleine lune, puis diminue jusqu'au dernier quartier, et le cycle recommence."
+    pieges:
+      - { texte: "Pleine lune, premier quartier, nouvelle lune, dernier quartier.", pourquoi: "Le premier quartier vient entre la nouvelle lune et la pleine lune, pas après la pleine lune." }
+      - { texte: "Nouvelle lune, pleine lune, premier quartier, dernier quartier.", pourquoi: "On ne passe pas d'un coup de rien à tout : le premier quartier vient avant la pleine lune." }
+  - texte: "Combien de temps dure un cycle de phases, d'une pleine lune à la suivante ?"
+    nom: "Environ 29 jours et demi."
+    explication: "Une lunaison dure environ 29,5 jours : un peu moins d'un mois."
+    pieges:
+      - { texte: "Une journée.", pourquoi: "La Lune ne change pas de phase en un jour : le cycle dure environ 29 jours et demi." }
+      - { texte: "Une année.", pourquoi: "Il y a une douzaine de pleines lunes par an : chaque cycle dure environ 29 jours et demi." }
+  - texte: "Pourquoi la Lune change-t-elle de forme pendant le mois ?"
+    nom: "Elle tourne autour de la Terre : on voit plus ou moins sa moitié éclairée par le Soleil."
+    explication: "Le Soleil éclaire toujours une moitié de la Lune. Selon sa place autour de la Terre, on voit plus ou moins cette moitié."
+    pieges:
+      - { texte: "L'ombre de la Terre cache une partie de la Lune.", pourquoi: "C'est une erreur fréquente : les phases ne viennent pas de l'ombre de la Terre." }
+      - { texte: "La Lune grossit puis rétrécit.", pourquoi: "La Lune garde toujours la même taille : c'est la partie éclairée que l'on voit qui change." }
+  - texte: "Après la nouvelle lune, la partie éclairée grandit chaque jour. Comment appelle-t-on la Lune à ce moment ?"
+    figure: { type: lune, phases: [premier-croissant], sud: true }
+    nom: "Le premier croissant."
+    explication: "Après la nouvelle lune, un fin croissant apparaît et grandit chaque jour jusqu'au premier quartier."
+    pieges:
+      - { texte: "Le dernier croissant.", pourquoi: "Le dernier croissant vient juste avant la nouvelle lune, et il diminue." }
+      - { texte: "La pleine lune.", pourquoi: "La pleine lune arrive environ deux semaines après la nouvelle lune." }
+  - texte: "À Madagascar, dans l'hémisphère sud, à quelle lettre ressemble la Lune du premier quartier ?"
+    figure: { type: lune, phases: [premier-quartier], sud: true }
+    nom: "À un C."
+    explication: "Dans l'hémisphère sud, le premier quartier ressemble à un C. Dans l'hémisphère nord, en France par exemple, il ressemble à un D."
+    pieges:
+      - { texte: "À un D.", pourquoi: "C'est dans l'hémisphère nord, en France par exemple. À Madagascar, on voit la Lune dans l'autre sens." }
+      - { texte: "À un O.", pourquoi: "Le O ressemble à la pleine lune, pas à une demi-Lune." }
+
+en:
+  titre: "The phases of the Moon"
+  idee: "The Moon goes round the Earth. The Sun always lights half of it, which we see more or less of: new moon, first quarter, full moon, last quarter, then it starts again, in 29 and a half days."
+  phrases:
+    consigne: "Look at the Moon, read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "After the new moon, the lit part grows until the full moon, then it shrinks."
+    exemple: "Example: tonight, the Moon is a fully lit disc. It is the full moon. About 29 and a half days later, there will be a full moon again."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "Seen from Madagascar, the Moon is fully lit. What is this phase called?"
+      figure: { type: lune, phases: [pleine], sud: true }
+      nom: "The full moon."
+      explication: "The whole face turned towards us is lit by the Sun: it is the full moon."
+      pieges:
+        - { texte: "The new moon.", pourquoi: "At new moon, you can't see the lit part: the Moon is almost invisible." }
+        - { texte: "The first quarter.", pourquoi: "At first quarter, you only see a lit half." }
+    - texte: "You can hardly see the Moon: the face turned towards us is not lit. What is this phase called?"
+      figure: { type: lune, phases: [nouvelle], sud: true }
+      nom: "The new moon."
+      explication: "At new moon, the Moon is between the Sun and the Earth: its lit half faces the other way."
+      pieges:
+        - { texte: "The full moon.", pourquoi: "At full moon, on the contrary, the whole visible face is lit." }
+        - { texte: "The Moon has disappeared.", pourquoi: "It is still there; it's its lit part you can't see." }
+    - texte: "Seen from Madagascar, the Moon is a lit half-disc, after the new moon. What is this phase called?"
+      figure: { type: lune, phases: [premier-quartier], sud: true }
+      nom: "The first quarter."
+      explication: "The first quarter is a half-Moon, between the new moon and the full moon."
+      pieges:
+        - { texte: "The full moon.", pourquoi: "At full moon, the whole disc is lit, not half." }
+        - { texte: "The waxing crescent.", pourquoi: "The crescent is thinner than half a disc." }
+    - texte: "In which order do these phases come?"
+      figure: { type: lune, phases: [nouvelle, premier-quartier, pleine, dernier-quartier], sud: true }
+      nom: "New moon, first quarter, full moon, last quarter."
+      explication: "The lit part grows from new moon to full moon, then shrinks to the last quarter, and the cycle starts again."
+      pieges:
+        - { texte: "Full moon, first quarter, new moon, last quarter.", pourquoi: "The first quarter comes between the new moon and the full moon, not after the full moon." }
+        - { texte: "New moon, full moon, first quarter, last quarter.", pourquoi: "It doesn't jump from nothing to everything: the first quarter comes before the full moon." }
+    - texte: "How long does one cycle of phases last, from one full moon to the next?"
+      nom: "About 29 and a half days."
+      explication: "A lunar cycle lasts about 29.5 days: a little less than a month."
+      pieges:
+        - { texte: "One day.", pourquoi: "The Moon doesn't go through its phases in a day: the cycle lasts about 29 and a half days." }
+        - { texte: "One year.", pourquoi: "There are about twelve full moons a year: each cycle lasts about 29 and a half days." }
+    - texte: "Why does the Moon change shape during the month?"
+      nom: "It goes round the Earth: we see more or less of its half lit by the Sun."
+      explication: "The Sun always lights half of the Moon. Depending on where it is around the Earth, we see more or less of that half."
+      pieges:
+        - { texte: "The Earth's shadow hides part of the Moon.", pourquoi: "That's a common mistake: the phases don't come from the Earth's shadow." }
+        - { texte: "The Moon grows then shrinks.", pourquoi: "The Moon always stays the same size: it's the lit part we see that changes." }
+    - texte: "After the new moon, the lit part grows every day. What do we call the Moon then?"
+      figure: { type: lune, phases: [premier-croissant], sud: true }
+      nom: "The waxing crescent."
+      explication: "After the new moon, a thin crescent appears and grows every day until the first quarter."
+      pieges:
+        - { texte: "The waning crescent.", pourquoi: "The waning crescent comes just before the new moon, and it shrinks." }
+        - { texte: "The full moon.", pourquoi: "The full moon comes about two weeks after the new moon." }
+    - texte: "In Madagascar, in the southern hemisphere, which letter does the first-quarter Moon look like?"
+      figure: { type: lune, phases: [premier-quartier], sud: true }
+      nom: "A C."
+      explication: "In the southern hemisphere, the first quarter looks like a C. In the northern hemisphere, in France for example, it looks like a D."
+      pieges:
+        - { texte: "A D.", pourquoi: "That's in the northern hemisphere, in France for example. In Madagascar, you see the Moon the other way round." }
+        - { texte: "An O.", pourquoi: "O looks like the full moon, not a half-Moon." }

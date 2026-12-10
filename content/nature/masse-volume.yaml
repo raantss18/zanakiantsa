@@ -1,0 +1,144 @@
+id: masse-volume
+titre: "Peser et mesurer un volume"
+niveau: CM2
+prerequis: [melanges]
+# Programme de sciences et technologie du cycle 3 (BO n° 24 du 11 juin 2026, annexe 2), CM2, « Masse et volume », lu le
+# 2026-12-10 : objectif cité ci-dessous ; voisins : « Effectuer des conversions d'unités de masse (en se limitant à des
+# unités usuelles : tonne, kilogramme, gramme et milligramme) » ; « Mesurer le volume d'un liquide et mesurer celui d'un
+# solide (plein non soluble) par déplacement de liquide » ; « lorsqu'un solide est dissout dans un liquide, le volume
+# total n'est pas nécessairement la somme du volume du solide et du liquide ». CM1 : la masse d'un liquide par la tare ou
+# par la « différence entre la mesure de la masse du récipient vide et celle du récipient plein ».
+# Unités lues le 2026-12-10 sur Wikipédia : « Tonne » (« vaut mille kilogrammes »), « Kilogramme » (kilo, « le millier »),
+# « Milli » (« un millième »), « Litre » (« égale à un décimètre cube », donc 1 mL = 1 cm³). Nombres choisis par l'app.
+programme: { source: c3s, texte: "Mettre en évidence expérimentalement que la masse totale se conserve lors du mélange d’un solide dans un liquide." }
+activite: quiz
+parametres: {}
+idee: "Quand on mélange un solide et un liquide, la masse totale se conserve : rien ne disparaît. Le volume d'un caillou se mesure à l'eau qu'il fait monter. 1 t = 1 000 kg, 1 kg = 1 000 g, 1 g = 1 000 mg."
+phrases:
+  consigne: "Lis la question, calcule si besoin, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Pour une masse : rien ne se perd, on additionne. Pour un volume par l'eau : on soustrait le niveau du début au niveau de la fin."
+  exemple: "Exemple : 100 g d'eau et 5 g de sucre. On fait fondre le sucre dans l'eau. La balance indique 105 g : le sucre est toujours là."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "On dissout 10 g de sel dans 200 g d'eau. Que montre la balance ?"
+    nom: "210 g"
+    explication: "La masse totale se conserve : 200 g + 10 g = 210 g. Le sel dissous est toujours là."
+    pieges:
+      - { texte: "200 g", pourquoi: "Le sel ne disparaît pas en se dissolvant : sa masse compte toujours." }
+      - { texte: "190 g", pourquoi: "On n'enlève rien : on a ajouté 10 g de sel à l'eau." }
+  - texte: "On verse 50 g de sable dans 300 g d'eau. Le sable ne se dissout pas. Quelle est la masse du mélange ?"
+    nom: "350 g"
+    explication: "Que le solide se dissolve ou non, la masse totale se conserve : 300 g + 50 g = 350 g."
+    pieges:
+      - { texte: "300 g", pourquoi: "Le sable au fond de l'eau a toujours sa masse : il faut l'ajouter." }
+      - { texte: "On ne peut pas savoir sans le peser.", pourquoi: "On peut le prévoir : la masse se conserve, on additionne les deux masses." }
+  - texte: "On dissout du sucre dans de l'eau. Le volume final est-il toujours la somme des deux volumes ?"
+    nom: "Pas forcément."
+    explication: "Quand un solide se dissout dans un liquide, le volume total n'est pas forcément la somme des deux volumes. La masse, elle, se conserve."
+    pieges:
+      - { texte: "Oui, toujours.", pourquoi: "C'est vrai pour la masse, pas forcément pour le volume quand le solide se dissout." }
+      - { texte: "Le volume ne change pas du tout.", pourquoi: "On a ajouté du sucre : le volume n'est pas forcément le même qu'au début." }
+  - texte: "Un verre gradué contient 50 mL d'eau. On y plonge un caillou : l'eau monte à 65 mL. Quel est le volume du caillou ?"
+    nom: "15 mL"
+    explication: "Le caillou pousse l'eau : 65 mL − 50 mL = 15 mL. C'est son volume."
+    pieges:
+      - { texte: "65 mL", pourquoi: "65 mL, c'est l'eau et le caillou ensemble. Il faut enlever les 50 mL d'eau." }
+      - { texte: "115 mL", pourquoi: "On n'additionne pas : on cherche ce que le caillou a ajouté, 65 − 50." }
+  - texte: "Le caillou a un volume de 15 mL. Combien cela fait-il en centimètres cubes ?"
+    nom: "15 cm³"
+    explication: "Un litre est un décimètre cube, donc 1 mL = 1 cm³ : 15 mL = 15 cm³."
+    pieges:
+      - { texte: "150 cm³", pourquoi: "1 mL vaut exactement 1 cm³ : on ne multiplie pas par 10." }
+      - { texte: "1 500 cm³", pourquoi: "1 mL vaut exactement 1 cm³ : 15 mL font 15 cm³." }
+  - texte: "Une bouteille vide pèse 120 g. Pleine d'huile, elle pèse 470 g. Quelle est la masse de l'huile ?"
+    nom: "350 g"
+    explication: "On enlève la masse de la bouteille vide : 470 g − 120 g = 350 g d'huile."
+    pieges:
+      - { texte: "470 g", pourquoi: "470 g, c'est la bouteille et l'huile. Il faut enlever la bouteille." }
+      - { texte: "590 g", pourquoi: "On n'additionne pas : la bouteille pleine contient déjà la bouteille vide." }
+  - texte: "Un sac de riz pèse 2 kg. Combien cela fait-il de grammes ?"
+    nom: "2 000 g"
+    explication: "1 kg = 1 000 g, donc 2 kg = 2 000 g."
+    pieges:
+      - { texte: "200 g", pourquoi: "1 kg, c'est 1 000 g, pas 100 g : 2 kg font 2 000 g." }
+      - { texte: "20 000 g", pourquoi: "C'est 10 fois trop : 2 × 1 000 = 2 000 g." }
+  - texte: "Un camion transporte 3 t de sable. Combien cela fait-il de kilogrammes ?"
+    nom: "3 000 kg"
+    explication: "Une tonne vaut 1 000 kg, donc 3 t = 3 000 kg."
+    pieges:
+      - { texte: "300 kg", pourquoi: "1 t, c'est 1 000 kg : 3 t font 3 000 kg." }
+      - { texte: "3 kg", pourquoi: "Une tonne est bien plus lourde qu'un kilogramme : 1 t = 1 000 kg." }
+  - texte: "Une petite graine pèse 500 mg. Combien cela fait-il de grammes ?"
+    nom: "0,5 g"
+    explication: "1 g = 1 000 mg, donc 500 mg, c'est la moitié d'un gramme : 0,5 g."
+    pieges:
+      - { texte: "5 g", pourquoi: "5 g feraient 5 000 mg. 500 mg, c'est moins d'un gramme." }
+      - { texte: "50 g", pourquoi: "Un milligramme est un millième de gramme : 500 mg font 0,5 g." }
+
+en:
+  titre: "Weighing and measuring volume"
+  idee: "When you mix a solid and a liquid, the total mass is conserved: nothing disappears. A stone's volume is measured by how far it makes water rise. 1 t = 1,000 kg, 1 kg = 1,000 g, 1 g = 1,000 mg."
+  phrases:
+    consigne: "Read the question, work it out if needed, then touch the right answer."
+    question: "{texte}"
+    indice: "For a mass: nothing is lost, you add up. For a volume with water: subtract the starting level from the final level."
+    exemple: "Example: 100 g of water and 5 g of sugar. We dissolve the sugar in the water. The scales show 105 g: the sugar is still there."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "We dissolve 10 g of salt in 200 g of water. What do the scales show?"
+      nom: "210 g"
+      explication: "The total mass is conserved: 200 g + 10 g = 210 g. The dissolved salt is still there."
+      pieges:
+        - { texte: "200 g", pourquoi: "Salt doesn't disappear when it dissolves: its mass still counts." }
+        - { texte: "190 g", pourquoi: "Nothing is taken away: we added 10 g of salt to the water." }
+    - texte: "We pour 50 g of sand into 300 g of water. The sand doesn't dissolve. What is the mass of the mixture?"
+      nom: "350 g"
+      explication: "Whether the solid dissolves or not, the total mass is conserved: 300 g + 50 g = 350 g."
+      pieges:
+        - { texte: "300 g", pourquoi: "The sand at the bottom still has its mass: you must add it." }
+        - { texte: "You can't tell without weighing it.", pourquoi: "You can predict it: mass is conserved, so add the two masses." }
+    - texte: "We dissolve sugar in water. Is the final volume always the sum of the two volumes?"
+      nom: "Not necessarily."
+      explication: "When a solid dissolves in a liquid, the total volume is not necessarily the sum of the two volumes. The mass, though, is conserved."
+      pieges:
+        - { texte: "Yes, always.", pourquoi: "That's true for mass, but not necessarily for volume when the solid dissolves." }
+        - { texte: "The volume doesn't change at all.", pourquoi: "We added sugar: the volume isn't necessarily the same as at the start." }
+    - texte: "A measuring glass holds 50 mL of water. We drop in a stone: the water rises to 65 mL. What is the stone's volume?"
+      nom: "15 mL"
+      explication: "The stone pushes the water up: 65 mL − 50 mL = 15 mL. That is its volume."
+      pieges:
+        - { texte: "65 mL", pourquoi: "65 mL is the water and the stone together. Take away the 50 mL of water." }
+        - { texte: "115 mL", pourquoi: "Don't add: we want what the stone added, 65 − 50." }
+    - texte: "The stone has a volume of 15 mL. How much is that in cubic centimetres?"
+      nom: "15 cm³"
+      explication: "A litre is a cubic decimetre, so 1 mL = 1 cm³: 15 mL = 15 cm³."
+      pieges:
+        - { texte: "150 cm³", pourquoi: "1 mL is exactly 1 cm³: don't multiply by 10." }
+        - { texte: "1,500 cm³", pourquoi: "1 mL is exactly 1 cm³: 15 mL is 15 cm³." }
+    - texte: "An empty bottle weighs 120 g. Full of oil, it weighs 470 g. What is the mass of the oil?"
+      nom: "350 g"
+      explication: "Take away the mass of the empty bottle: 470 g − 120 g = 350 g of oil."
+      pieges:
+        - { texte: "470 g", pourquoi: "470 g is the bottle and the oil. You must take the bottle away." }
+        - { texte: "590 g", pourquoi: "Don't add: the full bottle already includes the empty bottle." }
+    - texte: "A bag of rice weighs 2 kg. How many grams is that?"
+      nom: "2,000 g"
+      explication: "1 kg = 1,000 g, so 2 kg = 2,000 g."
+      pieges:
+        - { texte: "200 g", pourquoi: "1 kg is 1,000 g, not 100 g: 2 kg is 2,000 g." }
+        - { texte: "20,000 g", pourquoi: "That's 10 times too much: 2 × 1,000 = 2,000 g." }
+    - texte: "A lorry carries 3 t of sand. How many kilograms is that?"
+      nom: "3,000 kg"
+      explication: "A tonne is 1,000 kg, so 3 t = 3,000 kg."
+      pieges:
+        - { texte: "300 kg", pourquoi: "1 t is 1,000 kg: 3 t is 3,000 kg." }
+        - { texte: "3 kg", pourquoi: "A tonne is much heavier than a kilogram: 1 t = 1,000 kg." }
+    - texte: "A small seed weighs 500 mg. How many grams is that?"
+      nom: "0.5 g"
+      explication: "1 g = 1,000 mg, so 500 mg is half a gram: 0.5 g."
+      pieges:
+        - { texte: "5 g", pourquoi: "5 g would be 5,000 mg. 500 mg is less than a gram." }
+        - { texte: "50 g", pourquoi: "A milligram is a thousandth of a gram: 500 mg is 0.5 g." }

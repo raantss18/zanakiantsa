@@ -47,6 +47,9 @@ import 'inside.dart';
 /// - `corps` (ADR 0103) : le corps dessiné de l'app, fille ou garçon comme l'enfant ; `vue` organes, squelette ou bras ;
 ///   `montre` [parties mises en valeur d'un halo doré] ; `plie` (bras, 0 à 1). Vues `nerveux` et `visage` : ADR 0104.
 /// - `cellule` (ADR 0104) : `sorte` animale, vegetale, bacterie ou deux (animale et végétale côte à côte).
+/// - `lune` (ADR 0121) : `phases` [nouvelle, premier-croissant, premier-quartier, gibbeuse-croissante, pleine,
+///   gibbeuse-decroissante, dernier-quartier, dernier-croissant], dessinées côte à côte, numérotées ou nommées par
+///   `etiquettes` ; `sud: true` : vues de l'hémisphère sud (Madagascar), en miroir de l'hémisphère nord.
 /// - `thales` accepte aussi `papillon: true` et `parallele: false` ; `repere`, `verticales` [x].
 class QuizFigure extends StatelessWidget {
   const QuizFigure(this.spec, {super.key, this.girl = false});
@@ -55,7 +58,7 @@ class QuizFigure extends StatelessWidget {
   final bool girl;
 
   static const types = {'triangle', 'thales', 'rectangle', 'rectangles', 'cercle', 'droite', 'angle', 'repere', 'barres', 'allumettes',
-    'relief', 'cases', 'grille', 'tableau', 'bande', 'carreaux', 'echiquier', 'perles', 'carte', 'corps', 'cellule'};
+    'relief', 'cases', 'grille', 'tableau', 'bande', 'carreaux', 'echiquier', 'perles', 'carte', 'corps', 'cellule', 'lune'};
 
   /// Proportions de la zone de dessin (largeur / hauteur).
   double get aspect => switch (spec['type']) {
@@ -70,6 +73,7 @@ class QuizFigure extends StatelessWidget {
         'perles' => 4.0,
         'grille' => ((spec['colonnes'] as num?) ?? 6) / ((spec['lignes'] as num?) ?? 4),
         'rectangles' => 1.9,
+        'lune' => ((spec['phases'] as List? ?? const []).length * 1.15).clamp(2.6, 4.6).toDouble(),
         _ => 1.6,
       };
 
@@ -252,6 +256,8 @@ class FigurePainter extends CustomPainter {
         _rects(size);
       case 'perles':
         _beads(size);
+      case 'lune':
+        _moons(size);
     }
   }
 
@@ -677,6 +683,46 @@ class FigurePainter extends CustomPainter {
         }
       }
       if (gi < groups.length - 1) x += r * 2.3;
+    }
+  }
+
+  /// Phases de la Lune, côte à côte : disque sombre cerclé, partie éclairée claire. La forme dit la phase, pas la
+  /// couleur seule. Hémisphère nord : la Lune croissante est éclairée à droite ; `sud` : à gauche (Wikipédia « Phase de
+  /// la Lune »).
+  void _moons(Size s) {
+    const names = ['nouvelle', 'premier-croissant', 'premier-quartier', 'gibbeuse-croissante', 'pleine', 'gibbeuse-decroissante', 'dernier-quartier', 'dernier-croissant'];
+    final phases = [for (final p in list('phases')) max(0, names.indexOf('$p'))];
+    if (phases.isEmpty) return;
+    final labels = [for (final l in list('etiquettes')) '$l'];
+    final cellW = s.width / phases.length;
+    final r = min(cellW * 0.36, (s.height - 40) * 0.42);
+    final south = spec['sud'] == true;
+    for (final (i, ph) in phases.indexed) {
+      final o = Offset(cellW * (i + 0.5), (s.height - 34) / 2 + 4);
+      c.drawCircle(o, r, Paint()..color = const Color(0xFF374151));
+      if (ph != 0) {
+        final theta = 2 * pi * ph / 8;
+        final e = r * cos(theta);
+        // Croissante (phases 1 à 3) éclairée à droite dans l'hémisphère nord ; décroissante, à gauche ; au sud, l'inverse.
+        final side = ((ph < 4) != south) ? 1.0 : -1.0;
+        final path = Path();
+        const steps = 40;
+        for (var k = 0; k <= steps; k++) {
+          final t = pi * k / steps;
+          final pt = o + Offset(side * r * sin(t), -r * cos(t));
+          k == 0 ? path.moveTo(pt.dx, pt.dy) : path.lineTo(pt.dx, pt.dy);
+        }
+        for (var k = steps; k >= 0; k--) {
+          final t = pi * k / steps;
+          path.lineTo(o.dx + side * e * sin(t), o.dy - r * cos(t));
+        }
+        c.drawPath(path..close(), Paint()..color = const Color(0xFFFDE68A));
+      }
+      c.drawCircle(o, r, stroke(2.5));
+      // Une Lune seule n'a pas de numéro ; plusieurs sont numérotées (ou nommées par `etiquettes`).
+      if (phases.length > 1 || labels.isNotEmpty) {
+        label(i < labels.length ? labels[i] : '${i + 1}', Offset(o.dx, s.height - 16), size: labels.isEmpty ? 20 : 15);
+      }
     }
   }
 

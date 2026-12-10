@@ -157,6 +157,13 @@ void checkItems(String where, String act, List items, {String? vue}) {
         if (f is Map && f['type'] == 'cellule' && !{'animale', 'vegetale', 'bacterie', 'deux'}.contains(f['sorte'])) {
           fail(w, 'cellule : sorte inconnue « ${f['sorte']} »');
         }
+        if (f is Map && f['type'] == 'lune') {
+          final phases = f['phases'] as List? ?? const [];
+          if (phases.isEmpty) fail(w, 'lune : aucune phase');
+          for (final ph in phases) {
+            if (!moonPhases.contains(ph)) fail(w, 'lune : phase inconnue « $ph »');
+          }
+        }
         if (f is Map && f['type'] == 'carte' && !mapViews.contains(f['vue'] ?? 'monde')) fail(w, 'carte : vue inconnue « ${f['vue']} »');
       }
       for (final t in traps) {
@@ -218,8 +225,14 @@ void checkEnglish(String where, Map<String, dynamic> s) {
 /// Types de figure connus de `lib/activities/figure.dart` (QuizFigure.types).
 const figureTypes = {
   'triangle', 'thales', 'rectangle', 'rectangles', 'cercle', 'droite', 'angle', 'repere', 'barres', 'allumettes', 'relief', 'cases',
-  'grille', 'tableau', 'bande', 'carreaux', 'echiquier', 'perles', 'carte', 'corps', 'cellule',
+  'grille', 'tableau', 'bande', 'carreaux', 'echiquier', 'perles', 'carte', 'corps', 'cellule', 'lune',
 };
+
+/// Phases connues du type `lune` (ADR 0121), dans l'ordre de la lunaison.
+const moonPhases = [
+  'nouvelle', 'premier-croissant', 'premier-quartier', 'gibbeuse-croissante', 'pleine', 'gibbeuse-decroissante',
+  'dernier-quartier', 'dernier-croissant',
+];
 
 /// Vues de `lib/activities/carte.dart` (MapFigure.views).
 const mapViews = {'monde', 'madagascar', 'france', 'europe', 'caraibes', 'ocean-indien', 'suez', 'ormuz', 'asie-sud-est'};

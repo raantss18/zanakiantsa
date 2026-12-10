@@ -106,4 +106,15 @@ void main() {
       }
     });
   }
+
+  // ADR 0121 : les huit phases de la Lune, vues du nord et du sud (Madagascar), se dessinent sans erreur.
+  testWidgets('la Lune : les huit phases, au nord et au sud', (t) async {
+    const phases = ['nouvelle', 'premier-croissant', 'premier-quartier', 'gibbeuse-croissante', 'pleine', 'gibbeuse-decroissante',
+      'dernier-quartier', 'dernier-croissant'];
+    for (final sud in [false, true]) {
+      final spec = <String, dynamic>{'type': 'lune', 'phases': phases, 'sud': sud};
+      await t.pumpWidget(MaterialApp(home: Center(child: SizedBox(width: 760, child: QuizFigure(spec, key: ValueKey(sud))))));
+      expect(t.takeException(), isNull);
+    }
+  });
 }

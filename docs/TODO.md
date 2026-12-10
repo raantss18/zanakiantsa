@@ -13,7 +13,12 @@
 - ✅ « Logique et données » en 5e (ADR 0120) : « Écrire une formule avec une lettre », « Une égalité est-elle vraie ? »,
   « Le contre-exemple » (programme de maths du cycle 4). 537 tests ; formules vérifiées sur l'émulateur (tables
   dessinées, explication d'une erreur, étoile) ; pas encore publié, ⏳ tablettes, ⏳ relecture par un professeur de maths.
-- ⏳ Suivants possibles : « Dessin » n'a qu'une leçon (GS) ; « Échecs » n'a qu'une leçon en 6e, 2de, 1re, terminale.
+- ✅ Sciences du CM (ADR 0121) : « Les ombres et la lumière » (CM1), « Les phases de la Lune » (CM1, nouveau dessin de
+  Lune vu de Madagascar), « Peser et mesurer un volume » (CM2). 539 tests ; Lune vérifiée sur l'émulateur (dessin,
+  explication d'une erreur) et les huit phases dessinées au nord et au sud ; pas encore publié, ⏳ tablettes,
+  ⏳ relecture par un professeur des écoles.
+- ⏳ Suivants possibles : « Nature » au CE2 (deux leçons) ; « Dessin » n'a qu'une leçon (GS) ; « Échecs » n'a qu'une
+  leçon en 6e, 2de, 1re, terminale.
 
 ## 🔄 2026-12-06 — Interface : corps humain plus réaliste, modernisation, convivialité pédagogique (demande d'Antsa)
 
