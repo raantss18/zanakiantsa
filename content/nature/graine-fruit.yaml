@@ -1,0 +1,137 @@
+id: graine-fruit
+titre: "De la graine au fruit"
+niveau: CE2
+prerequis: [plante-besoins]
+# Programme de sciences et technologie du cycle 2 (BO n° 24 du 11 juin 2026, annexe 1), CE2, « Reproduction, croissance
+# et développement », lu le 2026-12-10 (objectif cité ci-dessous).
+# Faits lus le 2026-12-10 sur Wikipédia : « Germination » (début du développement d'une plante à partir d'une graine,
+# avec « absorption d'eau », « jusqu'à émergence de la radicule ») ; « Fruit (botanique) » (« l'organe végétal contenant
+# une ou plusieurs graines », qui « succède à la fleur » ; la tomate, un fruit au sens biologique, appelée « légume » en
+# cuisine) ; « Dispersion des graines » (transport « loin de la plante mère » ; « la gravité, le vent, la projection
+# (balistique), l'eau et les animaux ») ; « Zoochorie » (par les animaux).
+programme: { source: c2s, texte: "Ordonner les étapes de la vie d’une plante à fleurs : de la graine à la plante, de la fleur au fruit (germination de la graine, croissance, formation de la fleur, formation du fruit contenant des graines, dispersion des graines)." }
+activite: quiz
+parametres: {}
+idee: "La graine germe et devient une plante. La plante grandit et fait des fleurs. La fleur devient un fruit, qui contient des graines. Le vent, l'eau ou les animaux emportent ces graines plus loin."
+phrases:
+  consigne: "Lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Pense au cycle : graine, petite plante, plante avec des fleurs, fruit avec des graines, puis de nouveau des graines."
+  exemple: "Exemple : on plante une graine de haricot. Elle germe, la plante grandit, fait des fleurs, puis des gousses avec de nouvelles graines."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Range ces étapes de la vie d'une plante : fleur, graine, fruit."
+    image: "1f331"
+    nom: "graine, fleur, fruit"
+    explication: "La graine germe et donne une plante ; la plante fait une fleur ; la fleur devient un fruit."
+    pieges:
+      - { texte: "fleur, fruit, graine", pourquoi: "Tout commence par une graine : sans graine, pas de plante, donc pas de fleur." }
+      - { texte: "graine, fruit, fleur", pourquoi: "Le fruit vient après la fleur : c'est la fleur qui devient un fruit." }
+  - texte: "Que contient un fruit ?"
+    image: "1f345"
+    nom: "Une ou plusieurs graines."
+    explication: "Le fruit est la partie de la plante qui contient les graines. Coupe une tomate : tu trouves ses graines à l'intérieur."
+    pieges:
+      - { texte: "Des fleurs.", pourquoi: "La fleur vient avant le fruit : c'est elle qui devient le fruit." }
+      - { texte: "Des racines.", pourquoi: "Les racines sont dans la terre, sous la plante. Le fruit contient des graines." }
+  - texte: "De quelle partie de la plante vient le fruit ?"
+    image: "1f338"
+    nom: "De la fleur."
+    explication: "Le fruit succède à la fleur : la fleur se transforme en fruit."
+    pieges:
+      - { texte: "Des racines.", pourquoi: "Les racines puisent l'eau dans la terre ; le fruit vient de la fleur." }
+      - { texte: "Des feuilles.", pourquoi: "Les feuilles ne deviennent pas des fruits : c'est la fleur qui se transforme." }
+  - texte: "Qu'est-ce que la germination ?"
+    nom: "Le moment où la graine commence à pousser."
+    explication: "La germination est le début du développement d'une nouvelle plante à partir d'une graine. La graine absorbe de l'eau, puis une petite racine sort."
+    pieges:
+      - { texte: "Le moment où la fleur s'ouvre.", pourquoi: "La fleur vient bien plus tard. La germination, c'est le tout début, dans la graine." }
+      - { texte: "Le moment où le fruit tombe.", pourquoi: "C'est la fin du cycle. La germination, c'est le départ d'une nouvelle plante." }
+  - texte: "De quoi la graine a-t-elle besoin pour germer ?"
+    nom: "D'eau."
+    explication: "Pour germer, la graine absorbe de l'eau. Une graine bien sèche dans un sachet ne germe pas."
+    pieges:
+      - { texte: "De fleurs.", pourquoi: "La graine n'a pas encore de fleurs : elle en fera bien plus tard." }
+      - { texte: "De rien du tout.", pourquoi: "Une graine sèche reste comme elle est : la germination commence quand elle absorbe de l'eau." }
+  - texte: "Que veut dire « la dispersion des graines » ?"
+    nom: "Les graines sont emportées loin de la plante."
+    explication: "La dispersion, c'est le transport des graines loin de la plante mère, pour que de nouvelles plantes poussent ailleurs."
+    pieges:
+      - { texte: "Les graines restent toutes au pied de la plante.", pourquoi: "C'est l'inverse : disperser, c'est éparpiller les graines, plus loin." }
+      - { texte: "Les graines se transforment en fleurs.", pourquoi: "Une graine donne d'abord une plante ; la dispersion, c'est son voyage." }
+  - texte: "Qui peut transporter les graines loin de la plante ?"
+    nom: "Le vent, l'eau et les animaux."
+    explication: "Les graines voyagent avec le vent, avec l'eau, ou avec les animaux, par exemple un oiseau qui mange un fruit."
+    pieges:
+      - { texte: "Personne : elles ne bougent jamais.", pourquoi: "Elles voyagent : le vent, l'eau et les animaux les emportent." }
+      - { texte: "Seulement les jardiniers.", pourquoi: "Les humains en transportent, mais aussi le vent, l'eau et les animaux." }
+  - texte: "Pour un botaniste, la tomate, qui vient d'une fleur et contient des graines, est…"
+    nom: "Un fruit."
+    explication: "En botanique, un fruit vient de la fleur et contient des graines : la tomate en est un, même si on dit « légume » en cuisine."
+    pieges:
+      - { texte: "Une racine.", pourquoi: "La tomate pousse sur la tige, à la place d'une fleur, pas dans la terre." }
+      - { texte: "Une graine.", pourquoi: "La tomate contient des graines : c'est le fruit qui les porte." }
+
+en:
+  titre: "From seed to fruit"
+  idee: "A seed germinates and becomes a plant. The plant grows and makes flowers. A flower becomes a fruit, which holds seeds. Wind, water or animals carry these seeds further away."
+  phrases:
+    consigne: "Read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Think of the cycle: seed, small plant, plant with flowers, fruit with seeds, then seeds again."
+    exemple: "Example: we plant a bean seed. It germinates, the plant grows, makes flowers, then pods with new seeds."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "Put these stages of a plant's life in order: flower, seed, fruit."
+      image: "1f331"
+      nom: "seed, flower, fruit"
+      explication: "The seed germinates and makes a plant; the plant makes a flower; the flower becomes a fruit."
+      pieges:
+        - { texte: "flower, fruit, seed", pourquoi: "Everything starts with a seed: no seed, no plant, so no flower." }
+        - { texte: "seed, fruit, flower", pourquoi: "The fruit comes after the flower: the flower becomes a fruit." }
+    - texte: "What does a fruit contain?"
+      image: "1f345"
+      nom: "One or more seeds."
+      explication: "The fruit is the part of the plant that holds the seeds. Cut a tomato: you find its seeds inside."
+      pieges:
+        - { texte: "Flowers.", pourquoi: "The flower comes before the fruit: it is the flower that becomes the fruit." }
+        - { texte: "Roots.", pourquoi: "Roots are in the soil, under the plant. The fruit holds seeds." }
+    - texte: "Which part of the plant does the fruit come from?"
+      image: "1f338"
+      nom: "The flower."
+      explication: "The fruit follows the flower: the flower turns into a fruit."
+      pieges:
+        - { texte: "The roots.", pourquoi: "Roots draw water from the soil; the fruit comes from the flower." }
+        - { texte: "The leaves.", pourquoi: "Leaves don't become fruit: it is the flower that changes." }
+    - texte: "What is germination?"
+      nom: "When the seed starts to grow."
+      explication: "Germination is the start of a new plant growing from a seed. The seed takes in water, then a little root comes out."
+      pieges:
+        - { texte: "When the flower opens.", pourquoi: "The flower comes much later. Germination is the very start, in the seed." }
+        - { texte: "When the fruit falls.", pourquoi: "That is the end of the cycle. Germination is the start of a new plant." }
+    - texte: "What does a seed need to germinate?"
+      nom: "Water."
+      explication: "To germinate, the seed takes in water. A dry seed in a packet doesn't germinate."
+      pieges:
+        - { texte: "Flowers.", pourquoi: "The seed has no flowers yet: it will make them much later." }
+        - { texte: "Nothing at all.", pourquoi: "A dry seed stays as it is: germination starts when it takes in water." }
+    - texte: "What does “seed dispersal” mean?"
+      nom: "Seeds are carried far from the plant."
+      explication: "Dispersal is seeds being carried away from the parent plant, so new plants grow elsewhere."
+      pieges:
+        - { texte: "All the seeds stay at the foot of the plant.", pourquoi: "It's the reverse: to disperse is to scatter the seeds further away." }
+        - { texte: "Seeds turn into flowers.", pourquoi: "A seed first makes a plant; dispersal is its journey." }
+    - texte: "What can carry seeds far from the plant?"
+      nom: "Wind, water and animals."
+      explication: "Seeds travel with the wind, with water, or with animals, for example a bird that eats a fruit."
+      pieges:
+        - { texte: "Nothing: they never move.", pourquoi: "They travel: wind, water and animals carry them." }
+        - { texte: "Only gardeners.", pourquoi: "People carry some, but so do wind, water and animals." }
+    - texte: "For a botanist, a tomato, which comes from a flower and holds seeds, is…"
+      nom: "A fruit."
+      explication: "In botany, a fruit comes from a flower and holds seeds: a tomato is one, even if we call it a vegetable in cooking."
+      pieges:
+        - { texte: "A root.", pourquoi: "A tomato grows on the stem, where a flower was, not in the soil." }
+        - { texte: "A seed.", pourquoi: "A tomato holds seeds: it is the fruit that carries them." }

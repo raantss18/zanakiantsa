@@ -17,8 +17,10 @@
   Lune vu de Madagascar), « Peser et mesurer un volume » (CM2). 539 tests ; Lune vérifiée sur l'émulateur (dessin,
   explication d'une erreur) et les huit phases dessinées au nord et au sud ; pas encore publié, ⏳ tablettes,
   ⏳ relecture par un professeur des écoles.
-- ⏳ Suivants possibles : « Nature » au CE2 (deux leçons) ; « Dessin » n'a qu'une leçon (GS) ; « Échecs » n'a qu'une
-  leçon en 6e, 2de, 1re, terminale.
+- ✅ Sciences du CE2 (ADR 0122) : « De la graine au fruit », « Larves, métamorphoses et mues », « Ailes, pattes et
+  nageoires ». 539 tests ; leçon des larves vérifiée sur l'émulateur (image, explication d'une erreur) ; pas encore
+  publié, ⏳ tablettes, ⏳ relecture par un professeur des écoles.
+- ⏳ Suivants possibles : « Dessin » n'a qu'une leçon (GS) ; « Échecs » n'a qu'une leçon en 6e, 2de, 1re, terminale.
 
 ## 🔄 2026-12-06 — Interface : corps humain plus réaliste, modernisation, convivialité pédagogique (demande d'Antsa)
 

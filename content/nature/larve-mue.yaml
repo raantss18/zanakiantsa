@@ -1,0 +1,138 @@
+id: larve-mue
+titre: "Larves, métamorphoses et mues"
+niveau: CE2
+prerequis: [cycle]
+# Programme de sciences et technologie du cycle 2 (BO n° 24 du 11 juin 2026, annexe 1), CE2, « Reproduction, croissance
+# et développement », lu le 2026-12-10 : objectif cité ci-dessous ; exemples du programme : la chenille, le têtard ;
+# croissance continue « chez les mammifères », discontinue « chez les insectes ».
+# Faits lus le 2026-12-10 sur Wikipédia : « Têtard » (« larve d'amphibien » ; à la sortie de l'œuf, pas encore de pattes,
+# « une queue natatoire ») ; « Métamorphose (biologie) » (« passage d'une forme larvaire à une forme juvénile ou
+# adulte ») ; « Chrysalide » (entre la chenille et le papillon ; elle « ne peut se déplacer ni se nourrir ») ; « Mue des
+# arthropodes » (squelette externe « inextensible » ; la mue permet « de grandir en taille » ; l'ancienne carapace
+# abandonnée « s'appelle l'exuvie »).
+programme: { source: c2s, texte: "Distinguer chez les animaux les formes juvénile, larvaire et adulte, à partir d’exemples. Distinguer les modalités de croissance continue (sans mue) et discontinue (avec des mues)." }
+activite: quiz
+parametres: {}
+idee: "Certains petits ne ressemblent pas à leurs parents : ce sont des larves, comme le têtard ou la chenille. Ils se transforment : c'est la métamorphose. Les insectes grandissent en changeant de carapace : la mue."
+phrases:
+  consigne: "Lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Le petit ressemble-t-il déjà à l'adulte ? Si non, c'est une larve, qui se transformera."
+  exemple: "Exemple : le têtard nage avec sa queue et n'a pas de pattes. Il ne ressemble pas à la grenouille : c'est une larve. Il se transformera en grenouille."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Qu'est-ce que le têtard ?"
+    image: "1f438"
+    nom: "La larve de la grenouille."
+    explication: "Le têtard est une larve d'amphibien : il deviendra grenouille."
+    pieges:
+      - { texte: "Un petit poisson.", pourquoi: "Il nage comme un poisson, mais c'est une larve : il deviendra une grenouille." }
+      - { texte: "La grenouille adulte.", pourquoi: "L'adulte a des pattes et pas de queue. Le têtard est la larve." }
+  - texte: "À la sortie de l'œuf, comment le têtard se déplace-t-il ?"
+    nom: "Il nage avec sa queue."
+    explication: "Le têtard n'a pas encore de pattes : il nage grâce à sa queue."
+    pieges:
+      - { texte: "Il saute avec ses pattes.", pourquoi: "À la sortie de l'œuf, il n'a pas encore de pattes." }
+      - { texte: "Il vole.", pourquoi: "Le têtard vit dans l'eau et n'a pas d'ailes : il nage." }
+  - texte: "La larve se transforme beaucoup pour devenir adulte. Comment s'appelle cette transformation ?"
+    nom: "La métamorphose."
+    explication: "La métamorphose est le passage de la forme larvaire à la forme adulte, comme du têtard à la grenouille."
+    pieges:
+      - { texte: "La germination.", pourquoi: "La germination, c'est une graine qui commence à pousser, chez les plantes." }
+      - { texte: "La digestion.", pourquoi: "La digestion transforme les aliments, pas le corps de l'animal." }
+  - texte: "Dans quel ordre vit le papillon ?"
+    image: "1f98b"
+    nom: "œuf, chenille, chrysalide, papillon"
+    explication: "De l'œuf sort la chenille ; elle devient chrysalide ; de la chrysalide sort le papillon."
+    pieges:
+      - { texte: "œuf, papillon, chenille, chrysalide", pourquoi: "Le papillon est l'adulte : il vient en dernier." }
+      - { texte: "chenille, œuf, papillon, chrysalide", pourquoi: "Tout commence par l'œuf ; la chrysalide vient avant le papillon." }
+  - texte: "Pendant qu'elle est chrysalide, que fait le futur papillon ?"
+    nom: "Elle ne bouge pas et ne mange pas : son corps se transforme."
+    explication: "La chrysalide ne peut ni se déplacer ni se nourrir : à l'intérieur, la chenille devient papillon."
+    pieges:
+      - { texte: "Elle mange beaucoup de feuilles.", pourquoi: "C'est la chenille qui mange. La chrysalide ne se nourrit pas." }
+      - { texte: "Elle vole de fleur en fleur.", pourquoi: "Voler, c'est le papillon, après la chrysalide." }
+  - texte: "La carapace d'un insecte ne grandit pas. Comment fait-il pour grandir ?"
+    image: "1f41b"
+    nom: "Il change de carapace : c'est la mue."
+    explication: "L'insecte quitte sa carapace devenue trop petite : en changeant de carapace, il peut grandir. C'est la mue."
+    pieges:
+      - { texte: "Sa carapace s'étire peu à peu.", pourquoi: "La carapace ne s'étire pas : l'insecte doit en changer." }
+      - { texte: "Il ne grandit jamais.", pourquoi: "Il grandit, mais par étapes, à chaque mue." }
+  - texte: "Un chaton grandit petit à petit, sans changer de peau d'un coup. Comment est sa croissance ?"
+    nom: "Continue, sans mue."
+    explication: "Chez les mammifères comme le chat, la croissance est continue : pas de mue."
+    pieges:
+      - { texte: "Avec des mues, comme les insectes.", pourquoi: "Les mues, c'est chez les insectes. Le chaton grandit sans mue." }
+      - { texte: "Avec une métamorphose.", pourquoi: "Le chaton ressemble déjà à un chat : il n'a pas de métamorphose." }
+  - texte: "Comment s'appelle la vieille carapace laissée par un insecte après sa mue ?"
+    nom: "L'exuvie."
+    explication: "La vieille carapace, devenue trop petite et abandonnée, s'appelle l'exuvie."
+    pieges:
+      - { texte: "La chrysalide.", pourquoi: "La chrysalide est une étape de la vie du papillon, pas une carapace abandonnée." }
+      - { texte: "La larve.", pourquoi: "La larve est un animal vivant ; l'exuvie est sa vieille carapace vide." }
+
+en:
+  titre: "Larvae, metamorphosis and moulting"
+  idee: "Some young don't look like their parents: they are larvae, like the tadpole or the caterpillar. They transform: that is metamorphosis. Insects grow by changing their hard skin: moulting."
+  phrases:
+    consigne: "Read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Does the young animal already look like the adult? If not, it is a larva, which will transform."
+    exemple: "Example: the tadpole swims with its tail and has no legs. It doesn't look like a frog: it is a larva. It will turn into a frog."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "What is a tadpole?"
+      image: "1f438"
+      nom: "The larva of the frog."
+      explication: "The tadpole is an amphibian larva: it will become a frog."
+      pieges:
+        - { texte: "A little fish.", pourquoi: "It swims like a fish, but it is a larva: it will become a frog." }
+        - { texte: "The adult frog.", pourquoi: "The adult has legs and no tail. The tadpole is the larva." }
+    - texte: "When it comes out of the egg, how does the tadpole move?"
+      nom: "It swims with its tail."
+      explication: "The tadpole has no legs yet: it swims with its tail."
+      pieges:
+        - { texte: "It jumps with its legs.", pourquoi: "When it comes out of the egg, it has no legs yet." }
+        - { texte: "It flies.", pourquoi: "The tadpole lives in water and has no wings: it swims." }
+    - texte: "The larva changes a lot to become an adult. What is this change called?"
+      nom: "Metamorphosis."
+      explication: "Metamorphosis is the change from the larval form to the adult form, like from tadpole to frog."
+      pieges:
+        - { texte: "Germination.", pourquoi: "Germination is a seed starting to grow, in plants." }
+        - { texte: "Digestion.", pourquoi: "Digestion changes food, not the animal's body." }
+    - texte: "In which order does a butterfly live?"
+      image: "1f98b"
+      nom: "egg, caterpillar, chrysalis, butterfly"
+      explication: "The caterpillar comes out of the egg; it becomes a chrysalis; the butterfly comes out of the chrysalis."
+      pieges:
+        - { texte: "egg, butterfly, caterpillar, chrysalis", pourquoi: "The butterfly is the adult: it comes last." }
+        - { texte: "caterpillar, egg, butterfly, chrysalis", pourquoi: "Everything starts with the egg; the chrysalis comes before the butterfly." }
+    - texte: "While it is a chrysalis, what does the future butterfly do?"
+      nom: "It doesn't move or eat: its body is changing."
+      explication: "The chrysalis can neither move nor feed: inside, the caterpillar becomes a butterfly."
+      pieges:
+        - { texte: "It eats lots of leaves.", pourquoi: "The caterpillar eats. The chrysalis doesn't feed." }
+        - { texte: "It flies from flower to flower.", pourquoi: "Flying is the butterfly, after the chrysalis." }
+    - texte: "An insect's hard skin doesn't grow. How does it grow bigger?"
+      image: "1f41b"
+      nom: "It changes its hard skin: that is moulting."
+      explication: "The insect leaves its hard skin when it gets too small: by changing it, it can grow. That is moulting."
+      pieges:
+        - { texte: "Its hard skin slowly stretches.", pourquoi: "The hard skin doesn't stretch: the insect must change it." }
+        - { texte: "It never grows.", pourquoi: "It grows, but in steps, at each moult." }
+    - texte: "A kitten grows little by little, without suddenly changing its skin. What is its growth like?"
+      nom: "Continuous, without moulting."
+      explication: "In mammals like the cat, growth is continuous: there is no moulting."
+      pieges:
+        - { texte: "With moults, like insects.", pourquoi: "Moulting is for insects. The kitten grows without moulting." }
+        - { texte: "With a metamorphosis.", pourquoi: "The kitten already looks like a cat: it has no metamorphosis." }
+    - texte: "What is the old hard skin left by an insect after moulting called?"
+      nom: "The exuvia."
+      explication: "The old hard skin, too small and left behind, is called the exuvia."
+      pieges:
+        - { texte: "The chrysalis.", pourquoi: "The chrysalis is a stage of the butterfly's life, not an empty skin." }
+        - { texte: "The larva.", pourquoi: "The larva is a living animal; the exuvia is its empty old skin." }

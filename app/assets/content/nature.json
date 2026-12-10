@@ -5270,6 +5270,831 @@
       }
     },
     {
+      "id": "graine-fruit",
+      "titre": "De la graine au fruit",
+      "niveau": "CE2",
+      "prerequis": [
+        "plante-besoins"
+      ],
+      "programme": {
+        "source": "c2s",
+        "texte": "Ordonner les étapes de la vie d’une plante à fleurs : de la graine à la plante, de la fleur au fruit (germination de la graine, croissance, formation de la fleur, formation du fruit contenant des graines, dispersion des graines)."
+      },
+      "activite": "quiz",
+      "parametres": {},
+      "idee": "La graine germe et devient une plante. La plante grandit et fait des fleurs. La fleur devient un fruit, qui contient des graines. Le vent, l'eau ou les animaux emportent ces graines plus loin.",
+      "phrases": {
+        "consigne": "Lis la question, puis touche la bonne réponse.",
+        "question": "{texte}",
+        "indice": "Pense au cycle : graine, petite plante, plante avec des fleurs, fruit avec des graines, puis de nouveau des graines.",
+        "exemple": "Exemple : on plante une graine de haricot. Elle germe, la plante grandit, fait des fleurs, puis des gousses avec de nouvelles graines.",
+        "demonstration": "{explication}",
+        "bravo": "Oui ! {explication}"
+      },
+      "items": [
+        {
+          "texte": "Range ces étapes de la vie d'une plante : fleur, graine, fruit.",
+          "image": "1f331",
+          "nom": "graine, fleur, fruit",
+          "explication": "La graine germe et donne une plante ; la plante fait une fleur ; la fleur devient un fruit.",
+          "pieges": [
+            {
+              "texte": "fleur, fruit, graine",
+              "pourquoi": "Tout commence par une graine : sans graine, pas de plante, donc pas de fleur."
+            },
+            {
+              "texte": "graine, fruit, fleur",
+              "pourquoi": "Le fruit vient après la fleur : c'est la fleur qui devient un fruit."
+            }
+          ]
+        },
+        {
+          "texte": "Que contient un fruit ?",
+          "image": "1f345",
+          "nom": "Une ou plusieurs graines.",
+          "explication": "Le fruit est la partie de la plante qui contient les graines. Coupe une tomate : tu trouves ses graines à l'intérieur.",
+          "pieges": [
+            {
+              "texte": "Des fleurs.",
+              "pourquoi": "La fleur vient avant le fruit : c'est elle qui devient le fruit."
+            },
+            {
+              "texte": "Des racines.",
+              "pourquoi": "Les racines sont dans la terre, sous la plante. Le fruit contient des graines."
+            }
+          ]
+        },
+        {
+          "texte": "De quelle partie de la plante vient le fruit ?",
+          "image": "1f338",
+          "nom": "De la fleur.",
+          "explication": "Le fruit succède à la fleur : la fleur se transforme en fruit.",
+          "pieges": [
+            {
+              "texte": "Des racines.",
+              "pourquoi": "Les racines puisent l'eau dans la terre ; le fruit vient de la fleur."
+            },
+            {
+              "texte": "Des feuilles.",
+              "pourquoi": "Les feuilles ne deviennent pas des fruits : c'est la fleur qui se transforme."
+            }
+          ]
+        },
+        {
+          "texte": "Qu'est-ce que la germination ?",
+          "nom": "Le moment où la graine commence à pousser.",
+          "explication": "La germination est le début du développement d'une nouvelle plante à partir d'une graine. La graine absorbe de l'eau, puis une petite racine sort.",
+          "pieges": [
+            {
+              "texte": "Le moment où la fleur s'ouvre.",
+              "pourquoi": "La fleur vient bien plus tard. La germination, c'est le tout début, dans la graine."
+            },
+            {
+              "texte": "Le moment où le fruit tombe.",
+              "pourquoi": "C'est la fin du cycle. La germination, c'est le départ d'une nouvelle plante."
+            }
+          ]
+        },
+        {
+          "texte": "De quoi la graine a-t-elle besoin pour germer ?",
+          "nom": "D'eau.",
+          "explication": "Pour germer, la graine absorbe de l'eau. Une graine bien sèche dans un sachet ne germe pas.",
+          "pieges": [
+            {
+              "texte": "De fleurs.",
+              "pourquoi": "La graine n'a pas encore de fleurs : elle en fera bien plus tard."
+            },
+            {
+              "texte": "De rien du tout.",
+              "pourquoi": "Une graine sèche reste comme elle est : la germination commence quand elle absorbe de l'eau."
+            }
+          ]
+        },
+        {
+          "texte": "Que veut dire « la dispersion des graines » ?",
+          "nom": "Les graines sont emportées loin de la plante.",
+          "explication": "La dispersion, c'est le transport des graines loin de la plante mère, pour que de nouvelles plantes poussent ailleurs.",
+          "pieges": [
+            {
+              "texte": "Les graines restent toutes au pied de la plante.",
+              "pourquoi": "C'est l'inverse : disperser, c'est éparpiller les graines, plus loin."
+            },
+            {
+              "texte": "Les graines se transforment en fleurs.",
+              "pourquoi": "Une graine donne d'abord une plante ; la dispersion, c'est son voyage."
+            }
+          ]
+        },
+        {
+          "texte": "Qui peut transporter les graines loin de la plante ?",
+          "nom": "Le vent, l'eau et les animaux.",
+          "explication": "Les graines voyagent avec le vent, avec l'eau, ou avec les animaux, par exemple un oiseau qui mange un fruit.",
+          "pieges": [
+            {
+              "texte": "Personne : elles ne bougent jamais.",
+              "pourquoi": "Elles voyagent : le vent, l'eau et les animaux les emportent."
+            },
+            {
+              "texte": "Seulement les jardiniers.",
+              "pourquoi": "Les humains en transportent, mais aussi le vent, l'eau et les animaux."
+            }
+          ]
+        },
+        {
+          "texte": "Pour un botaniste, la tomate, qui vient d'une fleur et contient des graines, est…",
+          "nom": "Un fruit.",
+          "explication": "En botanique, un fruit vient de la fleur et contient des graines : la tomate en est un, même si on dit « légume » en cuisine.",
+          "pieges": [
+            {
+              "texte": "Une racine.",
+              "pourquoi": "La tomate pousse sur la tige, à la place d'une fleur, pas dans la terre."
+            },
+            {
+              "texte": "Une graine.",
+              "pourquoi": "La tomate contient des graines : c'est le fruit qui les porte."
+            }
+          ]
+        }
+      ],
+      "en": {
+        "titre": "From seed to fruit",
+        "idee": "A seed germinates and becomes a plant. The plant grows and makes flowers. A flower becomes a fruit, which holds seeds. Wind, water or animals carry these seeds further away.",
+        "phrases": {
+          "consigne": "Read the question, then touch the right answer.",
+          "question": "{texte}",
+          "indice": "Think of the cycle: seed, small plant, plant with flowers, fruit with seeds, then seeds again.",
+          "exemple": "Example: we plant a bean seed. It germinates, the plant grows, makes flowers, then pods with new seeds.",
+          "demonstration": "{explication}",
+          "bravo": "Yes! {explication}"
+        },
+        "items": [
+          {
+            "texte": "Put these stages of a plant's life in order: flower, seed, fruit.",
+            "image": "1f331",
+            "nom": "seed, flower, fruit",
+            "explication": "The seed germinates and makes a plant; the plant makes a flower; the flower becomes a fruit.",
+            "pieges": [
+              {
+                "texte": "flower, fruit, seed",
+                "pourquoi": "Everything starts with a seed: no seed, no plant, so no flower."
+              },
+              {
+                "texte": "seed, fruit, flower",
+                "pourquoi": "The fruit comes after the flower: the flower becomes a fruit."
+              }
+            ]
+          },
+          {
+            "texte": "What does a fruit contain?",
+            "image": "1f345",
+            "nom": "One or more seeds.",
+            "explication": "The fruit is the part of the plant that holds the seeds. Cut a tomato: you find its seeds inside.",
+            "pieges": [
+              {
+                "texte": "Flowers.",
+                "pourquoi": "The flower comes before the fruit: it is the flower that becomes the fruit."
+              },
+              {
+                "texte": "Roots.",
+                "pourquoi": "Roots are in the soil, under the plant. The fruit holds seeds."
+              }
+            ]
+          },
+          {
+            "texte": "Which part of the plant does the fruit come from?",
+            "image": "1f338",
+            "nom": "The flower.",
+            "explication": "The fruit follows the flower: the flower turns into a fruit.",
+            "pieges": [
+              {
+                "texte": "The roots.",
+                "pourquoi": "Roots draw water from the soil; the fruit comes from the flower."
+              },
+              {
+                "texte": "The leaves.",
+                "pourquoi": "Leaves don't become fruit: it is the flower that changes."
+              }
+            ]
+          },
+          {
+            "texte": "What is germination?",
+            "nom": "When the seed starts to grow.",
+            "explication": "Germination is the start of a new plant growing from a seed. The seed takes in water, then a little root comes out.",
+            "pieges": [
+              {
+                "texte": "When the flower opens.",
+                "pourquoi": "The flower comes much later. Germination is the very start, in the seed."
+              },
+              {
+                "texte": "When the fruit falls.",
+                "pourquoi": "That is the end of the cycle. Germination is the start of a new plant."
+              }
+            ]
+          },
+          {
+            "texte": "What does a seed need to germinate?",
+            "nom": "Water.",
+            "explication": "To germinate, the seed takes in water. A dry seed in a packet doesn't germinate.",
+            "pieges": [
+              {
+                "texte": "Flowers.",
+                "pourquoi": "The seed has no flowers yet: it will make them much later."
+              },
+              {
+                "texte": "Nothing at all.",
+                "pourquoi": "A dry seed stays as it is: germination starts when it takes in water."
+              }
+            ]
+          },
+          {
+            "texte": "What does “seed dispersal” mean?",
+            "nom": "Seeds are carried far from the plant.",
+            "explication": "Dispersal is seeds being carried away from the parent plant, so new plants grow elsewhere.",
+            "pieges": [
+              {
+                "texte": "All the seeds stay at the foot of the plant.",
+                "pourquoi": "It's the reverse: to disperse is to scatter the seeds further away."
+              },
+              {
+                "texte": "Seeds turn into flowers.",
+                "pourquoi": "A seed first makes a plant; dispersal is its journey."
+              }
+            ]
+          },
+          {
+            "texte": "What can carry seeds far from the plant?",
+            "nom": "Wind, water and animals.",
+            "explication": "Seeds travel with the wind, with water, or with animals, for example a bird that eats a fruit.",
+            "pieges": [
+              {
+                "texte": "Nothing: they never move.",
+                "pourquoi": "They travel: wind, water and animals carry them."
+              },
+              {
+                "texte": "Only gardeners.",
+                "pourquoi": "People carry some, but so do wind, water and animals."
+              }
+            ]
+          },
+          {
+            "texte": "For a botanist, a tomato, which comes from a flower and holds seeds, is…",
+            "nom": "A fruit.",
+            "explication": "In botany, a fruit comes from a flower and holds seeds: a tomato is one, even if we call it a vegetable in cooking.",
+            "pieges": [
+              {
+                "texte": "A root.",
+                "pourquoi": "A tomato grows on the stem, where a flower was, not in the soil."
+              },
+              {
+                "texte": "A seed.",
+                "pourquoi": "A tomato holds seeds: it is the fruit that carries them."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "larve-mue",
+      "titre": "Larves, métamorphoses et mues",
+      "niveau": "CE2",
+      "prerequis": [
+        "cycle"
+      ],
+      "programme": {
+        "source": "c2s",
+        "texte": "Distinguer chez les animaux les formes juvénile, larvaire et adulte, à partir d’exemples. Distinguer les modalités de croissance continue (sans mue) et discontinue (avec des mues)."
+      },
+      "activite": "quiz",
+      "parametres": {},
+      "idee": "Certains petits ne ressemblent pas à leurs parents : ce sont des larves, comme le têtard ou la chenille. Ils se transforment : c'est la métamorphose. Les insectes grandissent en changeant de carapace : la mue.",
+      "phrases": {
+        "consigne": "Lis la question, puis touche la bonne réponse.",
+        "question": "{texte}",
+        "indice": "Le petit ressemble-t-il déjà à l'adulte ? Si non, c'est une larve, qui se transformera.",
+        "exemple": "Exemple : le têtard nage avec sa queue et n'a pas de pattes. Il ne ressemble pas à la grenouille : c'est une larve. Il se transformera en grenouille.",
+        "demonstration": "{explication}",
+        "bravo": "Oui ! {explication}"
+      },
+      "items": [
+        {
+          "texte": "Qu'est-ce que le têtard ?",
+          "image": "1f438",
+          "nom": "La larve de la grenouille.",
+          "explication": "Le têtard est une larve d'amphibien : il deviendra grenouille.",
+          "pieges": [
+            {
+              "texte": "Un petit poisson.",
+              "pourquoi": "Il nage comme un poisson, mais c'est une larve : il deviendra une grenouille."
+            },
+            {
+              "texte": "La grenouille adulte.",
+              "pourquoi": "L'adulte a des pattes et pas de queue. Le têtard est la larve."
+            }
+          ]
+        },
+        {
+          "texte": "À la sortie de l'œuf, comment le têtard se déplace-t-il ?",
+          "nom": "Il nage avec sa queue.",
+          "explication": "Le têtard n'a pas encore de pattes : il nage grâce à sa queue.",
+          "pieges": [
+            {
+              "texte": "Il saute avec ses pattes.",
+              "pourquoi": "À la sortie de l'œuf, il n'a pas encore de pattes."
+            },
+            {
+              "texte": "Il vole.",
+              "pourquoi": "Le têtard vit dans l'eau et n'a pas d'ailes : il nage."
+            }
+          ]
+        },
+        {
+          "texte": "La larve se transforme beaucoup pour devenir adulte. Comment s'appelle cette transformation ?",
+          "nom": "La métamorphose.",
+          "explication": "La métamorphose est le passage de la forme larvaire à la forme adulte, comme du têtard à la grenouille.",
+          "pieges": [
+            {
+              "texte": "La germination.",
+              "pourquoi": "La germination, c'est une graine qui commence à pousser, chez les plantes."
+            },
+            {
+              "texte": "La digestion.",
+              "pourquoi": "La digestion transforme les aliments, pas le corps de l'animal."
+            }
+          ]
+        },
+        {
+          "texte": "Dans quel ordre vit le papillon ?",
+          "image": "1f98b",
+          "nom": "œuf, chenille, chrysalide, papillon",
+          "explication": "De l'œuf sort la chenille ; elle devient chrysalide ; de la chrysalide sort le papillon.",
+          "pieges": [
+            {
+              "texte": "œuf, papillon, chenille, chrysalide",
+              "pourquoi": "Le papillon est l'adulte : il vient en dernier."
+            },
+            {
+              "texte": "chenille, œuf, papillon, chrysalide",
+              "pourquoi": "Tout commence par l'œuf ; la chrysalide vient avant le papillon."
+            }
+          ]
+        },
+        {
+          "texte": "Pendant qu'elle est chrysalide, que fait le futur papillon ?",
+          "nom": "Elle ne bouge pas et ne mange pas : son corps se transforme.",
+          "explication": "La chrysalide ne peut ni se déplacer ni se nourrir : à l'intérieur, la chenille devient papillon.",
+          "pieges": [
+            {
+              "texte": "Elle mange beaucoup de feuilles.",
+              "pourquoi": "C'est la chenille qui mange. La chrysalide ne se nourrit pas."
+            },
+            {
+              "texte": "Elle vole de fleur en fleur.",
+              "pourquoi": "Voler, c'est le papillon, après la chrysalide."
+            }
+          ]
+        },
+        {
+          "texte": "La carapace d'un insecte ne grandit pas. Comment fait-il pour grandir ?",
+          "image": "1f41b",
+          "nom": "Il change de carapace : c'est la mue.",
+          "explication": "L'insecte quitte sa carapace devenue trop petite : en changeant de carapace, il peut grandir. C'est la mue.",
+          "pieges": [
+            {
+              "texte": "Sa carapace s'étire peu à peu.",
+              "pourquoi": "La carapace ne s'étire pas : l'insecte doit en changer."
+            },
+            {
+              "texte": "Il ne grandit jamais.",
+              "pourquoi": "Il grandit, mais par étapes, à chaque mue."
+            }
+          ]
+        },
+        {
+          "texte": "Un chaton grandit petit à petit, sans changer de peau d'un coup. Comment est sa croissance ?",
+          "nom": "Continue, sans mue.",
+          "explication": "Chez les mammifères comme le chat, la croissance est continue : pas de mue.",
+          "pieges": [
+            {
+              "texte": "Avec des mues, comme les insectes.",
+              "pourquoi": "Les mues, c'est chez les insectes. Le chaton grandit sans mue."
+            },
+            {
+              "texte": "Avec une métamorphose.",
+              "pourquoi": "Le chaton ressemble déjà à un chat : il n'a pas de métamorphose."
+            }
+          ]
+        },
+        {
+          "texte": "Comment s'appelle la vieille carapace laissée par un insecte après sa mue ?",
+          "nom": "L'exuvie.",
+          "explication": "La vieille carapace, devenue trop petite et abandonnée, s'appelle l'exuvie.",
+          "pieges": [
+            {
+              "texte": "La chrysalide.",
+              "pourquoi": "La chrysalide est une étape de la vie du papillon, pas une carapace abandonnée."
+            },
+            {
+              "texte": "La larve.",
+              "pourquoi": "La larve est un animal vivant ; l'exuvie est sa vieille carapace vide."
+            }
+          ]
+        }
+      ],
+      "en": {
+        "titre": "Larvae, metamorphosis and moulting",
+        "idee": "Some young don't look like their parents: they are larvae, like the tadpole or the caterpillar. They transform: that is metamorphosis. Insects grow by changing their hard skin: moulting.",
+        "phrases": {
+          "consigne": "Read the question, then touch the right answer.",
+          "question": "{texte}",
+          "indice": "Does the young animal already look like the adult? If not, it is a larva, which will transform.",
+          "exemple": "Example: the tadpole swims with its tail and has no legs. It doesn't look like a frog: it is a larva. It will turn into a frog.",
+          "demonstration": "{explication}",
+          "bravo": "Yes! {explication}"
+        },
+        "items": [
+          {
+            "texte": "What is a tadpole?",
+            "image": "1f438",
+            "nom": "The larva of the frog.",
+            "explication": "The tadpole is an amphibian larva: it will become a frog.",
+            "pieges": [
+              {
+                "texte": "A little fish.",
+                "pourquoi": "It swims like a fish, but it is a larva: it will become a frog."
+              },
+              {
+                "texte": "The adult frog.",
+                "pourquoi": "The adult has legs and no tail. The tadpole is the larva."
+              }
+            ]
+          },
+          {
+            "texte": "When it comes out of the egg, how does the tadpole move?",
+            "nom": "It swims with its tail.",
+            "explication": "The tadpole has no legs yet: it swims with its tail.",
+            "pieges": [
+              {
+                "texte": "It jumps with its legs.",
+                "pourquoi": "When it comes out of the egg, it has no legs yet."
+              },
+              {
+                "texte": "It flies.",
+                "pourquoi": "The tadpole lives in water and has no wings: it swims."
+              }
+            ]
+          },
+          {
+            "texte": "The larva changes a lot to become an adult. What is this change called?",
+            "nom": "Metamorphosis.",
+            "explication": "Metamorphosis is the change from the larval form to the adult form, like from tadpole to frog.",
+            "pieges": [
+              {
+                "texte": "Germination.",
+                "pourquoi": "Germination is a seed starting to grow, in plants."
+              },
+              {
+                "texte": "Digestion.",
+                "pourquoi": "Digestion changes food, not the animal's body."
+              }
+            ]
+          },
+          {
+            "texte": "In which order does a butterfly live?",
+            "image": "1f98b",
+            "nom": "egg, caterpillar, chrysalis, butterfly",
+            "explication": "The caterpillar comes out of the egg; it becomes a chrysalis; the butterfly comes out of the chrysalis.",
+            "pieges": [
+              {
+                "texte": "egg, butterfly, caterpillar, chrysalis",
+                "pourquoi": "The butterfly is the adult: it comes last."
+              },
+              {
+                "texte": "caterpillar, egg, butterfly, chrysalis",
+                "pourquoi": "Everything starts with the egg; the chrysalis comes before the butterfly."
+              }
+            ]
+          },
+          {
+            "texte": "While it is a chrysalis, what does the future butterfly do?",
+            "nom": "It doesn't move or eat: its body is changing.",
+            "explication": "The chrysalis can neither move nor feed: inside, the caterpillar becomes a butterfly.",
+            "pieges": [
+              {
+                "texte": "It eats lots of leaves.",
+                "pourquoi": "The caterpillar eats. The chrysalis doesn't feed."
+              },
+              {
+                "texte": "It flies from flower to flower.",
+                "pourquoi": "Flying is the butterfly, after the chrysalis."
+              }
+            ]
+          },
+          {
+            "texte": "An insect's hard skin doesn't grow. How does it grow bigger?",
+            "image": "1f41b",
+            "nom": "It changes its hard skin: that is moulting.",
+            "explication": "The insect leaves its hard skin when it gets too small: by changing it, it can grow. That is moulting.",
+            "pieges": [
+              {
+                "texte": "Its hard skin slowly stretches.",
+                "pourquoi": "The hard skin doesn't stretch: the insect must change it."
+              },
+              {
+                "texte": "It never grows.",
+                "pourquoi": "It grows, but in steps, at each moult."
+              }
+            ]
+          },
+          {
+            "texte": "A kitten grows little by little, without suddenly changing its skin. What is its growth like?",
+            "nom": "Continuous, without moulting.",
+            "explication": "In mammals like the cat, growth is continuous: there is no moulting.",
+            "pieges": [
+              {
+                "texte": "With moults, like insects.",
+                "pourquoi": "Moulting is for insects. The kitten grows without moulting."
+              },
+              {
+                "texte": "With a metamorphosis.",
+                "pourquoi": "The kitten already looks like a cat: it has no metamorphosis."
+              }
+            ]
+          },
+          {
+            "texte": "What is the old hard skin left by an insect after moulting called?",
+            "nom": "The exuvia.",
+            "explication": "The old hard skin, too small and left behind, is called the exuvia.",
+            "pieges": [
+              {
+                "texte": "The chrysalis.",
+                "pourquoi": "The chrysalis is a stage of the butterfly's life, not an empty skin."
+              },
+              {
+                "texte": "The larva.",
+                "pourquoi": "The larva is a living animal; the exuvia is its empty old skin."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "organes-locomoteurs",
+      "titre": "Ailes, pattes et nageoires",
+      "niveau": "CE2",
+      "prerequis": [
+        "deplacements"
+      ],
+      "programme": {
+        "source": "c2s",
+        "texte": "Décrire les organes locomoteurs et les associer à un mode de locomotion."
+      },
+      "activite": "quiz",
+      "parametres": {},
+      "idee": "Les animaux se déplacent avec des organes faits pour leur milieu : des ailes pour voler dans l'air, des pattes pour marcher, courir ou sauter, des nageoires pour nager dans l'eau.",
+      "phrases": {
+        "consigne": "Lis la question, puis touche la bonne réponse.",
+        "question": "{texte}",
+        "indice": "Pense au milieu de vie : dans l'air, on vole avec des ailes ; sur le sol, on marche avec des pattes ; dans l'eau, on nage avec des nageoires.",
+        "exemple": "Exemple : le poisson vit dans l'eau. Il nage grâce à ses nageoires.",
+        "demonstration": "{explication}",
+        "bravo": "Oui ! {explication}"
+      },
+      "items": [
+        {
+          "texte": "Avec quoi l'oiseau vole-t-il ?",
+          "image": "1f426",
+          "nom": "Avec ses ailes.",
+          "explication": "Les ailes de l'oiseau sont ses organes pour voler dans l'air.",
+          "pieges": [
+            {
+              "texte": "Avec sa queue.",
+              "pourquoi": "Sans ses ailes, l'oiseau ne pourrait pas voler."
+            },
+            {
+              "texte": "Avec ses pattes.",
+              "pourquoi": "Les pattes servent à marcher ou à se poser ; il vole avec ses ailes."
+            }
+          ]
+        },
+        {
+          "texte": "Avec quoi le poisson nage-t-il ?",
+          "image": "1f41f",
+          "nom": "Avec ses nageoires.",
+          "explication": "Les nageoires sont les organes du poisson pour se déplacer dans l'eau.",
+          "pieges": [
+            {
+              "texte": "Avec ses pattes.",
+              "pourquoi": "Le poisson n'a pas de pattes : il a des nageoires."
+            },
+            {
+              "texte": "Avec ses ailes.",
+              "pourquoi": "Les ailes servent à voler dans l'air ; dans l'eau, ce sont des nageoires."
+            }
+          ]
+        },
+        {
+          "texte": "La chauve-souris est un mammifère qui vole. Comment sont faites ses ailes ?",
+          "nom": "D'une peau tendue entre ses doigts et son corps.",
+          "explication": "L'aile de la chauve-souris est une membrane de peau entre le corps, les membres et les doigts. C'est le seul mammifère qui vole vraiment.",
+          "pieges": [
+            {
+              "texte": "De plumes, comme l'oiseau.",
+              "pourquoi": "Les plumes, c'est chez les oiseaux. La chauve-souris a des ailes de peau."
+            },
+            {
+              "texte": "Elle n'a pas d'ailes : elle plane.",
+              "pourquoi": "Elle a de vraies ailes et vole activement, en les battant."
+            }
+          ]
+        },
+        {
+          "texte": "Le phoque est un mammifère qui vit dans la mer. À quoi ressemblent ses pattes ?",
+          "nom": "À des nageoires.",
+          "explication": "Les phoques ont des pattes en forme de nageoires : elles leur servent à nager.",
+          "pieges": [
+            {
+              "texte": "À des ailes.",
+              "pourquoi": "Le phoque ne vole pas : ses pattes sont faites pour nager."
+            },
+            {
+              "texte": "Aux pattes d'un chien.",
+              "pourquoi": "Dans l'eau, des pattes de chien nageraient mal : celles du phoque ont la forme de nageoires."
+            }
+          ]
+        },
+        {
+          "texte": "La sauterelle est un insecte qui saute. Avec quoi saute-t-elle ?",
+          "nom": "Avec ses pattes.",
+          "explication": "Chez l'insecte comme chez les vertébrés, les pattes servent à marcher, à courir ou à sauter.",
+          "pieges": [
+            {
+              "texte": "Avec ses antennes.",
+              "pourquoi": "Les antennes ne servent pas à sauter : la sauterelle saute avec ses pattes."
+            },
+            {
+              "texte": "Avec sa tête.",
+              "pourquoi": "La tête ne sert pas à se déplacer : la sauterelle saute avec ses pattes."
+            }
+          ]
+        },
+        {
+          "texte": "Le papillon, l'oiseau et la chauve-souris ont un organe en commun. Lequel ?",
+          "image": "1f98b",
+          "nom": "Des ailes, pour voler.",
+          "explication": "Ils sont très différents, mais tous les trois ont des ailes : leur organe pour voler dans l'air.",
+          "pieges": [
+            {
+              "texte": "Des plumes.",
+              "pourquoi": "Seul l'oiseau a des plumes. Le point commun, ce sont les ailes."
+            },
+            {
+              "texte": "Des nageoires.",
+              "pourquoi": "Les nageoires servent dans l'eau. Ces trois animaux volent avec des ailes."
+            }
+          ]
+        },
+        {
+          "texte": "Le poisson et le phoque vivent dans l'eau. Que remarque-t-on sur leurs organes pour se déplacer ?",
+          "nom": "Ils ont tous deux une forme de nageoire.",
+          "explication": "Le poisson a des nageoires, le phoque des pattes en forme de nageoires : même milieu, formes qui se ressemblent.",
+          "pieges": [
+            {
+              "texte": "Ils ont tous deux des ailes.",
+              "pourquoi": "Ni l'un ni l'autre ne vole : dans l'eau, ce sont des formes de nageoires."
+            },
+            {
+              "texte": "Ils n'ont rien en commun.",
+              "pourquoi": "Ils vivent dans le même milieu, et leurs organes pour nager se ressemblent."
+            }
+          ]
+        }
+      ],
+      "en": {
+        "titre": "Wings, legs and fins",
+        "idee": "Animals move with body parts suited to where they live: wings to fly in the air, legs to walk, run or jump, fins to swim in water.",
+        "phrases": {
+          "consigne": "Read the question, then touch the right answer.",
+          "question": "{texte}",
+          "indice": "Think of where it lives: in the air, you fly with wings; on the ground, you walk with legs; in water, you swim with fins.",
+          "exemple": "Example: a fish lives in water. It swims with its fins.",
+          "demonstration": "{explication}",
+          "bravo": "Yes! {explication}"
+        },
+        "items": [
+          {
+            "texte": "What does a bird fly with?",
+            "image": "1f426",
+            "nom": "Its wings.",
+            "explication": "A bird's wings are what it uses to fly in the air.",
+            "pieges": [
+              {
+                "texte": "Its tail.",
+                "pourquoi": "Without its wings, a bird couldn't fly."
+              },
+              {
+                "texte": "Its legs.",
+                "pourquoi": "Legs are for walking or landing; it flies with its wings."
+              }
+            ]
+          },
+          {
+            "texte": "What does a fish swim with?",
+            "image": "1f41f",
+            "nom": "Its fins.",
+            "explication": "Fins are what a fish uses to move in water.",
+            "pieges": [
+              {
+                "texte": "Its legs.",
+                "pourquoi": "A fish has no legs: it has fins."
+              },
+              {
+                "texte": "Its wings.",
+                "pourquoi": "Wings are for flying in the air; in water, it's fins."
+              }
+            ]
+          },
+          {
+            "texte": "The bat is a mammal that flies. What are its wings made of?",
+            "nom": "Skin stretched between its fingers and its body.",
+            "explication": "A bat's wing is a membrane of skin between its body, limbs and fingers. It is the only mammal that truly flies.",
+            "pieges": [
+              {
+                "texte": "Feathers, like a bird.",
+                "pourquoi": "Feathers are for birds. The bat has wings of skin."
+              },
+              {
+                "texte": "It has no wings: it glides.",
+                "pourquoi": "It has real wings and flies actively, by flapping them."
+              }
+            ]
+          },
+          {
+            "texte": "The seal is a mammal that lives in the sea. What do its legs look like?",
+            "nom": "Fins.",
+            "explication": "Seals have legs shaped like fins: they use them to swim.",
+            "pieges": [
+              {
+                "texte": "Wings.",
+                "pourquoi": "A seal doesn't fly: its legs are made for swimming."
+              },
+              {
+                "texte": "A dog's legs.",
+                "pourquoi": "In water, dog's legs would swim badly: a seal's are shaped like fins."
+              }
+            ]
+          },
+          {
+            "texte": "A grasshopper is an insect that jumps. What does it jump with?",
+            "nom": "Its legs.",
+            "explication": "In insects as in vertebrates, legs are for walking, running or jumping.",
+            "pieges": [
+              {
+                "texte": "Its antennae.",
+                "pourquoi": "Antennae are not for jumping: the grasshopper jumps with its legs."
+              },
+              {
+                "texte": "Its head.",
+                "pourquoi": "The head isn't for moving: the grasshopper jumps with its legs."
+              }
+            ]
+          },
+          {
+            "texte": "The butterfly, the bird and the bat share one body part. Which one?",
+            "image": "1f98b",
+            "nom": "Wings, to fly.",
+            "explication": "They are very different, but all three have wings: what they use to fly in the air.",
+            "pieges": [
+              {
+                "texte": "Feathers.",
+                "pourquoi": "Only the bird has feathers. What they share is wings."
+              },
+              {
+                "texte": "Fins.",
+                "pourquoi": "Fins are for water. These three animals fly with wings."
+              }
+            ]
+          },
+          {
+            "texte": "The fish and the seal live in water. What do you notice about the parts they move with?",
+            "nom": "Both are shaped like fins.",
+            "explication": "The fish has fins, the seal has legs shaped like fins: same place to live, similar shapes.",
+            "pieges": [
+              {
+                "texte": "Both have wings.",
+                "pourquoi": "Neither flies: in water, they have fin shapes."
+              },
+              {
+                "texte": "They have nothing in common.",
+                "pourquoi": "They live in the same place, and the parts they swim with look alike."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "reseau-alimentaire",
       "titre": "Le réseau alimentaire",
       "niveau": "CM1",

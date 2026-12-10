@@ -1,0 +1,126 @@
+id: organes-locomoteurs
+titre: "Ailes, pattes et nageoires"
+niveau: CE2
+prerequis: [deplacements]
+# Programme de sciences et technologie du cycle 2 (BO n° 24 du 11 juin 2026, annexe 1), CE2, « Locomotion chez les
+# animaux », lu le 2026-12-10 : objectif cité ci-dessous ; voisin : « Décrire les similitudes de forme entre les
+# structures locomotrices et les relier au mode de déplacement dans un milieu de vie donné ». Exemples du programme :
+# « aile d'insecte, d'oiseau et de chauve-souris assurant le vol ; patte d'insecte et de vertébré assurant la marche, la
+# course ou le saut ; nageoire de poisson ou palette natatoire de mammifère aquatique ».
+# Wikipédia, lu le 2026-12-10 : « Chiroptera » (les chauves-souris sont des mammifères, « les seuls mammifères doués du
+# vol actif », avec « une aile formée d'une membrane de peau entre le corps, les membres et les doigts ») ; « Pinnipède »
+# (phoques, otaries, morse : mammifères marins « aux pattes en forme de nageoires »).
+programme: { source: c2s, texte: "Décrire les organes locomoteurs et les associer à un mode de locomotion." }
+activite: quiz
+parametres: {}
+idee: "Les animaux se déplacent avec des organes faits pour leur milieu : des ailes pour voler dans l'air, des pattes pour marcher, courir ou sauter, des nageoires pour nager dans l'eau."
+phrases:
+  consigne: "Lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Pense au milieu de vie : dans l'air, on vole avec des ailes ; sur le sol, on marche avec des pattes ; dans l'eau, on nage avec des nageoires."
+  exemple: "Exemple : le poisson vit dans l'eau. Il nage grâce à ses nageoires."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Avec quoi l'oiseau vole-t-il ?"
+    image: "1f426"
+    nom: "Avec ses ailes."
+    explication: "Les ailes de l'oiseau sont ses organes pour voler dans l'air."
+    pieges:
+      - { texte: "Avec sa queue.", pourquoi: "Sans ses ailes, l'oiseau ne pourrait pas voler." }
+      - { texte: "Avec ses pattes.", pourquoi: "Les pattes servent à marcher ou à se poser ; il vole avec ses ailes." }
+  - texte: "Avec quoi le poisson nage-t-il ?"
+    image: "1f41f"
+    nom: "Avec ses nageoires."
+    explication: "Les nageoires sont les organes du poisson pour se déplacer dans l'eau."
+    pieges:
+      - { texte: "Avec ses pattes.", pourquoi: "Le poisson n'a pas de pattes : il a des nageoires." }
+      - { texte: "Avec ses ailes.", pourquoi: "Les ailes servent à voler dans l'air ; dans l'eau, ce sont des nageoires." }
+  - texte: "La chauve-souris est un mammifère qui vole. Comment sont faites ses ailes ?"
+    nom: "D'une peau tendue entre ses doigts et son corps."
+    explication: "L'aile de la chauve-souris est une membrane de peau entre le corps, les membres et les doigts. C'est le seul mammifère qui vole vraiment."
+    pieges:
+      - { texte: "De plumes, comme l'oiseau.", pourquoi: "Les plumes, c'est chez les oiseaux. La chauve-souris a des ailes de peau." }
+      - { texte: "Elle n'a pas d'ailes : elle plane.", pourquoi: "Elle a de vraies ailes et vole activement, en les battant." }
+  - texte: "Le phoque est un mammifère qui vit dans la mer. À quoi ressemblent ses pattes ?"
+    nom: "À des nageoires."
+    explication: "Les phoques ont des pattes en forme de nageoires : elles leur servent à nager."
+    pieges:
+      - { texte: "À des ailes.", pourquoi: "Le phoque ne vole pas : ses pattes sont faites pour nager." }
+      - { texte: "Aux pattes d'un chien.", pourquoi: "Dans l'eau, des pattes de chien nageraient mal : celles du phoque ont la forme de nageoires." }
+  - texte: "La sauterelle est un insecte qui saute. Avec quoi saute-t-elle ?"
+    nom: "Avec ses pattes."
+    explication: "Chez l'insecte comme chez les vertébrés, les pattes servent à marcher, à courir ou à sauter."
+    pieges:
+      - { texte: "Avec ses antennes.", pourquoi: "Les antennes ne servent pas à sauter : la sauterelle saute avec ses pattes." }
+      - { texte: "Avec sa tête.", pourquoi: "La tête ne sert pas à se déplacer : la sauterelle saute avec ses pattes." }
+  - texte: "Le papillon, l'oiseau et la chauve-souris ont un organe en commun. Lequel ?"
+    image: "1f98b"
+    nom: "Des ailes, pour voler."
+    explication: "Ils sont très différents, mais tous les trois ont des ailes : leur organe pour voler dans l'air."
+    pieges:
+      - { texte: "Des plumes.", pourquoi: "Seul l'oiseau a des plumes. Le point commun, ce sont les ailes." }
+      - { texte: "Des nageoires.", pourquoi: "Les nageoires servent dans l'eau. Ces trois animaux volent avec des ailes." }
+  - texte: "Le poisson et le phoque vivent dans l'eau. Que remarque-t-on sur leurs organes pour se déplacer ?"
+    nom: "Ils ont tous deux une forme de nageoire."
+    explication: "Le poisson a des nageoires, le phoque des pattes en forme de nageoires : même milieu, formes qui se ressemblent."
+    pieges:
+      - { texte: "Ils ont tous deux des ailes.", pourquoi: "Ni l'un ni l'autre ne vole : dans l'eau, ce sont des formes de nageoires." }
+      - { texte: "Ils n'ont rien en commun.", pourquoi: "Ils vivent dans le même milieu, et leurs organes pour nager se ressemblent." }
+
+en:
+  titre: "Wings, legs and fins"
+  idee: "Animals move with body parts suited to where they live: wings to fly in the air, legs to walk, run or jump, fins to swim in water."
+  phrases:
+    consigne: "Read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Think of where it lives: in the air, you fly with wings; on the ground, you walk with legs; in water, you swim with fins."
+    exemple: "Example: a fish lives in water. It swims with its fins."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "What does a bird fly with?"
+      image: "1f426"
+      nom: "Its wings."
+      explication: "A bird's wings are what it uses to fly in the air."
+      pieges:
+        - { texte: "Its tail.", pourquoi: "Without its wings, a bird couldn't fly." }
+        - { texte: "Its legs.", pourquoi: "Legs are for walking or landing; it flies with its wings." }
+    - texte: "What does a fish swim with?"
+      image: "1f41f"
+      nom: "Its fins."
+      explication: "Fins are what a fish uses to move in water."
+      pieges:
+        - { texte: "Its legs.", pourquoi: "A fish has no legs: it has fins." }
+        - { texte: "Its wings.", pourquoi: "Wings are for flying in the air; in water, it's fins." }
+    - texte: "The bat is a mammal that flies. What are its wings made of?"
+      nom: "Skin stretched between its fingers and its body."
+      explication: "A bat's wing is a membrane of skin between its body, limbs and fingers. It is the only mammal that truly flies."
+      pieges:
+        - { texte: "Feathers, like a bird.", pourquoi: "Feathers are for birds. The bat has wings of skin." }
+        - { texte: "It has no wings: it glides.", pourquoi: "It has real wings and flies actively, by flapping them." }
+    - texte: "The seal is a mammal that lives in the sea. What do its legs look like?"
+      nom: "Fins."
+      explication: "Seals have legs shaped like fins: they use them to swim."
+      pieges:
+        - { texte: "Wings.", pourquoi: "A seal doesn't fly: its legs are made for swimming." }
+        - { texte: "A dog's legs.", pourquoi: "In water, dog's legs would swim badly: a seal's are shaped like fins." }
+    - texte: "A grasshopper is an insect that jumps. What does it jump with?"
+      nom: "Its legs."
+      explication: "In insects as in vertebrates, legs are for walking, running or jumping."
+      pieges:
+        - { texte: "Its antennae.", pourquoi: "Antennae are not for jumping: the grasshopper jumps with its legs." }
+        - { texte: "Its head.", pourquoi: "The head isn't for moving: the grasshopper jumps with its legs." }
+    - texte: "The butterfly, the bird and the bat share one body part. Which one?"
+      image: "1f98b"
+      nom: "Wings, to fly."
+      explication: "They are very different, but all three have wings: what they use to fly in the air."
+      pieges:
+        - { texte: "Feathers.", pourquoi: "Only the bird has feathers. What they share is wings." }
+        - { texte: "Fins.", pourquoi: "Fins are for water. These three animals fly with wings." }
+    - texte: "The fish and the seal live in water. What do you notice about the parts they move with?"
+      nom: "Both are shaped like fins."
+      explication: "The fish has fins, the seal has legs shaped like fins: same place to live, similar shapes."
+      pieges:
+        - { texte: "Both have wings.", pourquoi: "Neither flies: in water, they have fin shapes." }
+        - { texte: "They have nothing in common.", pourquoi: "They live in the same place, and the parts they swim with look alike." }
