@@ -185,7 +185,7 @@ toutes les illustrations sont des émojis Twemoji.
    arpèges (do, fa, sol, la mineur) ; vérifié sur l'émulateur, **publié en 1.2.4** (build 2040, 2026-12-01), ⏳ tablettes. Reste : 
    (liaisons et triolets faits, ADR 0114-0115) ; oreille (intervalles, dictée écrite ; rejouer à l'oreille fait) ; accords (septièmes
    autres que sol 7) ; arpèges sur deux octaves ; gamme mineure mélodique ;
-   deux mains (quintes et basse d'Alberti faites) ; legato (nuances et staccato faits, ADR 0116-0117) ; niveau au-dessus (esprit Czerny
+   deux mains (quintes et basse d'Alberti faites) ; (nuances, staccato, legato faits, ADR 0116-0118) ; niveau au-dessus (esprit Czerny
    op. 599, Petit livre d'Anna Magdalena, Burgmüller op. 100).
    ✅ 2026-12-01 (ADR 0094) : gammes mineures (la mineur deux mains, mi et ré mineur harmoniques) ; ♯ qui disparaissait sous la clé
    en paysage corrigé ; vérifié sur l'émulateur, **publié en 1.2.5** (build 2041, 2026-12-06), ⏳ tablettes.
@@ -217,6 +217,9 @@ toutes les illustrations sont des émojis Twemoji.
   ✅ 2026-12-10 (ADR 0117) : le staccato (« mi4. », point du côté opposé à la hampe ; la note compte au relâcher,
   < 250 ms piquée, ≥ 400 ms tenue ; la touche relâchée s'éteint) ; vérifié sur l'émulateur, pas encore publié,
   ⏳ tablettes, seuils à régler avec un enfant ; au vrai piano (micro), la durée n'est pas encore vérifiée.
+  ✅ 2026-12-10 (ADR 0118) : le legato (« (do4 ré4 mi4) », arc du côté des têtes ; sous la liaison, la note suivante
+  avant de lâcher la précédente, 80 ms de marge ; juge du toucher commun avec le staccato) ; vérifié sur l'émulateur à
+  deux doigts, pas encore publié, ⏳ tablettes, marge à régler avec un enfant.
 4. ⏳ **Approches par âge** pour échecs, code et dessin (≤ 7, 8–11, 12+ : jeu et voix / défis courts / théorie).
 5. ✅ **Carte de progression** (ADR 0089) : « Ma carte » dans chaque domaine, chemin classe par classe, « Tu es ici »,
    classe suivante en pointillé ; toucher une étape lance la leçon. Vérifié sur l'émulateur.

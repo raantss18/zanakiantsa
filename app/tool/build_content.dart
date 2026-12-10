@@ -74,7 +74,7 @@ const pieces = {'r', 'b', 'q', 'k', 'n', 'p'};
 /// ADR 0082 : modes de l'activité piano, et airs connus de `lib/core/piano.dart` (melodies).
 // `oreille` (ADR 0096) : l'app joue des notes sans les montrer, l'enfant les retrouve au clavier.
 // `lecture` (ADR 0109) : des notes à la suite sur la partition, sans leur nom (deux portées si elles vont des deux côtés).
-const pianoModes = {'trouver', 'suite', 'lire', 'lecture', 'air', 'rythme', 'accord', 'oreille', 'nuance', 'staccato'};
+const pianoModes = {'trouver', 'suite', 'lire', 'lecture', 'air', 'rythme', 'accord', 'oreille', 'nuance', 'staccato', 'legato'};
 const pianoMelodies = {'clair-de-la-lune', 'frere-jacques'};
 const chessModes = {'etoiles', 'prise', 'echec', 'mat'};
 const requiredPhrases = {'consigne', 'question', 'indice', 'exemple', 'demonstration', 'bravo'};
@@ -320,6 +320,9 @@ Map<String, dynamic> buildTheme(Directory dir) {
               : params['mode'] == 'staccato'
               ? '$c'.split(' ').every((n) => RegExp(r'^(do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\d\.?$').hasMatch(n)) &&
                   '$c'.contains('.') && '$c'.split(' ').any((n) => !n.endsWith('.'))
+              // ADR 0118 : « (do4 ré4 mi4) » = notes liées (au moins une liaison, des notes de hauteurs différentes).
+              : params['mode'] == 'legato'
+              ? legatoOk('$c')
               : params['mode'] == 'accord'
               // ADR 0091 : « do3+do4 mi4:2 » — notes d'un moment liées par +, durée facultative après :.
               ? '$c'.split(' ').every((st) => RegExp(r'^(do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\d(\+(do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\d)*(:(0\.5|1|2|3|4))?$').hasMatch(st))
@@ -540,4 +543,32 @@ bool rhythmOk(String c) {
     d == '|' ? bars.add(0) : bars.last += d == 'M' ? meter : d == 't' ? 1 : double.parse(d.startsWith('s') ? d.substring(1) : d);
   }
   return bars.length >= 2 && bars.every((b) => b == meter);
+}
+
+/// Une cible de legato (ADR 0118) : des notes, des liaisons « ( … ) » d'au moins deux notes, jamais imbriquées, sans
+/// point à l'intérieur ; deux notes liées de même hauteur seraient une liaison de prolongation, pas d'expression.
+bool legatoOk(String c) {
+  var open = false, inside = <String>[], slurs = 0;
+  for (var n in c.split(' ')) {
+    if (n.startsWith('(')) {
+      if (open) return false;
+      open = true;
+      inside = [];
+      n = n.substring(1);
+    }
+    final close = n.endsWith(')');
+    if (close) n = n.substring(0, n.length - 1);
+    if (!RegExp(r'^(do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\d\.?$').hasMatch(n)) return false;
+    if (open) {
+      if (n.endsWith('.')) return false;
+      if (inside.isNotEmpty && inside.last == n) return false;
+      inside.add(n);
+    }
+    if (close) {
+      if (!open || inside.length < 2) return false;
+      open = false;
+      slurs++;
+    }
+  }
+  return !open && slurs > 0;
 }

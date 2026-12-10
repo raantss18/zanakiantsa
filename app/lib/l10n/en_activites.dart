@@ -1,7 +1,9 @@
 /// Traductions anglaises des phrases écrites par le code des activités (explications d'erreurs, analyse des parties…),
 /// ADR 0064. La clé est le texte français exact ; les valeurs variables s'écrivent {nom}.
 const enActivites = <String, String>{
-  // Staccato (ADR 0117).
+  // Staccato (ADR 0117), legato (ADR 0118).
+  'Sous la liaison, pas de silence : enfonce la note suivante avant de lâcher celle-ci.':
+      'Under the slur, no silence: press the next note before letting go of this one.',
   'Le point veut dire : pique la note, relâche tout de suite.': 'The dot means: play the note short, let go straight away.',
   'Pas de point : garde le doigt sur la touche un peu plus longtemps.': 'No dot: keep your finger on the key a little longer.',
   // Piano (ADR 0082)

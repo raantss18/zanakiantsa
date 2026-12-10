@@ -50,8 +50,9 @@ class _PianoActivityState extends State<PianoActivity> {
   int done = 0, errors = 0;
   final taps = <int>[];
 
-  /// Staccato (ADR 0117) : la touche juste enfoncée et quand ; elle compte au relâcher, selon le temps tenu.
-  (int, DateTime)? _down;
+  /// Staccato et legato (ADR 0117, 0118) : le juge du toucher, qui compte les notes à l'enfoncer et au relâcher.
+  late final ArticulationJudge _judge = ArticulationJudge(task);
+  bool get _touch => mode == 'staccato' || mode == 'legato';
 
   /// Ce qu'il faut changer après une note mal tenue (staccato), ou la nuance mal reconnue : écrit, jamais la couleur seule.
   String? _tip;
@@ -257,7 +258,12 @@ class _PianoActivityState extends State<PianoActivity> {
               m,
               a.speech.playWav,
               gain: task.gainOf(i),
-              ms: mode == 'staccato' ? (task.staccato.contains(i) ? 140 : (beat * 480).round() - 40) : null,
+              // Legato (ADR 0118) : la note liée tient un peu après le départ de la suivante, sans silence.
+              ms: _touch
+                  ? (task.staccato.contains(i)
+                        ? 140
+                        : (beat * 480).round() + (task.slurs.contains(i) ? 60 : -40))
+                  : null,
             );
           }
         }
@@ -309,10 +315,16 @@ class _PianoActivityState extends State<PianoActivity> {
       }
       return;
     }
-    // Staccato à l'écran (ADR 0117) : la bonne note compte au relâcher (_keyUp), selon le temps où elle est tenue.
-    if (mode == 'staccato' && !fromMic && task.accepts(done, m)) {
-      _down = (m, DateTime.now());
-      return;
+    // Staccato et legato à l'écran (ADR 0117, 0118) : le juge décide, à l'enfoncer et au relâcher.
+    if (_touch && !fromMic) {
+      final r = _judge.press(m, DateTime.now().millisecondsSinceEpoch);
+      if (r != Touch.wrongNote) {
+        _touched(r);
+        return;
+      }
+    } else if (_touch) {
+      // Au vrai piano, le micro n'entend que la note : le juge avance avec elle.
+      if (task.accepts(done, m)) _judge.done = done + 1;
     }
     if (mode == 'accord') {
       final now = _now;
@@ -349,20 +361,31 @@ class _PianoActivityState extends State<PianoActivity> {
   /// une note sans point se tient.
   void _keyUp(int m) {
     PianoSound.stop(m);
-    final down = _down;
-    if (down == null || down.$1 != m) return;
-    _down = null;
     if (a.busy || a.finished || _playing || a.example && !a.exampleDone || done >= task.notes.length) return;
-    final held = DateTime.now().difference(down.$2).inMilliseconds;
-    final short = task.staccato.contains(done);
-    if (short ? held < staccatoMs : held >= heldMs) {
-      setState(() => _tip = null);
-      _nextStep();
-      return;
+    _touched(_judge.release(m, DateTime.now().millisecondsSinceEpoch));
+  }
+
+  /// Ce que dit le juge : une note de plus, rien, ou une phrase écrite qui dit quoi changer (jamais la couleur seule).
+  void _touched(Touch r) {
+    switch (r) {
+      case Touch.wait || Touch.wrongNote:
+        return;
+      case Touch.next:
+        setState(() => _tip = null);
+        while (done < _judge.done) {
+          _nextStep();
+        }
+        return;
+      case Touch.gap:
+        setState(() {
+          done = _judge.done;
+          _tip = t('Sous la liaison, pas de silence : enfonce la note suivante avant de lâcher celle-ci.');
+        });
+      case Touch.tooLong:
+        setState(() => _tip = t('Le point veut dire : pique la note, relâche tout de suite.'));
+      case Touch.tooShort:
+        setState(() => _tip = t('Pas de point : garde le doigt sur la touche un peu plus longtemps.'));
     }
-    setState(() => _tip = short
-        ? t('Le point veut dire : pique la note, relâche tout de suite.')
-        : t('Pas de point : garde le doigt sur la touche un peu plus longtemps.'));
     _mistake();
   }
 
@@ -383,6 +406,7 @@ class _PianoActivityState extends State<PianoActivity> {
         ..stop()
         ..reset();
       _helped = true;
+      _judge.reset();
       setState(() {
         done = 0;
         errors = 0;
@@ -568,6 +592,7 @@ class _PianoActivityState extends State<PianoActivity> {
                       measureRests: task.measureRests,
                       ties: task.ties,
                       staccato: task.staccato,
+                      slurs: task.slurs,
                       // La nuance s'écrit sous la portée une fois trouvée (avant, c'est elle qu'on cherche).
                       nuance: mode == 'nuance' && reveal ? task.nuance : null,
                       nuanceZone: mode == 'nuance',
@@ -727,7 +752,7 @@ class _PianoActivityState extends State<PianoActivity> {
                 lit: {...shown, ?pressed, for (final i in got) task.notes[i]},
                 wrong: wrong,
                 onKey: _key,
-                onKeyUp: mode == 'staccato' ? _keyUp : null,
+                onKeyUp: _touch ? _keyUp : null,
                 // En paysage, un clavier plus petit mais lisible, sur toute la largeur (demande d'Antsa).
                 height: landscape
                     ? (k.maxHeight * 0.34).clamp(110.0, 190.0)
@@ -1288,6 +1313,7 @@ class ScorePainter extends CustomPainter {
     this.measureRestLabel = '',
     this.ties = const {},
     this.staccato = const {},
+    this.slurs = const {},
     this.nuance,
     this.nuanceZone = false,
   });
@@ -1297,6 +1323,9 @@ class ScorePainter extends CustomPainter {
 
   /// Les notes piquées (ADR 0117) : un point du côté opposé à la hampe.
   final Set<int> staccato;
+
+  /// Les liaisons d'expression (ADR 0118) : un arc du côté des têtes (sous les notes quand les hampes montent).
+  final Set<int> slurs;
 
   /// La nuance (ADR 0116), écrite sous la portée : p ou f sous la première note, ou le soufflet de la première à la
   /// dernière.
@@ -1570,6 +1599,31 @@ class ScorePainter extends CustomPainter {
         c.drawOval(r, head);
       }
       c.restore();
+      // La liaison d'expression (ADR 0118), dessinée avec sa dernière note : du côté des têtes, sous les notes quand les
+      // hampes montent (en.wikipedia.org/wiki/Slur_(music)).
+      if (slurs.contains(i - 1) && !slurs.contains(i)) {
+        var from = i - 1;
+        while (from > 0 && slurs.contains(from - 1)) {
+          from--;
+        }
+        final run = [for (var j = from; j <= i; j++) j];
+        final ys = [for (final j in run) staffOf(notes[j]) - stepOf(notes[j]) * gap / 2];
+        final below = run.map((j) => stepOf(notes[j])).reduce((p, q) => p + q) / run.length < 4;
+        final s = below ? 1.0 : -1.0;
+        final edge = below ? ys.reduce(max) : ys.reduce(min);
+        final x0 = xs[_g(from)], y0 = ys.first + s * gap * 1.0;
+        final y1 = y + s * gap * 1.0;
+        c.drawPath(
+          Path()
+            ..moveTo(x0, y0)
+            ..quadraticBezierTo((x0 + nx) / 2, edge + s * gap * 2.6, nx, y1),
+          Paint()
+            ..color = ink
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = max(2.0, gap * 0.16)
+            ..strokeCap = StrokeCap.round,
+        );
+      }
       // Le point du staccato (ADR 0117) : sur la tête, du côté opposé à la hampe.
       if (staccato.contains(i)) {
         c.drawCircle(Offset(hx, y + (up ? 1 : -1) * gap * 1.2), max(2.5, gap * 0.24), head);

@@ -83,7 +83,8 @@
     "triolet": "https://fr.wikipedia.org/wiki/Triolet_(musique)",
     "liaison": "https://fr.wikipedia.org/wiki/Liaison_de_prolongation",
     "nuance": "https://fr.wikipedia.org/wiki/Nuance_(musique)",
-    "staccato": "https://fr.wikipedia.org/wiki/Staccato"
+    "staccato": "https://fr.wikipedia.org/wiki/Staccato",
+    "legato": "https://fr.wikipedia.org/wiki/Legato"
   },
   "hors_ecole": true,
   "competences": [
@@ -739,6 +740,51 @@
           "exemple": "Listen to the model: the staccato notes are all short, the others sound longer.",
           "demonstration": "Listen carefully: {rep}. Then play it.",
           "bravo": "Well done! Your staccato notes bounce like balls."
+        }
+      }
+    },
+    {
+      "id": "legato",
+      "titre": "Les notes liées : legato",
+      "niveau": "CE1",
+      "prerequis": [
+        "staccato"
+      ],
+      "programme": {
+        "source": "legato",
+        "texte": "Legato : les notes s'enchaînent sans silence ; une liaison (un arc sur des notes de hauteurs différentes) le demande, du côté des têtes de notes."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "legato",
+        "cibles": [
+          "(do4 ré4 mi4)",
+          "(do4 ré4 mi4 fa4 sol4)",
+          "(sol4 fa4 mi4) do4.",
+          "(mi4 fa4 sol4) sol4. sol4.",
+          "do4. do4. (mi4 ré4 do4)",
+          "(do4 ré4) (mi4 fa4) sol4"
+        ]
+      },
+      "idee": "Un arc sur des notes différentes, c'est une liaison : on les joue legato, liées, sans silence entre elles. Enfonce la note suivante avant de lâcher celle d'avant, comme si tes doigts marchaient.",
+      "phrases": {
+        "consigne": "Joue les notes. Sous l'arc, pas de silence : enfonce la note suivante avant de lâcher la précédente.",
+        "question": "Joue : {mot}.",
+        "indice": "Tes doigts marchent : un doigt se lève seulement quand le suivant est posé.",
+        "exemple": "Écoute le modèle : sous l'arc, les notes se suivent sans aucun silence.",
+        "demonstration": "Écoute bien : {rep}. Puis joue-le.",
+        "bravo": "Bravo ! Tes notes chantent sans s'arrêter."
+      },
+      "en": {
+        "titre": "Joined-up notes: legato",
+        "idee": "An arc over different notes is a slur: you play them legato, joined, with no silence between them. Press the next note before letting go of the one before, as if your fingers were walking.",
+        "phrases": {
+          "consigne": "Play the notes. Under the arc, no silence: press the next note before letting go of the previous one.",
+          "question": "Play: {mot}.",
+          "indice": "Your fingers walk: one finger lifts only when the next one is down.",
+          "exemple": "Listen to the model: under the arc, the notes follow each other with no silence at all.",
+          "demonstration": "Listen carefully: {rep}. Then play it.",
+          "bravo": "Well done! Your notes sing without stopping."
         }
       }
     },

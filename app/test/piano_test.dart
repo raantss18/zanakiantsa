@@ -1120,4 +1120,82 @@ void main() {
     await t.pump();
     expect(up, [64]);
   });
+  // ADR 0118 : la liaison d'expression « (do4 ré4 mi4) », jouée legato ; le juge du toucher (staccato et legato).
+  test('legato : lecture, mots, contrôle du contenu, leçon', () {
+    final t = pianoTask('legato', '(do4 ré4 mi4) sol4.');
+    expect(t.notes, [60, 62, 64, 67]);
+    expect(t.slurs, {0, 1});
+    expect(t.staccato, {3});
+    expect(pianoVars('legato', '(do4 ré4 mi4) sol4.')['mot'], 'do, ré, mi liés, sol piqué');
+    expect(pianoVars('legato', 'do4 (ré4 mi4)', english: true)['mot'], 'C, D, E slurred');
+    expect(pianoTask('legato', '(do4 ré4) (mi4 fa4)').slurs, {0, 2});
+    expect(() => pianoTask('legato', '(do4 ré4'), throwsFormatException);
+    expect(() => pianoTask('legato', '(do4) ré4'), throwsFormatException);
+    expect(build.legatoOk('(do4 ré4 mi4) sol4.'), isTrue);
+    expect(build.legatoOk('do4 ré4'), isFalse); // pas de liaison
+    expect(build.legatoOk('(do4 do4)'), isFalse); // même hauteur : une liaison de prolongation
+    expect(build.legatoOk('(do4 ré4. mi4)'), isFalse);
+    expect(build.legatoOk('((do4 ré4) mi4)'), isFalse);
+    final s = skills.firstWhere((s) => s['id'] == 'legato');
+    for (final c in s['parametres']['cibles'] as List) {
+      expect(build.legatoOk(c as String), isTrue, reason: c);
+      expect(pianoTask('legato', c).slurs, isNotEmpty, reason: c);
+    }
+  });
+
+  test('juge du toucher : legato sans silence, staccato court, note tenue', () {
+    // Legato : la suivante enfoncée pendant que la précédente est tenue.
+    var j = ArticulationJudge(pianoTask('legato', '(do4 ré4 mi4)'));
+    expect(j.press(60, 0), Touch.wait);
+    expect(j.press(62, 300), Touch.next);
+    expect(j.release(60, 320), Touch.wait); // l'ancienne touche lâchée après : rien à dire
+    expect(j.press(64, 600), Touch.next);
+    expect(j.release(62, 620), Touch.wait);
+    expect(j.release(64, 900), Touch.next);
+    expect(j.done, 3);
+    // Un tout petit silence est permis ; un vrai silence fait reprendre la note d'avant.
+    j = ArticulationJudge(pianoTask('legato', '(do4 ré4 mi4)'));
+    j.press(60, 0);
+    expect(j.release(60, 300), Touch.next);
+    expect(j.press(62, 300 + legatoGapMs), Touch.wait);
+    expect(j.release(62, 600), Touch.next);
+    expect(j.done, 2);
+    expect(j.press(64, 600 + legatoGapMs + 1), Touch.gap);
+    expect(j.done, 1);
+    // Staccato : relâchée vite, juste ; tenue, trop longue. Sans point : tenue, juste ; trop courte, non.
+    j = ArticulationJudge(pianoTask('staccato', 'do4. ré4'));
+    j.press(60, 0);
+    expect(j.release(60, staccatoMs + 10), Touch.tooLong);
+    expect(j.done, 0);
+    j.press(60, 1000);
+    expect(j.release(60, 1100), Touch.next);
+    j.press(62, 1200);
+    expect(j.release(62, 1300), Touch.tooShort);
+    j.press(62, 1400);
+    expect(j.release(62, 1400 + heldMs), Touch.next);
+    expect(j.done, 2);
+    expect(j.press(65, 2000), Touch.wrongNote);
+    j.reset();
+    expect(j.done, 0);
+  });
+
+  testWidgets('partition : liaisons d\'expression dessinées des deux côtés', (t) async {
+    for (final c in ['(do4 ré4 mi4) sol4.', '(do5 si4 la4)', '(do4 ré4) (mi4 fa4)']) {
+      final task = pianoTask('legato', c);
+      await t.pumpWidget(
+        MaterialApp(
+          home: Center(
+            child: SizedBox(
+              width: 700,
+              height: 210,
+              child: CustomPaint(
+                painter: ScorePainter(notes: task.notes, beats: task.beats, done: 0, staccato: task.staccato, slurs: task.slurs),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(t.takeException(), isNull, reason: c);
+    }
+  });
 }

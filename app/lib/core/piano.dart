@@ -177,7 +177,7 @@ const melodyTitles = {
 ///   portées, ADR 0091) ; à l'écran, les notes d'un moment se jouent ensemble ou l'une après l'autre, dans n'importe
 ///   quel ordre.
 class PianoTask {
-  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups, this.fingers, this.flats = const {}, this.rests = const {}, this.meter, this.bars = const {}, this.measureRests = const {}, this.ties = const {}, this.staccato = const {}, this.nuance])
+  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups, this.fingers, this.flats = const {}, this.rests = const {}, this.meter, this.bars = const {}, this.measureRests = const {}, this.ties = const {}, this.staccato = const {}, this.nuance, this.slurs = const {}])
       : beats = beats ?? [for (final _ in notes) 1.0],
         groups = groups ?? [for (var i = 0; i < notes.length; i++) i];
   final String mode;
@@ -212,6 +212,10 @@ class PianoTask {
   /// Les notes piquées (ADR 0117) : un point au-dessus ou au-dessous de la tête, du côté opposé à la hampe ; on la joue
   /// courte, détachée de la suivante. https://fr.wikipedia.org/wiki/Staccato
   final Set<int> staccato;
+
+  /// Les liaisons d'expression (ADR 0118) : la note [i] est liée à la suivante, de hauteur différente ; on les joue legato,
+  /// sans silence entre elles. https://en.wikipedia.org/wiki/Slur_(music)
+  final Set<int> slurs;
 
   /// La nuance de la phrase (ADR 0116) : « p » piano (doux), « f » forte (fort), « < » crescendo, « > » decrescendo.
   /// https://fr.wikipedia.org/wiki/Nuance_(musique)
@@ -383,12 +387,113 @@ PianoTask _nuanceTask(String cible) {
 }
 
 /// Staccato (ADR 0117) : une note piquée se relâche avant ce temps ; une note tenue se garde au moins [heldMs].
-const staccatoMs = 250, heldMs = 400;
+/// Legato (ADR 0118) : entre deux notes liées, au plus [legatoGapMs] de silence (« une très légère interruption »,
+/// en.wikipedia.org/wiki/Legato ; la valeur est **Supposée**).
+const staccatoMs = 250, heldMs = 400, legatoGapMs = 80;
+
+/// Ce que dit le juge du toucher (ADR 0117, 0118).
+enum Touch {
+  /// Rien à dire pour l'instant (la note attend d'être relâchée).
+  wait,
+
+  /// Une note de plus est jouée juste ([ArticulationJudge.done] a avancé).
+  next,
+
+  /// Pas la bonne touche.
+  wrongNote,
+
+  /// Note piquée tenue trop longtemps.
+  tooLong,
+
+  /// Note sans point relâchée trop tôt.
+  tooShort,
+
+  /// Un silence entre deux notes liées.
+  gap,
+}
+
+/// Le juge du toucher (staccato et legato) : la note piquée se relâche vite, la note sans point se tient, et sous une
+/// liaison la note suivante s'enfonce avant que la précédente se relâche (ou presque aussitôt après). Les temps sont en
+/// millisecondes ; rien ne dépend de l'écran, pour pouvoir le tester.
+class ArticulationJudge {
+  ArticulationJudge(this.task);
+  final PianoTask task;
+
+  /// Les notes jouées justes.
+  int done = 0;
+
+  /// La touche enfoncée de la note [done], et quand.
+  (int, int)? _down;
+
+  /// Une note liée relâchée avant la suivante : quand (la suivante doit venir dans [legatoGapMs]).
+  int? _liftAt;
+
+  Touch press(int m, int now) {
+    final n = task.notes.length;
+    // Sous la liaison : la suivante pendant que la précédente est tenue, c'est le legato.
+    if (_down != null && task.slurs.contains(done) && done + 1 < n && task.accepts(done + 1, m)) {
+      done++;
+      _down = (m, now);
+      return Touch.next;
+    }
+    if (done < n && task.accepts(done, m)) {
+      final lift = _liftAt;
+      _liftAt = null;
+      if (lift != null && now - lift > legatoGapMs) {
+        // Un silence sous la liaison : on reprend à la note d'avant.
+        done--;
+        _down = null;
+        return Touch.gap;
+      }
+      _down = (m, now);
+      return Touch.wait;
+    }
+    return Touch.wrongNote;
+  }
+
+  Touch release(int m, int now) {
+    final d = _down;
+    if (d == null || d.$1 != m) return Touch.wait;
+    _down = null;
+    final held = now - d.$2;
+    if (task.slurs.contains(done)) {
+      // Relâchée avant la suivante : la note compte, la suivante doit venir tout de suite.
+      _liftAt = now;
+      done++;
+      return Touch.next;
+    }
+    if (task.staccato.contains(done)) {
+      if (held >= staccatoMs) return Touch.tooLong;
+    } else if (held < heldMs && !task.slurs.contains(done - 1)) {
+      return Touch.tooShort;
+    }
+    done++;
+    return Touch.next;
+  }
+
+  /// On recommence (trois erreurs) : tout est oublié.
+  void reset() {
+    done = 0;
+    _down = null;
+    _liftAt = null;
+  }
+}
 
 /// Des notes séparées par des espaces, chacune avec son doigt facultatif après « / » (« do4/1 ré4/2 fa4/1 »).
 PianoTask _noteTask(String mode, String cible) {
-  final notes = <int>[], fingers = <int?>[], flats = <int>{}, staccato = <int>{};
+  final notes = <int>[], fingers = <int?>[], flats = <int>{}, staccato = <int>{}, slurs = <int>{};
+  int? slurFrom;
   for (var n in cible.split(' ')) {
+    // « (do4 ré4 mi4) » : une liaison d'expression, legato (ADR 0118).
+    if (n.startsWith('(')) {
+      slurFrom = notes.length;
+      n = n.substring(1);
+    }
+    var slurEnd = false;
+    if (n.endsWith(')')) {
+      slurEnd = true;
+      n = n.substring(0, n.length - 1);
+    }
     // « mi4. » : une note piquée (ADR 0117).
     if (n.endsWith('.')) {
       staccato.add(notes.length);
@@ -398,9 +503,17 @@ PianoTask _noteTask(String mode, String cible) {
     notes.add(parseNote(name));
     if (writtenFlat(name)) flats.add(notes.last);
     fingers.add(f.isEmpty ? null : int.parse(f.first));
+    if (slurEnd) {
+      if (slurFrom == null || slurFrom == notes.length - 1) throw FormatException('liaison sans deux notes : « $cible »');
+      for (var i = slurFrom; i < notes.length - 1; i++) {
+        slurs.add(i);
+      }
+      slurFrom = null;
+    }
   }
+  if (slurFrom != null) throw FormatException('liaison non fermée : « $cible »');
   return PianoTask(mode, notes, null, null, fingers.every((f) => f == null) ? null : fingers, flats, const {}, null,
-      const {}, const {}, const {}, staccato);
+      const {}, const {}, const {}, staccato, null, slurs);
 }
 
 PianoTask _chordTask(String cible) {
@@ -498,13 +611,25 @@ Map<String, String> pianoVars(String mode, String cible, {bool english = false})
         }(),
       },
     // Staccato (ADR 0117) : chaque note piquée le dit (« do piqué, ré, mi piqué »).
-    'staccato' => () {
-        final s = [
-          for (final (i, m) in task.notes.indexed)
-            task.staccato.contains(i)
-                ? (english ? '${task.nameOf(m, english: true)} staccato' : '${task.nameOf(m)} piqué')
-                : task.nameOf(m, english: english),
-        ].join(', ');
+    'staccato' || 'legato' => () {
+        // Une liaison (ADR 0118) : ses notes ensemble, puis « liés » (« do, ré, mi liés, sol piqué »).
+        final out = <String>[];
+        var run = <String>[];
+        for (final (i, m) in task.notes.indexed) {
+          final name = task.staccato.contains(i)
+              ? (english ? '${task.nameOf(m, english: true)} staccato' : '${task.nameOf(m)} piqué')
+              : task.nameOf(m, english: english);
+          if (task.slurs.contains(i) || task.slurs.contains(i - 1)) {
+            run.add(name);
+            if (!task.slurs.contains(i)) {
+              out.add('${run.join(', ')} ${english ? 'slurred' : 'liés'}');
+              run = [];
+            }
+          } else {
+            out.add(name);
+          }
+        }
+        final s = out.join(', ');
         return {'mot': s, 'rep': s};
       }(),
     // Plusieurs notes lues : séparées par des virgules, la voix marque la pause (« do, mi, sol »).
