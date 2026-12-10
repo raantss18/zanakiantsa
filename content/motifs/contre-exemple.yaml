@@ -1,0 +1,116 @@
+id: contre-exemple
+titre: "Le contre-exemple"
+niveau: 5e
+prerequis: [egalite-tester]
+# Programme de mathématiques du cycle 4 (annexe 2), Cinquième, « Calcul littéral et algébrique », p. 9 du PDF, lu le 2026-12-10 :
+# objectif cité ci-dessous ; voisin : « Démontrer une propriété générale par le calcul littéral ». Le même texte, p. 3,
+# cite parmi les raisonnements « par contre-exemple ». Phrases et nombres choisis par l'app ; pas de nombres premiers
+# (programme de 3e) ni de relatifs, qui commencent en 5e.
+programme: { source: c4, texte: "Utiliser un contre-exemple pour démontrer qu’une assertion est fausse." }
+activite: quiz
+parametres: {}
+idee: "Une phrase dit « toujours » ? Un seul cas où elle est fausse suffit à prouver qu'elle est fausse : c'est un contre-exemple. Mais des exemples qui marchent ne prouvent pas qu'elle est toujours vraie."
+phrases:
+  consigne: "Cherche le cas où la phrase ne marche pas, puis touche la réponse."
+  question: "{texte}"
+  indice: "Essaie les nombres un par un, sans oublier les petits comme 0 et 1. Il suffit d'un cas où la phrase est fausse."
+  exemple: "Exemple : « Tous les nombres pairs se terminent par 2. » Le nombre 10 est pair et se termine par 0 : c'est un contre-exemple, la phrase est fausse."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Léo dit : « Le double d'un nombre est toujours plus grand que ce nombre. » Quel nombre montre qu'il a tort ?"
+    nom: "0"
+    explication: "Le double de 0 est 2 × 0 = 0 : il n'est pas plus grand que 0. Un seul contre-exemple suffit."
+    pieges:
+      - { texte: "5", pourquoi: "Le double de 5 est 10, plus grand que 5 : cet exemple va dans le sens de Léo." }
+      - { texte: "100", pourquoi: "Le double de 100 est 200, plus grand que 100 : ce n'est pas un contre-exemple." }
+  - texte: "« Tous les multiples de 3 sont impairs. » Quel nombre montre que c'est faux ?"
+    nom: "6"
+    explication: "6 = 3 × 2 est un multiple de 3, et il est pair. La phrase est donc fausse."
+    pieges:
+      - { texte: "9", pourquoi: "9 est un multiple de 3 et il est impair : il va dans le sens de la phrase." }
+      - { texte: "7", pourquoi: "7 n'est pas un multiple de 3 : il ne dit rien sur cette phrase." }
+  - texte: "« La somme de deux nombres impairs est toujours impaire. » Quel exemple montre que c'est faux ?"
+    nom: "3 + 5 = 8"
+    explication: "3 et 5 sont impairs, et leur somme 8 est paire. C'est un contre-exemple."
+    pieges:
+      - { texte: "2 + 4 = 6", pourquoi: "2 et 4 sont pairs : la phrase parle de nombres impairs." }
+      - { texte: "3 + 4 = 7", pourquoi: "4 n'est pas impair : cet exemple ne parle pas de deux nombres impairs." }
+  - texte: "« Pour tout nombre n, n × n est plus grand que 2 × n. » Quel nombre montre que c'est faux ?"
+    nom: "1"
+    explication: "Pour n = 1 : 1 × 1 = 1 et 2 × 1 = 2. 1 n'est pas plus grand que 2."
+    pieges:
+      - { texte: "5", pourquoi: "Pour n = 5 : 5 × 5 = 25 et 2 × 5 = 10. 25 est plus grand : la phrase marche ici." }
+      - { texte: "10", pourquoi: "Pour n = 10 : 100 et 20. 100 est plus grand : ce n'est pas un contre-exemple." }
+  - texte: "« Un nombre qui se termine par 3 est un multiple de 3. » Quel nombre montre que c'est faux ?"
+    nom: "13"
+    explication: "13 se termine par 3, mais 13 n'est pas dans la table de 3 : 3 × 4 = 12 et 3 × 5 = 15."
+    pieges:
+      - { texte: "33", pourquoi: "33 = 3 × 11 : c'est un multiple de 3, il va dans le sens de la phrase." }
+      - { texte: "63", pourquoi: "63 = 3 × 21 : c'est bien un multiple de 3." }
+  - texte: "Combien de contre-exemples faut-il pour prouver qu'une phrase « toujours vraie » est fausse ?"
+    nom: "Un seul."
+    explication: "Si la phrase dit « toujours », un seul cas où elle ne marche pas suffit à prouver qu'elle est fausse."
+    pieges:
+      - { texte: "Au moins dix.", pourquoi: "Un seul cas faux suffit : la phrase n'est plus « toujours » vraie." }
+      - { texte: "Il faut essayer tous les nombres.", pourquoi: "C'est impossible, et inutile : un seul contre-exemple suffit." }
+  - texte: "Mia teste « 2 × n + 1 est toujours impair » avec n = 1, 2 et 3 : ça marche. A-t-elle prouvé que c'est toujours vrai ?"
+    nom: "Non : des exemples ne suffisent pas."
+    explication: "Des exemples qui marchent ne prouvent pas le « toujours ». Ici, on le démontre : 2 × n est pair, et un pair plus 1 est impair."
+    pieges:
+      - { texte: "Oui, trois exemples suffisent.", pourquoi: "Trois exemples ne disent rien des autres nombres : il faut un raisonnement pour tous." }
+      - { texte: "Oui, si les nombres sont assez grands.", pourquoi: "La taille ne change rien : des exemples ne prouvent jamais le « toujours »." }
+
+en:
+  titre: "The counterexample"
+  idee: "A sentence says “always”? A single case where it fails is enough to prove it false: that is a counterexample. But examples that work do not prove it is always true."
+  phrases:
+    consigne: "Look for the case where the sentence fails, then touch the answer."
+    question: "{texte}"
+    indice: "Try numbers one by one, without forgetting small ones like 0 and 1. One case where the sentence fails is enough."
+    exemple: "Example: “All even numbers end in 2.” The number 10 is even and ends in 0: it is a counterexample, so the sentence is false."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "Leo says: “Double a number is always bigger than the number.” Which number shows he is wrong?"
+      nom: "0"
+      explication: "Double 0 is 2 × 0 = 0: it is not bigger than 0. One counterexample is enough."
+      pieges:
+        - { texte: "5", pourquoi: "Double 5 is 10, bigger than 5: this example agrees with Leo." }
+        - { texte: "100", pourquoi: "Double 100 is 200, bigger than 100: it is not a counterexample." }
+    - texte: "“All multiples of 3 are odd.” Which number shows this is false?"
+      nom: "6"
+      explication: "6 = 3 × 2 is a multiple of 3, and it is even. So the sentence is false."
+      pieges:
+        - { texte: "9", pourquoi: "9 is a multiple of 3 and it is odd: it agrees with the sentence." }
+        - { texte: "7", pourquoi: "7 is not a multiple of 3: it tells us nothing about this sentence." }
+    - texte: "“The sum of two odd numbers is always odd.” Which example shows this is false?"
+      nom: "3 + 5 = 8"
+      explication: "3 and 5 are odd, and their sum 8 is even. It is a counterexample."
+      pieges:
+        - { texte: "2 + 4 = 6", pourquoi: "2 and 4 are even: the sentence is about odd numbers." }
+        - { texte: "3 + 4 = 7", pourquoi: "4 is not odd: this example is not about two odd numbers." }
+    - texte: "“For every number n, n × n is bigger than 2 × n.” Which number shows this is false?"
+      nom: "1"
+      explication: "For n = 1: 1 × 1 = 1 and 2 × 1 = 2. 1 is not bigger than 2."
+      pieges:
+        - { texte: "5", pourquoi: "For n = 5: 5 × 5 = 25 and 2 × 5 = 10. 25 is bigger: the sentence works here." }
+        - { texte: "10", pourquoi: "For n = 10: 100 and 20. 100 is bigger: it is not a counterexample." }
+    - texte: "“A number ending in 3 is a multiple of 3.” Which number shows this is false?"
+      nom: "13"
+      explication: "13 ends in 3, but it is not in the 3 times table: 3 × 4 = 12 and 3 × 5 = 15."
+      pieges:
+        - { texte: "33", pourquoi: "33 = 3 × 11: it is a multiple of 3, it agrees with the sentence." }
+        - { texte: "63", pourquoi: "63 = 3 × 21: it is a multiple of 3." }
+    - texte: "How many counterexamples do you need to prove that an “always true” sentence is false?"
+      nom: "Just one."
+      explication: "If the sentence says “always”, one case where it fails is enough to prove it false."
+      pieges:
+        - { texte: "At least ten.", pourquoi: "One false case is enough: the sentence is no longer “always” true." }
+        - { texte: "You must try every number.", pourquoi: "That is impossible, and unnecessary: one counterexample is enough." }
+    - texte: "Mia tests “2 × n + 1 is always odd” with n = 1, 2 and 3: it works. Has she proved it is always true?"
+      nom: "No: examples are not enough."
+      explication: "Examples that work don't prove “always”. Here, we can show it: 2 × n is even, and an even number plus 1 is odd."
+      pieges:
+        - { texte: "Yes, three examples are enough.", pourquoi: "Three examples say nothing about the other numbers: you need reasoning that covers them all." }
+        - { texte: "Yes, if the numbers are big enough.", pourquoi: "Size changes nothing: examples never prove “always”." }

@@ -1,0 +1,116 @@
+id: egalite-tester
+titre: "Une égalité est-elle vraie ?"
+niveau: 5e
+prerequis: [motif-formule]
+# Programme de mathématiques du cycle 4 (annexe 2), Cinquième, « Calcul littéral et algébrique », p. 9 du PDF, lu le 2026-12-10 :
+# objectif cité ci-dessous ; voisin : « Calculer la valeur d'une expression littérale par substitution ». Les priorités
+# opératoires (multiplier avant d'ajouter) sont enseignées en 5e (leçon « priorites-operatoires » de « Compter »).
+# Égalités et valeurs choisies par l'app.
+programme: { source: c4, texte: "Tester si une égalité entre expressions algébriques comportant une variable est vraie ou fausse." }
+activite: quiz
+parametres: {}
+idee: "Pour tester une égalité avec x = 4, on remplace x par 4 des deux côtés du signe =, on calcule chaque côté, puis on compare. Mêmes résultats : vraie pour 4. Sinon : fausse pour 4."
+phrases:
+  consigne: "Remplace la lettre par le nombre, calcule les deux côtés, puis touche la réponse."
+  question: "{texte}"
+  indice: "Calcule le côté gauche, puis le côté droit, séparément. Multiplie avant d'ajouter."
+  exemple: "Exemple : 2 × x + 1 = 7, pour x = 3. À gauche : 2 × 3 + 1 = 7. À droite : 7. Les deux côtés valent 7 : l'égalité est vraie pour x = 3."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "L'égalité 3 × x + 2 = 14 est-elle vraie pour x = 4 ?"
+    nom: "Oui, elle est vraie."
+    explication: "À gauche : 3 × 4 + 2 = 12 + 2 = 14. À droite : 14. Les deux côtés sont égaux."
+    pieges:
+      - { texte: "Non, elle est fausse.", pourquoi: "Calcule : 3 × 4 = 12, et 12 + 2 = 14. C'est bien égal à 14." }
+      - { texte: "On ne peut pas savoir.", pourquoi: "On peut : on remplace x par 4 et on calcule chaque côté." }
+  - texte: "L'égalité 2 × x + 5 = 3 × x est-elle vraie pour x = 4 ?"
+    nom: "Non, elle est fausse."
+    explication: "À gauche : 2 × 4 + 5 = 13. À droite : 3 × 4 = 12. 13 n'est pas égal à 12."
+    pieges:
+      - { texte: "Oui, elle est vraie.", pourquoi: "À gauche on trouve 13, à droite 12 : les deux côtés ne sont pas égaux." }
+      - { texte: "On ne peut pas savoir.", pourquoi: "On peut : on remplace x par 4 des deux côtés et on compare." }
+  - texte: "Pour tester une égalité avec x = 5, que fait-on ?"
+    nom: "On remplace x par 5 des deux côtés, on calcule, puis on compare."
+    explication: "On calcule chaque côté avec x = 5 : si les deux résultats sont égaux, l'égalité est vraie pour 5."
+    pieges:
+      - { texte: "On calcule seulement le côté gauche.", pourquoi: "Il faut les deux côtés pour savoir s'ils sont égaux." }
+      - { texte: "On regarde si les deux côtés s'écrivent pareil.", pourquoi: "2 × x + 2 et 2 × (x + 1) s'écrivent autrement, mais donnent le même résultat : il faut calculer." }
+  - texte: "Pour quelle valeur de x l'égalité x + 7 = 2 × x est-elle vraie ?"
+    nom: "x = 7"
+    explication: "À gauche : 7 + 7 = 14. À droite : 2 × 7 = 14. Les deux côtés sont égaux."
+    pieges:
+      - { texte: "x = 0", pourquoi: "À gauche : 0 + 7 = 7. À droite : 2 × 0 = 0. 7 n'est pas égal à 0." }
+      - { texte: "x = 1", pourquoi: "À gauche : 1 + 7 = 8. À droite : 2 × 1 = 2. Ce n'est pas égal." }
+  - texte: "L'égalité x × x = 2 × x est-elle vraie pour x = 2 ? Et pour x = 3 ?"
+    nom: "Vraie pour 2, fausse pour 3."
+    explication: "Pour 2 : 2 × 2 = 4 et 2 × 2 = 4, égal. Pour 3 : 3 × 3 = 9 et 2 × 3 = 6, pas égal."
+    pieges:
+      - { texte: "Vraie pour 2 et pour 3.", pourquoi: "Pour 3, on trouve 9 à gauche et 6 à droite : ce n'est pas égal." }
+      - { texte: "Fausse pour 2 et pour 3.", pourquoi: "Pour 2, les deux côtés valent 4 : elle est vraie pour 2." }
+  - texte: "L'égalité 3 × x = x + 3 est-elle vraie pour x = 0 ?"
+    nom: "Non, elle est fausse."
+    explication: "À gauche : 3 × 0 = 0. À droite : 0 + 3 = 3. 0 n'est pas égal à 3."
+    pieges:
+      - { texte: "Oui, car avec 0, tout vaut 0.", pourquoi: "Multiplier par 0 donne 0, mais ajouter 0 ne change rien : 0 + 3 = 3." }
+      - { texte: "On ne peut pas tester avec 0.", pourquoi: "On peut tester avec n'importe quel nombre, 0 compris." }
+  - texte: "L'égalité 4 × (x + 1) = 4 × x + 4 est-elle vraie pour x = 3 ?"
+    nom: "Oui, elle est vraie."
+    explication: "À gauche : 4 × (3 + 1) = 4 × 4 = 16. À droite : 4 × 3 + 4 = 12 + 4 = 16."
+    pieges:
+      - { texte: "Non, elle est fausse.", pourquoi: "Les deux côtés valent 16. Attention : on calcule d'abord ce qui est entre parenthèses." }
+      - { texte: "Non, car les deux côtés ne s'écrivent pas pareil.", pourquoi: "L'écriture peut changer et le résultat rester le même : ici, 16 des deux côtés." }
+
+en:
+  titre: "Is an equality true?"
+  idee: "To test an equality with x = 4, replace x with 4 on both sides of the = sign, work out each side, then compare. Same results: true for 4. Otherwise: false for 4."
+  phrases:
+    consigne: "Replace the letter with the number, work out both sides, then touch the answer."
+    question: "{texte}"
+    indice: "Work out the left side, then the right side, separately. Multiply before adding."
+    exemple: "Example: 2 × x + 1 = 7, for x = 3. Left: 2 × 3 + 1 = 7. Right: 7. Both sides are 7: the equality is true for x = 3."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "Is the equality 3 × x + 2 = 14 true for x = 4?"
+      nom: "Yes, it is true."
+      explication: "Left: 3 × 4 + 2 = 12 + 2 = 14. Right: 14. Both sides are equal."
+      pieges:
+        - { texte: "No, it is false.", pourquoi: "Work it out: 3 × 4 = 12, and 12 + 2 = 14. That is equal to 14." }
+        - { texte: "You can't tell.", pourquoi: "You can: replace x with 4 and work out each side." }
+    - texte: "Is the equality 2 × x + 5 = 3 × x true for x = 4?"
+      nom: "No, it is false."
+      explication: "Left: 2 × 4 + 5 = 13. Right: 3 × 4 = 12. 13 is not equal to 12."
+      pieges:
+        - { texte: "Yes, it is true.", pourquoi: "The left side gives 13, the right 12: they are not equal." }
+        - { texte: "You can't tell.", pourquoi: "You can: replace x with 4 on both sides and compare." }
+    - texte: "To test an equality with x = 5, what do you do?"
+      nom: "Replace x with 5 on both sides, work them out, then compare."
+      explication: "Work out each side with x = 5: if both results are equal, the equality is true for 5."
+      pieges:
+        - { texte: "Work out only the left side.", pourquoi: "You need both sides to know if they are equal." }
+        - { texte: "Check whether both sides are written the same way.", pourquoi: "2 × x + 2 and 2 × (x + 1) are written differently but give the same result: you must work them out." }
+    - texte: "For which value of x is x + 7 = 2 × x true?"
+      nom: "x = 7"
+      explication: "Left: 7 + 7 = 14. Right: 2 × 7 = 14. Both sides are equal."
+      pieges:
+        - { texte: "x = 0", pourquoi: "Left: 0 + 7 = 7. Right: 2 × 0 = 0. 7 is not equal to 0." }
+        - { texte: "x = 1", pourquoi: "Left: 1 + 7 = 8. Right: 2 × 1 = 2. Not equal." }
+    - texte: "Is x × x = 2 × x true for x = 2? And for x = 3?"
+      nom: "True for 2, false for 3."
+      explication: "For 2: 2 × 2 = 4 and 2 × 2 = 4, equal. For 3: 3 × 3 = 9 and 2 × 3 = 6, not equal."
+      pieges:
+        - { texte: "True for 2 and for 3.", pourquoi: "For 3, you get 9 on the left and 6 on the right: not equal." }
+        - { texte: "False for 2 and for 3.", pourquoi: "For 2, both sides are 4: it is true for 2." }
+    - texte: "Is the equality 3 × x = x + 3 true for x = 0?"
+      nom: "No, it is false."
+      explication: "Left: 3 × 0 = 0. Right: 0 + 3 = 3. 0 is not equal to 3."
+      pieges:
+        - { texte: "Yes, because with 0 everything is 0.", pourquoi: "Multiplying by 0 gives 0, but adding 0 changes nothing: 0 + 3 = 3." }
+        - { texte: "You can't test with 0.", pourquoi: "You can test with any number, 0 included." }
+    - texte: "Is the equality 4 × (x + 1) = 4 × x + 4 true for x = 3?"
+      nom: "Yes, it is true."
+      explication: "Left: 4 × (3 + 1) = 4 × 4 = 16. Right: 4 × 3 + 4 = 12 + 4 = 16."
+      pieges:
+        - { texte: "No, it is false.", pourquoi: "Both sides are 16. Careful: work out the brackets first." }
+        - { texte: "No, because the two sides are not written the same way.", pourquoi: "The writing can change and the result stay the same: here, 16 on both sides." }

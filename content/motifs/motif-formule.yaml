@@ -1,0 +1,134 @@
+id: motif-formule
+titre: "Écrire une formule avec une lettre"
+niveau: 5e
+prerequis: [motif-structure]
+# Programme de mathématiques du cycle 4 (annexe 2), Cinquième, « Calcul littéral et algébrique », p. 8 du PDF, lu le 2026-12-10 :
+# objectif cité ci-dessous ; automatismes « Identifier des régularités et poursuivre une suite de motifs évolutive »,
+# « Trouver le nombre d'éléments pour une étape donnée dans une suite de motifs évolutive ». Le même texte (p. 7) : le
+# calcul littéral a pour « objectif principal […] la généralisation ». Motifs et calculs choisis par l'app.
+programme: { source: c4, texte: "Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre, etc.)." }
+activite: quiz
+parametres: {}
+idee: "Une lettre, comme n, remplace n'importe quel nombre. Le double de n s'écrit 2 × n, le nombre suivant n + 1, le carré n × n. Une formule dit le calcul pour toutes les étapes d'un coup."
+phrases:
+  consigne: "Lis la question, puis touche la bonne formule."
+  question: "{texte}"
+  indice: "Essaie ta formule sur l'étape 1, puis sur l'étape 2 : elle doit donner le bon nombre les deux fois."
+  exemple: "Exemple : une rangée de n carreaux, plus 1 carreau tout seul au bout. La formule est n + 1. Pour n = 1 : 2 carreaux ; pour n = 2 : 3 carreaux."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Des tables carrées sont mises bout à bout, une personne par côté libre. 1 table : 4 places ; 2 tables : 6 places ; 3 tables : 8 places. Avec n tables, combien de places ?"
+    figure: { type: carreaux, forme: tables, etapes: [1, 2, 3] }
+    nom: "2 × n + 2"
+    explication: "Une place de chaque côté de chaque table, plus une à chaque bout : 2 × n + 2. Pour 3 tables : 2 × 3 + 2 = 8."
+    pieges:
+      - { texte: "4 × n", pourquoi: "Pour 2 tables, 4 × 2 = 8, mais il y a 6 places : les côtés collés n'ont personne." }
+      - { texte: "n + 2", pourquoi: "Pour 1 table, 1 + 2 = 3, mais il y a 4 places." }
+  - texte: "Les mêmes tables : il y a 2 × n + 2 places pour n tables. Combien de places pour 10 tables ?"
+    figure: { type: carreaux, forme: tables, etapes: [1, 2, 3] }
+    nom: "22"
+    explication: "On remplace n par 10 : 2 × 10 + 2 = 20 + 2 = 22 places."
+    pieges:
+      - { texte: "24", pourquoi: "C'est 2 × (10 + 2). On multiplie d'abord : 2 × 10 = 20, puis on ajoute 2." }
+      - { texte: "20", pourquoi: "2 × 10 = 20, mais il faut encore ajouter les 2 places des bouts." }
+  - texte: "Un L en carreaux : à l'étape 1, 3 carreaux ; à l'étape 2, 5 ; à l'étape 3, 7. Quelle formule donne le nombre de carreaux à l'étape n ?"
+    figure: { type: carreaux, forme: l, etapes: [1, 2, 3] }
+    nom: "2 × n + 1"
+    explication: "Le carreau du coin, plus deux bras de n carreaux : 2 × n + 1. Étape 3 : 2 × 3 + 1 = 7."
+    pieges:
+      - { texte: "3 × n", pourquoi: "Ça marche à l'étape 1, mais à l'étape 2, 3 × 2 = 6, pas 5." }
+      - { texte: "n + 2", pourquoi: "Ça marche à l'étape 1, mais à l'étape 2, 2 + 2 = 4, pas 5." }
+  - texte: "Comment écrit-on le double d'un nombre n ?"
+    nom: "2 × n"
+    explication: "Le double, c'est deux fois le nombre : 2 × n. Pour n = 7, cela fait 14."
+    pieges:
+      - { texte: "n + 2", pourquoi: "n + 2 ajoute 2. Pour n = 7, cela fait 9, pas le double 14." }
+      - { texte: "n × n", pourquoi: "n × n, c'est le carré. Pour n = 7, cela fait 49." }
+  - texte: "Comment écrit-on le nombre entier qui vient juste après n ?"
+    nom: "n + 1"
+    explication: "Le nombre qui suit n est n + 1 : on l'appelle son successeur. Après 7 vient 8."
+    pieges:
+      - { texte: "n − 1", pourquoi: "n − 1 est le nombre juste avant n, son prédécesseur. Avant 7 vient 6." }
+      - { texte: "1 × n", pourquoi: "1 × n vaut n lui-même : 1 × 7 = 7." }
+  - texte: "Comment écrit-on le carré d'un nombre n ?"
+    nom: "n × n"
+    explication: "Le carré de n, c'est n multiplié par lui-même : n × n. Le carré de 5 est 25."
+    pieges:
+      - { texte: "2 × n", pourquoi: "2 × n, c'est le double. Pour n = 5, cela fait 10, pas 25." }
+      - { texte: "n + n", pourquoi: "n + n, c'est aussi le double : 5 + 5 = 10." }
+  - texte: "Un carré a des côtés de c centimètres. Quelle formule donne son périmètre ?"
+    nom: "4 × c"
+    explication: "Le périmètre, c'est le tour : 4 côtés de c centimètres, donc 4 × c."
+    pieges:
+      - { texte: "c × c", pourquoi: "c × c donne l'aire du carré, la place à l'intérieur, pas le tour." }
+      - { texte: "c + 4", pourquoi: "Il faut ajouter 4 côtés de c, pas ajouter 4 : c + c + c + c = 4 × c." }
+  - texte: "Comment écrit-on « le triple de n, moins 3 » ?"
+    nom: "3 × n − 3"
+    explication: "Le triple de n est 3 × n ; 3 de moins donne 3 × n − 3. Pour n = 5 : 15 − 3 = 12."
+    pieges:
+      - { texte: "3 × (n − 3)", pourquoi: "Ici on enlève 3 avant de tripler. Pour n = 5 : 3 × 2 = 6, pas 12." }
+      - { texte: "n − 3", pourquoi: "Il manque le triple : pour n = 5, cela fait 2, pas 12." }
+
+en:
+  titre: "Writing a formula with a letter"
+  idee: "A letter, like n, stands for any number. Double n is written 2 × n, the next number n + 1, the square n × n. A formula gives the calculation for every step at once."
+  phrases:
+    consigne: "Read the question, then touch the right formula."
+    question: "{texte}"
+    indice: "Try your formula on step 1, then on step 2: it must give the right number both times."
+    exemple: "Example: a row of n tiles, plus 1 tile on its own at the end. The formula is n + 1. For n = 1: 2 tiles; for n = 2: 3 tiles."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "Square tables are put end to end, one person per free side. 1 table: 4 seats; 2 tables: 6 seats; 3 tables: 8 seats. With n tables, how many seats?"
+      figure: { type: carreaux, forme: tables, etapes: [1, 2, 3] }
+      nom: "2 × n + 2"
+      explication: "One seat on each side of each table, plus one at each end: 2 × n + 2. For 3 tables: 2 × 3 + 2 = 8."
+      pieges:
+        - { texte: "4 × n", pourquoi: "For 2 tables, 4 × 2 = 8, but there are 6 seats: the joined sides have nobody." }
+        - { texte: "n + 2", pourquoi: "For 1 table, 1 + 2 = 3, but there are 4 seats." }
+    - texte: "The same tables: there are 2 × n + 2 seats for n tables. How many seats for 10 tables?"
+      figure: { type: carreaux, forme: tables, etapes: [1, 2, 3] }
+      nom: "22"
+      explication: "Replace n with 10: 2 × 10 + 2 = 20 + 2 = 22 seats."
+      pieges:
+        - { texte: "24", pourquoi: "That is 2 × (10 + 2). Multiply first: 2 × 10 = 20, then add 2." }
+        - { texte: "20", pourquoi: "2 × 10 = 20, but you still need to add the 2 seats at the ends." }
+    - texte: "An L made of tiles: at step 1, 3 tiles; at step 2, 5; at step 3, 7. Which formula gives the number of tiles at step n?"
+      figure: { type: carreaux, forme: l, etapes: [1, 2, 3] }
+      nom: "2 × n + 1"
+      explication: "The corner tile, plus two arms of n tiles: 2 × n + 1. Step 3: 2 × 3 + 1 = 7."
+      pieges:
+        - { texte: "3 × n", pourquoi: "It works at step 1, but at step 2, 3 × 2 = 6, not 5." }
+        - { texte: "n + 2", pourquoi: "It works at step 1, but at step 2, 2 + 2 = 4, not 5." }
+    - texte: "How do you write double a number n?"
+      nom: "2 × n"
+      explication: "Double means two times the number: 2 × n. For n = 7, that makes 14."
+      pieges:
+        - { texte: "n + 2", pourquoi: "n + 2 adds 2. For n = 7, that makes 9, not double, 14." }
+        - { texte: "n × n", pourquoi: "n × n is the square. For n = 7, that makes 49." }
+    - texte: "How do you write the whole number that comes just after n?"
+      nom: "n + 1"
+      explication: "The number after n is n + 1: it is called its successor. After 7 comes 8."
+      pieges:
+        - { texte: "n − 1", pourquoi: "n − 1 is the number just before n, its predecessor. Before 7 comes 6." }
+        - { texte: "1 × n", pourquoi: "1 × n is n itself: 1 × 7 = 7." }
+    - texte: "How do you write the square of a number n?"
+      nom: "n × n"
+      explication: "The square of n is n multiplied by itself: n × n. The square of 5 is 25."
+      pieges:
+        - { texte: "2 × n", pourquoi: "2 × n is double. For n = 5, that makes 10, not 25." }
+        - { texte: "n + n", pourquoi: "n + n is also double: 5 + 5 = 10." }
+    - texte: "A square has sides of c centimetres. Which formula gives its perimeter?"
+      nom: "4 × c"
+      explication: "The perimeter is the distance around: 4 sides of c centimetres, so 4 × c."
+      pieges:
+        - { texte: "c × c", pourquoi: "c × c gives the area of the square, the space inside, not the distance around." }
+        - { texte: "c + 4", pourquoi: "You add 4 sides of c, not 4: c + c + c + c = 4 × c." }
+    - texte: "How do you write “triple n, minus 3”?"
+      nom: "3 × n − 3"
+      explication: "Triple n is 3 × n; 3 less gives 3 × n − 3. For n = 5: 15 − 3 = 12."
+      pieges:
+        - { texte: "3 × (n − 3)", pourquoi: "Here you take 3 away before tripling. For n = 5: 3 × 2 = 6, not 12." }
+        - { texte: "n − 3", pourquoi: "The tripling is missing: for n = 5, that makes 2, not 12." }

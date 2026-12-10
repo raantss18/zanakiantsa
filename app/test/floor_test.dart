@@ -80,10 +80,14 @@ void main() {
     // À 10 ans (CM1), plus d'aigu et de grave de maternelle (demande d'Antsa du 2026-11-29).
     final sons = all.firstWhere((t) => t.id == 'sons');
     expect(progressFor(sons, classForAge(10)).inRange('aigu-grave'), isFalse);
-    // « Les suites » va jusqu'à la 6e (programme du cycle 3) : proposé à 12 ans, sans ses leçons de maternelle ; à 13 ans,
-    // plus du tout.
+    // « Les suites » va jusqu'à la 5e depuis le 2026-12-10 (calcul littéral du cycle 4, ADR 0120) : proposé à 12 ans, sans
+    // ses leçons de maternelle ; à 13 ans encore, avec la 5e ; à 14 ans, plus du tout.
     expect(shown, contains('motifs'));
-    expect(all.firstWhere((t) => t.id == 'motifs').skills.any((s) => s.ref.level >= floorForClass(classForAge(13))), isFalse);
+    final motifs = all.firstWhere((t) => t.id == 'motifs');
+    expect(progressFor(motifs, classe).inRange('motif-ab'), isFalse);
+    expect(progressFor(motifs, classe).inRange('contre-exemple'), isTrue);
+    expect(motifs.skills.any((s) => s.ref.level >= floorForClass(classForAge(13))), isTrue);
+    expect(motifs.skills.any((s) => s.ref.level >= floorForClass(classForAge(14))), isFalse);
     expect(shown, contains('dessin'), reason: 'le dessin libre est pour tous les âges');
     final tops = {for (final t in all) t.id: t.skills.map((s) => s.ref.level).reduce(max)};
     for (var d = 0; d < 14; d++) {

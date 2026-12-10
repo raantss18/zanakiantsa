@@ -1,12 +1,13 @@
 id: motifs
 titre: Se familiariser avec les motifs organisés
 nom: "Les suites"
-# Nom selon la tranche d'âge (ADR 0066) : du CE2 à la 6e, des suites de nombres et de motifs, et des tableaux de données.
+# Nom selon la tranche d'âge (ADR 0066) : du CE2 à la 6e, des suites de nombres et de motifs, et des tableaux de données ;
+# en 5e, la formule avec une lettre, le test d'une égalité et le contre-exemple (ADR 0120).
 noms: {moyens: "Suites et logique", grands: "Logique et données"}
 # Pour le site vitrine, une phrase pour les parents (tool/build_site.py).
-resume: "Suites d'images et de nombres : de 1 en 1, de 2 en 2, de 10 en 10, à rebours ; puis tableaux à double entrée, règles de suites et motifs qui grandissent, jusqu'à la 6e."
+resume: "Suites d'images et de nombres : de 1 en 1, de 2 en 2, de 10 en 10, à rebours ; puis tableaux à double entrée, règles de suites et motifs qui grandissent ; en 5e, formules avec une lettre, égalités à tester et contre-exemples."
 icone: "1f9e9"
-ages: [4, 11]
+ages: [4, 13]
 # Programme de l'école maternelle, version consolidée, « Se familiariser avec les motifs organisés », p. 49-51
 # (premier pas vers l'algorithmique). Consulté le 2026-11-03.
 sources:
@@ -19,7 +20,10 @@ sources:
   # « Organisation et gestion de données » (CM2). Lu le 2026-11-13. Le « si… alors » de ce programme n'y est qu'un exemple
   # de proportionnalité (domaine « compter ») ; la condition « si » est déjà enseignée dans le domaine « code ».
   c3: "https://www.education.gouv.fr/sites/default/files/programme-de-math-matiques-pour-le-cycle-3-439827.pdf"
-ordre: [motif-ab, motif-abb, motif-abc, motif-evolutif, suite-nombres, suite-rebours, bande-numerique, tableau-double-entree, suite-regle, motif-regularite, motif-etape, tableau-problemes, motif-structure]
+  # Programme de mathématiques du cycle 4, Cinquième, « Calcul littéral et algébrique » (formules, égalités à tester,
+  # contre-exemple, motifs évolutifs). Lu le 2026-12-10.
+  c4: "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf"
+ordre: [motif-ab, motif-abb, motif-abc, motif-evolutif, suite-nombres, suite-rebours, bande-numerique, tableau-double-entree, suite-regle, motif-regularite, motif-etape, tableau-problemes, motif-structure, motif-formule, egalite-tester, contre-exemple]
 
 # Animation de méthode, jouée à la première ouverture du jour (ADR 0033).
 intro:
@@ -35,7 +39,7 @@ en:
   titre: "Getting to know patterns"
   nom: "Patterns"
   noms: {moyens: "Sequences and logic", grands: "Logic and data"}
-  resume: "Picture patterns and number sequences: in ones, twos and tens, and counting backwards; then two-way tables, sequence rules and growing patterns, up to Year 7."
+  resume: "Picture patterns and number sequences: in ones, twos and tens, and counting backwards; then two-way tables, sequence rules and growing patterns; in Year 8, formulas with a letter, testing equalities and counterexamples."
   intro:
     - texte: "A pattern is a group of pictures that repeats."
       images: ["2b50", "1f319", "2b50", "1f319"]

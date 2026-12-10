@@ -10,7 +10,10 @@
   pas encore publié, ⏳ tablettes, ⏳ relecture par un professeur de musique.
 - ⏳ Musique en 3e : droits d'auteur, domaine public, licences Creative Commons, sons libres (programme du cycle 4),
   bloqué tant que les articles du Code de la propriété intellectuelle ne sont pas lus sur Légifrance.
-- ⏳ Suivants possibles : « Logique et données » s'arrête en 6e (les statistiques du collège sont déjà dans « Compter »).
+- ✅ « Logique et données » en 5e (ADR 0120) : « Écrire une formule avec une lettre », « Une égalité est-elle vraie ? »,
+  « Le contre-exemple » (programme de maths du cycle 4). 537 tests ; formules vérifiées sur l'émulateur (tables
+  dessinées, explication d'une erreur, étoile) ; pas encore publié, ⏳ tablettes, ⏳ relecture par un professeur de maths.
+- ⏳ Suivants possibles : « Dessin » n'a qu'une leçon (GS) ; « Échecs » n'a qu'une leçon en 6e, 2de, 1re, terminale.
 
 ## 🔄 2026-12-06 — Interface : corps humain plus réaliste, modernisation, convivialité pédagogique (demande d'Antsa)
 
