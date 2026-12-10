@@ -206,11 +206,11 @@ toutes les illustrations sont des émojis Twemoji.
   ✅ 2026-12-09 (ADR 0111) : la pause qui remplit une mesure (« | s4 | », 2/4, 3/4, 4/4) ; vérifié sur l'émulateur,
   publié en 1.3.1 le 2026-12-09, ⏳ tablettes.
   ✅ 2026-12-09 (ADR 0113) : la noire pointée et la croche (« 1.5 0.5 », point dessiné) ; vérifié sur l'émulateur,
-  pas encore publié, ⏳ tablettes.
-  ✅ 2026-12-09 (ADR 0114) : les triolets (« t », « 3 » au-dessus, « tri-o-let ») ; vérifié sur l'émulateur, pas
-  encore publié, ⏳ tablettes.
+  publié en 1.3.2 le 2026-12-10, ⏳ tablettes.
+  ✅ 2026-12-09 (ADR 0114) : les triolets (« t », « 3 » au-dessus, « tri-o-let ») ; vérifié sur l'émulateur,
+  publié en 1.3.2 le 2026-12-10, ⏳ tablettes.
   ✅ 2026-12-09 (ADR 0115) : les liaisons (« 2~ », arc même par-dessus la barre, note liée non frappée) ; vérifié sur
-  l'émulateur, pas encore publié, ⏳ tablettes.
+  l'émulateur, publié en 1.3.2 le 2026-12-10, ⏳ tablettes.
 4. ⏳ **Approches par âge** pour échecs, code et dessin (≤ 7, 8–11, 12+ : jeu et voix / défis courts / théorie).
 5. ✅ **Carte de progression** (ADR 0089) : « Ma carte » dans chaque domaine, chemin classe par classe, « Tu es ici »,
    classe suivante en pointillé ; toucher une étape lance la leçon. Vérifié sur l'émulateur.
