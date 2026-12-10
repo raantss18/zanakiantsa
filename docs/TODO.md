@@ -3,6 +3,15 @@
 > Une seule liste, tenue à jour à chaque tâche. Statuts : ✅ fait · 🔄 en cours · ⏳ à faire · ❓ décision d'Antsa.
 > Une tâche n'est ✅ qu'après tests + essai réel sur les tablettes (`CLAUDE.md`).
 
+## 🔄 2026-12-10 — Enrichir d'autres domaines (demande d'Antsa)
+
+- ✅ La musique au collège (ADR 0119) : « Les mots du tempo » (6e), « Les grandes périodes de la musique » (5e),
+  « Protéger ses oreilles » (4e, repères INRS du travail). 537 tests ; leçon des périodes vérifiée sur l'émulateur ;
+  pas encore publié, ⏳ tablettes, ⏳ relecture par un professeur de musique.
+- ⏳ Musique en 3e : droits d'auteur, domaine public, licences Creative Commons, sons libres (programme du cycle 4),
+  bloqué tant que les articles du Code de la propriété intellectuelle ne sont pas lus sur Légifrance.
+- ⏳ Suivants possibles : « Logique et données » s'arrête en 6e (les statistiques du collège sont déjà dans « Compter »).
+
 ## 🔄 2026-12-06 — Interface : corps humain plus réaliste, modernisation, convivialité pédagogique (demande d'Antsa)
 
 Demande : « le corps humain n'est pas assez réaliste », et beaucoup d'autres écrans à étudier pour moderniser.

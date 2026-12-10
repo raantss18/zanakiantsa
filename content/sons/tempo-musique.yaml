@@ -1,0 +1,132 @@
+id: tempo-musique
+titre: "Les mots du tempo"
+niveau: 6e
+prerequis: [lent-rapide, piano-forte]
+# Programme du cycle 3 (rentrée 2023), « Éducation musicale », Chanter et interpréter, connaissances associées, p. 48,
+# lu le 2026-12-10 (texte cité ci-dessous).
+# Définitions lues le 2026-12-10 dans le Larousse en ligne : tempo « Vitesse d'exécution d'une œuvre » ; largo « un
+# mouvement très lent » ; adagio « Indication de tempo lent » ; andante « Indication de tempo : modérément » ; moderato
+# « un tempo modéré » ; allegro « indication de tempo (rapidement) » ; presto « un tempo musical rapide » ; accelerando
+# « presser le mouvement » ; ritardando « retenir le mouvement ». Ordre et pulsations par minute : Wikipédia « Tempo »,
+# tableau « Termes et équivalence des principaux tempos » (largo 40-60, lento 52-68, adagio 60-80, andante 76-100,
+# presto 140-200), « des moyennes, ayant évolué au fil des siècles ».
+programme: { source: c3, texte: "Vocabulaire de l’expression : quelques nuances simples, tempo, caractère, etc." }
+activite: quiz
+parametres: {}
+idee: "Le tempo, c'est la vitesse d'un morceau. Du plus lent au plus rapide : largo, adagio, andante, moderato, allegro, presto. Accelerando : on accélère ; ritardando : on ralentit."
+phrases:
+  consigne: "Lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Du plus lent au plus rapide : largo, adagio, andante, moderato, allegro, presto."
+  exemple: "Exemple : « presto » est écrit au début du morceau. Presto indique un tempo rapide : on joue vite."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Que veut dire le mot « tempo » ?"
+    nom: "La vitesse du morceau."
+    explication: "Le tempo, c'est la vitesse à laquelle on joue un morceau."
+    pieges:
+      - { texte: "La force du son.", pourquoi: "Fort ou doux, ce sont les nuances, comme piano et forte. Le tempo parle de vitesse." }
+      - { texte: "La hauteur des notes.", pourquoi: "Aigu ou grave, c'est la hauteur. Le tempo dit si l'on joue vite ou lentement." }
+  - texte: "« Largo » est écrit au début du morceau. Comment joue-t-on ?"
+    nom: "Très lentement."
+    explication: "Largo indique un mouvement très lent."
+    pieges:
+      - { texte: "Très vite.", pourquoi: "Très vite, ce serait presto. Largo est le plus lent de la liste." }
+      - { texte: "À vitesse moyenne.", pourquoi: "À vitesse moyenne, c'est moderato. Largo est très lent." }
+  - texte: "Allegro ou adagio : lequel est le plus rapide ?"
+    nom: "Allegro."
+    explication: "Allegro veut dire rapidement ; adagio indique un tempo lent."
+    pieges:
+      - { texte: "Adagio.", pourquoi: "Adagio indique un tempo lent. Allegro, lui, est rapide." }
+      - { texte: "Ils vont aussi vite.", pourquoi: "Non : adagio est lent, allegro est rapide." }
+  - texte: "Range ces mots du plus lent au plus rapide : andante, presto, largo."
+    nom: "largo, andante, presto"
+    explication: "Largo est très lent, andante modéré, presto rapide."
+    pieges:
+      - { texte: "presto, andante, largo", pourquoi: "C'est l'ordre inverse, du plus rapide au plus lent." }
+      - { texte: "andante, largo, presto", pourquoi: "Largo est plus lent qu'andante : il vient en premier." }
+  - texte: "Quel mot demande un tempo modéré ?"
+    nom: "Moderato."
+    explication: "Moderato demande un tempo modéré, au milieu de la liste."
+    pieges:
+      - { texte: "Presto.", pourquoi: "Presto demande un tempo rapide." }
+      - { texte: "Largo.", pourquoi: "Largo demande un mouvement très lent." }
+  - texte: "« Accelerando » est écrit sur la partition. Que fait-on ?"
+    nom: "On joue de plus en plus vite."
+    explication: "Accelerando veut dire qu'il faut presser le mouvement : on accélère peu à peu."
+    pieges:
+      - { texte: "On ralentit.", pourquoi: "Ralentir, c'est ritardando. Accelerando, comme « accélérer », presse le mouvement." }
+      - { texte: "On joue de plus en plus fort.", pourquoi: "Plus fort, c'est crescendo, une nuance. Accelerando parle de vitesse." }
+  - texte: "« Ritardando » est écrit à la fin du morceau. Que fait-on ?"
+    nom: "On ralentit."
+    explication: "Ritardando veut dire qu'il faut retenir le mouvement : on ralentit."
+    pieges:
+      - { texte: "On accélère.", pourquoi: "Accélérer, c'est accelerando. Ritardando retient le mouvement." }
+      - { texte: "On s'arrête d'un coup.", pourquoi: "On ne s'arrête pas net : on retient le mouvement, peu à peu." }
+  - texte: "Le métronome bat 45 coups par minute. Quel mot convient ?"
+    nom: "Largo."
+    explication: "Largo va d'environ 40 à 60 coups par minute : 45, c'est très lent."
+    pieges:
+      - { texte: "Presto.", pourquoi: "Presto, c'est environ 140 à 200 coups par minute : bien plus rapide." }
+      - { texte: "Andante.", pourquoi: "Andante, c'est environ 76 à 100 coups par minute. 45 est plus lent." }
+
+en:
+  titre: "Tempo words"
+  idee: "Tempo is the speed of a piece. From slowest to fastest: largo, adagio, andante, moderato, allegro, presto. Accelerando: speed up; ritardando: slow down."
+  phrases:
+    consigne: "Read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "From slowest to fastest: largo, adagio, andante, moderato, allegro, presto."
+    exemple: "Example: “presto” is written at the start of the piece. Presto means a fast tempo: you play quickly."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "What does the word “tempo” mean?"
+      nom: "The speed of the piece."
+      explication: "Tempo is how fast you play a piece."
+      pieges:
+        - { texte: "How loud the sound is.", pourquoi: "Loud or soft is dynamics, like piano and forte. Tempo is about speed." }
+        - { texte: "How high the notes are.", pourquoi: "High or low is pitch. Tempo says whether you play fast or slowly." }
+    - texte: "“Largo” is written at the start of the piece. How do you play?"
+      nom: "Very slowly."
+      explication: "Largo means a very slow tempo."
+      pieges:
+        - { texte: "Very fast.", pourquoi: "Very fast would be presto. Largo is the slowest in the list." }
+        - { texte: "At medium speed.", pourquoi: "Medium speed is moderato. Largo is very slow." }
+    - texte: "Allegro or adagio: which is faster?"
+      nom: "Allegro."
+      explication: "Allegro means fast; adagio means a slow tempo."
+      pieges:
+        - { texte: "Adagio.", pourquoi: "Adagio means a slow tempo. Allegro is fast." }
+        - { texte: "They are the same speed.", pourquoi: "No: adagio is slow, allegro is fast." }
+    - texte: "Put these words from slowest to fastest: andante, presto, largo."
+      nom: "largo, andante, presto"
+      explication: "Largo is very slow, andante moderate, presto fast."
+      pieges:
+        - { texte: "presto, andante, largo", pourquoi: "That is the reverse order, from fastest to slowest." }
+        - { texte: "andante, largo, presto", pourquoi: "Largo is slower than andante: it comes first." }
+    - texte: "Which word asks for a moderate tempo?"
+      nom: "Moderato."
+      explication: "Moderato asks for a moderate tempo, in the middle of the list."
+      pieges:
+        - { texte: "Presto.", pourquoi: "Presto asks for a fast tempo." }
+        - { texte: "Largo.", pourquoi: "Largo asks for a very slow tempo." }
+    - texte: "“Accelerando” is written on the score. What do you do?"
+      nom: "You play faster and faster."
+      explication: "Accelerando means pushing the tempo on: you speed up little by little."
+      pieges:
+        - { texte: "You slow down.", pourquoi: "Slowing down is ritardando. Accelerando, like “accelerate”, pushes the tempo on." }
+        - { texte: "You play louder and louder.", pourquoi: "Louder is crescendo, a dynamic. Accelerando is about speed." }
+    - texte: "“Ritardando” is written at the end of the piece. What do you do?"
+      nom: "You slow down."
+      explication: "Ritardando means holding the tempo back: you slow down."
+      pieges:
+        - { texte: "You speed up.", pourquoi: "Speeding up is accelerando. Ritardando holds the tempo back." }
+        - { texte: "You stop suddenly.", pourquoi: "You don't stop sharply: you hold the tempo back, little by little." }
+    - texte: "The metronome beats 45 times a minute. Which word fits?"
+      nom: "Largo."
+      explication: "Largo is about 40 to 60 beats a minute: 45 is very slow."
+      pieges:
+        - { texte: "Presto.", pourquoi: "Presto is about 140 to 200 beats a minute: much faster." }
+        - { texte: "Andante.", pourquoi: "Andante is about 76 to 100 beats a minute. 45 is slower." }

@@ -4,9 +4,9 @@ nom: "Les sons"
 # Nom selon la tranche d'âge (ADR 0066) : du CM1 au CM2, on parle d'orchestre et de nuances.
 noms: {moyens: "La musique", grands: "Musique"}
 # Pour le site vitrine, une phrase pour les parents (tool/build_site.py).
-resume: "Écouter, comparer, reconnaître ; puis les mots du son, les instruments, le refrain, les nuances, l'orchestre et Pierre et le Loup, jusqu'au CM2."
+resume: "Écouter, comparer, reconnaître ; puis les mots du son, les instruments, le refrain, les nuances, l'orchestre et Pierre et le Loup ; au collège, le tempo, les grandes périodes de la musique et la protection de l'audition."
 icone: "1f3b5"
-ages: [4, 11]
+ages: [4, 15]
 # Programme de l'école maternelle, version consolidée, « Les univers sonores », p. 30-33 (sons brefs, tenus, graves,
 # aigus, variations de volume ; doux / fort ; rythme lent, rapide). Consulté le 2026-11-03.
 sources:
@@ -20,6 +20,20 @@ sources:
   # Programme du cycle 3 en vigueur à la rentrée 2023 (BOEN n° 31 du 30 juillet 2020 et n° 25 du 22 juin 2023), Éduscol,
   # « Éducation musicale », p. 47-50. Lu le 2026-11-11.
   c3: "https://eduscol.education.fr/document/50990/download"
+  # Programme du cycle 4 en vigueur à la rentrée 2020 (d'après le BOEN n° 31 du 30 juillet 2020), Éduscol, « Éducation
+  # musicale », p. 54-56. Lu le 2026-12-10.
+  c4: "https://eduscol.education.fr/document/621/download"
+  # Tempo : Larousse (tempo, largo, adagio, andante, moderato, allegro, presto, accelerando, ritardando) et Wikipédia
+  # « Tempo » (tableau des pulsations par minute). Lus le 2026-12-10.
+  larousse_tempo: "https://www.larousse.fr/dictionnaires/francais/tempo"
+  wikipedia_tempo: "https://fr.wikipedia.org/wiki/Tempo"
+  # Périodes : Wikipédia « Musique médiévale », « Musique de la Renaissance », « Musique baroque », « Musique de la période
+  # classique », « Musique romantique », et les pages des compositeurs cités. Lus le 2026-12-10.
+  wikipedia_baroque: "https://fr.wikipedia.org/wiki/Musique_baroque"
+  wikipedia_classique: "https://fr.wikipedia.org/wiki/Musique_de_la_p%C3%A9riode_classique"
+  wikipedia_romantique: "https://fr.wikipedia.org/wiki/Musique_romantique"
+  # Audition : INRS, « Bruit : ce qu'il faut retenir » (repères du travail des adultes). Lu le 2026-12-10.
+  inrs_bruit: "https://www.inrs.fr/risques/bruit/ce-qu-il-faut-retenir.html"
   # Faits des leçons, lus le 2026-11-11.
   # Familles d'instruments (cordes frottées, pincées, frappées ; bois, cuivres ; percussions ; « quoique en métal, la flûte
   # traversière et le saxophone sont des bois ») : Larousse, mémo « Les familles d'instruments ».
@@ -41,7 +55,7 @@ sources:
   larousse_refrain: "https://www.larousse.fr/dictionnaires/francais/refrain"
   larousse_couplet: "https://www.larousse.fr/dictionnaires/francais/couplet"
   larousse_timbre: "https://www.larousse.fr/dictionnaires/francais/timbre"
-ordre: [aigu-grave, fort-doux, long-court, lent-rapide, parametres-son, souffler-frapper, refrain-couplet, piano-forte, orchestre, pierre-et-le-loup]
+ordre: [aigu-grave, fort-doux, long-court, lent-rapide, parametres-son, souffler-frapper, refrain-couplet, piano-forte, orchestre, pierre-et-le-loup, tempo-musique, periodes-musique, proteger-audition]
 
 # Animation de méthode, jouée à la première ouverture du jour (ADR 0033).
 intro:
@@ -56,7 +70,7 @@ en:
   titre: "The world of sounds"
   nom: "Sounds"
   noms: {moyens: "Music", grands: "Music"}
-  resume: "Listen, compare, recognise; then words for sound, instruments, the chorus, dynamics, the orchestra and Peter and the Wolf, up to Year 6."
+  resume: "Listen, compare, recognise; then words for sound, instruments, the chorus, dynamics, the orchestra and Peter and the Wolf; at secondary school, tempo, the great periods of music and protecting your hearing."
   intro:
     - texte: "Listen carefully to the two sounds."
       images: ["1f442", "1f3b5"]

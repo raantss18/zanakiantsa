@@ -1,0 +1,163 @@
+id: periodes-musique
+titre: "Les grandes périodes de la musique"
+niveau: 5e
+prerequis: [orchestre, tempo-musique]
+# Programme du cycle 4 (rentrée 2020), « Éducation musicale », Écouter, comparer, construire une culture musicale et
+# artistique, p. 56, lu le 2026-12-10 (texte cité ci-dessous).
+# Faits lus le 2026-12-10 dans Wikipédia :
+# - « Musique médiévale » : « Le chant grégorien est une forme de chant monodique sacré ».
+# - « Musique de la Renaissance » : composée « entre le XVe siècle […] et le XVIIe siècle » ; « la musique polyphonique
+#   atteint son apogée ».
+# - « Musique baroque » : « du début du XVIIe siècle jusqu'au milieu du XVIIIe siècle » (l'introduction dit « jusqu'à la
+#   fin du siècle suivant » : la page se contredit, on garde la date qui rejoint la période classique) ; « l'apport d'une
+#   basse continue ».
+# - « Musique de la période classique » : « par convention » de 1750 (mort de Bach) aux « années 1820 » ; « l'ère
+#   classique voit la disparition de la basse continue ».
+# - « Musique romantique » : « tout au long du XIXe siècle » ; « met au premier plan l'expression de l'émotion ».
+# - Compositeurs (introductions et encadrés) : Josquin des Prés vers 1450-1455 – 1521, Renaissance ; Bach 1685-1750,
+#   musique baroque ; Mozart 1756-1791, « de la période classique » ; Beethoven 1770-1827, « Classique et romantique » ;
+#   Chopin 1810-1849, romantique.
+programme: { source: c4, texte: "Mobiliser des repères permettant d’identifier les principaux styles musicaux." }
+activite: quiz
+parametres: {}
+idee: "La musique d'Europe se range en périodes : Moyen Âge, Renaissance, baroque (jusqu'en 1750 environ), classique (1750 – années 1820), romantique (XIXe siècle). Ces limites sont des conventions."
+phrases:
+  consigne: "Lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Dans l'ordre : Moyen Âge, Renaissance, baroque (jusqu'en 1750 environ), classique (1750 – années 1820), romantique (XIXe siècle)."
+  exemple: "Exemple : Vivaldi a vécu de 1678 à 1741. Il compose avant 1750 : c'est un compositeur baroque."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Range ces périodes dans l'ordre du temps : baroque, Moyen Âge, romantique, classique, Renaissance."
+    nom: "Moyen Âge, Renaissance, baroque, classique, romantique"
+    explication: "Le Moyen Âge vient d'abord, puis la Renaissance, le baroque, le classique, et le romantique au XIXe siècle."
+    pieges:
+      - { texte: "Renaissance, Moyen Âge, baroque, romantique, classique", pourquoi: "La Renaissance vient après le Moyen Âge, et le romantique après le classique." }
+      - { texte: "Moyen Âge, baroque, Renaissance, classique, romantique", pourquoi: "La Renaissance, aux XVe et XVIe siècles, vient avant le baroque, qui commence au XVIIe siècle." }
+  - texte: "Jean-Sébastien Bach a vécu de 1685 à 1750. À quelle période appartient sa musique ?"
+    nom: "Le baroque."
+    explication: "Bach compose avant 1750 : sa musique est baroque. Sa mort, en 1750, sert même de borne à la fin de la période."
+    pieges:
+      - { texte: "Le romantique.", pourquoi: "Le romantique, c'est le XIXe siècle. Bach est mort en 1750." }
+      - { texte: "Le Moyen Âge.", pourquoi: "Le Moyen Âge finit bien avant : au XVe siècle." }
+  - texte: "Par convention, la période classique commence à la mort de Bach. En quelle année ?"
+    nom: "1750"
+    explication: "Bach meurt en 1750 : par convention, la période classique commence cette année-là."
+    pieges:
+      - { texte: "1685", pourquoi: "1685 est l'année de naissance de Bach, pas de sa mort." }
+      - { texte: "1820", pourquoi: "Les années 1820, c'est plutôt la fin de la période classique et le début du romantique." }
+  - texte: "Mozart a vécu de 1756 à 1791. À quelle période appartient-il ?"
+    nom: "Le classique."
+    explication: "Mozart compose entre 1750 et les années 1820 : c'est un compositeur de la période classique."
+    pieges:
+      - { texte: "Le baroque.", pourquoi: "Mozart naît en 1756, après la mort de Bach : la période baroque est finie." }
+      - { texte: "Le romantique.", pourquoi: "Mozart meurt en 1791, avant le XIXe siècle romantique." }
+  - texte: "Chopin a vécu de 1810 à 1849. À quelle période appartient-il ?"
+    nom: "Le romantique."
+    explication: "Chopin compose au XIXe siècle : c'est un compositeur romantique."
+    pieges:
+      - { texte: "Le classique.", pourquoi: "La période classique s'arrête vers les années 1820. Chopin compose surtout après." }
+      - { texte: "La Renaissance.", pourquoi: "La Renaissance finit au XVIIe siècle, bien avant Chopin." }
+  - texte: "Beethoven a vécu de 1770 à 1827. Où le place-t-on ?"
+    nom: "Entre le classique et le romantique."
+    explication: "Beethoven commence dans le style classique et prépare le romantisme : on le range entre les deux périodes."
+    pieges:
+      - { texte: "Dans le baroque.", pourquoi: "Beethoven naît en 1770, après la fin du baroque, vers 1750." }
+      - { texte: "Au Moyen Âge.", pourquoi: "Le Moyen Âge finit au XVe siècle, des siècles avant Beethoven." }
+  - texte: "Le chant grégorien est un chant d'église à une seule voix. De quelle période vient-il ?"
+    nom: "Du Moyen Âge."
+    explication: "Le chant grégorien, chant sacré à une seule ligne mélodique, est une musique du Moyen Âge."
+    pieges:
+      - { texte: "Du baroque.", pourquoi: "Le baroque commence au XVIIe siècle. Le chant grégorien est bien plus ancien." }
+      - { texte: "Du romantique.", pourquoi: "Le romantique, c'est le XIXe siècle. Le chant grégorien vient du Moyen Âge." }
+  - texte: "À la Renaissance, quel style de musique atteint son sommet ?"
+    nom: "La polyphonie : plusieurs voix en même temps."
+    explication: "Durant la Renaissance, la musique polyphonique, à plusieurs voix, atteint son apogée. Josquin des Prés est un compositeur de cette époque."
+    pieges:
+      - { texte: "Le chant à une seule voix.", pourquoi: "Le chant à une seule voix, comme le chant grégorien, est typique du Moyen Âge." }
+      - { texte: "La musique pour grand orchestre.", pourquoi: "L'orchestration de plus en plus riche, c'est surtout l'époque romantique." }
+  - texte: "Quelle période se reconnaît à sa basse continue, une ligne grave jouée sans arrêt sous la mélodie ?"
+    nom: "Le baroque."
+    explication: "La musique baroque se caractérise par la basse continue ; elle disparaît à l'époque classique."
+    pieges:
+      - { texte: "Le classique.", pourquoi: "C'est justement à l'époque classique que la basse continue disparaît." }
+      - { texte: "Le Moyen Âge.", pourquoi: "La basse continue apparaît avec le baroque, au XVIIe siècle." }
+  - texte: "Quelle période met au premier plan l'expression de l'émotion ?"
+    nom: "Le romantique."
+    explication: "La musique romantique, au XIXe siècle, met au premier plan l'expression de l'émotion."
+    pieges:
+      - { texte: "Le baroque.", pourquoi: "Le baroque se reconnaît surtout à sa basse continue." }
+      - { texte: "Le Moyen Âge.", pourquoi: "Au Moyen Âge, la musique d'église est surtout un chant sacré à une seule voix." }
+
+en:
+  titre: "The great periods of music"
+  idee: "European music is sorted into periods: Middle Ages, Renaissance, Baroque (until about 1750), Classical (1750 – 1820s), Romantic (19th century). These limits are conventions."
+  phrases:
+    consigne: "Read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "In order: Middle Ages, Renaissance, Baroque (until about 1750), Classical (1750 – 1820s), Romantic (19th century)."
+    exemple: "Example: Vivaldi lived from 1678 to 1741. He composed before 1750: he is a Baroque composer."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "Put these periods in time order: Baroque, Middle Ages, Romantic, Classical, Renaissance."
+      nom: "Middle Ages, Renaissance, Baroque, Classical, Romantic"
+      explication: "The Middle Ages come first, then the Renaissance, the Baroque, the Classical, and the Romantic in the 19th century."
+      pieges:
+        - { texte: "Renaissance, Middle Ages, Baroque, Romantic, Classical", pourquoi: "The Renaissance comes after the Middle Ages, and the Romantic after the Classical." }
+        - { texte: "Middle Ages, Baroque, Renaissance, Classical, Romantic", pourquoi: "The Renaissance, in the 15th and 16th centuries, comes before the Baroque, which starts in the 17th century." }
+    - texte: "Johann Sebastian Bach lived from 1685 to 1750. Which period does his music belong to?"
+      nom: "The Baroque."
+      explication: "Bach composed before 1750: his music is Baroque. His death, in 1750, even marks the end of the period."
+      pieges:
+        - { texte: "The Romantic.", pourquoi: "The Romantic is the 19th century. Bach died in 1750." }
+        - { texte: "The Middle Ages.", pourquoi: "The Middle Ages ended long before: in the 15th century." }
+    - texte: "By convention, the Classical period starts when Bach died. In which year?"
+      nom: "1750"
+      explication: "Bach died in 1750: by convention, the Classical period starts that year."
+      pieges:
+        - { texte: "1685", pourquoi: "1685 is the year Bach was born, not when he died." }
+        - { texte: "1820", pourquoi: "The 1820s are rather the end of the Classical period and the start of the Romantic." }
+    - texte: "Mozart lived from 1756 to 1791. Which period does he belong to?"
+      nom: "The Classical."
+      explication: "Mozart composed between 1750 and the 1820s: he is a composer of the Classical period."
+      pieges:
+        - { texte: "The Baroque.", pourquoi: "Mozart was born in 1756, after Bach died: the Baroque period was over." }
+        - { texte: "The Romantic.", pourquoi: "Mozart died in 1791, before the Romantic 19th century." }
+    - texte: "Chopin lived from 1810 to 1849. Which period does he belong to?"
+      nom: "The Romantic."
+      explication: "Chopin composed in the 19th century: he is a Romantic composer."
+      pieges:
+        - { texte: "The Classical.", pourquoi: "The Classical period ends around the 1820s. Chopin composed mostly after that." }
+        - { texte: "The Renaissance.", pourquoi: "The Renaissance ended in the 17th century, long before Chopin." }
+    - texte: "Beethoven lived from 1770 to 1827. Where do we place him?"
+      nom: "Between the Classical and the Romantic."
+      explication: "Beethoven started in the Classical style and paved the way for Romanticism: he sits between the two periods."
+      pieges:
+        - { texte: "In the Baroque.", pourquoi: "Beethoven was born in 1770, after the Baroque ended around 1750." }
+        - { texte: "In the Middle Ages.", pourquoi: "The Middle Ages ended in the 15th century, centuries before Beethoven." }
+    - texte: "Gregorian chant is church singing in a single voice. Which period does it come from?"
+      nom: "The Middle Ages."
+      explication: "Gregorian chant, sacred singing with a single melodic line, is music of the Middle Ages."
+      pieges:
+        - { texte: "The Baroque.", pourquoi: "The Baroque starts in the 17th century. Gregorian chant is much older." }
+        - { texte: "The Romantic.", pourquoi: "The Romantic is the 19th century. Gregorian chant comes from the Middle Ages." }
+    - texte: "In the Renaissance, which style of music reaches its peak?"
+      nom: "Polyphony: several voices at once."
+      explication: "During the Renaissance, polyphonic music, in several voices, reached its peak. Josquin des Prez is a composer of that time."
+      pieges:
+        - { texte: "Singing in a single voice.", pourquoi: "Single-voice singing, like Gregorian chant, is typical of the Middle Ages." }
+        - { texte: "Music for a large orchestra.", pourquoi: "Richer and richer orchestration belongs mostly to the Romantic era." }
+    - texte: "Which period is known for its basso continuo, a low line played all the way under the melody?"
+      nom: "The Baroque."
+      explication: "Baroque music is known for its basso continuo; it disappears in the Classical era."
+      pieges:
+        - { texte: "The Classical.", pourquoi: "It is precisely in the Classical era that the basso continuo disappears." }
+        - { texte: "The Middle Ages.", pourquoi: "The basso continuo appears with the Baroque, in the 17th century." }
+    - texte: "Which period puts the expression of emotion first?"
+      nom: "The Romantic."
+      explication: "Romantic music, in the 19th century, puts the expression of emotion first."
+      pieges:
+        - { texte: "The Baroque.", pourquoi: "The Baroque is known above all for its basso continuo." }
+        - { texte: "The Middle Ages.", pourquoi: "In the Middle Ages, church music is mostly sacred singing in a single voice." }

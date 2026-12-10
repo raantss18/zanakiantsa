@@ -71,10 +71,12 @@ void main() {
 
   test('à 12 ans, la journée ne propose ni les sons ni les suites de maternelle', () {
     final shown = [for (final t in all) if (t.ageless || t.skills.any((s) => s.ref.level >= floor)) t.id];
-    // « Les sons » va jusqu'au CM2 (éducation musicale) : à 11 ans (6e), encore proposé sans ses leçons de maternelle ;
-    // à 12 ans, plus du tout (ADR 0081 : une seule classe sous la sienne).
-    expect(shown, isNot(contains('sons')));
-    expect(all.firstWhere((t) => t.id == 'sons').skills.any((s) => s.ref.level >= floorForClass(classForAge(11))), isTrue);
+    // « Les sons » va jusqu'à la 4e depuis le 2026-12-10 (éducation musicale du cycle 4) : à 12 ans, proposé avec ses
+    // leçons de collège, sans celles de maternelle (ADR 0081 : une seule classe sous la sienne).
+    expect(shown, contains('sons'));
+    final music = all.firstWhere((t) => t.id == 'sons');
+    expect(progressFor(music, classe).inRange('aigu-grave'), isFalse);
+    expect(progressFor(music, classe).inRange('periodes-musique'), isTrue);
     // À 10 ans (CM1), plus d'aigu et de grave de maternelle (demande d'Antsa du 2026-11-29).
     final sons = all.firstWhere((t) => t.id == 'sons');
     expect(progressFor(sons, classForAge(10)).inRange('aigu-grave'), isFalse);

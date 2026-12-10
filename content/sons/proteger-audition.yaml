@@ -1,0 +1,108 @@
+id: proteger-audition
+titre: "Protéger ses oreilles"
+niveau: 4e
+prerequis: [parametres-son]
+# Programme du cycle 4 (rentrée 2020), « Éducation musicale », présentation, p. 54, lu le 2026-12-10 (texte cité
+# ci-dessous).
+# Faits lus le 2026-12-10 sur la page de l'INRS « Bruit : ce qu'il faut retenir » (mise à jour du 26/10/2022) :
+# « l'ouïe est en danger à partir d'un niveau de 80 décibels durant une journée de travail de 8 heures » ; au-delà de
+# 135 décibels, « toute exposition, même de très courte durée, est dangereuse » ; le dépassement « peut conduire à de la
+# fatigue auditive (phénomène réversible) et à une surdité (phénomène irréversible) ». ⚠ Ce sont des repères du travail
+# des adultes (Code du travail), dits comme tels dans la leçon. Non vérifié, donc absent : la règle des 3 dB, les limites
+# des concerts (décret 2017-1244, Légifrance illisible ici) et les conseils officiels sur les écouteurs.
+programme: { source: c4, texte: "elle participe à la prévention des risques auditifs" }
+activite: quiz
+parametres: {}
+idee: "Le son se mesure en décibels. Au travail, sur 8 heures, l'oreille est en danger dès 80 décibels ; au-delà de 135, dès un instant. La fatigue auditive passe ; la surdité, non."
+phrases:
+  consigne: "Lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Deux choses comptent : la force du son, en décibels, et le temps passé à l'écouter."
+  exemple: "Exemple : une machine fait 85 décibels dans un atelier où l'on travaille 8 heures. C'est plus que 80 : l'ouïe est en danger, il faut se protéger."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Avec quelle unité mesure-t-on le niveau d'un son ?"
+    nom: "Le décibel."
+    explication: "Le niveau d'un son se mesure en décibels."
+    pieges:
+      - { texte: "Le degré.", pourquoi: "Le degré mesure la température, ou un angle, pas le son." }
+      - { texte: "Le mètre.", pourquoi: "Le mètre mesure une longueur. Pour le son, on parle en décibels." }
+  - texte: "Pendant une journée de travail de 8 heures, à partir de quel niveau l'ouïe est-elle en danger ?"
+    nom: "80 décibels."
+    explication: "Sur 8 heures, l'ouïe est en danger dès 80 décibels."
+    pieges:
+      - { texte: "135 décibels.", pourquoi: "À 135 décibels, même un instant est dangereux. Sur 8 heures, le danger commence bien plus bas, à 80." }
+      - { texte: "Il n'y a pas de danger.", pourquoi: "Si : un bruit fort et long abîme l'oreille, dès 80 décibels sur 8 heures." }
+  - texte: "Un bruit dépasse 135 décibels, mais très peu de temps. Est-ce dangereux ?"
+    nom: "Oui, même très court."
+    explication: "Au-delà de 135 décibels, toute exposition, même très courte, est dangereuse."
+    pieges:
+      - { texte: "Non, c'est trop court.", pourquoi: "Un son aussi fort abîme l'oreille même en un instant." }
+      - { texte: "Seulement après 8 heures.", pourquoi: "Les 8 heures, c'est le repère pour 80 décibels. À plus de 135, c'est dangereux tout de suite." }
+  - texte: "Plus un son est fort, que se passe-t-il ?"
+    nom: "On peut l'écouter moins longtemps sans danger."
+    explication: "À 80 décibels, le danger vient en 8 heures ; à plus de 135, en un instant. Plus le son est fort, plus vite il abîme l'oreille."
+    pieges:
+      - { texte: "On peut l'écouter plus longtemps.", pourquoi: "C'est l'inverse : un son plus fort abîme l'oreille plus vite." }
+      - { texte: "La durée ne compte pas.", pourquoi: "Elle compte : 80 décibels deviennent dangereux sur une journée de 8 heures." }
+  - texte: "Après un bruit très fort, Léa entend moins bien quelque temps, puis ça revient. Comment appelle-t-on cela ?"
+    nom: "La fatigue auditive."
+    explication: "La fatigue auditive est réversible : l'oreille récupère. C'est un signal d'alarme."
+    pieges:
+      - { texte: "La surdité.", pourquoi: "La surdité, elle, ne revient pas : elle est irréversible." }
+      - { texte: "Le timbre.", pourquoi: "Le timbre, c'est ce qui fait reconnaître un instrument, pas un trouble de l'oreille." }
+  - texte: "La surdité causée par le bruit peut-elle guérir ?"
+    nom: "Non, elle est irréversible."
+    explication: "La surdité due au bruit est irréversible : mieux vaut protéger ses oreilles avant."
+    pieges:
+      - { texte: "Oui, avec du repos.", pourquoi: "Le repos aide après une fatigue auditive. La surdité, elle, ne guérit pas." }
+      - { texte: "Oui, en montant le volume.", pourquoi: "Monter le volume ajoute du bruit : cela abîme l'oreille davantage." }
+
+en:
+  titre: "Protecting your ears"
+  idee: "Sound is measured in decibels. At work, over 8 hours, the ears are at risk from 80 decibels; above 135, in an instant. Hearing fatigue passes; deafness does not."
+  phrases:
+    consigne: "Read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Two things count: how loud the sound is, in decibels, and how long you listen."
+    exemple: "Example: a machine makes 85 decibels in a workshop where people work 8 hours. That is more than 80: hearing is at risk, so they must protect their ears."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "Which unit measures how loud a sound is?"
+      nom: "The decibel."
+      explication: "Sound level is measured in decibels."
+      pieges:
+        - { texte: "The degree.", pourquoi: "Degrees measure temperature, or an angle, not sound." }
+        - { texte: "The metre.", pourquoi: "Metres measure length. For sound, we use decibels." }
+    - texte: "During an 8-hour working day, from which level is hearing at risk?"
+      nom: "80 decibels."
+      explication: "Over 8 hours, hearing is at risk from 80 decibels."
+      pieges:
+        - { texte: "135 decibels.", pourquoi: "At 135 decibels, even a moment is dangerous. Over 8 hours, the risk starts much lower, at 80." }
+        - { texte: "There is no risk.", pourquoi: "There is: loud, long noise damages the ears, from 80 decibels over 8 hours." }
+    - texte: "A noise goes above 135 decibels, but only very briefly. Is it dangerous?"
+      nom: "Yes, even very briefly."
+      explication: "Above 135 decibels, any exposure, even very short, is dangerous."
+      pieges:
+        - { texte: "No, it's too short.", pourquoi: "A sound that loud damages the ears even in an instant." }
+        - { texte: "Only after 8 hours.", pourquoi: "8 hours is the guide for 80 decibels. Above 135, it is dangerous straight away." }
+    - texte: "The louder a sound is, what happens?"
+      nom: "You can listen to it safely for less time."
+      explication: "At 80 decibels, the risk comes in 8 hours; above 135, in an instant. The louder the sound, the faster it damages the ears."
+      pieges:
+        - { texte: "You can listen to it for longer.", pourquoi: "It's the reverse: a louder sound damages the ears faster." }
+        - { texte: "Time doesn't matter.", pourquoi: "It does: 80 decibels become dangerous over an 8-hour day." }
+    - texte: "After a very loud noise, Lea hears less well for a while, then it comes back. What is this called?"
+      nom: "Hearing fatigue."
+      explication: "Hearing fatigue is reversible: the ear recovers. It is a warning sign."
+      pieges:
+        - { texte: "Deafness.", pourquoi: "Deafness does not come back: it is irreversible." }
+        - { texte: "Timbre.", pourquoi: "Timbre is what lets you recognise an instrument, not an ear problem." }
+    - texte: "Can deafness caused by noise heal?"
+      nom: "No, it is irreversible."
+      explication: "Deafness caused by noise is irreversible: it's better to protect your ears beforehand."
+      pieges:
+        - { texte: "Yes, with rest.", pourquoi: "Rest helps after hearing fatigue. Deafness does not heal." }
+        - { texte: "Yes, by turning the volume up.", pourquoi: "Turning the volume up adds noise: it damages the ears even more." }

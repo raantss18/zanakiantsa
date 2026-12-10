@@ -32,7 +32,7 @@
   ],
   "ages": [
     4,
-    11
+    15
   ],
   "en": {
     "titre": "The world of sounds",
@@ -41,7 +41,7 @@
       "moyens": "Music",
       "grands": "Music"
     },
-    "resume": "Listen, compare, recognise; then words for sound, instruments, the chorus, dynamics, the orchestra and Peter and the Wolf, up to Year 6.",
+    "resume": "Listen, compare, recognise; then words for sound, instruments, the chorus, dynamics, the orchestra and Peter and the Wolf; at secondary school, tempo, the great periods of music and protecting your hearing.",
     "intro": [
       {
         "texte": "Listen carefully to the two sounds.",
@@ -69,6 +69,13 @@
     "c1": "https://eduscol.education.gouv.fr/sites/default/files/document/programme-cycle-1-consolide-127565.pdf",
     "c2": "https://montbeliard1.circo25.ac-besancon.fr/wp-content/uploads/sites/20/2020/08/Cycle-2-avec-modifications-apparentes.pdf",
     "c3": "https://eduscol.education.fr/document/50990/download",
+    "c4": "https://eduscol.education.fr/document/621/download",
+    "larousse_tempo": "https://www.larousse.fr/dictionnaires/francais/tempo",
+    "wikipedia_tempo": "https://fr.wikipedia.org/wiki/Tempo",
+    "wikipedia_baroque": "https://fr.wikipedia.org/wiki/Musique_baroque",
+    "wikipedia_classique": "https://fr.wikipedia.org/wiki/Musique_de_la_p%C3%A9riode_classique",
+    "wikipedia_romantique": "https://fr.wikipedia.org/wiki/Musique_romantique",
+    "inrs_bruit": "https://www.inrs.fr/risques/bruit/ce-qu-il-faut-retenir.html",
     "larousse_familles": "https://www.larousse.fr/dictionnaires/memo/Les_familles_d_instruments/23",
     "philharmonie": "https://deneb.philharmoniedeparis.fr/uploads/documents/dp_vc_pierre_et_le_loup.pdf",
     "onf": "https://francoispapin.github.io/NPEi.lab/pdf/DOSSIER_PEDAGOGIQUE_PIERRE_ET_LE_LOUP-LE_RETOUR_DU_LOUP.pdf",
@@ -1370,6 +1377,845 @@
               {
                 "texte": "Strings.",
                 "pourquoi": "The strings play Peter."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tempo-musique",
+      "titre": "Les mots du tempo",
+      "niveau": "6e",
+      "prerequis": [
+        "lent-rapide",
+        "piano-forte"
+      ],
+      "programme": {
+        "source": "c3",
+        "texte": "Vocabulaire de l’expression : quelques nuances simples, tempo, caractère, etc."
+      },
+      "activite": "quiz",
+      "parametres": {},
+      "idee": "Le tempo, c'est la vitesse d'un morceau. Du plus lent au plus rapide : largo, adagio, andante, moderato, allegro, presto. Accelerando : on accélère ; ritardando : on ralentit.",
+      "phrases": {
+        "consigne": "Lis la question, puis touche la bonne réponse.",
+        "question": "{texte}",
+        "indice": "Du plus lent au plus rapide : largo, adagio, andante, moderato, allegro, presto.",
+        "exemple": "Exemple : « presto » est écrit au début du morceau. Presto indique un tempo rapide : on joue vite.",
+        "demonstration": "{explication}",
+        "bravo": "Oui ! {explication}"
+      },
+      "items": [
+        {
+          "texte": "Que veut dire le mot « tempo » ?",
+          "nom": "La vitesse du morceau.",
+          "explication": "Le tempo, c'est la vitesse à laquelle on joue un morceau.",
+          "pieges": [
+            {
+              "texte": "La force du son.",
+              "pourquoi": "Fort ou doux, ce sont les nuances, comme piano et forte. Le tempo parle de vitesse."
+            },
+            {
+              "texte": "La hauteur des notes.",
+              "pourquoi": "Aigu ou grave, c'est la hauteur. Le tempo dit si l'on joue vite ou lentement."
+            }
+          ]
+        },
+        {
+          "texte": "« Largo » est écrit au début du morceau. Comment joue-t-on ?",
+          "nom": "Très lentement.",
+          "explication": "Largo indique un mouvement très lent.",
+          "pieges": [
+            {
+              "texte": "Très vite.",
+              "pourquoi": "Très vite, ce serait presto. Largo est le plus lent de la liste."
+            },
+            {
+              "texte": "À vitesse moyenne.",
+              "pourquoi": "À vitesse moyenne, c'est moderato. Largo est très lent."
+            }
+          ]
+        },
+        {
+          "texte": "Allegro ou adagio : lequel est le plus rapide ?",
+          "nom": "Allegro.",
+          "explication": "Allegro veut dire rapidement ; adagio indique un tempo lent.",
+          "pieges": [
+            {
+              "texte": "Adagio.",
+              "pourquoi": "Adagio indique un tempo lent. Allegro, lui, est rapide."
+            },
+            {
+              "texte": "Ils vont aussi vite.",
+              "pourquoi": "Non : adagio est lent, allegro est rapide."
+            }
+          ]
+        },
+        {
+          "texte": "Range ces mots du plus lent au plus rapide : andante, presto, largo.",
+          "nom": "largo, andante, presto",
+          "explication": "Largo est très lent, andante modéré, presto rapide.",
+          "pieges": [
+            {
+              "texte": "presto, andante, largo",
+              "pourquoi": "C'est l'ordre inverse, du plus rapide au plus lent."
+            },
+            {
+              "texte": "andante, largo, presto",
+              "pourquoi": "Largo est plus lent qu'andante : il vient en premier."
+            }
+          ]
+        },
+        {
+          "texte": "Quel mot demande un tempo modéré ?",
+          "nom": "Moderato.",
+          "explication": "Moderato demande un tempo modéré, au milieu de la liste.",
+          "pieges": [
+            {
+              "texte": "Presto.",
+              "pourquoi": "Presto demande un tempo rapide."
+            },
+            {
+              "texte": "Largo.",
+              "pourquoi": "Largo demande un mouvement très lent."
+            }
+          ]
+        },
+        {
+          "texte": "« Accelerando » est écrit sur la partition. Que fait-on ?",
+          "nom": "On joue de plus en plus vite.",
+          "explication": "Accelerando veut dire qu'il faut presser le mouvement : on accélère peu à peu.",
+          "pieges": [
+            {
+              "texte": "On ralentit.",
+              "pourquoi": "Ralentir, c'est ritardando. Accelerando, comme « accélérer », presse le mouvement."
+            },
+            {
+              "texte": "On joue de plus en plus fort.",
+              "pourquoi": "Plus fort, c'est crescendo, une nuance. Accelerando parle de vitesse."
+            }
+          ]
+        },
+        {
+          "texte": "« Ritardando » est écrit à la fin du morceau. Que fait-on ?",
+          "nom": "On ralentit.",
+          "explication": "Ritardando veut dire qu'il faut retenir le mouvement : on ralentit.",
+          "pieges": [
+            {
+              "texte": "On accélère.",
+              "pourquoi": "Accélérer, c'est accelerando. Ritardando retient le mouvement."
+            },
+            {
+              "texte": "On s'arrête d'un coup.",
+              "pourquoi": "On ne s'arrête pas net : on retient le mouvement, peu à peu."
+            }
+          ]
+        },
+        {
+          "texte": "Le métronome bat 45 coups par minute. Quel mot convient ?",
+          "nom": "Largo.",
+          "explication": "Largo va d'environ 40 à 60 coups par minute : 45, c'est très lent.",
+          "pieges": [
+            {
+              "texte": "Presto.",
+              "pourquoi": "Presto, c'est environ 140 à 200 coups par minute : bien plus rapide."
+            },
+            {
+              "texte": "Andante.",
+              "pourquoi": "Andante, c'est environ 76 à 100 coups par minute. 45 est plus lent."
+            }
+          ]
+        }
+      ],
+      "en": {
+        "titre": "Tempo words",
+        "idee": "Tempo is the speed of a piece. From slowest to fastest: largo, adagio, andante, moderato, allegro, presto. Accelerando: speed up; ritardando: slow down.",
+        "phrases": {
+          "consigne": "Read the question, then touch the right answer.",
+          "question": "{texte}",
+          "indice": "From slowest to fastest: largo, adagio, andante, moderato, allegro, presto.",
+          "exemple": "Example: “presto” is written at the start of the piece. Presto means a fast tempo: you play quickly.",
+          "demonstration": "{explication}",
+          "bravo": "Yes! {explication}"
+        },
+        "items": [
+          {
+            "texte": "What does the word “tempo” mean?",
+            "nom": "The speed of the piece.",
+            "explication": "Tempo is how fast you play a piece.",
+            "pieges": [
+              {
+                "texte": "How loud the sound is.",
+                "pourquoi": "Loud or soft is dynamics, like piano and forte. Tempo is about speed."
+              },
+              {
+                "texte": "How high the notes are.",
+                "pourquoi": "High or low is pitch. Tempo says whether you play fast or slowly."
+              }
+            ]
+          },
+          {
+            "texte": "“Largo” is written at the start of the piece. How do you play?",
+            "nom": "Very slowly.",
+            "explication": "Largo means a very slow tempo.",
+            "pieges": [
+              {
+                "texte": "Very fast.",
+                "pourquoi": "Very fast would be presto. Largo is the slowest in the list."
+              },
+              {
+                "texte": "At medium speed.",
+                "pourquoi": "Medium speed is moderato. Largo is very slow."
+              }
+            ]
+          },
+          {
+            "texte": "Allegro or adagio: which is faster?",
+            "nom": "Allegro.",
+            "explication": "Allegro means fast; adagio means a slow tempo.",
+            "pieges": [
+              {
+                "texte": "Adagio.",
+                "pourquoi": "Adagio means a slow tempo. Allegro is fast."
+              },
+              {
+                "texte": "They are the same speed.",
+                "pourquoi": "No: adagio is slow, allegro is fast."
+              }
+            ]
+          },
+          {
+            "texte": "Put these words from slowest to fastest: andante, presto, largo.",
+            "nom": "largo, andante, presto",
+            "explication": "Largo is very slow, andante moderate, presto fast.",
+            "pieges": [
+              {
+                "texte": "presto, andante, largo",
+                "pourquoi": "That is the reverse order, from fastest to slowest."
+              },
+              {
+                "texte": "andante, largo, presto",
+                "pourquoi": "Largo is slower than andante: it comes first."
+              }
+            ]
+          },
+          {
+            "texte": "Which word asks for a moderate tempo?",
+            "nom": "Moderato.",
+            "explication": "Moderato asks for a moderate tempo, in the middle of the list.",
+            "pieges": [
+              {
+                "texte": "Presto.",
+                "pourquoi": "Presto asks for a fast tempo."
+              },
+              {
+                "texte": "Largo.",
+                "pourquoi": "Largo asks for a very slow tempo."
+              }
+            ]
+          },
+          {
+            "texte": "“Accelerando” is written on the score. What do you do?",
+            "nom": "You play faster and faster.",
+            "explication": "Accelerando means pushing the tempo on: you speed up little by little.",
+            "pieges": [
+              {
+                "texte": "You slow down.",
+                "pourquoi": "Slowing down is ritardando. Accelerando, like “accelerate”, pushes the tempo on."
+              },
+              {
+                "texte": "You play louder and louder.",
+                "pourquoi": "Louder is crescendo, a dynamic. Accelerando is about speed."
+              }
+            ]
+          },
+          {
+            "texte": "“Ritardando” is written at the end of the piece. What do you do?",
+            "nom": "You slow down.",
+            "explication": "Ritardando means holding the tempo back: you slow down.",
+            "pieges": [
+              {
+                "texte": "You speed up.",
+                "pourquoi": "Speeding up is accelerando. Ritardando holds the tempo back."
+              },
+              {
+                "texte": "You stop suddenly.",
+                "pourquoi": "You don't stop sharply: you hold the tempo back, little by little."
+              }
+            ]
+          },
+          {
+            "texte": "The metronome beats 45 times a minute. Which word fits?",
+            "nom": "Largo.",
+            "explication": "Largo is about 40 to 60 beats a minute: 45 is very slow.",
+            "pieges": [
+              {
+                "texte": "Presto.",
+                "pourquoi": "Presto is about 140 to 200 beats a minute: much faster."
+              },
+              {
+                "texte": "Andante.",
+                "pourquoi": "Andante is about 76 to 100 beats a minute. 45 is slower."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "periodes-musique",
+      "titre": "Les grandes périodes de la musique",
+      "niveau": "5e",
+      "prerequis": [
+        "orchestre",
+        "tempo-musique"
+      ],
+      "programme": {
+        "source": "c4",
+        "texte": "Mobiliser des repères permettant d’identifier les principaux styles musicaux."
+      },
+      "activite": "quiz",
+      "parametres": {},
+      "idee": "La musique d'Europe se range en périodes : Moyen Âge, Renaissance, baroque (jusqu'en 1750 environ), classique (1750 – années 1820), romantique (XIXe siècle). Ces limites sont des conventions.",
+      "phrases": {
+        "consigne": "Lis la question, puis touche la bonne réponse.",
+        "question": "{texte}",
+        "indice": "Dans l'ordre : Moyen Âge, Renaissance, baroque (jusqu'en 1750 environ), classique (1750 – années 1820), romantique (XIXe siècle).",
+        "exemple": "Exemple : Vivaldi a vécu de 1678 à 1741. Il compose avant 1750 : c'est un compositeur baroque.",
+        "demonstration": "{explication}",
+        "bravo": "Oui ! {explication}"
+      },
+      "items": [
+        {
+          "texte": "Range ces périodes dans l'ordre du temps : baroque, Moyen Âge, romantique, classique, Renaissance.",
+          "nom": "Moyen Âge, Renaissance, baroque, classique, romantique",
+          "explication": "Le Moyen Âge vient d'abord, puis la Renaissance, le baroque, le classique, et le romantique au XIXe siècle.",
+          "pieges": [
+            {
+              "texte": "Renaissance, Moyen Âge, baroque, romantique, classique",
+              "pourquoi": "La Renaissance vient après le Moyen Âge, et le romantique après le classique."
+            },
+            {
+              "texte": "Moyen Âge, baroque, Renaissance, classique, romantique",
+              "pourquoi": "La Renaissance, aux XVe et XVIe siècles, vient avant le baroque, qui commence au XVIIe siècle."
+            }
+          ]
+        },
+        {
+          "texte": "Jean-Sébastien Bach a vécu de 1685 à 1750. À quelle période appartient sa musique ?",
+          "nom": "Le baroque.",
+          "explication": "Bach compose avant 1750 : sa musique est baroque. Sa mort, en 1750, sert même de borne à la fin de la période.",
+          "pieges": [
+            {
+              "texte": "Le romantique.",
+              "pourquoi": "Le romantique, c'est le XIXe siècle. Bach est mort en 1750."
+            },
+            {
+              "texte": "Le Moyen Âge.",
+              "pourquoi": "Le Moyen Âge finit bien avant : au XVe siècle."
+            }
+          ]
+        },
+        {
+          "texte": "Par convention, la période classique commence à la mort de Bach. En quelle année ?",
+          "nom": "1750",
+          "explication": "Bach meurt en 1750 : par convention, la période classique commence cette année-là.",
+          "pieges": [
+            {
+              "texte": "1685",
+              "pourquoi": "1685 est l'année de naissance de Bach, pas de sa mort."
+            },
+            {
+              "texte": "1820",
+              "pourquoi": "Les années 1820, c'est plutôt la fin de la période classique et le début du romantique."
+            }
+          ]
+        },
+        {
+          "texte": "Mozart a vécu de 1756 à 1791. À quelle période appartient-il ?",
+          "nom": "Le classique.",
+          "explication": "Mozart compose entre 1750 et les années 1820 : c'est un compositeur de la période classique.",
+          "pieges": [
+            {
+              "texte": "Le baroque.",
+              "pourquoi": "Mozart naît en 1756, après la mort de Bach : la période baroque est finie."
+            },
+            {
+              "texte": "Le romantique.",
+              "pourquoi": "Mozart meurt en 1791, avant le XIXe siècle romantique."
+            }
+          ]
+        },
+        {
+          "texte": "Chopin a vécu de 1810 à 1849. À quelle période appartient-il ?",
+          "nom": "Le romantique.",
+          "explication": "Chopin compose au XIXe siècle : c'est un compositeur romantique.",
+          "pieges": [
+            {
+              "texte": "Le classique.",
+              "pourquoi": "La période classique s'arrête vers les années 1820. Chopin compose surtout après."
+            },
+            {
+              "texte": "La Renaissance.",
+              "pourquoi": "La Renaissance finit au XVIIe siècle, bien avant Chopin."
+            }
+          ]
+        },
+        {
+          "texte": "Beethoven a vécu de 1770 à 1827. Où le place-t-on ?",
+          "nom": "Entre le classique et le romantique.",
+          "explication": "Beethoven commence dans le style classique et prépare le romantisme : on le range entre les deux périodes.",
+          "pieges": [
+            {
+              "texte": "Dans le baroque.",
+              "pourquoi": "Beethoven naît en 1770, après la fin du baroque, vers 1750."
+            },
+            {
+              "texte": "Au Moyen Âge.",
+              "pourquoi": "Le Moyen Âge finit au XVe siècle, des siècles avant Beethoven."
+            }
+          ]
+        },
+        {
+          "texte": "Le chant grégorien est un chant d'église à une seule voix. De quelle période vient-il ?",
+          "nom": "Du Moyen Âge.",
+          "explication": "Le chant grégorien, chant sacré à une seule ligne mélodique, est une musique du Moyen Âge.",
+          "pieges": [
+            {
+              "texte": "Du baroque.",
+              "pourquoi": "Le baroque commence au XVIIe siècle. Le chant grégorien est bien plus ancien."
+            },
+            {
+              "texte": "Du romantique.",
+              "pourquoi": "Le romantique, c'est le XIXe siècle. Le chant grégorien vient du Moyen Âge."
+            }
+          ]
+        },
+        {
+          "texte": "À la Renaissance, quel style de musique atteint son sommet ?",
+          "nom": "La polyphonie : plusieurs voix en même temps.",
+          "explication": "Durant la Renaissance, la musique polyphonique, à plusieurs voix, atteint son apogée. Josquin des Prés est un compositeur de cette époque.",
+          "pieges": [
+            {
+              "texte": "Le chant à une seule voix.",
+              "pourquoi": "Le chant à une seule voix, comme le chant grégorien, est typique du Moyen Âge."
+            },
+            {
+              "texte": "La musique pour grand orchestre.",
+              "pourquoi": "L'orchestration de plus en plus riche, c'est surtout l'époque romantique."
+            }
+          ]
+        },
+        {
+          "texte": "Quelle période se reconnaît à sa basse continue, une ligne grave jouée sans arrêt sous la mélodie ?",
+          "nom": "Le baroque.",
+          "explication": "La musique baroque se caractérise par la basse continue ; elle disparaît à l'époque classique.",
+          "pieges": [
+            {
+              "texte": "Le classique.",
+              "pourquoi": "C'est justement à l'époque classique que la basse continue disparaît."
+            },
+            {
+              "texte": "Le Moyen Âge.",
+              "pourquoi": "La basse continue apparaît avec le baroque, au XVIIe siècle."
+            }
+          ]
+        },
+        {
+          "texte": "Quelle période met au premier plan l'expression de l'émotion ?",
+          "nom": "Le romantique.",
+          "explication": "La musique romantique, au XIXe siècle, met au premier plan l'expression de l'émotion.",
+          "pieges": [
+            {
+              "texte": "Le baroque.",
+              "pourquoi": "Le baroque se reconnaît surtout à sa basse continue."
+            },
+            {
+              "texte": "Le Moyen Âge.",
+              "pourquoi": "Au Moyen Âge, la musique d'église est surtout un chant sacré à une seule voix."
+            }
+          ]
+        }
+      ],
+      "en": {
+        "titre": "The great periods of music",
+        "idee": "European music is sorted into periods: Middle Ages, Renaissance, Baroque (until about 1750), Classical (1750 – 1820s), Romantic (19th century). These limits are conventions.",
+        "phrases": {
+          "consigne": "Read the question, then touch the right answer.",
+          "question": "{texte}",
+          "indice": "In order: Middle Ages, Renaissance, Baroque (until about 1750), Classical (1750 – 1820s), Romantic (19th century).",
+          "exemple": "Example: Vivaldi lived from 1678 to 1741. He composed before 1750: he is a Baroque composer.",
+          "demonstration": "{explication}",
+          "bravo": "Yes! {explication}"
+        },
+        "items": [
+          {
+            "texte": "Put these periods in time order: Baroque, Middle Ages, Romantic, Classical, Renaissance.",
+            "nom": "Middle Ages, Renaissance, Baroque, Classical, Romantic",
+            "explication": "The Middle Ages come first, then the Renaissance, the Baroque, the Classical, and the Romantic in the 19th century.",
+            "pieges": [
+              {
+                "texte": "Renaissance, Middle Ages, Baroque, Romantic, Classical",
+                "pourquoi": "The Renaissance comes after the Middle Ages, and the Romantic after the Classical."
+              },
+              {
+                "texte": "Middle Ages, Baroque, Renaissance, Classical, Romantic",
+                "pourquoi": "The Renaissance, in the 15th and 16th centuries, comes before the Baroque, which starts in the 17th century."
+              }
+            ]
+          },
+          {
+            "texte": "Johann Sebastian Bach lived from 1685 to 1750. Which period does his music belong to?",
+            "nom": "The Baroque.",
+            "explication": "Bach composed before 1750: his music is Baroque. His death, in 1750, even marks the end of the period.",
+            "pieges": [
+              {
+                "texte": "The Romantic.",
+                "pourquoi": "The Romantic is the 19th century. Bach died in 1750."
+              },
+              {
+                "texte": "The Middle Ages.",
+                "pourquoi": "The Middle Ages ended long before: in the 15th century."
+              }
+            ]
+          },
+          {
+            "texte": "By convention, the Classical period starts when Bach died. In which year?",
+            "nom": "1750",
+            "explication": "Bach died in 1750: by convention, the Classical period starts that year.",
+            "pieges": [
+              {
+                "texte": "1685",
+                "pourquoi": "1685 is the year Bach was born, not when he died."
+              },
+              {
+                "texte": "1820",
+                "pourquoi": "The 1820s are rather the end of the Classical period and the start of the Romantic."
+              }
+            ]
+          },
+          {
+            "texte": "Mozart lived from 1756 to 1791. Which period does he belong to?",
+            "nom": "The Classical.",
+            "explication": "Mozart composed between 1750 and the 1820s: he is a composer of the Classical period.",
+            "pieges": [
+              {
+                "texte": "The Baroque.",
+                "pourquoi": "Mozart was born in 1756, after Bach died: the Baroque period was over."
+              },
+              {
+                "texte": "The Romantic.",
+                "pourquoi": "Mozart died in 1791, before the Romantic 19th century."
+              }
+            ]
+          },
+          {
+            "texte": "Chopin lived from 1810 to 1849. Which period does he belong to?",
+            "nom": "The Romantic.",
+            "explication": "Chopin composed in the 19th century: he is a Romantic composer.",
+            "pieges": [
+              {
+                "texte": "The Classical.",
+                "pourquoi": "The Classical period ends around the 1820s. Chopin composed mostly after that."
+              },
+              {
+                "texte": "The Renaissance.",
+                "pourquoi": "The Renaissance ended in the 17th century, long before Chopin."
+              }
+            ]
+          },
+          {
+            "texte": "Beethoven lived from 1770 to 1827. Where do we place him?",
+            "nom": "Between the Classical and the Romantic.",
+            "explication": "Beethoven started in the Classical style and paved the way for Romanticism: he sits between the two periods.",
+            "pieges": [
+              {
+                "texte": "In the Baroque.",
+                "pourquoi": "Beethoven was born in 1770, after the Baroque ended around 1750."
+              },
+              {
+                "texte": "In the Middle Ages.",
+                "pourquoi": "The Middle Ages ended in the 15th century, centuries before Beethoven."
+              }
+            ]
+          },
+          {
+            "texte": "Gregorian chant is church singing in a single voice. Which period does it come from?",
+            "nom": "The Middle Ages.",
+            "explication": "Gregorian chant, sacred singing with a single melodic line, is music of the Middle Ages.",
+            "pieges": [
+              {
+                "texte": "The Baroque.",
+                "pourquoi": "The Baroque starts in the 17th century. Gregorian chant is much older."
+              },
+              {
+                "texte": "The Romantic.",
+                "pourquoi": "The Romantic is the 19th century. Gregorian chant comes from the Middle Ages."
+              }
+            ]
+          },
+          {
+            "texte": "In the Renaissance, which style of music reaches its peak?",
+            "nom": "Polyphony: several voices at once.",
+            "explication": "During the Renaissance, polyphonic music, in several voices, reached its peak. Josquin des Prez is a composer of that time.",
+            "pieges": [
+              {
+                "texte": "Singing in a single voice.",
+                "pourquoi": "Single-voice singing, like Gregorian chant, is typical of the Middle Ages."
+              },
+              {
+                "texte": "Music for a large orchestra.",
+                "pourquoi": "Richer and richer orchestration belongs mostly to the Romantic era."
+              }
+            ]
+          },
+          {
+            "texte": "Which period is known for its basso continuo, a low line played all the way under the melody?",
+            "nom": "The Baroque.",
+            "explication": "Baroque music is known for its basso continuo; it disappears in the Classical era.",
+            "pieges": [
+              {
+                "texte": "The Classical.",
+                "pourquoi": "It is precisely in the Classical era that the basso continuo disappears."
+              },
+              {
+                "texte": "The Middle Ages.",
+                "pourquoi": "The basso continuo appears with the Baroque, in the 17th century."
+              }
+            ]
+          },
+          {
+            "texte": "Which period puts the expression of emotion first?",
+            "nom": "The Romantic.",
+            "explication": "Romantic music, in the 19th century, puts the expression of emotion first.",
+            "pieges": [
+              {
+                "texte": "The Baroque.",
+                "pourquoi": "The Baroque is known above all for its basso continuo."
+              },
+              {
+                "texte": "The Middle Ages.",
+                "pourquoi": "In the Middle Ages, church music is mostly sacred singing in a single voice."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "proteger-audition",
+      "titre": "Protéger ses oreilles",
+      "niveau": "4e",
+      "prerequis": [
+        "parametres-son"
+      ],
+      "programme": {
+        "source": "c4",
+        "texte": "elle participe à la prévention des risques auditifs"
+      },
+      "activite": "quiz",
+      "parametres": {},
+      "idee": "Le son se mesure en décibels. Au travail, sur 8 heures, l'oreille est en danger dès 80 décibels ; au-delà de 135, dès un instant. La fatigue auditive passe ; la surdité, non.",
+      "phrases": {
+        "consigne": "Lis la question, puis touche la bonne réponse.",
+        "question": "{texte}",
+        "indice": "Deux choses comptent : la force du son, en décibels, et le temps passé à l'écouter.",
+        "exemple": "Exemple : une machine fait 85 décibels dans un atelier où l'on travaille 8 heures. C'est plus que 80 : l'ouïe est en danger, il faut se protéger.",
+        "demonstration": "{explication}",
+        "bravo": "Oui ! {explication}"
+      },
+      "items": [
+        {
+          "texte": "Avec quelle unité mesure-t-on le niveau d'un son ?",
+          "nom": "Le décibel.",
+          "explication": "Le niveau d'un son se mesure en décibels.",
+          "pieges": [
+            {
+              "texte": "Le degré.",
+              "pourquoi": "Le degré mesure la température, ou un angle, pas le son."
+            },
+            {
+              "texte": "Le mètre.",
+              "pourquoi": "Le mètre mesure une longueur. Pour le son, on parle en décibels."
+            }
+          ]
+        },
+        {
+          "texte": "Pendant une journée de travail de 8 heures, à partir de quel niveau l'ouïe est-elle en danger ?",
+          "nom": "80 décibels.",
+          "explication": "Sur 8 heures, l'ouïe est en danger dès 80 décibels.",
+          "pieges": [
+            {
+              "texte": "135 décibels.",
+              "pourquoi": "À 135 décibels, même un instant est dangereux. Sur 8 heures, le danger commence bien plus bas, à 80."
+            },
+            {
+              "texte": "Il n'y a pas de danger.",
+              "pourquoi": "Si : un bruit fort et long abîme l'oreille, dès 80 décibels sur 8 heures."
+            }
+          ]
+        },
+        {
+          "texte": "Un bruit dépasse 135 décibels, mais très peu de temps. Est-ce dangereux ?",
+          "nom": "Oui, même très court.",
+          "explication": "Au-delà de 135 décibels, toute exposition, même très courte, est dangereuse.",
+          "pieges": [
+            {
+              "texte": "Non, c'est trop court.",
+              "pourquoi": "Un son aussi fort abîme l'oreille même en un instant."
+            },
+            {
+              "texte": "Seulement après 8 heures.",
+              "pourquoi": "Les 8 heures, c'est le repère pour 80 décibels. À plus de 135, c'est dangereux tout de suite."
+            }
+          ]
+        },
+        {
+          "texte": "Plus un son est fort, que se passe-t-il ?",
+          "nom": "On peut l'écouter moins longtemps sans danger.",
+          "explication": "À 80 décibels, le danger vient en 8 heures ; à plus de 135, en un instant. Plus le son est fort, plus vite il abîme l'oreille.",
+          "pieges": [
+            {
+              "texte": "On peut l'écouter plus longtemps.",
+              "pourquoi": "C'est l'inverse : un son plus fort abîme l'oreille plus vite."
+            },
+            {
+              "texte": "La durée ne compte pas.",
+              "pourquoi": "Elle compte : 80 décibels deviennent dangereux sur une journée de 8 heures."
+            }
+          ]
+        },
+        {
+          "texte": "Après un bruit très fort, Léa entend moins bien quelque temps, puis ça revient. Comment appelle-t-on cela ?",
+          "nom": "La fatigue auditive.",
+          "explication": "La fatigue auditive est réversible : l'oreille récupère. C'est un signal d'alarme.",
+          "pieges": [
+            {
+              "texte": "La surdité.",
+              "pourquoi": "La surdité, elle, ne revient pas : elle est irréversible."
+            },
+            {
+              "texte": "Le timbre.",
+              "pourquoi": "Le timbre, c'est ce qui fait reconnaître un instrument, pas un trouble de l'oreille."
+            }
+          ]
+        },
+        {
+          "texte": "La surdité causée par le bruit peut-elle guérir ?",
+          "nom": "Non, elle est irréversible.",
+          "explication": "La surdité due au bruit est irréversible : mieux vaut protéger ses oreilles avant.",
+          "pieges": [
+            {
+              "texte": "Oui, avec du repos.",
+              "pourquoi": "Le repos aide après une fatigue auditive. La surdité, elle, ne guérit pas."
+            },
+            {
+              "texte": "Oui, en montant le volume.",
+              "pourquoi": "Monter le volume ajoute du bruit : cela abîme l'oreille davantage."
+            }
+          ]
+        }
+      ],
+      "en": {
+        "titre": "Protecting your ears",
+        "idee": "Sound is measured in decibels. At work, over 8 hours, the ears are at risk from 80 decibels; above 135, in an instant. Hearing fatigue passes; deafness does not.",
+        "phrases": {
+          "consigne": "Read the question, then touch the right answer.",
+          "question": "{texte}",
+          "indice": "Two things count: how loud the sound is, in decibels, and how long you listen.",
+          "exemple": "Example: a machine makes 85 decibels in a workshop where people work 8 hours. That is more than 80: hearing is at risk, so they must protect their ears.",
+          "demonstration": "{explication}",
+          "bravo": "Yes! {explication}"
+        },
+        "items": [
+          {
+            "texte": "Which unit measures how loud a sound is?",
+            "nom": "The decibel.",
+            "explication": "Sound level is measured in decibels.",
+            "pieges": [
+              {
+                "texte": "The degree.",
+                "pourquoi": "Degrees measure temperature, or an angle, not sound."
+              },
+              {
+                "texte": "The metre.",
+                "pourquoi": "Metres measure length. For sound, we use decibels."
+              }
+            ]
+          },
+          {
+            "texte": "During an 8-hour working day, from which level is hearing at risk?",
+            "nom": "80 decibels.",
+            "explication": "Over 8 hours, hearing is at risk from 80 decibels.",
+            "pieges": [
+              {
+                "texte": "135 decibels.",
+                "pourquoi": "At 135 decibels, even a moment is dangerous. Over 8 hours, the risk starts much lower, at 80."
+              },
+              {
+                "texte": "There is no risk.",
+                "pourquoi": "There is: loud, long noise damages the ears, from 80 decibels over 8 hours."
+              }
+            ]
+          },
+          {
+            "texte": "A noise goes above 135 decibels, but only very briefly. Is it dangerous?",
+            "nom": "Yes, even very briefly.",
+            "explication": "Above 135 decibels, any exposure, even very short, is dangerous.",
+            "pieges": [
+              {
+                "texte": "No, it's too short.",
+                "pourquoi": "A sound that loud damages the ears even in an instant."
+              },
+              {
+                "texte": "Only after 8 hours.",
+                "pourquoi": "8 hours is the guide for 80 decibels. Above 135, it is dangerous straight away."
+              }
+            ]
+          },
+          {
+            "texte": "The louder a sound is, what happens?",
+            "nom": "You can listen to it safely for less time.",
+            "explication": "At 80 decibels, the risk comes in 8 hours; above 135, in an instant. The louder the sound, the faster it damages the ears.",
+            "pieges": [
+              {
+                "texte": "You can listen to it for longer.",
+                "pourquoi": "It's the reverse: a louder sound damages the ears faster."
+              },
+              {
+                "texte": "Time doesn't matter.",
+                "pourquoi": "It does: 80 decibels become dangerous over an 8-hour day."
+              }
+            ]
+          },
+          {
+            "texte": "After a very loud noise, Lea hears less well for a while, then it comes back. What is this called?",
+            "nom": "Hearing fatigue.",
+            "explication": "Hearing fatigue is reversible: the ear recovers. It is a warning sign.",
+            "pieges": [
+              {
+                "texte": "Deafness.",
+                "pourquoi": "Deafness does not come back: it is irreversible."
+              },
+              {
+                "texte": "Timbre.",
+                "pourquoi": "Timbre is what lets you recognise an instrument, not an ear problem."
+              }
+            ]
+          },
+          {
+            "texte": "Can deafness caused by noise heal?",
+            "nom": "No, it is irreversible.",
+            "explication": "Deafness caused by noise is irreversible: it's better to protect your ears beforehand.",
+            "pieges": [
+              {
+                "texte": "Yes, with rest.",
+                "pourquoi": "Rest helps after hearing fatigue. Deafness does not heal."
+              },
+              {
+                "texte": "Yes, by turning the volume up.",
+                "pourquoi": "Turning the volume up adds noise: it damages the ears even more."
               }
             ]
           }
