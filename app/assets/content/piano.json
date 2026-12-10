@@ -81,7 +81,9 @@
     "mesure": "https://fr.wikipedia.org/wiki/Mesure_(musique)",
     "point": "https://fr.wikipedia.org/wiki/Point_de_prolongation",
     "triolet": "https://fr.wikipedia.org/wiki/Triolet_(musique)",
-    "liaison": "https://fr.wikipedia.org/wiki/Liaison_de_prolongation"
+    "liaison": "https://fr.wikipedia.org/wiki/Liaison_de_prolongation",
+    "nuance": "https://fr.wikipedia.org/wiki/Nuance_(musique)",
+    "staccato": "https://fr.wikipedia.org/wiki/Staccato"
   },
   "hors_ecole": true,
   "competences": [
@@ -389,6 +391,51 @@
       }
     },
     {
+      "id": "nuances-piano-forte",
+      "titre": "Doux ou fort : piano et forte",
+      "niveau": "CP",
+      "prerequis": [
+        "position-do"
+      ],
+      "programme": {
+        "source": "nuance",
+        "texte": "Nuances : piano (p) veut dire doux, forte (f) veut dire fort ; elles s'écrivent au-dessus ou au-dessous de la portée."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "nuance",
+        "cibles": [
+          "p",
+          "f",
+          "p mi4 ré4 do4",
+          "f sol4 fa4 mi4 ré4 do4",
+          "p do4 mi4 sol4",
+          "f do4 ré4 mi4"
+        ]
+      },
+      "idee": "La même musique peut se jouer doucement ou fort. Sous la portée, p veut dire piano, doux ; f veut dire forte, fort.",
+      "phrases": {
+        "consigne": "Écoute la musique. Est-ce qu'elle est jouée doucement ou fort ? Touche la bonne réponse.",
+        "question": "Écoute : doux ou fort ?",
+        "indice": "Réécoute le modèle. Si le son est petit, c'est piano. S'il est grand, c'est forte.",
+        "exemple": "Écoute : cette musique est jouée doucement. C'est piano, on écrit p.",
+        "demonstration": "C'était {rep}.",
+        "bravo": "Bravo ! Tu entends les nuances."
+      },
+      "en": {
+        "titre": "Soft or loud: piano and forte",
+        "idee": "The same music can be played softly or loudly. Under the staff, p means piano, soft; f means forte, loud.",
+        "phrases": {
+          "consigne": "Listen to the music. Is it played softly or loudly? Tap the right answer.",
+          "question": "Listen: soft or loud?",
+          "indice": "Listen to the model again. If the sound is small, it's piano. If it's big, it's forte.",
+          "exemple": "Listen: this music is played softly. That's piano, written p.",
+          "demonstration": "It was {rep}.",
+          "bravo": "Well done! You can hear the dynamics."
+        }
+      }
+    },
+    {
       "id": "lire-cle-sol",
       "titre": "Lire en clé de sol",
       "niveau": "CP",
@@ -601,6 +648,97 @@
           "exemple": "Listen to the model: each note lights up as it sounds.",
           "demonstration": "Listen: {rep}. Then play it again.",
           "bravo": "Well done! You played {mot} in the G position!"
+        }
+      }
+    },
+    {
+      "id": "nuances-crescendo",
+      "titre": "De plus en plus fort, de plus en plus doux",
+      "niveau": "CE1",
+      "prerequis": [
+        "nuances-piano-forte"
+      ],
+      "programme": {
+        "source": "nuance",
+        "texte": "Crescendo (cresc.) : de plus en plus fort, deux traits qui s'ouvrent ; decrescendo (decresc.) : de plus en plus doux, deux traits qui se referment."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "nuance",
+        "cibles": [
+          "<",
+          ">",
+          "> sol4 fa4 mi4 ré4 do4",
+          "< do4 ré4 mi4 fa4 sol4 la4",
+          "> do5 si4 la4 sol4",
+          "< sol4 sol4 la4 la4 si4 si4 do5"
+        ]
+      },
+      "idee": "Deux traits qui s'ouvrent sous la portée : crescendo, la musique devient de plus en plus forte. Deux traits qui se referment : decrescendo, de plus en plus douce.",
+      "phrases": {
+        "consigne": "Écoute bien la musique du début à la fin. Elle devient plus forte ou plus douce ? Touche la bonne réponse.",
+        "question": "Écoute : plus fort ou plus doux ?",
+        "indice": "Compare la première note et la dernière. La dernière est plus forte ? C'est crescendo.",
+        "exemple": "Écoute : la musique part doucement et finit fort. C'est un crescendo, les deux traits s'ouvrent.",
+        "demonstration": "C'était un {rep}.",
+        "bravo": "Bravo ! Tu entends la musique grandir et diminuer."
+      },
+      "en": {
+        "titre": "Louder and louder, softer and softer",
+        "idee": "Two lines opening out under the staff: crescendo, the music gets louder and louder. Two lines closing in: decrescendo, softer and softer.",
+        "phrases": {
+          "consigne": "Listen to the music from start to finish. Does it get louder or softer? Tap the right answer.",
+          "question": "Listen: louder or softer?",
+          "indice": "Compare the first note and the last. Is the last one louder? That's crescendo.",
+          "exemple": "Listen: the music starts softly and ends loudly. That's a crescendo, the two lines open out.",
+          "demonstration": "It was a {rep}.",
+          "bravo": "Well done! You can hear the music grow and shrink."
+        }
+      }
+    },
+    {
+      "id": "staccato",
+      "titre": "Les notes piquées : staccato",
+      "niveau": "CE1",
+      "prerequis": [
+        "position-do",
+        "rythme-noire-blanche"
+      ],
+      "programme": {
+        "source": "staccato",
+        "texte": "Staccato (piqué) : un point au-dessus ou au-dessous de la tête, du côté opposé à la hampe ; la note est raccourcie, détachée de la suivante."
+      },
+      "activite": "piano",
+      "parametres": {
+        "mode": "staccato",
+        "cibles": [
+          "do4. ré4. mi4",
+          "do4 ré4 mi4. mi4.",
+          "mi4. ré4. do4",
+          "do4. mi4. sol4 sol4",
+          "sol4 fa4. mi4. ré4",
+          "do4. do4. sol4. sol4. la4 sol4"
+        ]
+      },
+      "idee": "Un petit point sur une note veut dire : staccato, on la pique. On touche la touche et on la relâche tout de suite, comme si elle était chaude. Sans point, on garde le doigt dessus.",
+      "phrases": {
+        "consigne": "Joue les notes. Note avec un point : pique-la, relâche vite. Note sans point : garde le doigt dessus.",
+        "question": "Joue : {mot}.",
+        "indice": "Regarde le point au-dessus ou au-dessous de la note : avec un point, relâche tout de suite.",
+        "exemple": "Écoute le modèle : les notes piquées sont toutes courtes, les autres sonnent plus longtemps.",
+        "demonstration": "Écoute bien : {rep}. Puis joue-le.",
+        "bravo": "Bravo ! Tes notes piquées sautent comme des balles."
+      },
+      "en": {
+        "titre": "Short, detached notes: staccato",
+        "idee": "A small dot on a note means staccato: you play it short. Touch the key and let go straight away, as if it were hot. Without a dot, keep your finger on it.",
+        "phrases": {
+          "consigne": "Play the notes. A note with a dot: play it short, let go quickly. A note without a dot: keep your finger on it.",
+          "question": "Play: {mot}.",
+          "indice": "Look at the dot above or below the note: with a dot, let go straight away.",
+          "exemple": "Listen to the model: the staccato notes are all short, the others sound longer.",
+          "demonstration": "Listen carefully: {rep}. Then play it.",
+          "bravo": "Well done! Your staccato notes bounce like balls."
         }
       }
     },

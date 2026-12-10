@@ -1030,4 +1030,94 @@ void main() {
       expect(pianoTask('rythme', c).tapGaps.length, greaterThanOrEqualTo(3), reason: c);
     }
   });
+  // ADR 0116 : les nuances s'entendent ; p doux, f fort, crescendo de doux à fort, decrescendo l'inverse.
+  test('nuances : volumes, réponses proposées, mots, leçons', () {
+    final p = pianoTask('nuance', 'p'), f = pianoTask('nuance', 'f mi4 ré4 do4');
+    expect(p.notes, [60, 62, 64, 65, 67]);
+    expect(f.notes, [64, 62, 60]);
+    expect(p.gainOf(0), nuanceSoft);
+    expect(f.gainOf(2), 1.0);
+    final cresc = pianoTask('nuance', '<'), dec = pianoTask('nuance', '>');
+    expect(cresc.gainOf(0), closeTo(nuanceSoft, 1e-9));
+    expect(cresc.gainOf(4), closeTo(1.0, 1e-9));
+    for (var i = 1; i < 5; i++) {
+      expect(cresc.gainOf(i), greaterThan(cresc.gainOf(i - 1)));
+      expect(dec.gainOf(i), lessThan(dec.gainOf(i - 1)));
+    }
+    expect(nuanceChoices('p'), ['p', 'f']);
+    expect(nuanceChoices('>'), ['<', '>']);
+    // La question ne dit jamais la nuance : c'est elle qu'on écoute.
+    expect(pianoVars('nuance', 'p'), {'mot': '', 'rep': 'piano, doux'});
+    expect(pianoVars('nuance', '<', english: true)['rep'], 'crescendo, louder and louder');
+    expect(() => pianoTask('nuance', 'mf'), throwsFormatException);
+    for (final id in ['nuances-piano-forte', 'nuances-crescendo']) {
+      final s = skills.firstWhere((s) => s['id'] == id);
+      final signs = {for (final c in s['parametres']['cibles'] as List) pianoTask('nuance', c as String).nuance};
+      // Les deux réponses sont demandées, et la première question est celle que l'exemple décrit.
+      expect(signs, nuanceChoices(signs.first!).toSet(), reason: id);
+    }
+    expect((skills.firstWhere((s) => s['id'] == 'nuances-piano-forte')['parametres']['cibles'] as List).first, 'p');
+    expect((skills.firstWhere((s) => s['id'] == 'nuances-crescendo')['parametres']['cibles'] as List).first, '<');
+  });
+
+  // ADR 0117 : « mi4. » = note piquée ; relâchée avant staccatoMs, les autres tenues au moins heldMs.
+  test('staccato : lecture, mots, seuils, leçon', () {
+    final t = pianoTask('staccato', 'do4. ré4 mi4.');
+    expect(t.notes, [60, 62, 64]);
+    expect(t.staccato, {0, 2});
+    expect(pianoVars('staccato', 'do4. ré4 mi4.')['mot'], 'do piqué, ré, mi piqué');
+    expect(pianoVars('staccato', 'do4. ré4', english: true)['mot'], 'C staccato, D');
+    expect(staccatoMs, lessThan(heldMs));
+    expect(pianoTask('suite', 'do4 ré4').staccato, isEmpty);
+    final s = skills.firstWhere((s) => s['id'] == 'staccato');
+    for (final c in s['parametres']['cibles'] as List) {
+      final task = pianoTask('staccato', c as String);
+      // Toujours des deux : une note piquée et une tenue, pour sentir la différence.
+      expect(task.staccato, isNotEmpty, reason: c);
+      expect(task.staccato.length, lessThan(task.notes.length), reason: c);
+    }
+  });
+
+  testWidgets('partition : points de staccato et nuances dessinés sans erreur', (t) async {
+    for (final (task, nuance) in [
+      (pianoTask('staccato', 'do4. ré4 sol4. do5.'), null),
+      (pianoTask('nuance', 'p'), 'p'),
+      (pianoTask('nuance', '<'), '<'),
+      (pianoTask('nuance', '> do5 si4 la4 sol4'), '>'),
+    ]) {
+      await t.pumpWidget(
+        MaterialApp(
+          home: Center(
+            child: SizedBox(
+              width: 700,
+              height: 210,
+              child: CustomPaint(
+                // Les nuances : aucune note à jouer (done -1) ; la partition s'affichait vide (émulateur, 2026-12-10).
+                painter: ScorePainter(notes: task.notes, beats: task.beats, done: nuance == null ? 0 : -1, staccato: task.staccato, nuance: nuance, nuanceZone: nuance != null),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(t.takeException(), isNull);
+    }
+  });
+
+  testWidgets('clavier : le relâcher d\'une touche est signalé (staccato)', (t) async {
+    final down = <int>[], up = <int>[];
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: PianoKeyboard(low: 60, high: 67, names: true, onKey: down.add, onKeyUp: up.add),
+        ),
+      ),
+    );
+    final g = await t.startGesture(t.getCenter(find.bySemanticsLabel('mi').first));
+    await t.pump(const Duration(milliseconds: 500));
+    expect(down, [64]);
+    expect(up, isEmpty);
+    await g.up();
+    await t.pump();
+    expect(up, [64]);
+  });
 }

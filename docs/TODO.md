@@ -183,9 +183,9 @@ toutes les illustrations sont des émojis Twemoji.
    notes ; vérifié sur l'émulateur (gammes jouées jusqu'à l'étoile), **publié en 1.2.3** (build 2039), ⏳ tablettes.
    ✅ 2026-11-30 (ADR 0093) : bémols sur la portée et à la voix (« si bémol », « fa dièse »), gammes de fa et si♭,
    arpèges (do, fa, sol, la mineur) ; vérifié sur l'émulateur, **publié en 1.2.4** (build 2040, 2026-12-01), ⏳ tablettes. Reste : 
-   liaisons, triolets (mesures 2/4 3/4 4/4 faites) ; oreille (intervalles, dictée écrite ; rejouer à l'oreille fait) ; accords (septièmes
+   (liaisons et triolets faits, ADR 0114-0115) ; oreille (intervalles, dictée écrite ; rejouer à l'oreille fait) ; accords (septièmes
    autres que sol 7) ; arpèges sur deux octaves ; gamme mineure mélodique ;
-   deux mains (quintes et basse d'Alberti faites) ; nuances, legato, staccato ; niveau au-dessus (esprit Czerny
+   deux mains (quintes et basse d'Alberti faites) ; legato (nuances et staccato faits, ADR 0116-0117) ; niveau au-dessus (esprit Czerny
    op. 599, Petit livre d'Anna Magdalena, Burgmüller op. 100).
    ✅ 2026-12-01 (ADR 0094) : gammes mineures (la mineur deux mains, mi et ré mineur harmoniques) ; ♯ qui disparaissait sous la clé
    en paysage corrigé ; vérifié sur l'émulateur, **publié en 1.2.5** (build 2041, 2026-12-06), ⏳ tablettes.
@@ -211,6 +211,12 @@ toutes les illustrations sont des émojis Twemoji.
   publié en 1.3.2 le 2026-12-10, ⏳ tablettes.
   ✅ 2026-12-09 (ADR 0115) : les liaisons (« 2~ », arc même par-dessus la barre, note liée non frappée) ; vérifié sur
   l'émulateur, publié en 1.3.2 le 2026-12-10, ⏳ tablettes.
+  ✅ 2026-12-10 (ADR 0116) : les nuances à l'oreille (p, f, crescendo, decrescendo ; le moteur joue doux ou fort ;
+  le signe s'écrit sous la portée une fois trouvé), leçons `nuances-piano-forte` (CP) et `nuances-crescendo` (CE1) ;
+  vérifié sur l'émulateur, pas encore publié, ⏳ tablettes (la différence s'entend-elle au haut-parleur ?).
+  ✅ 2026-12-10 (ADR 0117) : le staccato (« mi4. », point du côté opposé à la hampe ; la note compte au relâcher,
+  < 250 ms piquée, ≥ 400 ms tenue ; la touche relâchée s'éteint) ; vérifié sur l'émulateur, pas encore publié,
+  ⏳ tablettes, seuils à régler avec un enfant ; au vrai piano (micro), la durée n'est pas encore vérifiée.
 4. ⏳ **Approches par âge** pour échecs, code et dessin (≤ 7, 8–11, 12+ : jeu et voix / défis courts / théorie).
 5. ✅ **Carte de progression** (ADR 0089) : « Ma carte » dans chaque domaine, chemin classe par classe, « Tu es ici »,
    classe suivante en pointillé ; toucher une étape lance la leçon. Vérifié sur l'émulateur.

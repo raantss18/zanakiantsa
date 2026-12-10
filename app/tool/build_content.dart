@@ -74,7 +74,7 @@ const pieces = {'r', 'b', 'q', 'k', 'n', 'p'};
 /// ADR 0082 : modes de l'activité piano, et airs connus de `lib/core/piano.dart` (melodies).
 // `oreille` (ADR 0096) : l'app joue des notes sans les montrer, l'enfant les retrouve au clavier.
 // `lecture` (ADR 0109) : des notes à la suite sur la partition, sans leur nom (deux portées si elles vont des deux côtés).
-const pianoModes = {'trouver', 'suite', 'lire', 'lecture', 'air', 'rythme', 'accord', 'oreille'};
+const pianoModes = {'trouver', 'suite', 'lire', 'lecture', 'air', 'rythme', 'accord', 'oreille', 'nuance', 'staccato'};
 const pianoMelodies = {'clair-de-la-lune', 'frere-jacques'};
 const chessModes = {'etoiles', 'prise', 'echec', 'mat'};
 const requiredPhrases = {'consigne', 'question', 'indice', 'exemple', 'demonstration', 'bravo'};
@@ -313,6 +313,13 @@ Map<String, dynamic> buildTheme(Directory dir) {
               ? rhythmOk('$c')
               : params['mode'] == 'air'
               ? RegExp('^(${pianoMelodies.join('|')})(:[12])?(@(do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\\d)?\$').hasMatch('$c')
+              // ADR 0116 : une nuance (p, f, <, >), puis la phrase facultative.
+              : params['mode'] == 'nuance'
+              ? RegExp(r'^[pf<>]( (do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\d)*$').hasMatch('$c')
+              // ADR 0117 : « mi4. » = note piquée ; au moins une note piquée et une tenue, pour comparer.
+              : params['mode'] == 'staccato'
+              ? '$c'.split(' ').every((n) => RegExp(r'^(do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\d\.?$').hasMatch(n)) &&
+                  '$c'.contains('.') && '$c'.split(' ').any((n) => !n.endsWith('.'))
               : params['mode'] == 'accord'
               // ADR 0091 : « do3+do4 mi4:2 » — notes d'un moment liées par +, durée facultative après :.
               ? '$c'.split(' ').every((st) => RegExp(r'^(do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\d(\+(do|ré|re|mi|fa|sol|la|si)[#♯b♭]?-?\d)*(:(0\.5|1|2|3|4))?$').hasMatch(st))

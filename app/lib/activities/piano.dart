@@ -50,6 +50,13 @@ class _PianoActivityState extends State<PianoActivity> {
   int done = 0, errors = 0;
   final taps = <int>[];
 
+  /// Staccato (ADR 0117) : la touche juste enfoncée et quand ; elle compte au relâcher, selon le temps tenu.
+  (int, DateTime)? _down;
+
+  /// Ce qu'il faut changer après une note mal tenue (staccato), ou la nuance mal reconnue : écrit, jamais la couleur seule.
+  String? _tip;
+  String? _wrongChoice;
+
   /// Lecture chronométrée (ADR 0110) : le chrono part à la première note jouée et s'arrête à la dernière ; aucun temps
   /// n'est « raté », l'enfant ne se compare qu'à son record (gardé par enfant, sans aide seulement).
   late final bool chrono = a.skill.params['chrono'] == true;
@@ -93,7 +100,8 @@ class _PianoActivityState extends State<PianoActivity> {
     a.show('question').then((_) {
       // Un air : l'app le joue une fois avant que l'enfant essaie (comme le professeur au piano).
       // L'oreille (ADR 0096) : les notes à retrouver sonnent tout de suite.
-      if (!a.example && mounted && (mode == 'air' || mode == 'oreille')) _demo();
+      // Les nuances (ADR 0116) : la phrase sonne tout de suite, c'est elle qu'on écoute.
+      if (!a.example && mounted && (mode == 'air' || mode == 'oreille' || mode == 'nuance')) _demo();
     });
   }
 
@@ -242,8 +250,15 @@ class _PianoActivityState extends State<PianoActivity> {
         });
         // La note liée à celle d'avant tient sans être rejouée (ADR 0115).
         if (!task.ties.contains(g - 1)) {
+          final i = task.groups.indexOf(g);
           for (final m in ms) {
-            PianoSound.play(m, a.speech.playWav);
+            // La nuance (ADR 0116) ; staccato (ADR 0117) : la note piquée s'éteint vite, l'autre tient presque tout le temps.
+            PianoSound.play(
+              m,
+              a.speech.playWav,
+              gain: task.gainOf(i),
+              ms: mode == 'staccato' ? (task.staccato.contains(i) ? 140 : (beat * 480).round() - 40) : null,
+            );
           }
         }
         _hush((beat * 480).round() + 700);
@@ -294,6 +309,11 @@ class _PianoActivityState extends State<PianoActivity> {
       }
       return;
     }
+    // Staccato à l'écran (ADR 0117) : la bonne note compte au relâcher (_keyUp), selon le temps où elle est tenue.
+    if (mode == 'staccato' && !fromMic && task.accepts(done, m)) {
+      _down = (m, DateTime.now());
+      return;
+    }
     if (mode == 'accord') {
       final now = _now;
       // Au micro, la note du haut suffit (une seule note entendue à la fois) ; à l'écran, toutes les notes du moment,
@@ -322,6 +342,39 @@ class _PianoActivityState extends State<PianoActivity> {
       a.submit(false);
       return;
     }
+    _mistake();
+  }
+
+  /// La touche relâchée (staccato, ADR 0117) : comme sous l'étouffoir, le son s'arrête ; une note piquée se relâche vite,
+  /// une note sans point se tient.
+  void _keyUp(int m) {
+    PianoSound.stop(m);
+    final down = _down;
+    if (down == null || down.$1 != m) return;
+    _down = null;
+    if (a.busy || a.finished || _playing || a.example && !a.exampleDone || done >= task.notes.length) return;
+    final held = DateTime.now().difference(down.$2).inMilliseconds;
+    final short = task.staccato.contains(done);
+    if (short ? held < staccatoMs : held >= heldMs) {
+      setState(() => _tip = null);
+      _nextStep();
+      return;
+    }
+    setState(() => _tip = short
+        ? t('Le point veut dire : pique la note, relâche tout de suite.')
+        : t('Pas de point : garde le doigt sur la touche un peu plus longtemps.'));
+    _mistake();
+  }
+
+  /// Une nuance choisie (ADR 0116) : le bon signe, ou une deuxième écoute.
+  void _choose(String sign) {
+    if (a.busy || a.finished || a.example && !a.exampleDone) return;
+    final ok = sign == task.nuance;
+    setState(() => _wrongChoice = ok ? null : sign);
+    a.submit(ok);
+  }
+
+  void _mistake() {
     // Une suite ou un air : on garde ce qui est joué juste ; à la troisième erreur, on recommence avec de l'aide.
     errors++;
     if (errors >= 3) {
@@ -503,7 +556,8 @@ class _PianoActivityState extends State<PianoActivity> {
                       groups: task.groups,
                       got: got,
                       grand: grand,
-                      done: done,
+                      // Les nuances : aucune note « à jouer » (pas de flèche), seule la note que joue le modèle s'allume.
+                      done: mode == 'nuance' ? -1 : done,
                       bass:
                           a.skill.params['cle'] == 'fa' ||
                           task.notes.reduce(max) < 60,
@@ -513,6 +567,10 @@ class _PianoActivityState extends State<PianoActivity> {
                       bars: task.bars,
                       measureRests: task.measureRests,
                       ties: task.ties,
+                      staccato: task.staccato,
+                      // La nuance s'écrit sous la portée une fois trouvée (avant, c'est elle qu'on cherche).
+                      nuance: mode == 'nuance' && reveal ? task.nuance : null,
+                      nuanceZone: mode == 'nuance',
                       measureRestLabel: mode == 'rythme' ? (english ? restNames[4.0]!.$2 : restNames[4.0]!.$1) : '',
                       restLabels: mode == 'rythme'
                           ? {
@@ -535,7 +593,10 @@ class _PianoActivityState extends State<PianoActivity> {
                       wrong: wrong != null,
                       lit: shown.isEmpty ? -1 : _demoIndex,
                       finished: a.solved,
-                      labels: mode == 'rythme'
+                      // Les nuances : pas de noms sous les notes, la place est pour le signe.
+                      labels: mode == 'nuance'
+                          ? null
+                          : mode == 'rythme'
                           ? rhythmLabels(task.beats, english: english)
                           : ((mode == 'lecture' ? reveal : !_big || reveal)
                                 ? [
@@ -575,6 +636,8 @@ class _PianoActivityState extends State<PianoActivity> {
             label: Text(t('Écouter le modèle')),
           ),
           // Le vrai piano : l'app écoute au micro et avance quand la bonne note sonne (jamais enregistré ni envoyé).
+          // Pas pour les nuances : on y répond avec les boutons.
+          if (mode != 'nuance')
           OutlinedButton.icon(
             style: OutlinedButton.styleFrom(
               minimumSize: landscape
@@ -628,6 +691,33 @@ class _PianoActivityState extends State<PianoActivity> {
                 if (chrono) _chronoBar(english, landscape),
               ],
               SizedBox(height: landscape ? 10 : 20),
+              if (mode == 'nuance')
+                _NuanceChoices(
+                  choices: nuanceChoices(task.nuance!),
+                  english: english,
+                  wrong: _wrongChoice,
+                  right: a.solved ? task.nuance : null,
+                  landscape: landscape,
+                  onChoose: _choose,
+                )
+              else ...[
+              if (_tip != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.info_outline_rounded, color: ink, size: 28),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          _tip!,
+                          style: TextStyle(fontFamily: 'Andika', fontSize: landscape ? 16 : 20, fontWeight: FontWeight.w700, color: ink),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               PianoKeyboard(
                 low: low,
                 high: high,
@@ -637,11 +727,13 @@ class _PianoActivityState extends State<PianoActivity> {
                 lit: {...shown, ?pressed, for (final i in got) task.notes[i]},
                 wrong: wrong,
                 onKey: _key,
+                onKeyUp: mode == 'staccato' ? _keyUp : null,
                 // En paysage, un clavier plus petit mais lisible, sur toute la largeur (demande d'Antsa).
                 height: landscape
                     ? (k.maxHeight * 0.34).clamp(110.0, 190.0)
                     : min(220, max(160, k.maxWidth * 0.3)),
               ),
+              ],
               if (!landscape) ...[
                 const SizedBox(height: 16),
                 // Côte à côte : l'un sous l'autre, le second passait sous « J'ai compris » sur la tablette.
@@ -771,6 +863,7 @@ class PianoKeyboard extends StatelessWidget {
     required this.low,
     required this.high,
     required this.onKey,
+    this.onKeyUp,
     this.names = true,
     this.colors = false,
     this.english = false,
@@ -781,6 +874,9 @@ class PianoKeyboard extends StatelessWidget {
   });
   final int low, high;
   final ValueChanged<int> onKey;
+
+  /// La touche relâchée (staccato, ADR 0117) : on mesure combien de temps elle a été tenue.
+  final ValueChanged<int>? onKeyUp;
   final bool names, colors, english;
   final Set<int> lit;
 
@@ -825,6 +921,7 @@ class PianoKeyboard extends StatelessWidget {
                     labelColor: ink,
                     radius: 8,
                     onTap: () => onKey(m),
+                    onUp: onKeyUp == null ? null : () => onKeyUp!(m),
                   ),
                 ),
               for (final (i, m) in whites.indexed)
@@ -840,6 +937,7 @@ class PianoKeyboard extends StatelessWidget {
                       border: Colors.black,
                       radius: 5,
                       onTap: () => onKey(m + 1),
+                      onUp: onKeyUp == null ? null : () => onKeyUp!(m + 1),
                     ),
                   ),
             ],
@@ -857,6 +955,7 @@ class _Key extends StatelessWidget {
     required this.border,
     required this.radius,
     required this.onTap,
+    this.onUp,
     this.label,
     this.labelColor,
   });
@@ -864,6 +963,7 @@ class _Key extends StatelessWidget {
   final Color color, border;
   final double radius;
   final VoidCallback onTap;
+  final VoidCallback? onUp;
   final String? label;
   final Color? labelColor;
 
@@ -871,7 +971,11 @@ class _Key extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     button: true,
     label: semantics,
-    child: GestureDetector(
+    // Le relâcher brut (pas un geste) : il arrive même si le doigt a glissé ou si le défilement a pris la main.
+    child: Listener(
+      onPointerUp: onUp == null ? null : (_) => onUp!(),
+      onPointerCancel: onUp == null ? null : (_) => onUp!(),
+      child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       // Au toucher (pas au relâcher) : le son part tout de suite, comme une vraie touche.
       onTapDown: (_) => onTap(),
@@ -900,6 +1004,7 @@ class _Key extends StatelessWidget {
                 ),
               ),
       ),
+    ),
     ),
   );
 }
@@ -1182,7 +1287,20 @@ class ScorePainter extends CustomPainter {
     this.measureRests = const {},
     this.measureRestLabel = '',
     this.ties = const {},
+    this.staccato = const {},
+    this.nuance,
+    this.nuanceZone = false,
   });
+
+  /// Garde sous la portée la bande de la nuance, même avant qu'elle s'écrive : la portée ne bouge pas.
+  final bool nuanceZone;
+
+  /// Les notes piquées (ADR 0117) : un point du côté opposé à la hampe.
+  final Set<int> staccato;
+
+  /// La nuance (ADR 0116), écrite sous la portée : p ou f sous la première note, ou le soufflet de la première à la
+  /// dernière.
+  final String? nuance;
 
   /// Les liaisons (ADR 0115) : un arc au-dessus, de la note [i] à la suivante.
   final Set<int> ties;
@@ -1236,7 +1354,8 @@ class ScorePainter extends CustomPainter {
 
   @override
   void paint(Canvas c, Size size) {
-    final labelZone = labels == null ? 0.0 : min(46.0, size.height * 0.26);
+    // Les nuances (ADR 0116) prennent la bande des noms, sous la portée.
+    final labelZone = labels == null && !nuanceZone ? 0.0 : min(46.0, size.height * 0.26);
     final area = size.height - labelZone;
     // Une portée : 9 interlignes de haut ; deux portées : 3 au-dessus, 4 + 4 d'écart + 4, 2 en dessous.
     int stepOf(int m) {
@@ -1320,7 +1439,7 @@ class ScorePainter extends CustomPainter {
     }
     x = end;
     final total = x;
-    final current = min(done, steps - 1);
+    final current = max(0, min(done, steps - 1));
     final scroll = scoreScroll(xs, current, total, size.width, clefW, gap);
     // Portée(s) (ou ligne de rythme) et clé restent fixes ; les notes défilent dessous.
     if (rhythmOnly) {
@@ -1451,6 +1570,15 @@ class ScorePainter extends CustomPainter {
         c.drawOval(r, head);
       }
       c.restore();
+      // Le point du staccato (ADR 0117) : sur la tête, du côté opposé à la hampe.
+      if (staccato.contains(i)) {
+        c.drawCircle(Offset(hx, y + (up ? 1 : -1) * gap * 1.2), max(2.5, gap * 0.24), head);
+      }
+      // La nuance (ADR 0116) : sous la portée, sous la première note (p, f) ou de la première à la dernière (soufflet).
+      if (nuance != null && i == notes.length - 1) {
+        final y0 = area + labelZone / 2, h = min(labelZone * 0.38, gap * 1.1);
+        paintNuance(c, nuance!, Rect.fromLTRB(xs[0] - gap * 0.8, y0 - h, nx + gap * 0.8, y0 + h), ink);
+      }
       // La hampe part de la note la plus éloignée de son bout : dessinée une fois, par cette note-là.
       final owner = up ? step == lowStep : step == highStep;
       if (b < 4 && owner) {
@@ -1758,4 +1886,124 @@ void drawRest(Canvas c, Offset mid, double gap, double beats, Color color) {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round,
   );
+}
+
+
+/// Dessine une nuance (ADR 0116) dans [r] : « p » ou « f » en italique gras à gauche, ou un soufflet sur toute la largeur
+/// (crescendo : deux traits qui s'ouvrent vers la droite ; decrescendo : qui se referment).
+/// https://fr.wikipedia.org/wiki/Nuance_(musique)
+void paintNuance(Canvas c, String sign, Rect r, Color color) {
+  if (sign == 'p' || sign == 'f') {
+    final tp = TextPainter(
+      text: TextSpan(
+        text: sign,
+        style: TextStyle(
+          fontFamily: 'serif',
+          fontSize: r.height * 1.2,
+          fontStyle: FontStyle.italic,
+          fontWeight: FontWeight.w900,
+          color: color,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(c, Offset(r.left, r.center.dy - tp.height / 2));
+    return;
+  }
+  final open = sign == '<';
+  final pen = Paint()
+    ..color = color
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = max(2.0, r.height * 0.09)
+    ..strokeCap = StrokeCap.round;
+  final tip = Offset(open ? r.left : r.right, r.center.dy);
+  final wide = open ? r.right : r.left;
+  c.drawLine(tip, Offset(wide, r.top + r.height * 0.15), pen);
+  c.drawLine(tip, Offset(wide, r.bottom - r.height * 0.15), pen);
+}
+
+class _NuancePainter extends CustomPainter {
+  _NuancePainter(this.sign, this.color);
+  final String sign;
+  final Color color;
+  @override
+  void paint(Canvas c, Size size) => paintNuance(c, sign, Offset.zero & size, color);
+  @override
+  bool shouldRepaint(_NuancePainter old) => old.sign != sign || old.color != color;
+}
+
+/// Les réponses d'une nuance (ADR 0116) : le signe dessiné, son nom et ce qu'il veut dire. Une mauvaise réponse est
+/// marquée d'une croix et du mot « Pas celle-ci », la bonne d'une coche : jamais la couleur seule.
+class _NuanceChoices extends StatelessWidget {
+  const _NuanceChoices({
+    required this.choices,
+    required this.english,
+    required this.wrong,
+    required this.right,
+    required this.landscape,
+    required this.onChoose,
+  });
+  final List<String> choices;
+  final bool english, landscape;
+  final String? wrong, right;
+  final ValueChanged<String> onChoose;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget one(String sign) {
+      final n = nuanceNames[sign]!;
+      final isWrong = sign == wrong, isRight = sign == right;
+      return Semantics(
+        button: true,
+        label: english ? '${n.$3}, ${n.$4}' : '${n.$1}, ${n.$2}',
+        child: ExcludeSemantics(
+          child: OutlinedButton(
+            style: OutlinedButton.styleFrom(
+              minimumSize: Size(landscape ? 240 : 300, landscape ? 72 : 96),
+              backgroundColor: isRight ? const Color(0xFFE3F2E1) : (isWrong ? const Color(0xFFFDECEA) : Colors.white),
+              side: BorderSide(color: isRight ? green : (isWrong ? const Color(0xFFC62828) : const Color(0xFF8A938D)), width: isRight || isWrong ? 3 : 1.5),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            ),
+            onPressed: () => onChoose(sign),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                  width: landscape ? 64 : 84,
+                  height: landscape ? 40 : 52,
+                  child: CustomPaint(painter: _NuancePainter(sign, ink)),
+                ),
+                const SizedBox(width: 14),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      english ? n.$3 : n.$1,
+                      style: TextStyle(fontFamily: 'Andika', fontSize: landscape ? 18 : 24, fontWeight: FontWeight.w700, color: ink),
+                    ),
+                    Text(
+                      isWrong ? (english ? 'Not this one' : 'Pas celle-ci') : (english ? n.$4 : n.$2),
+                      style: TextStyle(fontFamily: 'Andika', fontSize: landscape ? 15 : 19, color: ink),
+                    ),
+                  ],
+                ),
+                if (isWrong || isRight) ...[
+                  const SizedBox(width: 10),
+                  Icon(isRight ? Icons.check_circle_rounded : Icons.cancel_rounded, color: isRight ? green : const Color(0xFFC62828), size: 32),
+                ],
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Wrap(
+      spacing: 16,
+      runSpacing: 12,
+      alignment: WrapAlignment.center,
+      children: [for (final c in choices) one(c)],
+    );
+  }
 }

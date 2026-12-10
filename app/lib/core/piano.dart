@@ -177,7 +177,7 @@ const melodyTitles = {
 ///   portées, ADR 0091) ; à l'écran, les notes d'un moment se jouent ensemble ou l'une après l'autre, dans n'importe
 ///   quel ordre.
 class PianoTask {
-  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups, this.fingers, this.flats = const {}, this.rests = const {}, this.meter, this.bars = const {}, this.measureRests = const {}, this.ties = const {}])
+  PianoTask(this.mode, this.notes, [List<double>? beats, List<int>? groups, this.fingers, this.flats = const {}, this.rests = const {}, this.meter, this.bars = const {}, this.measureRests = const {}, this.ties = const {}, this.staccato = const {}, this.nuance])
       : beats = beats ?? [for (final _ in notes) 1.0],
         groups = groups ?? [for (var i = 0; i < notes.length; i++) i];
   final String mode;
@@ -208,6 +208,25 @@ class PianoTask {
   /// Les liaisons de prolongation (ADR 0115) : la note [i] est liée à la suivante, de même hauteur ; la suivante n'est pas
   /// rejouée, sa durée s'ajoute. https://fr.wikipedia.org/wiki/Liaison_de_prolongation
   final Set<int> ties;
+
+  /// Les notes piquées (ADR 0117) : un point au-dessus ou au-dessous de la tête, du côté opposé à la hampe ; on la joue
+  /// courte, détachée de la suivante. https://fr.wikipedia.org/wiki/Staccato
+  final Set<int> staccato;
+
+  /// La nuance de la phrase (ADR 0116) : « p » piano (doux), « f » forte (fort), « < » crescendo, « > » decrescendo.
+  /// https://fr.wikipedia.org/wiki/Nuance_(musique)
+  final String? nuance;
+
+  /// Le volume de la note [i] (1 = fort) selon la nuance : p doux, f fort, crescendo de doux à fort, decrescendo l'inverse.
+  double gainOf(int i) {
+    final n = notes.length, at = n < 2 ? 1.0 : i / (n - 1);
+    return switch (nuance) {
+      'p' => nuanceSoft,
+      '<' => nuanceSoft * pow(1 / nuanceSoft, at),
+      '>' => nuanceSoft * pow(1 / nuanceSoft, 1 - at),
+      _ => 1.0,
+    }.toDouble();
+  }
 
   /// Les écarts entre frappes d'un rythme (ADR 0115) : une note liée à la suivante tient jusqu'à la fin de celle-ci.
   List<double> get tapGaps {
@@ -256,6 +275,7 @@ PianoTask pianoTask(String mode, String cible) => switch (mode) {
       'air' => PianoTask(mode, [for (final n in melodyOf(cible)) n.$1], [for (final n in melodyOf(cible)) n.$2]),
       'rythme' => _rhythmTask(cible),
       'accord' => _chordTask(cible),
+      'nuance' => _nuanceTask(cible),
       _ => _noteTask(mode, cible),
     };
 
@@ -339,16 +359,48 @@ final restNames = <double, (String, String)>{
   4.0: ('pause', 'whole rest'),
 };
 
+/// Le volume d'une note jouée piano (ADR 0116) : un quart du forte, environ 12 dB plus bas (**Supposé**, réglé à
+/// l'oreille : la différence doit s'entendre sur le haut-parleur d'une tablette).
+const nuanceSoft = 0.25;
+
+/// Les nuances (ADR 0116) : le signe, son nom et ce qu'il veut dire.
+const nuanceNames = {
+  'p': ('piano', 'doux', 'piano', 'soft'),
+  'f': ('forte', 'fort', 'forte', 'loud'),
+  '<': ('crescendo', 'de plus en plus fort', 'crescendo', 'louder and louder'),
+  '>': ('decrescendo', 'de plus en plus doux', 'decrescendo', 'softer and softer'),
+};
+
+/// Les réponses proposées pour une nuance : p et f, ou crescendo et decrescendo.
+List<String> nuanceChoices(String nuance) => nuance == 'p' || nuance == 'f' ? const ['p', 'f'] : const ['<', '>'];
+
+/// Une nuance à reconnaître à l'oreille (ADR 0116) : le signe, puis la phrase jouée (do4 ré4 mi4 fa4 sol4 par défaut).
+PianoTask _nuanceTask(String cible) {
+  final [sign, ...rest] = cible.split(' ');
+  if (!nuanceNames.containsKey(sign)) throw FormatException('nuance inconnue : « $cible »');
+  final notes = [for (final n in rest.isEmpty ? const ['do4', 'ré4', 'mi4', 'fa4', 'sol4'] : rest) parseNote(n)];
+  return PianoTask('nuance', notes, null, null, null, const {}, const {}, null, const {}, const {}, const {}, const {}, sign);
+}
+
+/// Staccato (ADR 0117) : une note piquée se relâche avant ce temps ; une note tenue se garde au moins [heldMs].
+const staccatoMs = 250, heldMs = 400;
+
 /// Des notes séparées par des espaces, chacune avec son doigt facultatif après « / » (« do4/1 ré4/2 fa4/1 »).
 PianoTask _noteTask(String mode, String cible) {
-  final notes = <int>[], fingers = <int?>[], flats = <int>{};
-  for (final n in cible.split(' ')) {
+  final notes = <int>[], fingers = <int?>[], flats = <int>{}, staccato = <int>{};
+  for (var n in cible.split(' ')) {
+    // « mi4. » : une note piquée (ADR 0117).
+    if (n.endsWith('.')) {
+      staccato.add(notes.length);
+      n = n.substring(0, n.length - 1);
+    }
     final [name, ...f] = n.split('/');
     notes.add(parseNote(name));
     if (writtenFlat(name)) flats.add(notes.last);
     fingers.add(f.isEmpty ? null : int.parse(f.first));
   }
-  return PianoTask(mode, notes, null, null, fingers.every((f) => f == null) ? null : fingers, flats);
+  return PianoTask(mode, notes, null, null, fingers.every((f) => f == null) ? null : fingers, flats, const {}, null,
+      const {}, const {}, const {}, staccato);
 }
 
 PianoTask _chordTask(String cible) {
@@ -437,6 +489,24 @@ Map<String, String> pianoVars(String mode, String cible, {bool english = false})
     'air' => {'mot': _airTitle(cible, english), 'rep': names},
     // Lire et l'oreille : la question ne donne jamais les notes, ce sont elles qu'on cherche.
     'lire' || 'oreille' => {'mot': '', 'rep': names},
+    // La nuance s'entend : la question ne la dit pas ; la réponse donne le nom et le sens (« piano, doux »).
+    'nuance' => {
+        'mot': '',
+        'rep': () {
+          final n = nuanceNames[task.nuance]!;
+          return english ? '${n.$3}, ${n.$4}' : '${n.$1}, ${n.$2}';
+        }(),
+      },
+    // Staccato (ADR 0117) : chaque note piquée le dit (« do piqué, ré, mi piqué »).
+    'staccato' => () {
+        final s = [
+          for (final (i, m) in task.notes.indexed)
+            task.staccato.contains(i)
+                ? (english ? '${task.nameOf(m, english: true)} staccato' : '${task.nameOf(m)} piqué')
+                : task.nameOf(m, english: english),
+        ].join(', ');
+        return {'mot': s, 'rep': s};
+      }(),
     // Plusieurs notes lues : séparées par des virgules, la voix marque la pause (« do, mi, sol »).
     'lecture' => {'mot': '', 'rep': [for (final m in task.notes) task.nameOf(m, english: english)].join(', ')},
     'rythme' => {

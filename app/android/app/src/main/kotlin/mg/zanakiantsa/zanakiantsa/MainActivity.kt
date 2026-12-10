@@ -52,7 +52,11 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "zanakiantsa/piano").setMethodCallHandler { call, result ->
             when (call.method) {
                 "load" -> { piano.load(call.argument<Int>("midi")!!, call.argument<FloatArray>("pcm")!!); result.success(true) }
-                "play" -> { piano.play(call.argument<Int>("midi")!!); result.success(true) }
+                "play" -> {
+                    piano.play(call.argument<Int>("midi")!!, (call.argument<Double>("gain") ?: 1.0).toFloat(), call.argument<Int>("ms") ?: -1)
+                    result.success(true)
+                }
+                "stop" -> { piano.stop(call.argument<Int>("midi")!!); result.success(true) }
                 "stopAll" -> { piano.stopAll(); result.success(true) }
                 else -> result.notImplemented()
             }

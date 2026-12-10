@@ -10,9 +10,12 @@ import android.os.Build
 /// (pas de clic) ; plusieurs notes sonnent ensemble (accords, deux mains).
 class PianoEngine(private val rate: Int = 48000) {
     private val notes = HashMap<Int, FloatArray>()
-    private class Voice(val midi: Int, val pcm: FloatArray) {
+    // gain : la nuance (ADR 0116) ; cut : échantillons avant que la note s'éteigne (note piquée, ADR 0117), -1 : jamais.
+    private class Voice(val midi: Int, val pcm: FloatArray, val gain: Float = 1f, var cut: Int = -1) {
         var pos = 0
         var fade = -1 // échantillons restants avant silence quand la note est coupée
+        var fadeLen = 1
+        fun release(samples: Int) { if (fade < 0) { fade = samples; fadeLen = samples } }
     }
     private val voices = ArrayList<Voice>()
     private val lock = Object()
@@ -21,15 +24,18 @@ class PianoEngine(private val rate: Int = 48000) {
 
     fun load(midi: Int, pcm: FloatArray) = synchronized(lock) { notes[midi] = pcm }
 
-    fun play(midi: Int) {
+    fun play(midi: Int, gain: Float = 1f, ms: Int = -1) {
         val pcm = synchronized(lock) { notes[midi] } ?: return
         start()
         synchronized(lock) {
-            for (v in voices) if (v.midi == midi && v.fade < 0) v.fade = rate * 15 / 1000
+            for (v in voices) if (v.midi == midi) v.release(rate * 15 / 1000)
             if (voices.size >= 24) voices.removeAt(0)
-            voices.add(Voice(midi, pcm))
+            voices.add(Voice(midi, pcm, gain, if (ms > 0) rate * ms / 1000 else -1))
         }
     }
+
+    /// La touche relâchée (staccato, ADR 0117) : la note s'éteint en 60 ms, comme l'étouffoir d'un piano.
+    fun stop(midi: Int) = synchronized(lock) { for (v in voices) if (v.midi == midi) v.release(rate * 60 / 1000) }
 
     @Synchronized
     private fun start() {
@@ -57,8 +63,10 @@ class PianoEngine(private val rate: Int = 48000) {
                         val v = it.next()
                         for (i in 0 until frames) {
                             if (v.pos >= v.pcm.size || v.fade == 0) break
-                            var s = v.pcm[v.pos++]
-                            if (v.fade > 0) { s *= v.fade / (rate * 15f / 1000f); v.fade-- }
+                            if (v.cut == 0) v.release(rate * 60 / 1000)
+                            if (v.cut > 0) v.cut--
+                            var s = v.pcm[v.pos++] * v.gain
+                            if (v.fade > 0) { s *= v.fade.toFloat() / v.fadeLen; v.fade-- }
                             buf[i] += s
                         }
                         if (v.pos >= v.pcm.size || v.fade == 0) it.remove()
@@ -75,7 +83,7 @@ class PianoEngine(private val rate: Int = 48000) {
         }.start()
     }
 
-    fun stopAll() = synchronized(lock) { for (v in voices) if (v.fade < 0) v.fade = rate * 15 / 1000 }
+    fun stopAll() = synchronized(lock) { for (v in voices) v.release(rate * 15 / 1000) }
 
     fun release() { running = false }
 }

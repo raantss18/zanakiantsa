@@ -106,16 +106,29 @@ class PianoSound {
     }
   }
 
-  /// Joue une note tout de suite. [play] : le lecteur de secours, si le moteur natif manque.
+  /// Joue une note tout de suite. [play] : le lecteur de secours, si le moteur natif manque. [gain] : la nuance, 1 = forte
+  /// (ADR 0116) ; [ms] : la note s'éteint après ce temps (note piquée, ADR 0117).
   static Future<void> play(
     int m,
-    Future<void> Function(Uint8List wav) fallback,
-  ) async {
+    Future<void> Function(Uint8List wav) fallback, {
+    double gain = 1,
+    int? ms,
+  }) async {
     if (_native && (_loaded.contains(m) || await _load(m))) {
-      _ch.invokeMethod('play', {'midi': m});
+      _ch.invokeMethod('play', {'midi': m, 'gain': gain, 'ms': ?ms});
       return;
     }
-    await fallback(pianoWav(m));
+    if (gain == 1 && ms == null) return fallback(pianoWav(m));
+    final s = pianoSamples(m, seconds: ms == null ? 1.6 : max(0.1, ms / 1000));
+    for (var i = 0; i < s.length; i++) {
+      s[i] *= gain;
+    }
+    await fallback(wav(s));
+  }
+
+  /// La touche relâchée (staccato, ADR 0117) : la note s'éteint vite, comme sous l'étouffoir.
+  static void stop(int m) {
+    if (_native && _loaded.contains(m)) _ch.invokeMethod('stop', {'midi': m});
   }
 }
 

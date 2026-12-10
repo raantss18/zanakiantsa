@@ -1,6 +1,9 @@
 /// Traductions anglaises des phrases écrites par le code des activités (explications d'erreurs, analyse des parties…),
 /// ADR 0064. La clé est le texte français exact ; les valeurs variables s'écrivent {nom}.
 const enActivites = <String, String>{
+  // Staccato (ADR 0117).
+  'Le point veut dire : pique la note, relâche tout de suite.': 'The dot means: play the note short, let go straight away.',
+  'Pas de point : garde le doigt sur la touche un peu plus longtemps.': 'No dot: keep your finger on the key a little longer.',
   // Piano (ADR 0082)
   'Une note sur la portée, en clé de sol': 'A note on the staff, treble clef',
   'Écouter le modèle': 'Listen to the model',
