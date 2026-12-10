@@ -3,23 +3,23 @@
 > Une seule liste, tenue à jour à chaque tâche. Statuts : ✅ fait · 🔄 en cours · ⏳ à faire · ❓ décision d'Antsa.
 > Une tâche n'est ✅ qu'après tests + essai réel sur les tablettes (`CLAUDE.md`).
 
-## 🔄 2026-12-10 — Enrichir d'autres domaines (demande d'Antsa)
+## 🔄 2026-12-10 — Enrichir d'autres domaines (demande d'Antsa) — publié en 1.3.4 (build 2050)
 
 - ✅ La musique au collège (ADR 0119) : « Les mots du tempo » (6e), « Les grandes périodes de la musique » (5e),
   « Protéger ses oreilles » (4e, repères INRS du travail). 537 tests ; leçon des périodes vérifiée sur l'émulateur ;
-  pas encore publié, ⏳ tablettes, ⏳ relecture par un professeur de musique.
+  publié en 1.3.4, ⏳ tablettes, ⏳ relecture par un professeur de musique.
 - ⏳ Musique en 3e : droits d'auteur, domaine public, licences Creative Commons, sons libres (programme du cycle 4),
   bloqué tant que les articles du Code de la propriété intellectuelle ne sont pas lus sur Légifrance.
 - ✅ « Logique et données » en 5e (ADR 0120) : « Écrire une formule avec une lettre », « Une égalité est-elle vraie ? »,
   « Le contre-exemple » (programme de maths du cycle 4). 537 tests ; formules vérifiées sur l'émulateur (tables
-  dessinées, explication d'une erreur, étoile) ; pas encore publié, ⏳ tablettes, ⏳ relecture par un professeur de maths.
+  dessinées, explication d'une erreur, étoile) ; publié en 1.3.4, ⏳ tablettes, ⏳ relecture par un professeur de maths.
 - ✅ Sciences du CM (ADR 0121) : « Les ombres et la lumière » (CM1), « Les phases de la Lune » (CM1, nouveau dessin de
   Lune vu de Madagascar), « Peser et mesurer un volume » (CM2). 539 tests ; Lune vérifiée sur l'émulateur (dessin,
-  explication d'une erreur) et les huit phases dessinées au nord et au sud ; pas encore publié, ⏳ tablettes,
+  explication d'une erreur) et les huit phases dessinées au nord et au sud ; publié en 1.3.4, ⏳ tablettes,
   ⏳ relecture par un professeur des écoles.
 - ✅ Sciences du CE2 (ADR 0122) : « De la graine au fruit », « Larves, métamorphoses et mues », « Ailes, pattes et
   nageoires ». 539 tests ; leçon des larves vérifiée sur l'émulateur (image, explication d'une erreur) ; pas encore
-  publié, ⏳ tablettes, ⏳ relecture par un professeur des écoles.
+  publié en 1.3.4, ⏳ tablettes, ⏳ relecture par un professeur des écoles.
 - ⏳ Suivants possibles : « Dessin » n'a qu'une leçon (GS) ; « Échecs » n'a qu'une leçon en 6e, 2de, 1re, terminale.
 
 ## 🔄 2026-12-06 — Interface : corps humain plus réaliste, modernisation, convivialité pédagogique (demande d'Antsa)
