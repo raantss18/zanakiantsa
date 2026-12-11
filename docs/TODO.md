@@ -3,7 +3,21 @@
 > Une seule liste, tenue à jour à chaque tâche. Statuts : ✅ fait · 🔄 en cours · ⏳ à faire · ❓ décision d'Antsa.
 > Une tâche n'est ✅ qu'après tests + essai réel sur les tablettes (`CLAUDE.md`).
 
-## 🔄 2026-12-10 — Enrichir d'autres domaines (demande d'Antsa) — 1.3.4 publiée (build 2050), suite en cours
+## 🔄 2026-12-11 — Leçons dessinées à la main, dans l'esprit des vidéos de B-Fianarana (demande d'Antsa)
+
+Demande : analyser les vidéos du dossier `videos/` (hors Git), s'en inspirer pour nos cours, trouver un moyen léger de
+proposer ce genre de dessin à chaque leçon, dans tous les domaines ; citer B-Fianarana comme collaborateur.
+- ✅ 13 fichiers vus (12 sujets, le cylindre est en double) : dessin au trait qui se trace peu à peu, bulle de titre,
+  un personnage, couleurs seulement pour l'essentiel, musique sans voix, 16 à 98 s. Sujets : ensembles de nombres,
+  proverbes malgaches (2), objets de la cuisine en anglais, guerre de 1914-1918, secteur circulaire, éléments
+  chimiques, cylindre et calotte sphérique, philosophes, carrés de tête, récurrence, cercle et ellipse.
+- ✅ Poids mesuré : une image clé en WebP 18 à 36 Ko ; une vidéo de 16 s sans son recompressée en AV1 71 Ko (875 Ko
+  à l'origine).
+- ❓ À décider par Antsa : la forme dans l'app (images clés, vidéo recompressée, ou tracés rejoués), qui dessine pour
+  les autres leçons, le lien de la page Facebook (introuvable d'ici), la musique.
+- ⏳ Ensuite : ADR, tranche verticale sur une leçon, mention du collaborateur dans l'app et sur le site.
+
+## 🔄 2026-12-10 — Enrichir d'autres domaines (demande d'Antsa) — 1.3.5 publiée (build 2051) le 2026-12-11
 
 - ✅ La musique au collège (ADR 0119) : « Les mots du tempo » (6e), « Les grandes périodes de la musique » (5e),
   « Protéger ses oreilles » (4e, repères INRS du travail). 537 tests ; leçon des périodes vérifiée sur l'émulateur ;
@@ -22,17 +36,17 @@
   1.3.4, ⏳ tablettes, ⏳ relecture par un professeur des écoles.
 - ✅ Échecs, règles (ADR 0123, 2026-12-11) : « Noter les coups » (6e), « Pièce touchée, pièce jouée » (5e), « Quand la
   partie est nulle » (3e), d'après les Règles FIDE. 542 tests (pat, deux rois seuls, Cf3, dxe5, O-O) ; leçon des nulles
-  vérifiée sur l'émulateur (échiquier, explication d'une erreur, étoile) ; pas encore publié, ⏳ tablettes, ⏳ relecture
+  vérifiée sur l'émulateur (échiquier, explication d'une erreur, étoile) ; publié en 1.3.5, ⏳ tablettes, ⏳ relecture
   par un joueur de club.
 - ✅ Musique à l'école (ADR 0124, 2026-12-11) : « Ma voix pour chanter » (CE1), « Les formes : ABA et rondo » (CM1),
   « Chanter à plusieurs » (6e). 542 tests ; leçon des formes vérifiée sur l'émulateur (cours, explication d'une erreur,
-  étoile) ; pas encore publié, ⏳ tablettes, ⏳ relecture par un professeur de musique.
+  étoile) ; publié en 1.3.5, ⏳ tablettes, ⏳ relecture par un professeur de musique.
 - ❓ Dessin : des quiz sur les couleurs (mélanges, couleurs chaudes et froides, complémentaires) sont possibles, mais le
   domaine s'ouvre directement sur la planche à dessin (ADR 0065) : il faudrait une carte « Les couleurs » dans son
   accueil. À décider par Antsa.
 - ✅ Échecs au lycée (ADR 0125, 2026-12-11) : « La pendule d'échecs » (2de), « Coup illégal : que se passe-t-il ? »
   (1re), « En tournoi : cadences et bonne conduite » (terminale), d'après les Règles FIDE. 542 tests ; leçon de la
-  pendule vérifiée sur l'émulateur (cours, question, démonstration) ; pas encore publié, ⏳ tablettes, ⏳ relecture par
+  pendule vérifiée sur l'émulateur (cours, question, démonstration) ; publié en 1.3.5, ⏳ tablettes, ⏳ relecture par
   un arbitre de club.
 - ⏳ Suivants possibles : musique en 3e (droit d'auteur, bloqué : Légifrance illisible d'ici) ; d'autres domaines à
   regarder classe par classe.
@@ -272,7 +286,7 @@ toutes les illustrations sont des émojis Twemoji.
 - ⏳ Sur la tablette, après la mise à jour : relancer l'analyse Play Protect. Si l'alerte reste, « Envoyer pour analyse »
   ou recours développeur : https://support.google.com/googleplay/android-developer/contact/protectappeals
 
-## 🔄 Après la 1.0.9 (2026-11-11) — pas encore publié
+## 🔄 Après la 1.0.9 (2026-11-11) — publié en 1.3.5
 
 - ✅ 2026-11-13 : fenêtre de classe −2/+2 (ADR 0070), vérifiée sur l'émulateur en 6e (CM1 à 4e). Petit émulateur au format de
   la SM-X135G (`tool/emulateur.sh`, consigne d'Antsa). 38 leçons de plus : français 6e/2de/1re et philosophie de Terminale (7),
