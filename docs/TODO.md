@@ -24,7 +24,13 @@
   partie est nulle » (3e), d'après les Règles FIDE. 542 tests (pat, deux rois seuls, Cf3, dxe5, O-O) ; leçon des nulles
   vérifiée sur l'émulateur (échiquier, explication d'une erreur, étoile) ; pas encore publié, ⏳ tablettes, ⏳ relecture
   par un joueur de club.
-- ⏳ Suivants possibles : « Dessin » n'a qu'une leçon (GS) ; « Échecs » n'a qu'une leçon en 2de, 1re, terminale.
+- ✅ Musique à l'école (ADR 0124, 2026-12-11) : « Ma voix pour chanter » (CE1), « Les formes : ABA et rondo » (CM1),
+  « Chanter à plusieurs » (6e). 542 tests ; leçon des formes vérifiée sur l'émulateur (cours, explication d'une erreur,
+  étoile) ; pas encore publié, ⏳ tablettes, ⏳ relecture par un professeur de musique.
+- ❓ Dessin : des quiz sur les couleurs (mélanges, couleurs chaudes et froides, complémentaires) sont possibles, mais le
+  domaine s'ouvre directement sur la planche à dessin (ADR 0065) : il faudrait une carte « Les couleurs » dans son
+  accueil. À décider par Antsa.
+- ⏳ Suivants possibles : « Échecs » n'a qu'une leçon en 2de, 1re, terminale.
 
 ## 🔄 2026-12-06 — Interface : corps humain plus réaliste, modernisation, convivialité pédagogique (demande d'Antsa)
 

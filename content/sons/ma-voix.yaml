@@ -1,0 +1,116 @@
+id: ma-voix
+titre: "Ma voix pour chanter"
+niveau: CE1
+prerequis: [parametres-son]
+# Programme du cycle 2 (rentrée 2020), « Éducation musicale », Chanter, connaissances associées, p. 34, lu le 2026-12-11
+# (texte cité ci-dessous ; aussi « intensité, hauteur » dans les paramètres du son). Wikipédia « Chant », lu le
+# 2026-12-11 : la voix humaine produit le chant « en faisant vibrer ses cordes vocales ». Larousse, lus le 2026-12-11 :
+# « Chanter juste » = avec justesse, de façon exacte ; articuler = « Prononcer en marquant nettement chaque syllabe ».
+programme: { source: c2, texte: "Les principaux registres vocaux : voix parlée/chantée, aigu, grave. Éléments constitutifs d’une production vocale : respiration, articulation, posture du corps." }
+activite: quiz
+parametres: {}
+idee: "On parle ou on chante avec sa voix : elle vient des cordes vocales qui vibrent. Pour bien chanter : respirer, articuler, bien tenir son corps, et chanter juste."
+phrases:
+  consigne: "Lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Pense à ta voix : parlée ou chantée, aiguë ou grave, forte ou douce."
+  exemple: "Exemple : tu chantes une comptine. Tu utilises ta voix chantée, et tu articules bien chaque syllabe pour qu'on comprenne les mots."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Quand on chante, qu'est-ce qui vibre pour faire le son ?"
+    nom: "Les cordes vocales."
+    explication: "La voix vient des cordes vocales, qui vibrent quand on parle ou quand on chante."
+    pieges:
+      - { texte: "Les oreilles.", pourquoi: "Les oreilles servent à écouter. Le son de la voix vient des cordes vocales." }
+      - { texte: "Les dents.", pourquoi: "Les dents aident à prononcer, mais le son vient des cordes vocales qui vibrent." }
+  - texte: "Tu racontes une histoire à ton ami. Quelle voix utilises-tu ?"
+    nom: "La voix parlée."
+    explication: "Pour raconter, on utilise la voix parlée. Pour une chanson, la voix chantée."
+    pieges:
+      - { texte: "La voix chantée.", pourquoi: "La voix chantée, c'est pour chanter une chanson ou une comptine." }
+      - { texte: "Aucune voix.", pourquoi: "Raconter une histoire à voix haute, c'est utiliser sa voix parlée." }
+  - texte: "Tu chantes une comptine. Quelle voix utilises-tu ?"
+    nom: "La voix chantée."
+    explication: "Une comptine se chante : on utilise la voix chantée."
+    pieges:
+      - { texte: "La voix parlée.", pourquoi: "La voix parlée sert à parler. Une comptine chantée demande la voix chantée." }
+      - { texte: "Une voix toujours grave.", pourquoi: "Une voix peut chanter aigu ou grave : ce qui compte ici, c'est qu'elle chante." }
+  - texte: "Aigu ou grave : de quoi parle-t-on ?"
+    nom: "De la hauteur du son."
+    explication: "Aigu ou grave, c'est la hauteur du son."
+    pieges:
+      - { texte: "De la force du son.", pourquoi: "La force du son, c'est fort ou doux : l'intensité." }
+      - { texte: "De la vitesse du chant.", pourquoi: "La vitesse, c'est le tempo. Aigu ou grave parle de la hauteur." }
+  - texte: "Chanter juste, qu'est-ce que c'est ?"
+    nom: "Chanter les notes de façon exacte."
+    explication: "Chanter juste, c'est chanter avec justesse : chaque note exactement comme il faut."
+    pieges:
+      - { texte: "Chanter très fort.", pourquoi: "Fort ou doux, c'est l'intensité. On peut chanter juste tout doucement." }
+      - { texte: "Chanter très vite.", pourquoi: "La vitesse, c'est le tempo. Chanter juste parle des notes exactes." }
+  - texte: "Articuler en chantant, c'est quoi ?"
+    nom: "Prononcer nettement chaque syllabe."
+    explication: "Articuler, c'est prononcer en marquant nettement chaque syllabe : on comprend les mots de la chanson."
+    pieges:
+      - { texte: "Chanter la bouche fermée.", pourquoi: "Bouche fermée, on ne peut pas prononcer les mots nettement." }
+      - { texte: "Chanter le plus aigu possible.", pourquoi: "Aigu, c'est la hauteur. Articuler parle de bien prononcer les syllabes." }
+  - texte: "Pour bien chanter, à quoi fait-on attention ?"
+    nom: "À sa respiration, à son articulation et à la position de son corps."
+    explication: "Une voix qui chante, c'est une respiration, des mots bien articulés et un corps bien placé."
+    pieges:
+      - { texte: "Seulement à crier fort.", pourquoi: "Crier n'aide pas à chanter : on soigne sa respiration, son articulation et sa posture." }
+      - { texte: "À rien, la voix se débrouille.", pourquoi: "Chanter s'apprend : respiration, articulation et posture du corps comptent." }
+
+en:
+  titre: "My singing voice"
+  idee: "We speak or sing with our voice: it comes from the vocal cords vibrating. To sing well: breathe, articulate, hold your body well, and sing in tune."
+  phrases:
+    consigne: "Read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Think of your voice: speaking or singing, high or low, loud or soft."
+    exemple: "Example: you sing a nursery rhyme. You use your singing voice, and you say each syllable clearly so people understand the words."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "When you sing, what vibrates to make the sound?"
+      nom: "The vocal cords."
+      explication: "The voice comes from the vocal cords, which vibrate when you speak or sing."
+      pieges:
+        - { texte: "The ears.", pourquoi: "Ears are for listening. The sound of the voice comes from the vocal cords." }
+        - { texte: "The teeth.", pourquoi: "Teeth help you pronounce, but the sound comes from the vibrating vocal cords." }
+    - texte: "You tell your friend a story. Which voice do you use?"
+      nom: "The speaking voice."
+      explication: "To tell a story, you use your speaking voice. For a song, your singing voice."
+      pieges:
+        - { texte: "The singing voice.", pourquoi: "The singing voice is for singing a song or a rhyme." }
+        - { texte: "No voice.", pourquoi: "Telling a story out loud means using your speaking voice." }
+    - texte: "You sing a nursery rhyme. Which voice do you use?"
+      nom: "The singing voice."
+      explication: "A rhyme that is sung uses the singing voice."
+      pieges:
+        - { texte: "The speaking voice.", pourquoi: "The speaking voice is for talking. A sung rhyme needs the singing voice." }
+        - { texte: "A voice that is always low.", pourquoi: "A voice can sing high or low: what matters here is that it sings." }
+    - texte: "High or low: what are we talking about?"
+      nom: "The pitch of the sound."
+      explication: "High or low is the pitch of the sound."
+      pieges:
+        - { texte: "How loud the sound is.", pourquoi: "How loud is loud or soft: the intensity." }
+        - { texte: "How fast you sing.", pourquoi: "Speed is the tempo. High or low is about pitch." }
+    - texte: "What does singing in tune mean?"
+      nom: "Singing the notes exactly right."
+      explication: "Singing in tune means singing each note exactly as it should be."
+      pieges:
+        - { texte: "Singing very loudly.", pourquoi: "Loud or soft is intensity. You can sing in tune very softly." }
+        - { texte: "Singing very fast.", pourquoi: "Speed is the tempo. Singing in tune is about exact notes." }
+    - texte: "What is articulating when you sing?"
+      nom: "Saying each syllable clearly."
+      explication: "Articulating means pronouncing each syllable clearly: people understand the words of the song."
+      pieges:
+        - { texte: "Singing with your mouth closed.", pourquoi: "With your mouth closed, you can't pronounce the words clearly." }
+        - { texte: "Singing as high as possible.", pourquoi: "High is pitch. Articulating is about saying the syllables clearly." }
+    - texte: "To sing well, what do you pay attention to?"
+      nom: "Your breathing, your articulation and how you hold your body."
+      explication: "A singing voice needs breathing, clearly articulated words and a well-placed body."
+      pieges:
+        - { texte: "Only shouting loudly.", pourquoi: "Shouting doesn't help singing: you look after breathing, articulation and posture." }
+        - { texte: "Nothing, the voice manages.", pourquoi: "Singing is learnt: breathing, articulation and posture all count." }

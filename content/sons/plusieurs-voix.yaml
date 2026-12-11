@@ -1,0 +1,130 @@
+id: plusieurs-voix
+titre: "Chanter à plusieurs"
+niveau: 6e
+prerequis: [formes-musique]
+# Programme du cycle 3 (rentrée 2023), « Éducation musicale », Chanter et interpréter, p. 48, lu le 2026-12-11 (texte
+# cité ci-dessous ; aussi « soutenir un bref moment de chant en solo »). Wikipédia, lus le 2026-12-11 : « Polyphonie »
+# (plusieurs mélodies chantées ou jouées en même temps ; la monodie recouvre le chant grégorien), « Unisson » (une même
+# mélodie jouée ou chantée en même temps par plusieurs), « Canon (musique) » (plusieurs voix imitent la mélodie de
+# manière différée). Larousse, lus le 2026-12-11 : chœur « Réunion de chanteurs », soliste « Artiste qui exécute un
+# solo », monodie « Chant à une voix », a cappella « œuvre chorale exécutée sans accompagnement ».
+programme: { source: c3, texte: "Polyphonie : rôle complémentaire des parties simultanées." }
+activite: quiz
+parametres: {}
+idee: "Unisson : tous chantent la même mélodie en même temps. Canon : la même mélodie, mais chacun part plus tard. Polyphonie : plusieurs mélodies différentes en même temps."
+phrases:
+  consigne: "Lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Même mélodie ensemble : unisson. Même mélodie décalée : canon. Mélodies différentes ensemble : polyphonie."
+  exemple: "Exemple : un premier groupe commence une chanson ; un peu plus tard, un deuxième groupe commence la même chanson. C'est un canon."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Toute la classe chante la même mélodie, en même temps. Comment dit-on ?"
+    nom: "Chanter à l'unisson."
+    explication: "À l'unisson, tout le monde chante la même mélodie en même temps."
+    pieges:
+      - { texte: "Chanter en canon.", pourquoi: "En canon, chaque groupe commence plus tard. Ici, tout le monde chante ensemble." }
+      - { texte: "Chanter en solo.", pourquoi: "En solo, une seule personne chante. Ici, c'est toute la classe." }
+  - texte: "Un groupe commence une chanson, puis un autre groupe commence la même chanson un peu plus tard. Comment dit-on ?"
+    nom: "Chanter en canon."
+    explication: "Dans un canon, plusieurs voix chantent la même mélodie, mais de manière décalée."
+    pieges:
+      - { texte: "Chanter à l'unisson.", pourquoi: "À l'unisson, tout le monde part en même temps. Ici, le second groupe part plus tard." }
+      - { texte: "Chanter faux.", pourquoi: "Le décalage est voulu : c'est un canon, pas une erreur." }
+  - texte: "Plusieurs mélodies différentes chantées en même temps : comment s'appelle cela ?"
+    nom: "La polyphonie."
+    explication: "La polyphonie, c'est plusieurs mélodies, ou parties, chantées ou jouées en même temps."
+    pieges:
+      - { texte: "La monodie.", pourquoi: "La monodie, c'est un chant à une seule voix." }
+      - { texte: "Le tempo.", pourquoi: "Le tempo, c'est la vitesse du morceau." }
+  - texte: "Un chant à une seule voix s'appelle comment ?"
+    nom: "Une monodie."
+    explication: "La monodie est un chant à une voix, avec ou sans accompagnement."
+    pieges:
+      - { texte: "Une polyphonie.", pourquoi: "La polyphonie, ce sont plusieurs mélodies en même temps." }
+      - { texte: "Un canon.", pourquoi: "Un canon demande plusieurs voix qui se suivent." }
+  - texte: "Le chant grégorien, chanté au Moyen Âge, est-il une monodie ou une polyphonie ?"
+    nom: "Une monodie."
+    explication: "Le chant grégorien fait partie de la monodie : une seule ligne de chant."
+    pieges:
+      - { texte: "Une polyphonie.", pourquoi: "Le chant grégorien est cité comme exemple de monodie, une seule ligne de chant." }
+      - { texte: "Un rondo.", pourquoi: "Le rondo est une forme, A B A C A, pas une façon de chanter à une ou plusieurs voix." }
+  - texte: "Comment s'appelle un groupe de chanteurs réunis pour chanter une œuvre ?"
+    nom: "Un chœur."
+    explication: "Un chœur est une réunion de chanteurs qui chantent une œuvre ensemble."
+    pieges:
+      - { texte: "Un orchestre.", pourquoi: "Un orchestre réunit surtout des instrumentistes. Les chanteurs forment un chœur." }
+      - { texte: "Un soliste.", pourquoi: "Le soliste chante ou joue seul un solo." }
+  - texte: "Une seule chanteuse chante un passage seule, devant le chœur. Comment l'appelle-t-on ?"
+    nom: "La soliste."
+    explication: "La soliste est l'artiste qui chante un solo."
+    pieges:
+      - { texte: "La chorale.", pourquoi: "La chorale, c'est tout le groupe. Celle qui chante seule est la soliste." }
+      - { texte: "La cheffe d'orchestre.", pourquoi: "La cheffe dirige, elle ne chante pas le solo." }
+  - texte: "Un chœur chante sans aucun instrument. Comment dit-on ?"
+    nom: "A cappella."
+    explication: "A cappella, c'est un chant de chœur sans accompagnement d'instruments."
+    pieges:
+      - { texte: "Crescendo.", pourquoi: "Crescendo est une nuance : de plus en plus fort. Sans instrument se dit a cappella." }
+      - { texte: "Allegro.", pourquoi: "Allegro est un tempo rapide. Sans instrument se dit a cappella." }
+
+en:
+  titre: "Singing together"
+  idee: "Unison: everyone sings the same melody at the same time. Round (canon): the same melody, but each group starts later. Polyphony: several different melodies at once."
+  phrases:
+    consigne: "Read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Same melody together: unison. Same melody staggered: canon. Different melodies together: polyphony."
+    exemple: "Example: a first group starts a song; a little later, a second group starts the same song. That's a canon, or round."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "The whole class sings the same melody at the same time. What is it called?"
+      nom: "Singing in unison."
+      explication: "In unison, everyone sings the same melody at the same time."
+      pieges:
+        - { texte: "Singing in canon.", pourquoi: "In a canon, each group starts later. Here, everyone sings together." }
+        - { texte: "Singing solo.", pourquoi: "Solo means one person sings alone. Here it's the whole class." }
+    - texte: "One group starts a song, then another group starts the same song a little later. What is it called?"
+      nom: "Singing in canon."
+      explication: "In a canon, several voices sing the same melody, but staggered."
+      pieges:
+        - { texte: "Singing in unison.", pourquoi: "In unison everyone starts together. Here the second group starts later." }
+        - { texte: "Singing out of tune.", pourquoi: "The delay is on purpose: it's a canon, not a mistake." }
+    - texte: "Several different melodies sung at the same time: what is that called?"
+      nom: "Polyphony."
+      explication: "Polyphony is several melodies, or parts, sung or played at the same time."
+      pieges:
+        - { texte: "Monody.", pourquoi: "Monody is singing with a single voice." }
+        - { texte: "Tempo.", pourquoi: "Tempo is the speed of the piece." }
+    - texte: "What is singing with just one voice called?"
+      nom: "Monody."
+      explication: "Monody is singing with one voice, with or without accompaniment."
+      pieges:
+        - { texte: "Polyphony.", pourquoi: "Polyphony is several melodies at once." }
+        - { texte: "A canon.", pourquoi: "A canon needs several voices following each other." }
+    - texte: "Gregorian chant, sung in the Middle Ages: is it monody or polyphony?"
+      nom: "Monody."
+      explication: "Gregorian chant belongs to monody: a single line of singing."
+      pieges:
+        - { texte: "Polyphony.", pourquoi: "Gregorian chant is given as an example of monody, a single line of singing." }
+        - { texte: "A rondo.", pourquoi: "A rondo is a form, A B A C A, not a way of singing with one or several voices." }
+    - texte: "What is a group of singers brought together to sing a work called?"
+      nom: "A choir."
+      explication: "A choir is a group of singers who sing a work together."
+      pieges:
+        - { texte: "An orchestra.", pourquoi: "An orchestra brings together mostly instrumentalists. Singers form a choir." }
+        - { texte: "A soloist.", pourquoi: "A soloist sings or plays a solo alone." }
+    - texte: "One singer sings a passage alone, in front of the choir. What is she called?"
+      nom: "The soloist."
+      explication: "The soloist is the artist who sings a solo."
+      pieges:
+        - { texte: "The choir.", pourquoi: "The choir is the whole group. The one who sings alone is the soloist." }
+        - { texte: "The conductor.", pourquoi: "The conductor leads; she doesn't sing the solo." }
+    - texte: "A choir sings with no instruments at all. What is it called?"
+      nom: "A cappella."
+      explication: "A cappella means choir singing with no instrumental accompaniment."
+      pieges:
+        - { texte: "Crescendo.", pourquoi: "Crescendo is a dynamic: louder and louder. Without instruments is a cappella." }
+        - { texte: "Allegro.", pourquoi: "Allegro is a fast tempo. Without instruments is a cappella." }
