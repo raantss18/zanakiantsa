@@ -87,4 +87,25 @@ void main() {
       expect(n.single['better'], 'd1a4');
     });
   });
+
+  // Leçons « Noter les coups » et « Quand la partie est nulle » (ADR 0123) : les positions et les écritures citées.
+  group('leçons de règles', () {
+    test('le pat de la leçon : aucun coup noir, roi noir pas en échec', () {
+      final p = Position.fen('k7/2Q5/1K6/8/8/8/8/8 b - - 0 1');
+      expect(p.legalMoves(), isEmpty);
+      expect(p.inCheck, isFalse);
+    });
+    test('deux rois seuls : plus assez de pièces pour mater', () {
+      expect(Position.fen('8/8/8/4k3/8/8/8/4K3 w - - 0 1').insufficientMaterial, isTrue);
+    });
+    test('notation française : Cf3, dxe5, petit roque', () {
+      final start = Position.start();
+      expect(start.san(Move.parse('g1f3')), 'Cf3');
+      expect(start.san(Move.parse('e2e4')), 'e4');
+      final p = Position.fen('4k3/8/8/4p3/3P4/8/8/4K3 w - - 0 1');
+      expect(p.san(Move.parse('d4e5')), 'dxe5');
+      final c = Position.fen('4k3/8/8/8/8/8/8/4K2R w K - 0 1');
+      expect(c.san(Move.parse('e1g1')), 'O-O');
+    });
+  });
 }

@@ -1,0 +1,129 @@
+id: piece-touchee
+titre: "Pièce touchée, pièce jouée"
+niveau: 5e
+prerequis: [roque]
+# Règles FIDE (1er janvier 2023), article 4 « The Act of Moving the Pieces », lu le 2026-12-11 : une seule main (4.1),
+# « j'adoube » avant d'ajuster, seulement au trait (4.2.1), jouer la première pièce touchée qui peut bouger (4.3.1),
+# prendre la première pièce adverse touchée qui peut être prise (4.3.2), roi puis tour touchés : roquer si c'est permis
+# (4.4.1), aucune pièce touchée ne peut bouger : n'importe quel coup permis (4.5), pièce lâchée sur une case : coup
+# joué (4.7). Ces règles valent sur un vrai échiquier ; dans l'app, le coup se joue au doigt.
+programme: { source: fide, texte: "4.3.1 : one or more of his/her own pieces, he/she must move the first piece touched that can be moved." }
+activite: quiz
+parametres: {}
+idee: "Sur un vrai échiquier, une pièce touchée doit être jouée, et une pièce adverse touchée doit être prise, si c'est possible. Pour juste replacer une pièce, on dit d'abord « j'adoube »."
+phrases:
+  consigne: "Imagine que tu joues sur un vrai échiquier. Lis la question, puis touche la réponse."
+  question: "{texte}"
+  indice: "Pièce touchée, pièce jouée. Pièce adverse touchée, pièce prise. « J'adoube » pour seulement replacer."
+  exemple: "Exemple : c'est ton tour, tu touches ton cavalier pour le jouer. Tu dois jouer ce cavalier, s'il a un coup permis."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "C'est ton tour. Tu touches ton fou pour le jouer. Que dois-tu faire ?"
+    nom: "Jouer ce fou, s'il peut bouger."
+    explication: "Pièce touchée, pièce jouée : tu dois jouer la première pièce touchée qui peut bouger."
+    pieges:
+      - { texte: "Jouer une autre pièce, si tu préfères.", pourquoi: "Non : la pièce touchée pour jouer doit être jouée, si elle peut bouger." }
+      - { texte: "Rien, tant qu'il n'a pas quitté sa case.", pourquoi: "Le simple fait de la toucher pour jouer t'oblige déjà à la jouer." }
+  - texte: "Tu touches un cavalier adverse, avec l'idée de le prendre. Que dois-tu faire ?"
+    nom: "Le prendre, si c'est possible."
+    explication: "Une pièce adverse touchée doit être prise, si une de tes pièces peut la prendre."
+    pieges:
+      - { texte: "Rien : ce n'est pas ta pièce.", pourquoi: "Si, la règle compte aussi : la pièce adverse touchée doit être prise, si c'est possible." }
+      - { texte: "Jouer ce cavalier à sa place.", pourquoi: "On ne joue jamais les pièces de l'adversaire : on doit le prendre." }
+  - texte: "Tu veux juste remettre une pièce bien au milieu de sa case. Que dis-tu d'abord ?"
+    nom: "« J'adoube. »"
+    explication: "« J'adoube » annonce que tu replaces la pièce, sans la jouer."
+    pieges:
+      - { texte: "« Échec. »", pourquoi: "« Échec » se dit quand on attaque le roi, pas pour replacer une pièce." }
+      - { texte: "Rien du tout.", pourquoi: "Sans prévenir, toucher la pièce compte comme vouloir la jouer." }
+  - texte: "Qui a le droit de replacer les pièces sur leurs cases ?"
+    nom: "Le joueur dont c'est le tour."
+    explication: "Seul le joueur qui doit jouer peut replacer des pièces, en disant d'abord « j'adoube »."
+    pieges:
+      - { texte: "L'adversaire, quand il veut.", pourquoi: "Non : pendant le tour de l'autre, on ne touche pas aux pièces." }
+      - { texte: "N'importe qui, à tout moment.", pourquoi: "Seul le joueur dont c'est le tour peut le faire." }
+  - texte: "Tu as posé ta tour sur une case et tu l'as lâchée. Peux-tu la mettre ailleurs ?"
+    nom: "Non, le coup est joué."
+    explication: "Une pièce lâchée sur une case, par un coup permis, ne peut plus aller sur une autre case."
+    pieges:
+      - { texte: "Oui, tant que l'adversaire n'a pas joué.", pourquoi: "Non : dès que la main lâche la pièce, le coup est fait." }
+      - { texte: "Oui, une fois par partie.", pourquoi: "Il n'y a pas de droit à reprendre un coup : le coup est joué." }
+  - texte: "Tu touches ton fou, mais il n'a aucun coup permis. Que fais-tu ?"
+    nom: "Tu peux jouer n'importe quel coup permis."
+    explication: "Si aucune pièce touchée ne peut bouger, tu es libre de jouer un autre coup permis."
+    pieges:
+      - { texte: "Tu perds la partie.", pourquoi: "Non : la règle te laisse jouer un autre coup permis." }
+      - { texte: "Tu passes ton tour.", pourquoi: "Aux échecs, on ne passe jamais son tour : on joue un autre coup permis." }
+  - texte: "Avec combien de mains joue-t-on un coup ?"
+    nom: "Une seule."
+    explication: "Chaque coup se joue avec une seule main, même le roque."
+    pieges:
+      - { texte: "Deux, pour le roque.", pourquoi: "Même le roque se joue d'une seule main : le roi d'abord, puis la tour." }
+      - { texte: "Comme on veut.", pourquoi: "La règle demande une seule main." }
+  - texte: "C'est ton tour. Tu touches ton roi, puis une de tes tours. Que dois-tu faire ?"
+    nom: "Roquer de ce côté, si c'est permis."
+    explication: "Toucher le roi puis une tour oblige à roquer de ce côté, si le roque est permis."
+    pieges:
+      - { texte: "Jouer seulement la tour.", pourquoi: "Le roi touché en premier montre que tu veux roquer : tu dois roquer, si c'est permis." }
+      - { texte: "Ce que tu veux.", pourquoi: "Non : pièces touchées, coup obligé. Ici, le roque de ce côté." }
+
+en:
+  titre: "Touch-move"
+  idee: "On a real board, a piece you touch must be moved, and an opponent's piece you touch must be captured, if possible. To just straighten a piece, first say “I adjust”."
+  phrases:
+    consigne: "Imagine you are playing on a real board. Read the question, then touch the answer."
+    question: "{texte}"
+    indice: "Touch a piece, move it. Touch an opponent's piece, capture it. “I adjust” to just straighten it."
+    exemple: "Example: it is your turn, you touch your knight to move it. You must move that knight, if it has a legal move."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "It's your turn. You touch your bishop to move it. What must you do?"
+      nom: "Move that bishop, if it can move."
+      explication: "Touch-move: you must move the first piece you touched that can move."
+      pieges:
+        - { texte: "Move another piece, if you prefer.", pourquoi: "No: a piece touched to move must be moved, if it can." }
+        - { texte: "Nothing, until it leaves its square.", pourquoi: "Just touching it to move already means you must move it." }
+    - texte: "You touch an opponent's knight, meaning to capture it. What must you do?"
+      nom: "Capture it, if possible."
+      explication: "An opponent's piece you touch must be captured, if one of your pieces can capture it."
+      pieges:
+        - { texte: "Nothing: it isn't your piece.", pourquoi: "The rule still counts: the opponent's piece must be captured, if possible." }
+        - { texte: "Move that knight instead.", pourquoi: "You never move your opponent's pieces: you must capture it." }
+    - texte: "You just want to put a piece back in the middle of its square. What do you say first?"
+      nom: "“I adjust.”"
+      explication: "“I adjust” (or “j'adoube”) says you are straightening the piece, not moving it."
+      pieges:
+        - { texte: "“Check.”", pourquoi: "“Check” is for attacking the king, not for straightening a piece." }
+        - { texte: "Nothing at all.", pourquoi: "Without warning, touching the piece counts as meaning to move it." }
+    - texte: "Who is allowed to straighten the pieces on their squares?"
+      nom: "The player whose turn it is."
+      explication: "Only the player to move may straighten pieces, after first saying “I adjust”."
+      pieges:
+        - { texte: "The opponent, whenever they like.", pourquoi: "No: during the other player's turn, you don't touch the pieces." }
+        - { texte: "Anyone, at any time.", pourquoi: "Only the player whose turn it is may do it." }
+    - texte: "You put your rook on a square and let go of it. Can you put it somewhere else?"
+      nom: "No, the move has been made."
+      explication: "Once a piece is released on a square by a legal move, it cannot go to another square."
+      pieges:
+        - { texte: "Yes, until the opponent has moved.", pourquoi: "No: as soon as your hand lets go, the move is made." }
+        - { texte: "Yes, once per game.", pourquoi: "There is no right to take a move back: the move has been made." }
+    - texte: "You touch your bishop, but it has no legal move. What do you do?"
+      nom: "You may play any legal move."
+      explication: "If none of the pieces you touched can move, you are free to play another legal move."
+      pieges:
+        - { texte: "You lose the game.", pourquoi: "No: the rule lets you play another legal move." }
+        - { texte: "You miss your turn.", pourquoi: "In chess you never miss a turn: you play another legal move." }
+    - texte: "How many hands do you use to make a move?"
+      nom: "Only one."
+      explication: "Every move is made with one hand only, even castling."
+      pieges:
+        - { texte: "Two, for castling.", pourquoi: "Even castling is done with one hand: the king first, then the rook." }
+        - { texte: "As many as you like.", pourquoi: "The rule asks for one hand only." }
+    - texte: "It's your turn. You touch your king, then one of your rooks. What must you do?"
+      nom: "Castle on that side, if it is legal."
+      explication: "Touching the king and then a rook means you must castle on that side, if castling is legal."
+      pieges:
+        - { texte: "Move only the rook.", pourquoi: "Touching the king first shows you want to castle: you must castle, if it is legal." }
+        - { texte: "Whatever you like.", pourquoi: "No: touched pieces mean a forced move. Here, castling on that side." }

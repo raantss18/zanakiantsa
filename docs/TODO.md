@@ -3,7 +3,7 @@
 > Une seule liste, tenue à jour à chaque tâche. Statuts : ✅ fait · 🔄 en cours · ⏳ à faire · ❓ décision d'Antsa.
 > Une tâche n'est ✅ qu'après tests + essai réel sur les tablettes (`CLAUDE.md`).
 
-## 🔄 2026-12-10 — Enrichir d'autres domaines (demande d'Antsa) — publié en 1.3.4 (build 2050)
+## 🔄 2026-12-10 — Enrichir d'autres domaines (demande d'Antsa) — 1.3.4 publiée (build 2050), suite en cours
 
 - ✅ La musique au collège (ADR 0119) : « Les mots du tempo » (6e), « Les grandes périodes de la musique » (5e),
   « Protéger ses oreilles » (4e, repères INRS du travail). 537 tests ; leçon des périodes vérifiée sur l'émulateur ;
@@ -18,9 +18,13 @@
   explication d'une erreur) et les huit phases dessinées au nord et au sud ; publié en 1.3.4, ⏳ tablettes,
   ⏳ relecture par un professeur des écoles.
 - ✅ Sciences du CE2 (ADR 0122) : « De la graine au fruit », « Larves, métamorphoses et mues », « Ailes, pattes et
-  nageoires ». 539 tests ; leçon des larves vérifiée sur l'émulateur (image, explication d'une erreur) ; pas encore
-  publié en 1.3.4, ⏳ tablettes, ⏳ relecture par un professeur des écoles.
-- ⏳ Suivants possibles : « Dessin » n'a qu'une leçon (GS) ; « Échecs » n'a qu'une leçon en 6e, 2de, 1re, terminale.
+  nageoires ». 539 tests ; leçon des larves vérifiée sur l'émulateur (image, explication d'une erreur) ; publié en
+  1.3.4, ⏳ tablettes, ⏳ relecture par un professeur des écoles.
+- ✅ Échecs, règles (ADR 0123, 2026-12-11) : « Noter les coups » (6e), « Pièce touchée, pièce jouée » (5e), « Quand la
+  partie est nulle » (3e), d'après les Règles FIDE. 542 tests (pat, deux rois seuls, Cf3, dxe5, O-O) ; leçon des nulles
+  vérifiée sur l'émulateur (échiquier, explication d'une erreur, étoile) ; pas encore publié, ⏳ tablettes, ⏳ relecture
+  par un joueur de club.
+- ⏳ Suivants possibles : « Dessin » n'a qu'une leçon (GS) ; « Échecs » n'a qu'une leçon en 2de, 1re, terminale.
 
 ## 🔄 2026-12-06 — Interface : corps humain plus réaliste, modernisation, convivialité pédagogique (demande d'Antsa)
 

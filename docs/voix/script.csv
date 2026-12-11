@@ -6514,6 +6514,31 @@ double-echec.items.4;Fais un double échec !
 double-echec.items.4.explication;Le cavalier va en f6 et fait échec ; en partant, il découvre aussi le fou b1. Deux pièces font échec : le roi doit bouger.
 double-echec.items.5;Fais un double échec !
 double-echec.items.5.explication;Le cavalier va en g6 et fait échec ; en partant, il découvre aussi la dame h1. Deux pièces font échec : le roi doit bouger.
+notation.consigne;Lis la question, regarde les lettres et les chiffres au bord de l'échiquier, puis touche la réponse.
+notation.question;{texte}
+notation.indice;La lettre de la colonne d'abord, puis le chiffre de la rangée. Roi R, dame D, tour T, fou F, cavalier C.
+notation.exemple;Exemple : « Cf3 » veut dire qu'un cavalier va sur la case f3 : colonne f, rangée 3.
+notation.demonstration;{explication}
+notation.bravo;Oui ! {explication}
+notation.idee;Chaque case a un nom : une lettre (la colonne, de a à h) puis un chiffre (la rangée, de 1 à 8). Un coup s'écrit : la lettre de la pièce, puis la case d'arrivée. Le pion n'a pas de lettre.
+notation.items.0;Comment s'appelle la case tout en bas à gauche, du côté des Blancs ?
+notation.items.0.explication;La colonne de gauche est la colonne a, la rangée du bas est la rangée 1 : la case est a1.
+notation.items.1;Sur quelle case est le cavalier blanc ?
+notation.items.1.explication;Le cavalier est sur la colonne f et sur la rangée 3 : il est en f3.
+notation.items.2;En français, quelle lettre désigne la dame ?
+notation.items.2.explication;En français : R pour le roi, D pour la dame, T pour la tour, F pour le fou, C pour le cavalier.
+notation.items.3;Que veut dire « Cf3 » ?
+notation.items.3.explication;La lettre dit quelle pièce joue (C, le cavalier), la case dit où elle arrive (f3).
+notation.items.4;Un pion avance sur la case e4. Comment écrit-on ce coup ?
+notation.items.4.explication;Pour un pion, on écrit seulement la case d'arrivée : e4.
+notation.items.5;Que veut dire le « x » dans « Fxe5 » ?
+notation.items.5.explication;Le « x » veut dire que la pièce prend ce qu'il y a sur la case d'arrivée.
+notation.items.6;Le pion de la colonne d prend une pièce en e5. Comment l'écrit-on ?
+notation.items.6.explication;Pour une prise de pion, on écrit la colonne de départ du pion, puis x, puis la case d'arrivée : dxe5.
+notation.items.7;Comment note-t-on le petit roque, avec la tour h1 ou h8 ?
+notation.items.7.explication;Le petit roque, du côté de la tour h, s'écrit 0-0 ; le grand roque, du côté de la tour a, 0-0-0. On voit aussi O-O, avec la lettre O.
+notation.items.8;Dans « Dh5+ », que veut dire le « + » ?
+notation.items.8.explication;Le « + » veut dire échec : après ce coup, le roi adverse est attaqué.
 regle-carre.consigne;Ici, le roi blanc est loin et n’aide pas : compte seulement la course entre le pion et le roi noir.
 regle-carre.question;{texte}
 regle-carre.indice;Compte les coups du pion jusqu’à la promotion, puis les pas du roi noir jusqu’à la case de promotion. Le roi a un pas d’avance si c’est à lui de jouer.
@@ -6539,6 +6564,29 @@ regle-carre.items.7;Pion blanc en e6, aux Blancs de jouer. Sur quelle case le ro
 regle-carre.items.7.explication;Le carré du pion e6 va de e6 à g8 vers la droite, et de e6 à c8 vers la gauche. c7 est dedans : après e7, le roi va en d7, puis il prend le pion ou la nouvelle dame en e8.
 regle-carre.items.8;Pourquoi le roi noir peut-il être un pas hors du carré quand c’est à lui de jouer ?
 regle-carre.items.8.explication;Le roi joue d’abord, puis le pion avance et son carré rétrécit. Si le roi est entré dans le carré, il reste dedans jusqu’à la promotion.
+piece-touchee.consigne;Imagine que tu joues sur un vrai échiquier. Lis la question, puis touche la réponse.
+piece-touchee.question;{texte}
+piece-touchee.indice;Pièce touchée, pièce jouée. Pièce adverse touchée, pièce prise. « J'adoube » pour seulement replacer.
+piece-touchee.exemple;Exemple : c'est ton tour, tu touches ton cavalier pour le jouer. Tu dois jouer ce cavalier, s'il a un coup permis.
+piece-touchee.demonstration;{explication}
+piece-touchee.bravo;Oui ! {explication}
+piece-touchee.idee;Sur un vrai échiquier, une pièce touchée doit être jouée, et une pièce adverse touchée doit être prise, si c'est possible. Pour juste replacer une pièce, on dit d'abord « j'adoube ».
+piece-touchee.items.0;C'est ton tour. Tu touches ton fou pour le jouer. Que dois-tu faire ?
+piece-touchee.items.0.explication;Pièce touchée, pièce jouée : tu dois jouer la première pièce touchée qui peut bouger.
+piece-touchee.items.1;Tu touches un cavalier adverse, avec l'idée de le prendre. Que dois-tu faire ?
+piece-touchee.items.1.explication;Une pièce adverse touchée doit être prise, si une de tes pièces peut la prendre.
+piece-touchee.items.2;Tu veux juste remettre une pièce bien au milieu de sa case. Que dis-tu d'abord ?
+piece-touchee.items.2.explication;« J'adoube » annonce que tu replaces la pièce, sans la jouer.
+piece-touchee.items.3;Qui a le droit de replacer les pièces sur leurs cases ?
+piece-touchee.items.3.explication;Seul le joueur qui doit jouer peut replacer des pièces, en disant d'abord « j'adoube ».
+piece-touchee.items.4;Tu as posé ta tour sur une case et tu l'as lâchée. Peux-tu la mettre ailleurs ?
+piece-touchee.items.4.explication;Une pièce lâchée sur une case, par un coup permis, ne peut plus aller sur une autre case.
+piece-touchee.items.5;Tu touches ton fou, mais il n'a aucun coup permis. Que fais-tu ?
+piece-touchee.items.5.explication;Si aucune pièce touchée ne peut bouger, tu es libre de jouer un autre coup permis.
+piece-touchee.items.6;Avec combien de mains joue-t-on un coup ?
+piece-touchee.items.6.explication;Chaque coup se joue avec une seule main, même le roque.
+piece-touchee.items.7;C'est ton tour. Tu touches ton roi, puis une de tes tours. Que dois-tu faire ?
+piece-touchee.items.7.explication;Toucher le roi puis une tour oblige à roquer de ce côté, si le roque est permis.
 finale-tour-roi.consigne;Repère la boîte que trace ta tour, puis les cases que garde ton roi. Attention au pat.
 finale-tour-roi.question;{texte}
 finale-tour-roi.indice;La tour garde toute sa colonne et toute sa rangée. Ton roi garde les cases qui le touchent. Le mat se fait toujours sur un bord.
@@ -6686,6 +6734,29 @@ cases-cles.items.4;Pion blanc en c6. Sur laquelle de ces cases ton roi gagne-t-i
 cases-cles.items.4.explication;Pion en 6e rangée : ses cases clés sont b7, c7, d7, b8, c8 et d8. d7 en fait partie.
 cases-cles.items.5;Ton roi est sur une case clé. Faut-il encore regarder qui a le trait ?
 cases-cles.items.5.explication;Calculé sur toutes les positions de ces pions : roi blanc sur une case clé et pion à l’abri, les Blancs gagnent quel que soit le trait. Hors des cases clés, c’est l’opposition qui décide.
+parties-nulles.consigne;Lis la question, regarde l'échiquier s'il y en a un, puis touche la réponse.
+parties-nulles.question;{texte}
+parties-nulles.indice;Pat : pas de coup permis, et le roi n'est pas en échec. Mat : pas de coup permis, et le roi est en échec.
+parties-nulles.exemple;Exemple : il ne reste que les deux rois. Aucun des deux ne pourra jamais mater : la partie est nulle tout de suite.
+parties-nulles.demonstration;{explication}
+parties-nulles.bravo;Oui ! {explication}
+parties-nulles.idee;Une partie est nulle s'il y a pat, si plus personne ne peut mater, si les joueurs sont d'accord, ou si la même position revient trois fois et qu'on le réclame. Une nulle vaut un demi-point.
+parties-nulles.items.0;Les Noirs doivent jouer. Leur roi n'est pas en échec, mais ils n'ont aucun coup permis. Quel est le résultat ?
+parties-nulles.items.0.explication;Pas de coup permis et roi pas en échec : c'est le pat, la partie est nulle tout de suite.
+parties-nulles.items.1;Quelle est la différence entre le mat et le pat ?
+parties-nulles.items.1.explication;Dans les deux cas, le joueur n'a aucun coup permis. Mat : le roi est en échec, la partie est perdue. Pat : il ne l'est pas, la partie est nulle.
+parties-nulles.items.2;Il ne reste que les deux rois sur l'échiquier. Que se passe-t-il ?
+parties-nulles.items.2.explication;Quand aucun joueur ne peut plus mater, quels que soient les coups joués, la partie est nulle tout de suite.
+parties-nulles.items.3;La même position arrive pour la troisième fois. Que peut faire le joueur qui a le trait ?
+parties-nulles.items.3.explication;Quand la même position revient au moins trois fois, le joueur au trait peut réclamer la nulle.
+parties-nulles.items.4;Et si la même position apparaît cinq fois ?
+parties-nulles.items.4.explication;À la cinquième fois, la partie est nulle d'office : personne n'a besoin de la réclamer.
+parties-nulles.items.5;Quand deux joueurs peuvent-ils se mettre d'accord sur une partie nulle ?
+parties-nulles.items.5.explication;La nulle par accord est permise pendant la partie, quand chaque joueur a joué au moins un coup.
+parties-nulles.items.6;Combien de points rapporte une partie nulle ?
+parties-nulles.items.6.explication;Une victoire rapporte 1 point, une défaite 0, une nulle un demi-point à chaque joueur.
+parties-nulles.items.7;Un joueur abandonne, mais son adversaire n'a plus que son roi. Quel est le résultat ?
+parties-nulles.items.7.explication;Un roi seul ne peut jamais mater : même si l'autre abandonne, la partie est nulle.
 pion-tour.consigne;Pion sur la colonne a ou h : regarde d’abord si le roi noir peut atteindre le coin devant le pion.
 pion-tour.question;{texte}
 pion-tour.indice;Roi noir dans le coin devant le pion tour : c’est nulle. Le roi blanc doit l’empêcher d’y entrer, ou le roi noir doit y courir.

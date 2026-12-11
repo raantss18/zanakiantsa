@@ -2462,6 +2462,331 @@
       }
     },
     {
+      "id": "notation",
+      "titre": "Noter les coups",
+      "niveau": "6e",
+      "prerequis": [
+        "ouverture"
+      ],
+      "programme": {
+        "source": "fide",
+        "texte": "C.8 : Each move of a piece is indicated by the abbreviation of the name of the piece in question and the square of arrival."
+      },
+      "activite": "quiz",
+      "parametres": {},
+      "idee": "Chaque case a un nom : une lettre (la colonne, de a à h) puis un chiffre (la rangée, de 1 à 8). Un coup s'écrit : la lettre de la pièce, puis la case d'arrivée. Le pion n'a pas de lettre.",
+      "phrases": {
+        "consigne": "Lis la question, regarde les lettres et les chiffres au bord de l'échiquier, puis touche la réponse.",
+        "question": "{texte}",
+        "indice": "La lettre de la colonne d'abord, puis le chiffre de la rangée. Roi R, dame D, tour T, fou F, cavalier C.",
+        "exemple": "Exemple : « Cf3 » veut dire qu'un cavalier va sur la case f3 : colonne f, rangée 3.",
+        "demonstration": "{explication}",
+        "bravo": "Oui ! {explication}"
+      },
+      "items": [
+        {
+          "texte": "Comment s'appelle la case tout en bas à gauche, du côté des Blancs ?",
+          "figure": {
+            "type": "echiquier",
+            "fen": "8/8/8/8/8/8/8/8 w - - 0 1"
+          },
+          "nom": "a1",
+          "explication": "La colonne de gauche est la colonne a, la rangée du bas est la rangée 1 : la case est a1.",
+          "pieges": [
+            {
+              "texte": "h1",
+              "pourquoi": "h1 est en bas à droite : la colonne h est la dernière."
+            },
+            {
+              "texte": "a8",
+              "pourquoi": "a8 est en haut à gauche : la rangée 8 est celle des Noirs."
+            }
+          ]
+        },
+        {
+          "texte": "Sur quelle case est le cavalier blanc ?",
+          "figure": {
+            "type": "echiquier",
+            "fen": "4k3/8/8/8/8/5N2/8/4K3 w - - 0 1"
+          },
+          "nom": "f3",
+          "explication": "Le cavalier est sur la colonne f et sur la rangée 3 : il est en f3.",
+          "pieges": [
+            {
+              "texte": "3f",
+              "pourquoi": "On écrit toujours la lettre d'abord, puis le chiffre : f3."
+            },
+            {
+              "texte": "c3",
+              "pourquoi": "Regarde la lettre sous la colonne du cavalier : c'est f, pas c."
+            }
+          ]
+        },
+        {
+          "texte": "En français, quelle lettre désigne la dame ?",
+          "nom": "D",
+          "explication": "En français : R pour le roi, D pour la dame, T pour la tour, F pour le fou, C pour le cavalier.",
+          "pieges": [
+            {
+              "texte": "R",
+              "pourquoi": "R, c'est le roi."
+            },
+            {
+              "texte": "Q",
+              "pourquoi": "Q vient de « queen », le mot anglais. En français, on écrit D."
+            }
+          ]
+        },
+        {
+          "texte": "Que veut dire « Cf3 » ?",
+          "nom": "Un cavalier va sur la case f3.",
+          "explication": "La lettre dit quelle pièce joue (C, le cavalier), la case dit où elle arrive (f3).",
+          "pieges": [
+            {
+              "texte": "Un pion va sur la case f3.",
+              "pourquoi": "Un coup de pion n'a pas de lettre : on écrirait seulement « f3 »."
+            },
+            {
+              "texte": "Le cavalier quitte la case f3.",
+              "pourquoi": "La case écrite est celle où la pièce arrive, pas celle d'où elle part."
+            }
+          ]
+        },
+        {
+          "texte": "Un pion avance sur la case e4. Comment écrit-on ce coup ?",
+          "nom": "e4",
+          "explication": "Pour un pion, on écrit seulement la case d'arrivée : e4.",
+          "pieges": [
+            {
+              "texte": "Pe4",
+              "pourquoi": "Dans la notation courte, on ne met pas de lettre pour le pion."
+            },
+            {
+              "texte": "4e",
+              "pourquoi": "La lettre de la colonne vient d'abord, puis le chiffre : e4."
+            }
+          ]
+        },
+        {
+          "texte": "Que veut dire le « x » dans « Fxe5 » ?",
+          "nom": "Une prise : le fou prend en e5.",
+          "explication": "Le « x » veut dire que la pièce prend ce qu'il y a sur la case d'arrivée.",
+          "pieges": [
+            {
+              "texte": "Un échec.",
+              "pourquoi": "L'échec s'écrit avec un « + »."
+            },
+            {
+              "texte": "Un mat.",
+              "pourquoi": "Le mat s'écrit « ++ » ou « # »."
+            }
+          ]
+        },
+        {
+          "texte": "Le pion de la colonne d prend une pièce en e5. Comment l'écrit-on ?",
+          "nom": "dxe5",
+          "explication": "Pour une prise de pion, on écrit la colonne de départ du pion, puis x, puis la case d'arrivée : dxe5.",
+          "pieges": [
+            {
+              "texte": "xe5",
+              "pourquoi": "Il faut dire quel pion prend : on commence par sa colonne de départ, d."
+            },
+            {
+              "texte": "Pxe5",
+              "pourquoi": "On n'écrit pas de lettre pour le pion, mais sa colonne de départ : dxe5."
+            }
+          ]
+        },
+        {
+          "texte": "Comment note-t-on le petit roque, avec la tour h1 ou h8 ?",
+          "nom": "0-0",
+          "explication": "Le petit roque, du côté de la tour h, s'écrit 0-0 ; le grand roque, du côté de la tour a, 0-0-0. On voit aussi O-O, avec la lettre O.",
+          "pieges": [
+            {
+              "texte": "0-0-0",
+              "pourquoi": "0-0-0, c'est le grand roque, avec la tour a1 ou a8."
+            },
+            {
+              "texte": "Rg1",
+              "pourquoi": "Le roque est un seul coup du roi et de la tour : il a sa propre écriture, 0-0."
+            }
+          ]
+        },
+        {
+          "texte": "Dans « Dh5+ », que veut dire le « + » ?",
+          "nom": "La dame fait échec.",
+          "explication": "Le « + » veut dire échec : après ce coup, le roi adverse est attaqué.",
+          "pieges": [
+            {
+              "texte": "La dame prend une pièce.",
+              "pourquoi": "Une prise s'écrit avec un « x »."
+            },
+            {
+              "texte": "La dame fait mat.",
+              "pourquoi": "Le mat s'écrit « ++ » ou « # », pas « + »."
+            }
+          ]
+        }
+      ],
+      "en": {
+        "titre": "Writing down moves",
+        "idee": "Each square has a name: a letter (the file, a to h) then a number (the rank, 1 to 8). A move is written: the piece's letter, then the square it lands on. Pawns have no letter.",
+        "phrases": {
+          "consigne": "Read the question, look at the letters and numbers on the edge of the board, then touch the answer.",
+          "question": "{texte}",
+          "indice": "The file letter first, then the rank number. King K, queen Q, rook R, bishop B, knight N.",
+          "exemple": "Example: “Nf3” means a knight goes to the square f3: file f, rank 3.",
+          "demonstration": "{explication}",
+          "bravo": "Yes! {explication}"
+        },
+        "items": [
+          {
+            "texte": "What is the name of the bottom-left square, on White's side?",
+            "figure": {
+              "type": "echiquier",
+              "fen": "8/8/8/8/8/8/8/8 w - - 0 1"
+            },
+            "nom": "a1",
+            "explication": "The left-hand file is file a and the bottom rank is rank 1: the square is a1.",
+            "pieges": [
+              {
+                "texte": "h1",
+                "pourquoi": "h1 is bottom right: file h is the last one."
+              },
+              {
+                "texte": "a8",
+                "pourquoi": "a8 is top left: rank 8 is Black's side."
+              }
+            ]
+          },
+          {
+            "texte": "Which square is the white knight on?",
+            "figure": {
+              "type": "echiquier",
+              "fen": "4k3/8/8/8/8/5N2/8/4K3 w - - 0 1"
+            },
+            "nom": "f3",
+            "explication": "The knight is on file f and rank 3: it is on f3.",
+            "pieges": [
+              {
+                "texte": "3f",
+                "pourquoi": "The letter always comes first, then the number: f3."
+              },
+              {
+                "texte": "c3",
+                "pourquoi": "Look at the letter under the knight's file: it is f, not c."
+              }
+            ]
+          },
+          {
+            "texte": "In English, which letter stands for the queen?",
+            "nom": "Q",
+            "explication": "In English: K for king, Q for queen, R for rook, B for bishop, N for knight.",
+            "pieges": [
+              {
+                "texte": "K",
+                "pourquoi": "K is the king."
+              },
+              {
+                "texte": "D",
+                "pourquoi": "D is the French letter, for « dame ». In English, write Q."
+              }
+            ]
+          },
+          {
+            "texte": "What does “Nf3” mean?",
+            "nom": "A knight goes to the square f3.",
+            "explication": "The letter says which piece moves (N, the knight), the square says where it lands (f3).",
+            "pieges": [
+              {
+                "texte": "A pawn goes to the square f3.",
+                "pourquoi": "A pawn move has no letter: it would just be “f3”."
+              },
+              {
+                "texte": "The knight leaves the square f3.",
+                "pourquoi": "The square written is where the piece lands, not where it starts."
+              }
+            ]
+          },
+          {
+            "texte": "A pawn moves to the square e4. How is this move written?",
+            "nom": "e4",
+            "explication": "For a pawn, only the square it lands on is written: e4.",
+            "pieges": [
+              {
+                "texte": "Pe4",
+                "pourquoi": "In the short notation, pawns get no letter."
+              },
+              {
+                "texte": "4e",
+                "pourquoi": "The file letter comes first, then the number: e4."
+              }
+            ]
+          },
+          {
+            "texte": "What does the “x” in “Bxe5” mean?",
+            "nom": "A capture: the bishop captures on e5.",
+            "explication": "The “x” means the piece captures whatever is on the square it lands on.",
+            "pieges": [
+              {
+                "texte": "Check.",
+                "pourquoi": "Check is written with a “+”."
+              },
+              {
+                "texte": "Checkmate.",
+                "pourquoi": "Checkmate is written “++” or “#”."
+              }
+            ]
+          },
+          {
+            "texte": "The pawn on file d captures a piece on e5. How is it written?",
+            "nom": "dxe5",
+            "explication": "For a pawn capture, write the pawn's starting file, then x, then the square it lands on: dxe5.",
+            "pieges": [
+              {
+                "texte": "xe5",
+                "pourquoi": "You must say which pawn captures: start with its file, d."
+              },
+              {
+                "texte": "Pxe5",
+                "pourquoi": "Pawns get no letter, but their starting file: dxe5."
+              }
+            ]
+          },
+          {
+            "texte": "How is short castling, with the rook on h1 or h8, written?",
+            "nom": "0-0",
+            "explication": "Short castling, on the h-rook side, is written 0-0; long castling, on the a-rook side, 0-0-0. You also see O-O, with the letter O.",
+            "pieges": [
+              {
+                "texte": "0-0-0",
+                "pourquoi": "0-0-0 is long castling, with the rook on a1 or a8."
+              },
+              {
+                "texte": "Kg1",
+                "pourquoi": "Castling is one move of the king and rook together: it has its own sign, 0-0."
+              }
+            ]
+          },
+          {
+            "texte": "In “Qh5+”, what does the “+” mean?",
+            "nom": "The queen gives check.",
+            "explication": "The “+” means check: after this move, the opponent's king is attacked.",
+            "pieges": [
+              {
+                "texte": "The queen captures a piece.",
+                "pourquoi": "A capture is written with an “x”."
+              },
+              {
+                "texte": "The queen gives checkmate.",
+                "pourquoi": "Checkmate is written “++” or “#”, not “+”."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "regle-carre",
       "titre": "Roi et pion contre roi : la règle du carré",
       "niveau": "6e",
@@ -2828,6 +3153,285 @@
               {
                 "texte": "It is never allowed",
                 "pourquoi": "When it is Black’s move, stepping into the square on the first step is enough: the examples show it."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "piece-touchee",
+      "titre": "Pièce touchée, pièce jouée",
+      "niveau": "5e",
+      "prerequis": [
+        "roque"
+      ],
+      "programme": {
+        "source": "fide",
+        "texte": "4.3.1 : one or more of his/her own pieces, he/she must move the first piece touched that can be moved."
+      },
+      "activite": "quiz",
+      "parametres": {},
+      "idee": "Sur un vrai échiquier, une pièce touchée doit être jouée, et une pièce adverse touchée doit être prise, si c'est possible. Pour juste replacer une pièce, on dit d'abord « j'adoube ».",
+      "phrases": {
+        "consigne": "Imagine que tu joues sur un vrai échiquier. Lis la question, puis touche la réponse.",
+        "question": "{texte}",
+        "indice": "Pièce touchée, pièce jouée. Pièce adverse touchée, pièce prise. « J'adoube » pour seulement replacer.",
+        "exemple": "Exemple : c'est ton tour, tu touches ton cavalier pour le jouer. Tu dois jouer ce cavalier, s'il a un coup permis.",
+        "demonstration": "{explication}",
+        "bravo": "Oui ! {explication}"
+      },
+      "items": [
+        {
+          "texte": "C'est ton tour. Tu touches ton fou pour le jouer. Que dois-tu faire ?",
+          "nom": "Jouer ce fou, s'il peut bouger.",
+          "explication": "Pièce touchée, pièce jouée : tu dois jouer la première pièce touchée qui peut bouger.",
+          "pieges": [
+            {
+              "texte": "Jouer une autre pièce, si tu préfères.",
+              "pourquoi": "Non : la pièce touchée pour jouer doit être jouée, si elle peut bouger."
+            },
+            {
+              "texte": "Rien, tant qu'il n'a pas quitté sa case.",
+              "pourquoi": "Le simple fait de la toucher pour jouer t'oblige déjà à la jouer."
+            }
+          ]
+        },
+        {
+          "texte": "Tu touches un cavalier adverse, avec l'idée de le prendre. Que dois-tu faire ?",
+          "nom": "Le prendre, si c'est possible.",
+          "explication": "Une pièce adverse touchée doit être prise, si une de tes pièces peut la prendre.",
+          "pieges": [
+            {
+              "texte": "Rien : ce n'est pas ta pièce.",
+              "pourquoi": "Si, la règle compte aussi : la pièce adverse touchée doit être prise, si c'est possible."
+            },
+            {
+              "texte": "Jouer ce cavalier à sa place.",
+              "pourquoi": "On ne joue jamais les pièces de l'adversaire : on doit le prendre."
+            }
+          ]
+        },
+        {
+          "texte": "Tu veux juste remettre une pièce bien au milieu de sa case. Que dis-tu d'abord ?",
+          "nom": "« J'adoube. »",
+          "explication": "« J'adoube » annonce que tu replaces la pièce, sans la jouer.",
+          "pieges": [
+            {
+              "texte": "« Échec. »",
+              "pourquoi": "« Échec » se dit quand on attaque le roi, pas pour replacer une pièce."
+            },
+            {
+              "texte": "Rien du tout.",
+              "pourquoi": "Sans prévenir, toucher la pièce compte comme vouloir la jouer."
+            }
+          ]
+        },
+        {
+          "texte": "Qui a le droit de replacer les pièces sur leurs cases ?",
+          "nom": "Le joueur dont c'est le tour.",
+          "explication": "Seul le joueur qui doit jouer peut replacer des pièces, en disant d'abord « j'adoube ».",
+          "pieges": [
+            {
+              "texte": "L'adversaire, quand il veut.",
+              "pourquoi": "Non : pendant le tour de l'autre, on ne touche pas aux pièces."
+            },
+            {
+              "texte": "N'importe qui, à tout moment.",
+              "pourquoi": "Seul le joueur dont c'est le tour peut le faire."
+            }
+          ]
+        },
+        {
+          "texte": "Tu as posé ta tour sur une case et tu l'as lâchée. Peux-tu la mettre ailleurs ?",
+          "nom": "Non, le coup est joué.",
+          "explication": "Une pièce lâchée sur une case, par un coup permis, ne peut plus aller sur une autre case.",
+          "pieges": [
+            {
+              "texte": "Oui, tant que l'adversaire n'a pas joué.",
+              "pourquoi": "Non : dès que la main lâche la pièce, le coup est fait."
+            },
+            {
+              "texte": "Oui, une fois par partie.",
+              "pourquoi": "Il n'y a pas de droit à reprendre un coup : le coup est joué."
+            }
+          ]
+        },
+        {
+          "texte": "Tu touches ton fou, mais il n'a aucun coup permis. Que fais-tu ?",
+          "nom": "Tu peux jouer n'importe quel coup permis.",
+          "explication": "Si aucune pièce touchée ne peut bouger, tu es libre de jouer un autre coup permis.",
+          "pieges": [
+            {
+              "texte": "Tu perds la partie.",
+              "pourquoi": "Non : la règle te laisse jouer un autre coup permis."
+            },
+            {
+              "texte": "Tu passes ton tour.",
+              "pourquoi": "Aux échecs, on ne passe jamais son tour : on joue un autre coup permis."
+            }
+          ]
+        },
+        {
+          "texte": "Avec combien de mains joue-t-on un coup ?",
+          "nom": "Une seule.",
+          "explication": "Chaque coup se joue avec une seule main, même le roque.",
+          "pieges": [
+            {
+              "texte": "Deux, pour le roque.",
+              "pourquoi": "Même le roque se joue d'une seule main : le roi d'abord, puis la tour."
+            },
+            {
+              "texte": "Comme on veut.",
+              "pourquoi": "La règle demande une seule main."
+            }
+          ]
+        },
+        {
+          "texte": "C'est ton tour. Tu touches ton roi, puis une de tes tours. Que dois-tu faire ?",
+          "nom": "Roquer de ce côté, si c'est permis.",
+          "explication": "Toucher le roi puis une tour oblige à roquer de ce côté, si le roque est permis.",
+          "pieges": [
+            {
+              "texte": "Jouer seulement la tour.",
+              "pourquoi": "Le roi touché en premier montre que tu veux roquer : tu dois roquer, si c'est permis."
+            },
+            {
+              "texte": "Ce que tu veux.",
+              "pourquoi": "Non : pièces touchées, coup obligé. Ici, le roque de ce côté."
+            }
+          ]
+        }
+      ],
+      "en": {
+        "titre": "Touch-move",
+        "idee": "On a real board, a piece you touch must be moved, and an opponent's piece you touch must be captured, if possible. To just straighten a piece, first say “I adjust”.",
+        "phrases": {
+          "consigne": "Imagine you are playing on a real board. Read the question, then touch the answer.",
+          "question": "{texte}",
+          "indice": "Touch a piece, move it. Touch an opponent's piece, capture it. “I adjust” to just straighten it.",
+          "exemple": "Example: it is your turn, you touch your knight to move it. You must move that knight, if it has a legal move.",
+          "demonstration": "{explication}",
+          "bravo": "Yes! {explication}"
+        },
+        "items": [
+          {
+            "texte": "It's your turn. You touch your bishop to move it. What must you do?",
+            "nom": "Move that bishop, if it can move.",
+            "explication": "Touch-move: you must move the first piece you touched that can move.",
+            "pieges": [
+              {
+                "texte": "Move another piece, if you prefer.",
+                "pourquoi": "No: a piece touched to move must be moved, if it can."
+              },
+              {
+                "texte": "Nothing, until it leaves its square.",
+                "pourquoi": "Just touching it to move already means you must move it."
+              }
+            ]
+          },
+          {
+            "texte": "You touch an opponent's knight, meaning to capture it. What must you do?",
+            "nom": "Capture it, if possible.",
+            "explication": "An opponent's piece you touch must be captured, if one of your pieces can capture it.",
+            "pieges": [
+              {
+                "texte": "Nothing: it isn't your piece.",
+                "pourquoi": "The rule still counts: the opponent's piece must be captured, if possible."
+              },
+              {
+                "texte": "Move that knight instead.",
+                "pourquoi": "You never move your opponent's pieces: you must capture it."
+              }
+            ]
+          },
+          {
+            "texte": "You just want to put a piece back in the middle of its square. What do you say first?",
+            "nom": "“I adjust.”",
+            "explication": "“I adjust” (or “j'adoube”) says you are straightening the piece, not moving it.",
+            "pieges": [
+              {
+                "texte": "“Check.”",
+                "pourquoi": "“Check” is for attacking the king, not for straightening a piece."
+              },
+              {
+                "texte": "Nothing at all.",
+                "pourquoi": "Without warning, touching the piece counts as meaning to move it."
+              }
+            ]
+          },
+          {
+            "texte": "Who is allowed to straighten the pieces on their squares?",
+            "nom": "The player whose turn it is.",
+            "explication": "Only the player to move may straighten pieces, after first saying “I adjust”.",
+            "pieges": [
+              {
+                "texte": "The opponent, whenever they like.",
+                "pourquoi": "No: during the other player's turn, you don't touch the pieces."
+              },
+              {
+                "texte": "Anyone, at any time.",
+                "pourquoi": "Only the player whose turn it is may do it."
+              }
+            ]
+          },
+          {
+            "texte": "You put your rook on a square and let go of it. Can you put it somewhere else?",
+            "nom": "No, the move has been made.",
+            "explication": "Once a piece is released on a square by a legal move, it cannot go to another square.",
+            "pieges": [
+              {
+                "texte": "Yes, until the opponent has moved.",
+                "pourquoi": "No: as soon as your hand lets go, the move is made."
+              },
+              {
+                "texte": "Yes, once per game.",
+                "pourquoi": "There is no right to take a move back: the move has been made."
+              }
+            ]
+          },
+          {
+            "texte": "You touch your bishop, but it has no legal move. What do you do?",
+            "nom": "You may play any legal move.",
+            "explication": "If none of the pieces you touched can move, you are free to play another legal move.",
+            "pieges": [
+              {
+                "texte": "You lose the game.",
+                "pourquoi": "No: the rule lets you play another legal move."
+              },
+              {
+                "texte": "You miss your turn.",
+                "pourquoi": "In chess you never miss a turn: you play another legal move."
+              }
+            ]
+          },
+          {
+            "texte": "How many hands do you use to make a move?",
+            "nom": "Only one.",
+            "explication": "Every move is made with one hand only, even castling.",
+            "pieges": [
+              {
+                "texte": "Two, for castling.",
+                "pourquoi": "Even castling is done with one hand: the king first, then the rook."
+              },
+              {
+                "texte": "As many as you like.",
+                "pourquoi": "The rule asks for one hand only."
+              }
+            ]
+          },
+          {
+            "texte": "It's your turn. You touch your king, then one of your rooks. What must you do?",
+            "nom": "Castle on that side, if it is legal.",
+            "explication": "Touching the king and then a rook means you must castle on that side, if castling is legal.",
+            "pieges": [
+              {
+                "texte": "Move only the rook.",
+                "pourquoi": "Touching the king first shows you want to castle: you must castle, if it is legal."
+              },
+              {
+                "texte": "Whatever you like.",
+                "pourquoi": "No: touched pieces mean a forced move. Here, castling on that side."
               }
             ]
           }
@@ -4370,6 +4974,301 @@
               {
                 "texte": "Yes: the side to move wins",
                 "pourquoi": "On a key square, the move changes nothing: White wins either way."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "parties-nulles",
+      "titre": "Quand la partie est nulle",
+      "niveau": "3e",
+      "prerequis": [
+        "finale-dame-roi"
+      ],
+      "programme": {
+        "source": "fide",
+        "texte": "5.2.1 : The game is drawn when the player to move has no legal move and his/her king is not in check."
+      },
+      "activite": "quiz",
+      "parametres": {},
+      "idee": "Une partie est nulle s'il y a pat, si plus personne ne peut mater, si les joueurs sont d'accord, ou si la même position revient trois fois et qu'on le réclame. Une nulle vaut un demi-point.",
+      "phrases": {
+        "consigne": "Lis la question, regarde l'échiquier s'il y en a un, puis touche la réponse.",
+        "question": "{texte}",
+        "indice": "Pat : pas de coup permis, et le roi n'est pas en échec. Mat : pas de coup permis, et le roi est en échec.",
+        "exemple": "Exemple : il ne reste que les deux rois. Aucun des deux ne pourra jamais mater : la partie est nulle tout de suite.",
+        "demonstration": "{explication}",
+        "bravo": "Oui ! {explication}"
+      },
+      "items": [
+        {
+          "texte": "Les Noirs doivent jouer. Leur roi n'est pas en échec, mais ils n'ont aucun coup permis. Quel est le résultat ?",
+          "figure": {
+            "type": "echiquier",
+            "fen": "k7/2Q5/1K6/8/8/8/8/8 b - - 0 1"
+          },
+          "nom": "Partie nulle : c'est le pat.",
+          "explication": "Pas de coup permis et roi pas en échec : c'est le pat, la partie est nulle tout de suite.",
+          "pieges": [
+            {
+              "texte": "Les Blancs gagnent : c'est mat.",
+              "pourquoi": "Pour qu'il y ait mat, le roi doit être en échec. Ici, rien n'attaque a8."
+            },
+            {
+              "texte": "Les Noirs passent leur tour.",
+              "pourquoi": "On ne passe jamais son tour : sans coup permis et sans échec, c'est le pat."
+            }
+          ]
+        },
+        {
+          "texte": "Quelle est la différence entre le mat et le pat ?",
+          "nom": "Au mat, le roi est en échec ; au pat, il ne l'est pas.",
+          "explication": "Dans les deux cas, le joueur n'a aucun coup permis. Mat : le roi est en échec, la partie est perdue. Pat : il ne l'est pas, la partie est nulle.",
+          "pieges": [
+            {
+              "texte": "Il n'y en a pas.",
+              "pourquoi": "Si : le mat fait perdre, le pat donne une partie nulle."
+            },
+            {
+              "texte": "Le pat arrive seulement avec des pions.",
+              "pourquoi": "Le pat peut arriver avec n'importe quelles pièces : il suffit que le joueur n'ait aucun coup permis sans être en échec."
+            }
+          ]
+        },
+        {
+          "texte": "Il ne reste que les deux rois sur l'échiquier. Que se passe-t-il ?",
+          "figure": {
+            "type": "echiquier",
+            "fen": "8/8/8/4k3/8/8/8/4K3 w - - 0 1"
+          },
+          "nom": "La partie est nulle : personne ne peut plus mater.",
+          "explication": "Quand aucun joueur ne peut plus mater, quels que soient les coups joués, la partie est nulle tout de suite.",
+          "pieges": [
+            {
+              "texte": "On joue jusqu'à ce qu'un roi soit pris.",
+              "pourquoi": "On ne prend jamais un roi. Et deux rois seuls ne peuvent pas se mater."
+            },
+            {
+              "texte": "Le joueur qui a le trait gagne.",
+              "pourquoi": "Avoir le trait ne suffit pas : sans autres pièces, aucun mat n'est possible."
+            }
+          ]
+        },
+        {
+          "texte": "La même position arrive pour la troisième fois. Que peut faire le joueur qui a le trait ?",
+          "nom": "Réclamer la partie nulle.",
+          "explication": "Quand la même position revient au moins trois fois, le joueur au trait peut réclamer la nulle.",
+          "pieges": [
+            {
+              "texte": "Rien : il faut dix fois.",
+              "pourquoi": "Trois fois suffisent pour pouvoir réclamer la nulle."
+            },
+            {
+              "texte": "Il a perdu.",
+              "pourquoi": "Répéter une position ne fait pas perdre : elle peut rendre la partie nulle."
+            }
+          ]
+        },
+        {
+          "texte": "Et si la même position apparaît cinq fois ?",
+          "nom": "La partie est nulle, sans rien réclamer.",
+          "explication": "À la cinquième fois, la partie est nulle d'office : personne n'a besoin de la réclamer.",
+          "pieges": [
+            {
+              "texte": "Il faut encore la réclamer.",
+              "pourquoi": "À trois fois, on réclame ; à cinq fois, la nulle est automatique."
+            },
+            {
+              "texte": "Le joueur qui répète perd.",
+              "pourquoi": "Non : la répétition mène à la nulle, pas à la défaite."
+            }
+          ]
+        },
+        {
+          "texte": "Quand deux joueurs peuvent-ils se mettre d'accord sur une partie nulle ?",
+          "nom": "Après au moins un coup de chaque joueur.",
+          "explication": "La nulle par accord est permise pendant la partie, quand chaque joueur a joué au moins un coup.",
+          "pieges": [
+            {
+              "texte": "Avant le premier coup.",
+              "pourquoi": "Non : chaque joueur doit avoir joué au moins un coup."
+            },
+            {
+              "texte": "Jamais : il faut un gagnant.",
+              "pourquoi": "Si : les deux joueurs peuvent se mettre d'accord sur la nulle."
+            }
+          ]
+        },
+        {
+          "texte": "Combien de points rapporte une partie nulle ?",
+          "nom": "Un demi-point.",
+          "explication": "Une victoire rapporte 1 point, une défaite 0, une nulle un demi-point à chaque joueur.",
+          "pieges": [
+            {
+              "texte": "1 point.",
+              "pourquoi": "1 point, c'est pour une victoire."
+            },
+            {
+              "texte": "0 point.",
+              "pourquoi": "0, c'est pour une défaite. La nulle rapporte un demi-point."
+            }
+          ]
+        },
+        {
+          "texte": "Un joueur abandonne, mais son adversaire n'a plus que son roi. Quel est le résultat ?",
+          "nom": "Partie nulle.",
+          "explication": "Un roi seul ne peut jamais mater : même si l'autre abandonne, la partie est nulle.",
+          "pieges": [
+            {
+              "texte": "Celui qui abandonne perd.",
+              "pourquoi": "D'habitude oui, mais pas si l'adversaire ne peut plus mater du tout : alors c'est nul."
+            },
+            {
+              "texte": "On rejoue la partie.",
+              "pourquoi": "Non : la partie s'arrête, et elle est nulle."
+            }
+          ]
+        }
+      ],
+      "en": {
+        "titre": "When the game is a draw",
+        "idee": "A game is drawn by stalemate, when nobody can checkmate any more, by agreement, or when the same position appears three times and it is claimed. A draw is worth half a point.",
+        "phrases": {
+          "consigne": "Read the question, look at the board if there is one, then touch the answer.",
+          "question": "{texte}",
+          "indice": "Stalemate: no legal move, and the king is not in check. Checkmate: no legal move, and the king is in check.",
+          "exemple": "Example: only the two kings are left. Neither can ever checkmate: the game is drawn at once.",
+          "demonstration": "{explication}",
+          "bravo": "Yes! {explication}"
+        },
+        "items": [
+          {
+            "texte": "Black is to move. Their king is not in check, but they have no legal move. What is the result?",
+            "figure": {
+              "type": "echiquier",
+              "fen": "k7/2Q5/1K6/8/8/8/8/8 b - - 0 1"
+            },
+            "nom": "A draw: it's stalemate.",
+            "explication": "No legal move and the king not in check: it's stalemate, and the game is drawn at once.",
+            "pieges": [
+              {
+                "texte": "White wins: it's checkmate.",
+                "pourquoi": "For checkmate the king must be in check. Here, nothing attacks a8."
+              },
+              {
+                "texte": "Black misses a turn.",
+                "pourquoi": "You never miss a turn: no legal move and no check is stalemate."
+              }
+            ]
+          },
+          {
+            "texte": "What is the difference between checkmate and stalemate?",
+            "nom": "In checkmate the king is in check; in stalemate it isn't.",
+            "explication": "In both, the player has no legal move. Checkmate: the king is in check, the game is lost. Stalemate: it isn't, the game is drawn.",
+            "pieges": [
+              {
+                "texte": "There is none.",
+                "pourquoi": "There is: checkmate loses, stalemate gives a draw."
+              },
+              {
+                "texte": "Stalemate only happens with pawns.",
+                "pourquoi": "Stalemate can happen with any pieces: the player just has no legal move without being in check."
+              }
+            ]
+          },
+          {
+            "texte": "Only the two kings are left on the board. What happens?",
+            "figure": {
+              "type": "echiquier",
+              "fen": "8/8/8/4k3/8/8/8/4K3 w - - 0 1"
+            },
+            "nom": "The game is drawn: nobody can checkmate any more.",
+            "explication": "When neither player can checkmate, whatever moves are played, the game is drawn at once.",
+            "pieges": [
+              {
+                "texte": "You play on until a king is captured.",
+                "pourquoi": "A king is never captured. And two lone kings cannot checkmate each other."
+              },
+              {
+                "texte": "The player to move wins.",
+                "pourquoi": "Having the move is not enough: with no other pieces, no checkmate is possible."
+              }
+            ]
+          },
+          {
+            "texte": "The same position appears for the third time. What can the player to move do?",
+            "nom": "Claim a draw.",
+            "explication": "When the same position appears at least three times, the player to move can claim a draw.",
+            "pieges": [
+              {
+                "texte": "Nothing: it takes ten times.",
+                "pourquoi": "Three times is enough to claim a draw."
+              },
+              {
+                "texte": "They have lost.",
+                "pourquoi": "Repeating a position doesn't lose: it can make the game a draw."
+              }
+            ]
+          },
+          {
+            "texte": "And if the same position appears five times?",
+            "nom": "The game is drawn, without any claim.",
+            "explication": "On the fifth time, the game is drawn automatically: nobody needs to claim it.",
+            "pieges": [
+              {
+                "texte": "It still has to be claimed.",
+                "pourquoi": "At three times you claim; at five times the draw is automatic."
+              },
+              {
+                "texte": "The player who repeats loses.",
+                "pourquoi": "No: repetition leads to a draw, not a loss."
+              }
+            ]
+          },
+          {
+            "texte": "When can two players agree to a draw?",
+            "nom": "After each player has made at least one move.",
+            "explication": "A draw by agreement is allowed during the game, once each player has made at least one move.",
+            "pieges": [
+              {
+                "texte": "Before the first move.",
+                "pourquoi": "No: each player must have made at least one move."
+              },
+              {
+                "texte": "Never: there must be a winner.",
+                "pourquoi": "They can: both players may agree to a draw."
+              }
+            ]
+          },
+          {
+            "texte": "How many points is a draw worth?",
+            "nom": "Half a point.",
+            "explication": "A win is worth 1 point, a loss 0, and a draw half a point to each player.",
+            "pieges": [
+              {
+                "texte": "1 point.",
+                "pourquoi": "1 point is for a win."
+              },
+              {
+                "texte": "0 points.",
+                "pourquoi": "0 is for a loss. A draw is worth half a point."
+              }
+            ]
+          },
+          {
+            "texte": "A player resigns, but their opponent has only their king left. What is the result?",
+            "nom": "A draw.",
+            "explication": "A lone king can never checkmate: even if the other player resigns, the game is drawn.",
+            "pieges": [
+              {
+                "texte": "The player who resigns loses.",
+                "pourquoi": "Usually yes, but not if the opponent cannot checkmate at all: then it's a draw."
+              },
+              {
+                "texte": "The game is replayed.",
+                "pourquoi": "No: the game ends, and it is a draw."
               }
             ]
           }

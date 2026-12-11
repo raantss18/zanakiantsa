@@ -1,0 +1,133 @@
+id: parties-nulles
+titre: "Quand la partie est nulle"
+niveau: 3e
+prerequis: [finale-dame-roi]
+# Règles FIDE (1er janvier 2023), lues le 2026-12-11 : pat (5.2.1), position morte (5.2.2), nulle par accord après au
+# moins un coup de chaque joueur (5.2.3), abandon face à un adversaire qui ne peut plus mater = nulle (5.1.2), même
+# position trois fois : nulle sur réclamation du joueur au trait (9.2), cinq fois : nulle d'office (9.6.1), un demi-point
+# pour une nulle (10.1). Position de pat (roi a8, dame c7, roi b6) : aucun coup noir, roi noir pas attaqué, vérifiée à la
+# main case par case et par le générateur de coups de l'app (test du contenu).
+programme: { source: fide, texte: "5.2.1 : The game is drawn when the player to move has no legal move and his/her king is not in check." }
+activite: quiz
+parametres: {}
+idee: "Une partie est nulle s'il y a pat, si plus personne ne peut mater, si les joueurs sont d'accord, ou si la même position revient trois fois et qu'on le réclame. Une nulle vaut un demi-point."
+phrases:
+  consigne: "Lis la question, regarde l'échiquier s'il y en a un, puis touche la réponse."
+  question: "{texte}"
+  indice: "Pat : pas de coup permis, et le roi n'est pas en échec. Mat : pas de coup permis, et le roi est en échec."
+  exemple: "Exemple : il ne reste que les deux rois. Aucun des deux ne pourra jamais mater : la partie est nulle tout de suite."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Les Noirs doivent jouer. Leur roi n'est pas en échec, mais ils n'ont aucun coup permis. Quel est le résultat ?"
+    figure: { type: echiquier, fen: "k7/2Q5/1K6/8/8/8/8/8 b - - 0 1" }
+    nom: "Partie nulle : c'est le pat."
+    explication: "Pas de coup permis et roi pas en échec : c'est le pat, la partie est nulle tout de suite."
+    pieges:
+      - { texte: "Les Blancs gagnent : c'est mat.", pourquoi: "Pour qu'il y ait mat, le roi doit être en échec. Ici, rien n'attaque a8." }
+      - { texte: "Les Noirs passent leur tour.", pourquoi: "On ne passe jamais son tour : sans coup permis et sans échec, c'est le pat." }
+  - texte: "Quelle est la différence entre le mat et le pat ?"
+    nom: "Au mat, le roi est en échec ; au pat, il ne l'est pas."
+    explication: "Dans les deux cas, le joueur n'a aucun coup permis. Mat : le roi est en échec, la partie est perdue. Pat : il ne l'est pas, la partie est nulle."
+    pieges:
+      - { texte: "Il n'y en a pas.", pourquoi: "Si : le mat fait perdre, le pat donne une partie nulle." }
+      - { texte: "Le pat arrive seulement avec des pions.", pourquoi: "Le pat peut arriver avec n'importe quelles pièces : il suffit que le joueur n'ait aucun coup permis sans être en échec." }
+  - texte: "Il ne reste que les deux rois sur l'échiquier. Que se passe-t-il ?"
+    figure: { type: echiquier, fen: "8/8/8/4k3/8/8/8/4K3 w - - 0 1" }
+    nom: "La partie est nulle : personne ne peut plus mater."
+    explication: "Quand aucun joueur ne peut plus mater, quels que soient les coups joués, la partie est nulle tout de suite."
+    pieges:
+      - { texte: "On joue jusqu'à ce qu'un roi soit pris.", pourquoi: "On ne prend jamais un roi. Et deux rois seuls ne peuvent pas se mater." }
+      - { texte: "Le joueur qui a le trait gagne.", pourquoi: "Avoir le trait ne suffit pas : sans autres pièces, aucun mat n'est possible." }
+  - texte: "La même position arrive pour la troisième fois. Que peut faire le joueur qui a le trait ?"
+    nom: "Réclamer la partie nulle."
+    explication: "Quand la même position revient au moins trois fois, le joueur au trait peut réclamer la nulle."
+    pieges:
+      - { texte: "Rien : il faut dix fois.", pourquoi: "Trois fois suffisent pour pouvoir réclamer la nulle." }
+      - { texte: "Il a perdu.", pourquoi: "Répéter une position ne fait pas perdre : elle peut rendre la partie nulle." }
+  - texte: "Et si la même position apparaît cinq fois ?"
+    nom: "La partie est nulle, sans rien réclamer."
+    explication: "À la cinquième fois, la partie est nulle d'office : personne n'a besoin de la réclamer."
+    pieges:
+      - { texte: "Il faut encore la réclamer.", pourquoi: "À trois fois, on réclame ; à cinq fois, la nulle est automatique." }
+      - { texte: "Le joueur qui répète perd.", pourquoi: "Non : la répétition mène à la nulle, pas à la défaite." }
+  - texte: "Quand deux joueurs peuvent-ils se mettre d'accord sur une partie nulle ?"
+    nom: "Après au moins un coup de chaque joueur."
+    explication: "La nulle par accord est permise pendant la partie, quand chaque joueur a joué au moins un coup."
+    pieges:
+      - { texte: "Avant le premier coup.", pourquoi: "Non : chaque joueur doit avoir joué au moins un coup." }
+      - { texte: "Jamais : il faut un gagnant.", pourquoi: "Si : les deux joueurs peuvent se mettre d'accord sur la nulle." }
+  - texte: "Combien de points rapporte une partie nulle ?"
+    nom: "Un demi-point."
+    explication: "Une victoire rapporte 1 point, une défaite 0, une nulle un demi-point à chaque joueur."
+    pieges:
+      - { texte: "1 point.", pourquoi: "1 point, c'est pour une victoire." }
+      - { texte: "0 point.", pourquoi: "0, c'est pour une défaite. La nulle rapporte un demi-point." }
+  - texte: "Un joueur abandonne, mais son adversaire n'a plus que son roi. Quel est le résultat ?"
+    nom: "Partie nulle."
+    explication: "Un roi seul ne peut jamais mater : même si l'autre abandonne, la partie est nulle."
+    pieges:
+      - { texte: "Celui qui abandonne perd.", pourquoi: "D'habitude oui, mais pas si l'adversaire ne peut plus mater du tout : alors c'est nul." }
+      - { texte: "On rejoue la partie.", pourquoi: "Non : la partie s'arrête, et elle est nulle." }
+
+en:
+  titre: "When the game is a draw"
+  idee: "A game is drawn by stalemate, when nobody can checkmate any more, by agreement, or when the same position appears three times and it is claimed. A draw is worth half a point."
+  phrases:
+    consigne: "Read the question, look at the board if there is one, then touch the answer."
+    question: "{texte}"
+    indice: "Stalemate: no legal move, and the king is not in check. Checkmate: no legal move, and the king is in check."
+    exemple: "Example: only the two kings are left. Neither can ever checkmate: the game is drawn at once."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "Black is to move. Their king is not in check, but they have no legal move. What is the result?"
+      figure: { type: echiquier, fen: "k7/2Q5/1K6/8/8/8/8/8 b - - 0 1" }
+      nom: "A draw: it's stalemate."
+      explication: "No legal move and the king not in check: it's stalemate, and the game is drawn at once."
+      pieges:
+        - { texte: "White wins: it's checkmate.", pourquoi: "For checkmate the king must be in check. Here, nothing attacks a8." }
+        - { texte: "Black misses a turn.", pourquoi: "You never miss a turn: no legal move and no check is stalemate." }
+    - texte: "What is the difference between checkmate and stalemate?"
+      nom: "In checkmate the king is in check; in stalemate it isn't."
+      explication: "In both, the player has no legal move. Checkmate: the king is in check, the game is lost. Stalemate: it isn't, the game is drawn."
+      pieges:
+        - { texte: "There is none.", pourquoi: "There is: checkmate loses, stalemate gives a draw." }
+        - { texte: "Stalemate only happens with pawns.", pourquoi: "Stalemate can happen with any pieces: the player just has no legal move without being in check." }
+    - texte: "Only the two kings are left on the board. What happens?"
+      figure: { type: echiquier, fen: "8/8/8/4k3/8/8/8/4K3 w - - 0 1" }
+      nom: "The game is drawn: nobody can checkmate any more."
+      explication: "When neither player can checkmate, whatever moves are played, the game is drawn at once."
+      pieges:
+        - { texte: "You play on until a king is captured.", pourquoi: "A king is never captured. And two lone kings cannot checkmate each other." }
+        - { texte: "The player to move wins.", pourquoi: "Having the move is not enough: with no other pieces, no checkmate is possible." }
+    - texte: "The same position appears for the third time. What can the player to move do?"
+      nom: "Claim a draw."
+      explication: "When the same position appears at least three times, the player to move can claim a draw."
+      pieges:
+        - { texte: "Nothing: it takes ten times.", pourquoi: "Three times is enough to claim a draw." }
+        - { texte: "They have lost.", pourquoi: "Repeating a position doesn't lose: it can make the game a draw." }
+    - texte: "And if the same position appears five times?"
+      nom: "The game is drawn, without any claim."
+      explication: "On the fifth time, the game is drawn automatically: nobody needs to claim it."
+      pieges:
+        - { texte: "It still has to be claimed.", pourquoi: "At three times you claim; at five times the draw is automatic." }
+        - { texte: "The player who repeats loses.", pourquoi: "No: repetition leads to a draw, not a loss." }
+    - texte: "When can two players agree to a draw?"
+      nom: "After each player has made at least one move."
+      explication: "A draw by agreement is allowed during the game, once each player has made at least one move."
+      pieges:
+        - { texte: "Before the first move.", pourquoi: "No: each player must have made at least one move." }
+        - { texte: "Never: there must be a winner.", pourquoi: "They can: both players may agree to a draw." }
+    - texte: "How many points is a draw worth?"
+      nom: "Half a point."
+      explication: "A win is worth 1 point, a loss 0, and a draw half a point to each player."
+      pieges:
+        - { texte: "1 point.", pourquoi: "1 point is for a win." }
+        - { texte: "0 points.", pourquoi: "0 is for a loss. A draw is worth half a point." }
+    - texte: "A player resigns, but their opponent has only their king left. What is the result?"
+      nom: "A draw."
+      explication: "A lone king can never checkmate: even if the other player resigns, the game is drawn."
+      pieges:
+        - { texte: "The player who resigns loses.", pourquoi: "Usually yes, but not if the opponent cannot checkmate at all: then it's a draw." }
+        - { texte: "The game is replayed.", pourquoi: "No: the game ends, and it is a draw." }

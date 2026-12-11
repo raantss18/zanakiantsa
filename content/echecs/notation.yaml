@@ -1,0 +1,144 @@
+id: notation
+titre: "Noter les coups"
+niveau: 6e
+prerequis: [ouverture]
+# Règles FIDE (1er janvier 2023), annexe C « Algebraic Notation », C.2 à C.13, lue le 2026-12-11 : colonnes a à h, rangées
+# 1 à 8, lettre de la pièce puis case d'arrivée, pas de lettre pour le pion (C.4), colonne de départ pour une prise de
+# pion (C.9.3), 0-0 et 0-0-0 (C.13.1-2), x prise, + échec, ++ ou # mat (C.13.3-5). C.3 permet les lettres du pays
+# (exemple F = fou). Lettres françaises R, D, T, F, C : Wikipédia « Notation algébrique », lue le 2026-12-11.
+programme: { source: fide, texte: "C.8 : Each move of a piece is indicated by the abbreviation of the name of the piece in question and the square of arrival." }
+activite: quiz
+parametres: {}
+idee: "Chaque case a un nom : une lettre (la colonne, de a à h) puis un chiffre (la rangée, de 1 à 8). Un coup s'écrit : la lettre de la pièce, puis la case d'arrivée. Le pion n'a pas de lettre."
+phrases:
+  consigne: "Lis la question, regarde les lettres et les chiffres au bord de l'échiquier, puis touche la réponse."
+  question: "{texte}"
+  indice: "La lettre de la colonne d'abord, puis le chiffre de la rangée. Roi R, dame D, tour T, fou F, cavalier C."
+  exemple: "Exemple : « Cf3 » veut dire qu'un cavalier va sur la case f3 : colonne f, rangée 3."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Comment s'appelle la case tout en bas à gauche, du côté des Blancs ?"
+    figure: { type: echiquier, fen: "8/8/8/8/8/8/8/8 w - - 0 1" }
+    nom: "a1"
+    explication: "La colonne de gauche est la colonne a, la rangée du bas est la rangée 1 : la case est a1."
+    pieges:
+      - { texte: "h1", pourquoi: "h1 est en bas à droite : la colonne h est la dernière." }
+      - { texte: "a8", pourquoi: "a8 est en haut à gauche : la rangée 8 est celle des Noirs." }
+  - texte: "Sur quelle case est le cavalier blanc ?"
+    figure: { type: echiquier, fen: "4k3/8/8/8/8/5N2/8/4K3 w - - 0 1" }
+    nom: "f3"
+    explication: "Le cavalier est sur la colonne f et sur la rangée 3 : il est en f3."
+    pieges:
+      - { texte: "3f", pourquoi: "On écrit toujours la lettre d'abord, puis le chiffre : f3." }
+      - { texte: "c3", pourquoi: "Regarde la lettre sous la colonne du cavalier : c'est f, pas c." }
+  - texte: "En français, quelle lettre désigne la dame ?"
+    nom: "D"
+    explication: "En français : R pour le roi, D pour la dame, T pour la tour, F pour le fou, C pour le cavalier."
+    pieges:
+      - { texte: "R", pourquoi: "R, c'est le roi." }
+      - { texte: "Q", pourquoi: "Q vient de « queen », le mot anglais. En français, on écrit D." }
+  - texte: "Que veut dire « Cf3 » ?"
+    nom: "Un cavalier va sur la case f3."
+    explication: "La lettre dit quelle pièce joue (C, le cavalier), la case dit où elle arrive (f3)."
+    pieges:
+      - { texte: "Un pion va sur la case f3.", pourquoi: "Un coup de pion n'a pas de lettre : on écrirait seulement « f3 »." }
+      - { texte: "Le cavalier quitte la case f3.", pourquoi: "La case écrite est celle où la pièce arrive, pas celle d'où elle part." }
+  - texte: "Un pion avance sur la case e4. Comment écrit-on ce coup ?"
+    nom: "e4"
+    explication: "Pour un pion, on écrit seulement la case d'arrivée : e4."
+    pieges:
+      - { texte: "Pe4", pourquoi: "Dans la notation courte, on ne met pas de lettre pour le pion." }
+      - { texte: "4e", pourquoi: "La lettre de la colonne vient d'abord, puis le chiffre : e4." }
+  - texte: "Que veut dire le « x » dans « Fxe5 » ?"
+    nom: "Une prise : le fou prend en e5."
+    explication: "Le « x » veut dire que la pièce prend ce qu'il y a sur la case d'arrivée."
+    pieges:
+      - { texte: "Un échec.", pourquoi: "L'échec s'écrit avec un « + »." }
+      - { texte: "Un mat.", pourquoi: "Le mat s'écrit « ++ » ou « # »." }
+  - texte: "Le pion de la colonne d prend une pièce en e5. Comment l'écrit-on ?"
+    nom: "dxe5"
+    explication: "Pour une prise de pion, on écrit la colonne de départ du pion, puis x, puis la case d'arrivée : dxe5."
+    pieges:
+      - { texte: "xe5", pourquoi: "Il faut dire quel pion prend : on commence par sa colonne de départ, d." }
+      - { texte: "Pxe5", pourquoi: "On n'écrit pas de lettre pour le pion, mais sa colonne de départ : dxe5." }
+  - texte: "Comment note-t-on le petit roque, avec la tour h1 ou h8 ?"
+    nom: "0-0"
+    explication: "Le petit roque, du côté de la tour h, s'écrit 0-0 ; le grand roque, du côté de la tour a, 0-0-0. On voit aussi O-O, avec la lettre O."
+    pieges:
+      - { texte: "0-0-0", pourquoi: "0-0-0, c'est le grand roque, avec la tour a1 ou a8." }
+      - { texte: "Rg1", pourquoi: "Le roque est un seul coup du roi et de la tour : il a sa propre écriture, 0-0." }
+  - texte: "Dans « Dh5+ », que veut dire le « + » ?"
+    nom: "La dame fait échec."
+    explication: "Le « + » veut dire échec : après ce coup, le roi adverse est attaqué."
+    pieges:
+      - { texte: "La dame prend une pièce.", pourquoi: "Une prise s'écrit avec un « x »." }
+      - { texte: "La dame fait mat.", pourquoi: "Le mat s'écrit « ++ » ou « # », pas « + »." }
+
+en:
+  titre: "Writing down moves"
+  idee: "Each square has a name: a letter (the file, a to h) then a number (the rank, 1 to 8). A move is written: the piece's letter, then the square it lands on. Pawns have no letter."
+  phrases:
+    consigne: "Read the question, look at the letters and numbers on the edge of the board, then touch the answer."
+    question: "{texte}"
+    indice: "The file letter first, then the rank number. King K, queen Q, rook R, bishop B, knight N."
+    exemple: "Example: “Nf3” means a knight goes to the square f3: file f, rank 3."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "What is the name of the bottom-left square, on White's side?"
+      figure: { type: echiquier, fen: "8/8/8/8/8/8/8/8 w - - 0 1" }
+      nom: "a1"
+      explication: "The left-hand file is file a and the bottom rank is rank 1: the square is a1."
+      pieges:
+        - { texte: "h1", pourquoi: "h1 is bottom right: file h is the last one." }
+        - { texte: "a8", pourquoi: "a8 is top left: rank 8 is Black's side." }
+    - texte: "Which square is the white knight on?"
+      figure: { type: echiquier, fen: "4k3/8/8/8/8/5N2/8/4K3 w - - 0 1" }
+      nom: "f3"
+      explication: "The knight is on file f and rank 3: it is on f3."
+      pieges:
+        - { texte: "3f", pourquoi: "The letter always comes first, then the number: f3." }
+        - { texte: "c3", pourquoi: "Look at the letter under the knight's file: it is f, not c." }
+    - texte: "In English, which letter stands for the queen?"
+      nom: "Q"
+      explication: "In English: K for king, Q for queen, R for rook, B for bishop, N for knight."
+      pieges:
+        - { texte: "K", pourquoi: "K is the king." }
+        - { texte: "D", pourquoi: "D is the French letter, for « dame ». In English, write Q." }
+    - texte: "What does “Nf3” mean?"
+      nom: "A knight goes to the square f3."
+      explication: "The letter says which piece moves (N, the knight), the square says where it lands (f3)."
+      pieges:
+        - { texte: "A pawn goes to the square f3.", pourquoi: "A pawn move has no letter: it would just be “f3”." }
+        - { texte: "The knight leaves the square f3.", pourquoi: "The square written is where the piece lands, not where it starts." }
+    - texte: "A pawn moves to the square e4. How is this move written?"
+      nom: "e4"
+      explication: "For a pawn, only the square it lands on is written: e4."
+      pieges:
+        - { texte: "Pe4", pourquoi: "In the short notation, pawns get no letter." }
+        - { texte: "4e", pourquoi: "The file letter comes first, then the number: e4." }
+    - texte: "What does the “x” in “Bxe5” mean?"
+      nom: "A capture: the bishop captures on e5."
+      explication: "The “x” means the piece captures whatever is on the square it lands on."
+      pieges:
+        - { texte: "Check.", pourquoi: "Check is written with a “+”." }
+        - { texte: "Checkmate.", pourquoi: "Checkmate is written “++” or “#”." }
+    - texte: "The pawn on file d captures a piece on e5. How is it written?"
+      nom: "dxe5"
+      explication: "For a pawn capture, write the pawn's starting file, then x, then the square it lands on: dxe5."
+      pieges:
+        - { texte: "xe5", pourquoi: "You must say which pawn captures: start with its file, d." }
+        - { texte: "Pxe5", pourquoi: "Pawns get no letter, but their starting file: dxe5." }
+    - texte: "How is short castling, with the rook on h1 or h8, written?"
+      nom: "0-0"
+      explication: "Short castling, on the h-rook side, is written 0-0; long castling, on the a-rook side, 0-0-0. You also see O-O, with the letter O."
+      pieges:
+        - { texte: "0-0-0", pourquoi: "0-0-0 is long castling, with the rook on a1 or a8." }
+        - { texte: "Kg1", pourquoi: "Castling is one move of the king and rook together: it has its own sign, 0-0." }
+    - texte: "In “Qh5+”, what does the “+” mean?"
+      nom: "The queen gives check."
+      explication: "The “+” means check: after this move, the opponent's king is attacked."
+      pieges:
+        - { texte: "The queen captures a piece.", pourquoi: "A capture is written with an “x”." }
+        - { texte: "The queen gives checkmate.", pourquoi: "Checkmate is written “++” or “#”, not “+”." }
