@@ -5276,6 +5276,285 @@
       }
     },
     {
+      "id": "pendule",
+      "titre": "La pendule d'échecs",
+      "niveau": "2de",
+      "prerequis": [
+        "piece-touchee"
+      ],
+      "programme": {
+        "source": "fide",
+        "texte": "6.2.1 : having made his/her move on the chessboard, shall pause his/her own clock and start his/her opponent's clock"
+      },
+      "activite": "quiz",
+      "parametres": {},
+      "idee": "La pendule a deux cadrans : un seul tourne à la fois. On joue, puis on appuie, avec la même main. Temps écoulé : partie perdue, sauf si l'adversaire ne peut plus mater, alors c'est nulle.",
+      "phrases": {
+        "consigne": "Imagine une partie de tournoi, avec une pendule. Lis la question, puis touche la réponse.",
+        "question": "{texte}",
+        "indice": "D'abord le coup sur l'échiquier, puis la pendule, avec la même main.",
+        "exemple": "Exemple : tu joues ton cavalier de la main droite, puis tu appuies sur la pendule de la main droite. Ton temps s'arrête, celui de l'adversaire démarre.",
+        "demonstration": "{explication}",
+        "bravo": "Oui ! {explication}"
+      },
+      "items": [
+        {
+          "texte": "Une pendule d'échecs a deux cadrans. Combien tournent en même temps ?",
+          "nom": "Un seul.",
+          "explication": "Les deux cadrans sont reliés : un seul tourne à la fois, celui du joueur qui réfléchit.",
+          "pieges": [
+            {
+              "texte": "Les deux.",
+              "pourquoi": "Non : quand l'un tourne, l'autre est arrêté. Chacun ne perd que son propre temps."
+            },
+            {
+              "texte": "Aucun, sauf à la fin.",
+              "pourquoi": "Le cadran du joueur qui a le trait tourne pendant toute la partie."
+            }
+          ]
+        },
+        {
+          "texte": "Dans quel ordre fait-on les choses ?",
+          "nom": "Jouer le coup, puis appuyer sur la pendule.",
+          "explication": "On joue d'abord sur l'échiquier, puis on appuie : c'est ce qui complète le coup.",
+          "pieges": [
+            {
+              "texte": "Appuyer, puis jouer le coup.",
+              "pourquoi": "Appuyer avant de jouer est interdit par les règles."
+            },
+            {
+              "texte": "L'ordre ne compte pas.",
+              "pourquoi": "Il compte : le coup se joue d'abord, la pendule vient ensuite."
+            }
+          ]
+        },
+        {
+          "texte": "Tu as joué ton coup de la main gauche. Avec quelle main appuies-tu sur la pendule ?",
+          "nom": "La main gauche.",
+          "explication": "On appuie sur la pendule avec la même main que celle qui a joué le coup.",
+          "pieges": [
+            {
+              "texte": "La main droite.",
+              "pourquoi": "Non : c'est la main qui a joué qui appuie, ici la gauche."
+            },
+            {
+              "texte": "Les deux mains.",
+              "pourquoi": "On appuie avec une seule main : celle qui a joué."
+            }
+          ]
+        },
+        {
+          "texte": "Au début de la partie, quel cadran démarre ?",
+          "nom": "Celui des Blancs.",
+          "explication": "À l'heure du début, on démarre la pendule des Blancs : ce sont eux qui jouent le premier coup.",
+          "pieges": [
+            {
+              "texte": "Celui des Noirs.",
+              "pourquoi": "Les Blancs jouent en premier : c'est leur temps qui tourne d'abord."
+            },
+            {
+              "texte": "Celui du plus jeune.",
+              "pourquoi": "L'âge ne compte pas : c'est la pendule des Blancs qui démarre."
+            }
+          ]
+        },
+        {
+          "texte": "Que peut-on faire avec la pendule ?",
+          "nom": "Appuyer dessus normalement.",
+          "explication": "Il est interdit de taper fort sur la pendule, de la soulever ou de la renverser.",
+          "pieges": [
+            {
+              "texte": "La soulever pour mieux voir.",
+              "pourquoi": "Soulever la pendule est interdit."
+            },
+            {
+              "texte": "Taper fort pour aller vite.",
+              "pourquoi": "Appuyer avec force est interdit, même pressé."
+            }
+          ]
+        },
+        {
+          "texte": "Ton temps est écoulé. Ton adversaire a encore un roi et une dame. Quel est le résultat ?",
+          "nom": "Tu perds la partie.",
+          "explication": "Temps écoulé : la partie est perdue, car l'adversaire, avec sa dame, pourrait encore mater.",
+          "pieges": [
+            {
+              "texte": "Partie nulle.",
+              "pourquoi": "La nulle, c'est seulement si l'adversaire ne peut plus mater du tout. Avec une dame, il le peut."
+            },
+            {
+              "texte": "On ajoute du temps et on continue.",
+              "pourquoi": "Non : quand le temps est écoulé, la partie est finie."
+            }
+          ]
+        },
+        {
+          "texte": "Ton temps est écoulé, mais ton adversaire n'a plus que son roi. Quel est le résultat ?",
+          "nom": "Partie nulle.",
+          "explication": "Un roi seul ne peut jamais mater : même avec le temps écoulé, la partie est nulle.",
+          "pieges": [
+            {
+              "texte": "Tu perds la partie.",
+              "pourquoi": "On perd au temps seulement si l'adversaire pourrait encore mater. Un roi seul ne le peut pas."
+            },
+            {
+              "texte": "Ton adversaire gagne un demi-point de plus.",
+              "pourquoi": "Une nulle donne un demi-point à chacun, ni plus ni moins."
+            }
+          ]
+        },
+        {
+          "texte": "Tu promeus un pion en dame, mais il n'y a pas de dame à côté de l'échiquier. Que fais-tu ?",
+          "nom": "Arrêter la pendule et appeler l'arbitre.",
+          "explication": "On peut arrêter la pendule seulement pour demander l'aide de l'arbitre, par exemple s'il manque la pièce de la promotion.",
+          "pieges": [
+            {
+              "texte": "Laisser le pion sur la dernière rangée.",
+              "pourquoi": "Un pion arrivé au bout doit être remplacé par une pièce : le laisser, c'est un coup illégal."
+            },
+            {
+              "texte": "Prendre une pièce sur une autre table.",
+              "pourquoi": "On ne se sert pas ailleurs : on arrête la pendule et on demande à l'arbitre."
+            }
+          ]
+        }
+      ],
+      "en": {
+        "titre": "The chess clock",
+        "idee": "A chess clock has two faces: only one runs at a time. You move, then press, with the same hand. Out of time: you lose, unless your opponent can no longer checkmate; then it is a draw.",
+        "phrases": {
+          "consigne": "Imagine a tournament game, with a clock. Read the question, then touch the answer.",
+          "question": "{texte}",
+          "indice": "First the move on the board, then the clock, with the same hand.",
+          "exemple": "Example: you move your knight with your right hand, then press the clock with your right hand. Your time stops, your opponent's starts.",
+          "demonstration": "{explication}",
+          "bravo": "Yes! {explication}"
+        },
+        "items": [
+          {
+            "texte": "A chess clock has two faces. How many run at the same time?",
+            "nom": "Only one.",
+            "explication": "The two faces are linked: only one runs at a time, the one of the player who is thinking.",
+            "pieges": [
+              {
+                "texte": "Both.",
+                "pourquoi": "No: when one runs, the other is stopped. Each player only uses their own time."
+              },
+              {
+                "texte": "None, except at the end.",
+                "pourquoi": "The face of the player to move runs during the whole game."
+              }
+            ]
+          },
+          {
+            "texte": "In what order do you do things?",
+            "nom": "Make the move, then press the clock.",
+            "explication": "You move on the board first, then press: that completes the move.",
+            "pieges": [
+              {
+                "texte": "Press, then make the move.",
+                "pourquoi": "Pressing before moving is forbidden by the rules."
+              },
+              {
+                "texte": "The order doesn't matter.",
+                "pourquoi": "It does: the move comes first, the clock comes next."
+              }
+            ]
+          },
+          {
+            "texte": "You made your move with your left hand. Which hand presses the clock?",
+            "nom": "The left hand.",
+            "explication": "You press the clock with the same hand that made the move.",
+            "pieges": [
+              {
+                "texte": "The right hand.",
+                "pourquoi": "No: the hand that moved presses, here the left one."
+              },
+              {
+                "texte": "Both hands.",
+                "pourquoi": "You press with one hand only: the one that moved."
+              }
+            ]
+          },
+          {
+            "texte": "At the start of the game, which face starts?",
+            "nom": "White's.",
+            "explication": "At the starting time, White's clock is started: White plays the first move.",
+            "pieges": [
+              {
+                "texte": "Black's.",
+                "pourquoi": "White moves first: White's time runs first."
+              },
+              {
+                "texte": "The youngest player's.",
+                "pourquoi": "Age doesn't matter: White's clock starts."
+              }
+            ]
+          },
+          {
+            "texte": "What may you do with the clock?",
+            "nom": "Press it normally.",
+            "explication": "It is forbidden to press the clock forcibly, to pick it up or to knock it over.",
+            "pieges": [
+              {
+                "texte": "Pick it up to see better.",
+                "pourquoi": "Picking up the clock is forbidden."
+              },
+              {
+                "texte": "Bang it to go faster.",
+                "pourquoi": "Pressing it forcibly is forbidden, even in a hurry."
+              }
+            ]
+          },
+          {
+            "texte": "Your time has run out. Your opponent still has a king and a queen. What is the result?",
+            "nom": "You lose the game.",
+            "explication": "Out of time: you lose, because your opponent, with a queen, could still checkmate.",
+            "pieges": [
+              {
+                "texte": "A draw.",
+                "pourquoi": "It is a draw only if the opponent cannot checkmate at all. With a queen, they can."
+              },
+              {
+                "texte": "Time is added and play goes on.",
+                "pourquoi": "No: when time runs out, the game is over."
+              }
+            ]
+          },
+          {
+            "texte": "Your time has run out, but your opponent only has a king left. What is the result?",
+            "nom": "A draw.",
+            "explication": "A lone king can never checkmate: even out of time, the game is drawn.",
+            "pieges": [
+              {
+                "texte": "You lose the game.",
+                "pourquoi": "You lose on time only if your opponent could still checkmate. A lone king cannot."
+              },
+              {
+                "texte": "Your opponent gets an extra half point.",
+                "pourquoi": "A draw gives each player half a point, no more."
+              }
+            ]
+          },
+          {
+            "texte": "You promote a pawn to a queen, but there is no queen beside the board. What do you do?",
+            "nom": "Pause the clock and call the arbiter.",
+            "explication": "You may pause the clock only to ask the arbiter for help, for example when the promotion piece is missing.",
+            "pieges": [
+              {
+                "texte": "Leave the pawn on the last rank.",
+                "pourquoi": "A pawn that reaches the end must be replaced by a piece: leaving it is an illegal move."
+              },
+              {
+                "texte": "Take a piece from another board.",
+                "pourquoi": "You don't help yourself elsewhere: pause the clock and ask the arbiter."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "pion-tour",
       "titre": "Roi et pion tour contre roi : la nulle du coin",
       "niveau": "2de",
@@ -5547,6 +5826,345 @@
       }
     },
     {
+      "id": "coups-illegaux",
+      "titre": "Coup illégal : que se passe-t-il ?",
+      "niveau": "1re",
+      "prerequis": [
+        "pendule"
+      ],
+      "programme": {
+        "source": "fide",
+        "texte": "7.5.5 : for the first completed illegal move by a player, the arbiter shall give two minutes extra time to his/her opponent; for the second completed illegal move by the same player the arbiter shall declare the game lost by this player."
+      },
+      "activite": "quiz",
+      "parametres": {},
+      "idee": "Un coup illégal compte une fois la pendule appuyée. On revient à la position d'avant. Premier coup illégal : deux minutes de plus pour l'adversaire. Deuxième : partie perdue.",
+      "phrases": {
+        "consigne": "Imagine une partie de tournoi, avec un arbitre. Lis la question, puis touche la réponse.",
+        "question": "{texte}",
+        "indice": "Premier coup illégal : deux minutes pour l'adversaire. Deuxième : partie perdue, si l'adversaire peut encore mater.",
+        "exemple": "Exemple : Tom laisse son roi en échec et appuie sur la pendule. L'arbitre remet la position d'avant et donne deux minutes de plus à l'adversaire de Tom.",
+        "demonstration": "{explication}",
+        "bravo": "Oui ! {explication}"
+      },
+      "items": [
+        {
+          "texte": "À quel moment un coup illégal compte-t-il vraiment ?",
+          "nom": "Quand le joueur appuie sur la pendule.",
+          "explication": "Un coup illégal est complété quand le joueur appuie sur sa pendule.",
+          "pieges": [
+            {
+              "texte": "Dès que la pièce est touchée.",
+              "pourquoi": "Toucher une pièce oblige à la jouer, mais le coup illégal compte quand on appuie sur la pendule."
+            },
+            {
+              "texte": "Seulement à la fin de la partie.",
+              "pourquoi": "Non : il compte dès que la pendule est appuyée, et l'arbitre corrige tout de suite."
+            }
+          ]
+        },
+        {
+          "texte": "Un coup illégal est découvert. Que fait-on de la position ?",
+          "nom": "On revient à la position juste avant.",
+          "explication": "On remet la position d'avant le coup illégal, puis la partie continue de là.",
+          "pieges": [
+            {
+              "texte": "On garde la position telle quelle.",
+              "pourquoi": "Non : on ne laisse pas un coup illégal sur l'échiquier."
+            },
+            {
+              "texte": "On recommence la partie depuis le début.",
+              "pourquoi": "On revient seulement à la position juste avant le coup illégal."
+            }
+          ]
+        },
+        {
+          "texte": "Ton coup illégal avec le roi est annulé. Quelle pièce dois-tu jouer à la place ?",
+          "nom": "Ton roi, s'il a un coup permis.",
+          "explication": "Pour le coup qui remplace, la règle de la pièce touchée vaut : tu dois jouer le roi, s'il peut bouger.",
+          "pieges": [
+            {
+              "texte": "N'importe quelle pièce.",
+              "pourquoi": "Non : tu as touché ton roi, tu dois le jouer s'il a un coup permis."
+            },
+            {
+              "texte": "Une autre pièce que le roi.",
+              "pourquoi": "C'est l'inverse : pièce touchée, pièce jouée, donc le roi si c'est possible."
+            }
+          ]
+        },
+        {
+          "texte": "C'est le premier coup illégal de Léa. Quelle est la sanction ?",
+          "nom": "Deux minutes de plus pour son adversaire.",
+          "explication": "Au premier coup illégal, l'arbitre donne deux minutes de plus à l'adversaire.",
+          "pieges": [
+            {
+              "texte": "Léa perd la partie.",
+              "pourquoi": "La partie est perdue seulement au deuxième coup illégal."
+            },
+            {
+              "texte": "Aucune sanction.",
+              "pourquoi": "Si : l'adversaire reçoit deux minutes de plus."
+            }
+          ]
+        },
+        {
+          "texte": "Léa fait un deuxième coup illégal. Son adversaire a encore une tour. Quelle est la sanction ?",
+          "nom": "Léa perd la partie.",
+          "explication": "Au deuxième coup illégal du même joueur, la partie est perdue, si l'adversaire peut encore mater.",
+          "pieges": [
+            {
+              "texte": "Encore deux minutes pour l'adversaire.",
+              "pourquoi": "Les deux minutes, c'est pour le premier. Au deuxième, la partie est perdue."
+            },
+            {
+              "texte": "Partie nulle.",
+              "pourquoi": "La nulle, c'est seulement si l'adversaire ne peut plus mater. Avec une tour, il le peut."
+            }
+          ]
+        },
+        {
+          "texte": "Deuxième coup illégal, mais l'adversaire n'a plus que son roi. Quel est le résultat ?",
+          "nom": "Partie nulle.",
+          "explication": "Un roi seul ne peut pas mater : la partie est nulle, même après un deuxième coup illégal.",
+          "pieges": [
+            {
+              "texte": "Partie perdue.",
+              "pourquoi": "On perd seulement si l'adversaire pourrait encore mater. Un roi seul ne le peut pas."
+            },
+            {
+              "texte": "On rejoue le coup sans sanction.",
+              "pourquoi": "La partie s'arrête : elle est nulle, car l'adversaire ne peut plus gagner."
+            }
+          ]
+        },
+        {
+          "texte": "Un joueur appuie sur la pendule sans avoir joué de coup. Comment est-ce compté ?",
+          "nom": "Comme un coup illégal.",
+          "explication": "Appuyer sur la pendule sans jouer est compté et puni comme un coup illégal.",
+          "pieges": [
+            {
+              "texte": "Comme un coup normal.",
+              "pourquoi": "Non : sans coup sur l'échiquier, appuyer est puni comme un coup illégal."
+            },
+            {
+              "texte": "Comme une proposition de nulle.",
+              "pourquoi": "On propose nulle avec des mots, pas en appuyant sur la pendule."
+            }
+          ]
+        },
+        {
+          "texte": "Un joueur roque avec les deux mains, puis appuie sur la pendule. Comment est-ce compté ?",
+          "nom": "Comme un coup illégal.",
+          "explication": "Jouer un coup avec les deux mains, même un roque, est puni comme un coup illégal.",
+          "pieges": [
+            {
+              "texte": "C'est permis pour le roque.",
+              "pourquoi": "Non : même pour roquer, on joue d'une seule main."
+            },
+            {
+              "texte": "Seulement un avertissement.",
+              "pourquoi": "Les règles le punissent comme un coup illégal."
+            }
+          ]
+        },
+        {
+          "texte": "Un joueur pousse son pion au bout, appuie sur la pendule, mais n'a pas mis de pièce. Que devient le pion ?",
+          "nom": "Une dame, et c'est un coup illégal.",
+          "explication": "Ce coup est illégal ; le pion est remplacé par une dame de sa couleur.",
+          "pieges": [
+            {
+              "texte": "Il reste un pion.",
+              "pourquoi": "Un pion ne peut pas rester sur la dernière rangée : il est remplacé par une dame."
+            },
+            {
+              "texte": "Le joueur choisit plus tard.",
+              "pourquoi": "Le choix se faisait avant d'appuyer. Trop tard : ce sera une dame."
+            }
+          ]
+        },
+        {
+          "texte": "En partie rapide, combien de temps reçoit l'adversaire au premier coup illégal ?",
+          "nom": "Une minute.",
+          "explication": "En partie rapide, la sanction est d'une minute au lieu de deux.",
+          "pieges": [
+            {
+              "texte": "Deux minutes.",
+              "pourquoi": "Deux minutes, c'est pour les parties longues. En rapide, c'est une minute."
+            },
+            {
+              "texte": "Cinq minutes.",
+              "pourquoi": "Non : en rapide, c'est une minute."
+            }
+          ]
+        }
+      ],
+      "en": {
+        "titre": "Illegal move: what happens?",
+        "idee": "An illegal move counts once the clock is pressed. The position before it is restored. First illegal move: two extra minutes for the opponent. Second: the game is lost.",
+        "phrases": {
+          "consigne": "Imagine a tournament game, with an arbiter. Read the question, then touch the answer.",
+          "question": "{texte}",
+          "indice": "First illegal move: two minutes for the opponent. Second: the game is lost, if the opponent can still checkmate.",
+          "exemple": "Example: Tom leaves his king in check and presses the clock. The arbiter restores the position and gives Tom's opponent two extra minutes.",
+          "demonstration": "{explication}",
+          "bravo": "Yes! {explication}"
+        },
+        "items": [
+          {
+            "texte": "When does an illegal move really count?",
+            "nom": "When the player presses the clock.",
+            "explication": "An illegal move is completed when the player presses their clock.",
+            "pieges": [
+              {
+                "texte": "As soon as the piece is touched.",
+                "pourquoi": "Touching a piece means you must move it, but the illegal move counts when the clock is pressed."
+              },
+              {
+                "texte": "Only at the end of the game.",
+                "pourquoi": "No: it counts as soon as the clock is pressed, and the arbiter corrects it straight away."
+              }
+            ]
+          },
+          {
+            "texte": "An illegal move is found. What happens to the position?",
+            "nom": "The position just before is restored.",
+            "explication": "The position from before the illegal move is set up again, and the game goes on from there.",
+            "pieges": [
+              {
+                "texte": "The position stays as it is.",
+                "pourquoi": "No: an illegal move is not left on the board."
+              },
+              {
+                "texte": "The game starts again from the beginning.",
+                "pourquoi": "Only the position just before the illegal move is restored."
+              }
+            ]
+          },
+          {
+            "texte": "Your illegal king move is cancelled. Which piece must you move instead?",
+            "nom": "Your king, if it has a legal move.",
+            "explication": "For the replacing move, touch-move applies: you must move the king, if it can move.",
+            "pieges": [
+              {
+                "texte": "Any piece.",
+                "pourquoi": "No: you touched your king, so you must move it if it has a legal move."
+              },
+              {
+                "texte": "Any piece except the king.",
+                "pourquoi": "It's the reverse: touch-move, so the king if possible."
+              }
+            ]
+          },
+          {
+            "texte": "This is Lea's first illegal move. What is the penalty?",
+            "nom": "Two extra minutes for her opponent.",
+            "explication": "For the first illegal move, the arbiter gives the opponent two extra minutes.",
+            "pieges": [
+              {
+                "texte": "Lea loses the game.",
+                "pourquoi": "The game is lost only at the second illegal move."
+              },
+              {
+                "texte": "No penalty.",
+                "pourquoi": "There is one: the opponent gets two extra minutes."
+              }
+            ]
+          },
+          {
+            "texte": "Lea makes a second illegal move. Her opponent still has a rook. What is the penalty?",
+            "nom": "Lea loses the game.",
+            "explication": "At the same player's second illegal move, the game is lost, if the opponent can still checkmate.",
+            "pieges": [
+              {
+                "texte": "Two more minutes for the opponent.",
+                "pourquoi": "Two minutes is for the first one. At the second, the game is lost."
+              },
+              {
+                "texte": "A draw.",
+                "pourquoi": "It is a draw only if the opponent can no longer checkmate. With a rook, they can."
+              }
+            ]
+          },
+          {
+            "texte": "Second illegal move, but the opponent only has a king left. What is the result?",
+            "nom": "A draw.",
+            "explication": "A lone king cannot checkmate: the game is drawn, even after a second illegal move.",
+            "pieges": [
+              {
+                "texte": "The game is lost.",
+                "pourquoi": "You lose only if the opponent could still checkmate. A lone king cannot."
+              },
+              {
+                "texte": "The move is replayed with no penalty.",
+                "pourquoi": "The game stops: it is drawn, because the opponent can no longer win."
+              }
+            ]
+          },
+          {
+            "texte": "A player presses the clock without making a move. How does it count?",
+            "nom": "As an illegal move.",
+            "explication": "Pressing the clock without moving is counted and penalised as an illegal move.",
+            "pieges": [
+              {
+                "texte": "As a normal move.",
+                "pourquoi": "No: with no move on the board, pressing is penalised as an illegal move."
+              },
+              {
+                "texte": "As a draw offer.",
+                "pourquoi": "A draw is offered with words, not by pressing the clock."
+              }
+            ]
+          },
+          {
+            "texte": "A player castles with both hands, then presses the clock. How does it count?",
+            "nom": "As an illegal move.",
+            "explication": "Making a move with both hands, even castling, is penalised as an illegal move.",
+            "pieges": [
+              {
+                "texte": "It's allowed for castling.",
+                "pourquoi": "No: even to castle, you use one hand."
+              },
+              {
+                "texte": "Just a warning.",
+                "pourquoi": "The rules penalise it as an illegal move."
+              }
+            ]
+          },
+          {
+            "texte": "A player pushes a pawn to the last rank, presses the clock, but has not put a piece there. What does the pawn become?",
+            "nom": "A queen, and it is an illegal move.",
+            "explication": "This move is illegal; the pawn is replaced by a queen of its colour.",
+            "pieges": [
+              {
+                "texte": "It stays a pawn.",
+                "pourquoi": "A pawn cannot stay on the last rank: it is replaced by a queen."
+              },
+              {
+                "texte": "The player chooses later.",
+                "pourquoi": "The choice had to be made before pressing. Too late: it will be a queen."
+              }
+            ]
+          },
+          {
+            "texte": "In rapid chess, how much time does the opponent get for a first illegal move?",
+            "nom": "One minute.",
+            "explication": "In rapid chess, the penalty is one minute instead of two.",
+            "pieges": [
+              {
+                "texte": "Two minutes.",
+                "pourquoi": "Two minutes is for long games. In rapid, it is one minute."
+              },
+              {
+                "texte": "Five minutes.",
+                "pourquoi": "No: in rapid, it is one minute."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "mauvais-fou",
       "titre": "Fou et pion tour contre roi : le mauvais fou",
       "niveau": "1re",
@@ -5795,6 +6413,315 @@
               {
                 "texte": "It is the bishop on the king’s side",
                 "pourquoi": "Its starting side does not matter: only the colour of its squares does."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tournoi",
+      "titre": "En tournoi : cadences et bonne conduite",
+      "niveau": "Terminale",
+      "prerequis": [
+        "coups-illegaux"
+      ],
+      "programme": {
+        "source": "fide",
+        "texte": "B.1 : A 'blitz' game is one where all the moves must be completed in a fixed time of 10 minutes or less for each player; or the allotted time plus 60 times any increment is 10 minutes or less for each player."
+      },
+      "activite": "quiz",
+      "parametres": {},
+      "idee": "Blitz : 10 minutes ou moins par joueur. Rapide : plus de 10 et moins de 60. Avec un incrément, on ajoute 60 fois l'incrément au temps de base. En tournoi : ni téléphone, ni notes, ni conseils.",
+      "phrases": {
+        "consigne": "Imagine un tournoi officiel. Lis la question, puis touche la réponse.",
+        "question": "{texte}",
+        "indice": "Temps de base + 60 fois l'incrément. 10 minutes ou moins : blitz. Plus de 10 et moins de 60 : rapide.",
+        "exemple": "Exemple : 3 minutes + 2 secondes par coup. 60 fois 2 secondes, c'est 2 minutes ; 3 + 2 = 5 minutes : c'est du blitz.",
+        "demonstration": "{explication}",
+        "bravo": "Oui ! {explication}"
+      },
+      "items": [
+        {
+          "texte": "Chaque joueur a 5 minutes pour toute la partie. Quelle cadence est-ce ?",
+          "nom": "Du blitz.",
+          "explication": "10 minutes ou moins par joueur, c'est du blitz : 5 minutes en fait partie.",
+          "pieges": [
+            {
+              "texte": "Du rapide.",
+              "pourquoi": "Le rapide commence au-delà de 10 minutes. 5 minutes, c'est du blitz."
+            },
+            {
+              "texte": "Ni l'un ni l'autre.",
+              "pourquoi": "Si : 10 minutes ou moins, c'est du blitz."
+            }
+          ]
+        },
+        {
+          "texte": "Chaque joueur a 25 minutes pour toute la partie. Quelle cadence est-ce ?",
+          "nom": "Du rapide.",
+          "explication": "Plus de 10 minutes et moins de 60 par joueur : c'est une partie rapide.",
+          "pieges": [
+            {
+              "texte": "Du blitz.",
+              "pourquoi": "Le blitz s'arrête à 10 minutes. 25 minutes, c'est du rapide."
+            },
+            {
+              "texte": "Ni l'un ni l'autre.",
+              "pourquoi": "25 est entre 10 et 60 : c'est du rapide."
+            }
+          ]
+        },
+        {
+          "texte": "Chaque joueur a 90 minutes. Quelle cadence est-ce ?",
+          "nom": "Ni rapide ni blitz : une partie plus longue.",
+          "explication": "Le rapide s'arrête avant 60 minutes : avec 90 minutes, ce n'est ni du rapide ni du blitz.",
+          "pieges": [
+            {
+              "texte": "Du rapide.",
+              "pourquoi": "Le rapide, c'est moins de 60 minutes. 90, c'est plus."
+            },
+            {
+              "texte": "Du blitz.",
+              "pourquoi": "Le blitz, c'est 10 minutes ou moins."
+            }
+          ]
+        },
+        {
+          "texte": "Cadence : 3 minutes + 2 secondes par coup. Quelle cadence est-ce ?",
+          "nom": "Du blitz.",
+          "explication": "60 fois 2 secondes, c'est 2 minutes. 3 + 2 = 5 minutes : 10 ou moins, c'est du blitz.",
+          "pieges": [
+            {
+              "texte": "Du rapide.",
+              "pourquoi": "Le calcul donne 5 minutes, pas plus de 10 : c'est du blitz."
+            },
+            {
+              "texte": "On ne peut pas savoir.",
+              "pourquoi": "Si : on ajoute 60 fois l'incrément au temps de base, ici 3 + 2 = 5 minutes."
+            }
+          ]
+        },
+        {
+          "texte": "Cadence : 10 minutes + 5 secondes par coup. Quelle cadence est-ce ?",
+          "nom": "Du rapide.",
+          "explication": "60 fois 5 secondes, c'est 5 minutes. 10 + 5 = 15 minutes : plus de 10, c'est du rapide.",
+          "pieges": [
+            {
+              "texte": "Du blitz.",
+              "pourquoi": "Avec l'incrément, le calcul donne 15 minutes : plus de 10, donc du rapide."
+            },
+            {
+              "texte": "Ni l'un ni l'autre.",
+              "pourquoi": "15 minutes est entre 10 et 60 : c'est du rapide."
+            }
+          ]
+        },
+        {
+          "texte": "En partie rapide, doit-on noter ses coups sur la feuille de partie ?",
+          "nom": "Non, ce n'est pas obligatoire.",
+          "explication": "En partie rapide, les joueurs n'ont pas besoin de noter les coups.",
+          "pieges": [
+            {
+              "texte": "Oui, tous les coups.",
+              "pourquoi": "C'est obligatoire dans les parties longues, pas en rapide."
+            },
+            {
+              "texte": "Seulement les échecs au roi.",
+              "pourquoi": "En rapide, on n'est obligé de noter aucun coup."
+            }
+          ]
+        },
+        {
+          "texte": "Pendant sa partie, Hugo garde son téléphone dans sa poche. Que risque-t-il ?",
+          "nom": "De perdre la partie.",
+          "explication": "Un appareil électronique sur soi pendant la partie fait perdre la partie, sauf règle plus douce du tournoi.",
+          "pieges": [
+            {
+              "texte": "Rien, s'il ne s'en sert pas.",
+              "pourquoi": "Non : l'avoir sur soi suffit pour perdre la partie."
+            },
+            {
+              "texte": "Deux minutes de moins.",
+              "pourquoi": "Les deux minutes, c'est pour un coup illégal. Le téléphone sur soi fait perdre la partie."
+            }
+          ]
+        },
+        {
+          "texte": "Pendant la partie, Hugo peut-il lire ses notes d'ouvertures ?",
+          "nom": "Non, c'est interdit.",
+          "explication": "Pendant la partie, il est interdit d'utiliser des notes, des sources d'information ou des conseils.",
+          "pieges": [
+            {
+              "texte": "Oui, si elles sont écrites à la main.",
+              "pourquoi": "Aucune note n'est permise, même écrite à la main."
+            },
+            {
+              "texte": "Oui, pendant le temps de l'adversaire.",
+              "pourquoi": "Non : c'est interdit pendant toute la partie."
+            }
+          ]
+        },
+        {
+          "texte": "Quand faut-il proposer une partie nulle ?",
+          "nom": "Après avoir joué, avant d'appuyer sur la pendule.",
+          "explication": "On propose la nulle après avoir joué son coup et avant d'appuyer sur la pendule.",
+          "pieges": [
+            {
+              "texte": "Pendant que l'adversaire réfléchit.",
+              "pourquoi": "Cela le dérange : on propose après son propre coup, avant d'appuyer."
+            },
+            {
+              "texte": "Tous les deux coups, pour insister.",
+              "pourquoi": "Des propositions de nulle sans raison dérangent l'adversaire : c'est interdit."
+            }
+          ]
+        }
+      ],
+      "en": {
+        "titre": "In a tournament: time controls and good conduct",
+        "idee": "Blitz: 10 minutes or less per player. Rapid: more than 10 and less than 60. With an increment, add 60 times the increment to the base time. In a tournament: no phone, no notes, no advice.",
+        "phrases": {
+          "consigne": "Imagine an official tournament. Read the question, then touch the answer.",
+          "question": "{texte}",
+          "indice": "Base time + 60 times the increment. 10 minutes or less: blitz. More than 10 and less than 60: rapid.",
+          "exemple": "Example: 3 minutes + 2 seconds per move. 60 times 2 seconds is 2 minutes; 3 + 2 = 5 minutes: it is blitz.",
+          "demonstration": "{explication}",
+          "bravo": "Yes! {explication}"
+        },
+        "items": [
+          {
+            "texte": "Each player has 5 minutes for the whole game. What time control is it?",
+            "nom": "Blitz.",
+            "explication": "10 minutes or less per player is blitz: 5 minutes is blitz.",
+            "pieges": [
+              {
+                "texte": "Rapid.",
+                "pourquoi": "Rapid starts above 10 minutes. 5 minutes is blitz."
+              },
+              {
+                "texte": "Neither.",
+                "pourquoi": "It is: 10 minutes or less is blitz."
+              }
+            ]
+          },
+          {
+            "texte": "Each player has 25 minutes for the whole game. What time control is it?",
+            "nom": "Rapid.",
+            "explication": "More than 10 and less than 60 minutes per player: it is a rapid game.",
+            "pieges": [
+              {
+                "texte": "Blitz.",
+                "pourquoi": "Blitz stops at 10 minutes. 25 minutes is rapid."
+              },
+              {
+                "texte": "Neither.",
+                "pourquoi": "25 is between 10 and 60: it is rapid."
+              }
+            ]
+          },
+          {
+            "texte": "Each player has 90 minutes. What time control is it?",
+            "nom": "Neither rapid nor blitz: a longer game.",
+            "explication": "Rapid stops below 60 minutes: with 90 minutes, it is neither rapid nor blitz.",
+            "pieges": [
+              {
+                "texte": "Rapid.",
+                "pourquoi": "Rapid is less than 60 minutes. 90 is more."
+              },
+              {
+                "texte": "Blitz.",
+                "pourquoi": "Blitz is 10 minutes or less."
+              }
+            ]
+          },
+          {
+            "texte": "Time control: 3 minutes + 2 seconds per move. What is it?",
+            "nom": "Blitz.",
+            "explication": "60 times 2 seconds is 2 minutes. 3 + 2 = 5 minutes: 10 or less is blitz.",
+            "pieges": [
+              {
+                "texte": "Rapid.",
+                "pourquoi": "The sum is 5 minutes, not more than 10: it is blitz."
+              },
+              {
+                "texte": "You can't tell.",
+                "pourquoi": "You can: add 60 times the increment to the base time, here 3 + 2 = 5 minutes."
+              }
+            ]
+          },
+          {
+            "texte": "Time control: 10 minutes + 5 seconds per move. What is it?",
+            "nom": "Rapid.",
+            "explication": "60 times 5 seconds is 5 minutes. 10 + 5 = 15 minutes: more than 10 is rapid.",
+            "pieges": [
+              {
+                "texte": "Blitz.",
+                "pourquoi": "With the increment, the sum is 15 minutes: more than 10, so rapid."
+              },
+              {
+                "texte": "Neither.",
+                "pourquoi": "15 minutes is between 10 and 60: it is rapid."
+              }
+            ]
+          },
+          {
+            "texte": "In a rapid game, must you write your moves on the scoresheet?",
+            "nom": "No, it is not required.",
+            "explication": "In rapid chess, players do not need to record the moves.",
+            "pieges": [
+              {
+                "texte": "Yes, every move.",
+                "pourquoi": "It is required in long games, not in rapid."
+              },
+              {
+                "texte": "Only the checks.",
+                "pourquoi": "In rapid, you don't have to record any move."
+              }
+            ]
+          },
+          {
+            "texte": "During his game, Hugo keeps his phone in his pocket. What does he risk?",
+            "nom": "Losing the game.",
+            "explication": "Having an electronic device on you during the game loses the game, unless the tournament has a milder rule.",
+            "pieges": [
+              {
+                "texte": "Nothing, if he doesn't use it.",
+                "pourquoi": "No: just having it on you is enough to lose the game."
+              },
+              {
+                "texte": "Two minutes less.",
+                "pourquoi": "Two minutes is for an illegal move. A phone on you loses the game."
+              }
+            ]
+          },
+          {
+            "texte": "During the game, may Hugo read his opening notes?",
+            "nom": "No, it is forbidden.",
+            "explication": "During the game, using notes, sources of information or advice is forbidden.",
+            "pieges": [
+              {
+                "texte": "Yes, if they are handwritten.",
+                "pourquoi": "No notes are allowed, even handwritten ones."
+              },
+              {
+                "texte": "Yes, during the opponent's time.",
+                "pourquoi": "No: it is forbidden for the whole game."
+              }
+            ]
+          },
+          {
+            "texte": "When should you offer a draw?",
+            "nom": "After moving, before pressing the clock.",
+            "explication": "You offer a draw after making your move and before pressing the clock.",
+            "pieges": [
+              {
+                "texte": "While the opponent is thinking.",
+                "pourquoi": "That disturbs them: offer after your own move, before pressing."
+              },
+              {
+                "texte": "Every other move, to insist.",
+                "pourquoi": "Unreasonable draw offers disturb the opponent: that is forbidden."
               }
             ]
           }

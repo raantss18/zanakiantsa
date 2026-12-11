@@ -1,0 +1,129 @@
+id: pendule
+titre: "La pendule d'échecs"
+niveau: 2de
+prerequis: [piece-touchee]
+# Règles FIDE (1er janvier 2023), article 6 « The Chessclock », lu le 2026-12-11 : deux cadrans, un seul tourne à la
+# fois (6.1) ; jouer puis appuyer, ce qui « complète » le coup (6.2.1) ; appuyer avec la main qui a joué (6.2.3) ;
+# interdit d'appuyer avant de jouer, de la soulever, de la renverser (6.2.4) ; la pendule des Blancs démarre (6.6) ;
+# temps dépassé = partie perdue, sauf si l'adversaire ne peut mater par aucune suite de coups légaux : nulle (6.9) ;
+# arrêter la pendule seulement pour appeler l'arbitre, par exemple s'il manque la pièce de la promotion (6.11.2).
+programme: { source: fide, texte: "6.2.1 : having made his/her move on the chessboard, shall pause his/her own clock and start his/her opponent's clock" }
+activite: quiz
+parametres: {}
+idee: "La pendule a deux cadrans : un seul tourne à la fois. On joue, puis on appuie, avec la même main. Temps écoulé : partie perdue, sauf si l'adversaire ne peut plus mater, alors c'est nulle."
+phrases:
+  consigne: "Imagine une partie de tournoi, avec une pendule. Lis la question, puis touche la réponse."
+  question: "{texte}"
+  indice: "D'abord le coup sur l'échiquier, puis la pendule, avec la même main."
+  exemple: "Exemple : tu joues ton cavalier de la main droite, puis tu appuies sur la pendule de la main droite. Ton temps s'arrête, celui de l'adversaire démarre."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Une pendule d'échecs a deux cadrans. Combien tournent en même temps ?"
+    nom: "Un seul."
+    explication: "Les deux cadrans sont reliés : un seul tourne à la fois, celui du joueur qui réfléchit."
+    pieges:
+      - { texte: "Les deux.", pourquoi: "Non : quand l'un tourne, l'autre est arrêté. Chacun ne perd que son propre temps." }
+      - { texte: "Aucun, sauf à la fin.", pourquoi: "Le cadran du joueur qui a le trait tourne pendant toute la partie." }
+  - texte: "Dans quel ordre fait-on les choses ?"
+    nom: "Jouer le coup, puis appuyer sur la pendule."
+    explication: "On joue d'abord sur l'échiquier, puis on appuie : c'est ce qui complète le coup."
+    pieges:
+      - { texte: "Appuyer, puis jouer le coup.", pourquoi: "Appuyer avant de jouer est interdit par les règles." }
+      - { texte: "L'ordre ne compte pas.", pourquoi: "Il compte : le coup se joue d'abord, la pendule vient ensuite." }
+  - texte: "Tu as joué ton coup de la main gauche. Avec quelle main appuies-tu sur la pendule ?"
+    nom: "La main gauche."
+    explication: "On appuie sur la pendule avec la même main que celle qui a joué le coup."
+    pieges:
+      - { texte: "La main droite.", pourquoi: "Non : c'est la main qui a joué qui appuie, ici la gauche." }
+      - { texte: "Les deux mains.", pourquoi: "On appuie avec une seule main : celle qui a joué." }
+  - texte: "Au début de la partie, quel cadran démarre ?"
+    nom: "Celui des Blancs."
+    explication: "À l'heure du début, on démarre la pendule des Blancs : ce sont eux qui jouent le premier coup."
+    pieges:
+      - { texte: "Celui des Noirs.", pourquoi: "Les Blancs jouent en premier : c'est leur temps qui tourne d'abord." }
+      - { texte: "Celui du plus jeune.", pourquoi: "L'âge ne compte pas : c'est la pendule des Blancs qui démarre." }
+  - texte: "Que peut-on faire avec la pendule ?"
+    nom: "Appuyer dessus normalement."
+    explication: "Il est interdit de taper fort sur la pendule, de la soulever ou de la renverser."
+    pieges:
+      - { texte: "La soulever pour mieux voir.", pourquoi: "Soulever la pendule est interdit." }
+      - { texte: "Taper fort pour aller vite.", pourquoi: "Appuyer avec force est interdit, même pressé." }
+  - texte: "Ton temps est écoulé. Ton adversaire a encore un roi et une dame. Quel est le résultat ?"
+    nom: "Tu perds la partie."
+    explication: "Temps écoulé : la partie est perdue, car l'adversaire, avec sa dame, pourrait encore mater."
+    pieges:
+      - { texte: "Partie nulle.", pourquoi: "La nulle, c'est seulement si l'adversaire ne peut plus mater du tout. Avec une dame, il le peut." }
+      - { texte: "On ajoute du temps et on continue.", pourquoi: "Non : quand le temps est écoulé, la partie est finie." }
+  - texte: "Ton temps est écoulé, mais ton adversaire n'a plus que son roi. Quel est le résultat ?"
+    nom: "Partie nulle."
+    explication: "Un roi seul ne peut jamais mater : même avec le temps écoulé, la partie est nulle."
+    pieges:
+      - { texte: "Tu perds la partie.", pourquoi: "On perd au temps seulement si l'adversaire pourrait encore mater. Un roi seul ne le peut pas." }
+      - { texte: "Ton adversaire gagne un demi-point de plus.", pourquoi: "Une nulle donne un demi-point à chacun, ni plus ni moins." }
+  - texte: "Tu promeus un pion en dame, mais il n'y a pas de dame à côté de l'échiquier. Que fais-tu ?"
+    nom: "Arrêter la pendule et appeler l'arbitre."
+    explication: "On peut arrêter la pendule seulement pour demander l'aide de l'arbitre, par exemple s'il manque la pièce de la promotion."
+    pieges:
+      - { texte: "Laisser le pion sur la dernière rangée.", pourquoi: "Un pion arrivé au bout doit être remplacé par une pièce : le laisser, c'est un coup illégal." }
+      - { texte: "Prendre une pièce sur une autre table.", pourquoi: "On ne se sert pas ailleurs : on arrête la pendule et on demande à l'arbitre." }
+
+en:
+  titre: "The chess clock"
+  idee: "A chess clock has two faces: only one runs at a time. You move, then press, with the same hand. Out of time: you lose, unless your opponent can no longer checkmate; then it is a draw."
+  phrases:
+    consigne: "Imagine a tournament game, with a clock. Read the question, then touch the answer."
+    question: "{texte}"
+    indice: "First the move on the board, then the clock, with the same hand."
+    exemple: "Example: you move your knight with your right hand, then press the clock with your right hand. Your time stops, your opponent's starts."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "A chess clock has two faces. How many run at the same time?"
+      nom: "Only one."
+      explication: "The two faces are linked: only one runs at a time, the one of the player who is thinking."
+      pieges:
+        - { texte: "Both.", pourquoi: "No: when one runs, the other is stopped. Each player only uses their own time." }
+        - { texte: "None, except at the end.", pourquoi: "The face of the player to move runs during the whole game." }
+    - texte: "In what order do you do things?"
+      nom: "Make the move, then press the clock."
+      explication: "You move on the board first, then press: that completes the move."
+      pieges:
+        - { texte: "Press, then make the move.", pourquoi: "Pressing before moving is forbidden by the rules." }
+        - { texte: "The order doesn't matter.", pourquoi: "It does: the move comes first, the clock comes next." }
+    - texte: "You made your move with your left hand. Which hand presses the clock?"
+      nom: "The left hand."
+      explication: "You press the clock with the same hand that made the move."
+      pieges:
+        - { texte: "The right hand.", pourquoi: "No: the hand that moved presses, here the left one." }
+        - { texte: "Both hands.", pourquoi: "You press with one hand only: the one that moved." }
+    - texte: "At the start of the game, which face starts?"
+      nom: "White's."
+      explication: "At the starting time, White's clock is started: White plays the first move."
+      pieges:
+        - { texte: "Black's.", pourquoi: "White moves first: White's time runs first." }
+        - { texte: "The youngest player's.", pourquoi: "Age doesn't matter: White's clock starts." }
+    - texte: "What may you do with the clock?"
+      nom: "Press it normally."
+      explication: "It is forbidden to press the clock forcibly, to pick it up or to knock it over."
+      pieges:
+        - { texte: "Pick it up to see better.", pourquoi: "Picking up the clock is forbidden." }
+        - { texte: "Bang it to go faster.", pourquoi: "Pressing it forcibly is forbidden, even in a hurry." }
+    - texte: "Your time has run out. Your opponent still has a king and a queen. What is the result?"
+      nom: "You lose the game."
+      explication: "Out of time: you lose, because your opponent, with a queen, could still checkmate."
+      pieges:
+        - { texte: "A draw.", pourquoi: "It is a draw only if the opponent cannot checkmate at all. With a queen, they can." }
+        - { texte: "Time is added and play goes on.", pourquoi: "No: when time runs out, the game is over." }
+    - texte: "Your time has run out, but your opponent only has a king left. What is the result?"
+      nom: "A draw."
+      explication: "A lone king can never checkmate: even out of time, the game is drawn."
+      pieges:
+        - { texte: "You lose the game.", pourquoi: "You lose on time only if your opponent could still checkmate. A lone king cannot." }
+        - { texte: "Your opponent gets an extra half point.", pourquoi: "A draw gives each player half a point, no more." }
+    - texte: "You promote a pawn to a queen, but there is no queen beside the board. What do you do?"
+      nom: "Pause the clock and call the arbiter."
+      explication: "You may pause the clock only to ask the arbiter for help, for example when the promotion piece is missing."
+      pieges:
+        - { texte: "Leave the pawn on the last rank.", pourquoi: "A pawn that reaches the end must be replaced by a piece: leaving it is an illegal move." }
+        - { texte: "Take a piece from another board.", pourquoi: "You don't help yourself elsewhere: pause the clock and ask the arbiter." }

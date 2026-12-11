@@ -6824,6 +6824,29 @@ parties-nulles.items.6;Combien de points rapporte une partie nulle ?
 parties-nulles.items.6.explication;Une victoire rapporte 1 point, une défaite 0, une nulle un demi-point à chaque joueur.
 parties-nulles.items.7;Un joueur abandonne, mais son adversaire n'a plus que son roi. Quel est le résultat ?
 parties-nulles.items.7.explication;Un roi seul ne peut jamais mater : même si l'autre abandonne, la partie est nulle.
+pendule.consigne;Imagine une partie de tournoi, avec une pendule. Lis la question, puis touche la réponse.
+pendule.question;{texte}
+pendule.indice;D'abord le coup sur l'échiquier, puis la pendule, avec la même main.
+pendule.exemple;Exemple : tu joues ton cavalier de la main droite, puis tu appuies sur la pendule de la main droite. Ton temps s'arrête, celui de l'adversaire démarre.
+pendule.demonstration;{explication}
+pendule.bravo;Oui ! {explication}
+pendule.idee;La pendule a deux cadrans : un seul tourne à la fois. On joue, puis on appuie, avec la même main. Temps écoulé : partie perdue, sauf si l'adversaire ne peut plus mater, alors c'est nulle.
+pendule.items.0;Une pendule d'échecs a deux cadrans. Combien tournent en même temps ?
+pendule.items.0.explication;Les deux cadrans sont reliés : un seul tourne à la fois, celui du joueur qui réfléchit.
+pendule.items.1;Dans quel ordre fait-on les choses ?
+pendule.items.1.explication;On joue d'abord sur l'échiquier, puis on appuie : c'est ce qui complète le coup.
+pendule.items.2;Tu as joué ton coup de la main gauche. Avec quelle main appuies-tu sur la pendule ?
+pendule.items.2.explication;On appuie sur la pendule avec la même main que celle qui a joué le coup.
+pendule.items.3;Au début de la partie, quel cadran démarre ?
+pendule.items.3.explication;À l'heure du début, on démarre la pendule des Blancs : ce sont eux qui jouent le premier coup.
+pendule.items.4;Que peut-on faire avec la pendule ?
+pendule.items.4.explication;Il est interdit de taper fort sur la pendule, de la soulever ou de la renverser.
+pendule.items.5;Ton temps est écoulé. Ton adversaire a encore un roi et une dame. Quel est le résultat ?
+pendule.items.5.explication;Temps écoulé : la partie est perdue, car l'adversaire, avec sa dame, pourrait encore mater.
+pendule.items.6;Ton temps est écoulé, mais ton adversaire n'a plus que son roi. Quel est le résultat ?
+pendule.items.6.explication;Un roi seul ne peut jamais mater : même avec le temps écoulé, la partie est nulle.
+pendule.items.7;Tu promeus un pion en dame, mais il n'y a pas de dame à côté de l'échiquier. Que fais-tu ?
+pendule.items.7.explication;On peut arrêter la pendule seulement pour demander l'aide de l'arbitre, par exemple s'il manque la pièce de la promotion.
 pion-tour.consigne;Pion sur la colonne a ou h : regarde d’abord si le roi noir peut atteindre le coin devant le pion.
 pion-tour.question;{texte}
 pion-tour.indice;Roi noir dans le coin devant le pion tour : c’est nulle. Le roi blanc doit l’empêcher d’y entrer, ou le roi noir doit y courir.
@@ -6843,6 +6866,33 @@ pion-tour.items.4;Roi blanc en b7, pion blanc en a5, roi noir en d6. Aux Noirs. 
 pion-tour.items.4.explication;Le roi blanc en b7 interdit le coin a8 au roi noir. Calculé : roi blanc en b7 et pion en a5 ou a6, les Blancs gagnent toujours, si le pion n’est pas pris tout de suite.
 pion-tour.items.5;Roi blanc en f5, pion blanc en h5, roi noir en h8. Aux Blancs. Quel est le résultat ?
 pion-tour.items.5.explication;Même idée sur la colonne h : le roi noir est dans le coin devant le pion. Calculé : aucun coup blanc ne gagne.
+coups-illegaux.consigne;Imagine une partie de tournoi, avec un arbitre. Lis la question, puis touche la réponse.
+coups-illegaux.question;{texte}
+coups-illegaux.indice;Premier coup illégal : deux minutes pour l'adversaire. Deuxième : partie perdue, si l'adversaire peut encore mater.
+coups-illegaux.exemple;Exemple : Tom laisse son roi en échec et appuie sur la pendule. L'arbitre remet la position d'avant et donne deux minutes de plus à l'adversaire de Tom.
+coups-illegaux.demonstration;{explication}
+coups-illegaux.bravo;Oui ! {explication}
+coups-illegaux.idee;Un coup illégal compte une fois la pendule appuyée. On revient à la position d'avant. Premier coup illégal : deux minutes de plus pour l'adversaire. Deuxième : partie perdue.
+coups-illegaux.items.0;À quel moment un coup illégal compte-t-il vraiment ?
+coups-illegaux.items.0.explication;Un coup illégal est complété quand le joueur appuie sur sa pendule.
+coups-illegaux.items.1;Un coup illégal est découvert. Que fait-on de la position ?
+coups-illegaux.items.1.explication;On remet la position d'avant le coup illégal, puis la partie continue de là.
+coups-illegaux.items.2;Ton coup illégal avec le roi est annulé. Quelle pièce dois-tu jouer à la place ?
+coups-illegaux.items.2.explication;Pour le coup qui remplace, la règle de la pièce touchée vaut : tu dois jouer le roi, s'il peut bouger.
+coups-illegaux.items.3;C'est le premier coup illégal de Léa. Quelle est la sanction ?
+coups-illegaux.items.3.explication;Au premier coup illégal, l'arbitre donne deux minutes de plus à l'adversaire.
+coups-illegaux.items.4;Léa fait un deuxième coup illégal. Son adversaire a encore une tour. Quelle est la sanction ?
+coups-illegaux.items.4.explication;Au deuxième coup illégal du même joueur, la partie est perdue, si l'adversaire peut encore mater.
+coups-illegaux.items.5;Deuxième coup illégal, mais l'adversaire n'a plus que son roi. Quel est le résultat ?
+coups-illegaux.items.5.explication;Un roi seul ne peut pas mater : la partie est nulle, même après un deuxième coup illégal.
+coups-illegaux.items.6;Un joueur appuie sur la pendule sans avoir joué de coup. Comment est-ce compté ?
+coups-illegaux.items.6.explication;Appuyer sur la pendule sans jouer est compté et puni comme un coup illégal.
+coups-illegaux.items.7;Un joueur roque avec les deux mains, puis appuie sur la pendule. Comment est-ce compté ?
+coups-illegaux.items.7.explication;Jouer un coup avec les deux mains, même un roque, est puni comme un coup illégal.
+coups-illegaux.items.8;Un joueur pousse son pion au bout, appuie sur la pendule, mais n'a pas mis de pièce. Que devient le pion ?
+coups-illegaux.items.8.explication;Ce coup est illégal ; le pion est remplacé par une dame de sa couleur.
+coups-illegaux.items.9;En partie rapide, combien de temps reçoit l'adversaire au premier coup illégal ?
+coups-illegaux.items.9.explication;En partie rapide, la sanction est d'une minute au lieu de deux.
 mauvais-fou.consigne;Regarde la couleur de la case de promotion du pion, puis celle des cases de ton fou.
 mauvais-fou.question;{texte}
 mauvais-fou.indice;a8 est une case blanche, h8 une case noire. Un fou reste toujours sur des cases de la même couleur.
@@ -6862,6 +6912,31 @@ mauvais-fou.items.4;Pion blanc sur la colonne h, roi noir dans le coin h8. Avec 
 mauvais-fou.items.4.explication;h8 est une case noire. Un fou de cases blanches ne l’attaque jamais : c’est le mauvais fou pour le pion h. (Calculé sur la colonne a ; la colonne h en est le reflet, avec les couleurs inversées.)
 mauvais-fou.items.5;Pourquoi dit-on « le mauvais fou » ?
 mauvais-fou.items.5.explication;Un fou reste toujours sur sa couleur. S’il n’a pas celle de la case de promotion, il ne peut ni la garder ni chasser le roi noir qui s’y installe.
+tournoi.consigne;Imagine un tournoi officiel. Lis la question, puis touche la réponse.
+tournoi.question;{texte}
+tournoi.indice;Temps de base + 60 fois l'incrément. 10 minutes ou moins : blitz. Plus de 10 et moins de 60 : rapide.
+tournoi.exemple;Exemple : 3 minutes + 2 secondes par coup. 60 fois 2 secondes, c'est 2 minutes ; 3 + 2 = 5 minutes : c'est du blitz.
+tournoi.demonstration;{explication}
+tournoi.bravo;Oui ! {explication}
+tournoi.idee;Blitz : 10 minutes ou moins par joueur. Rapide : plus de 10 et moins de 60. Avec un incrément, on ajoute 60 fois l'incrément au temps de base. En tournoi : ni téléphone, ni notes, ni conseils.
+tournoi.items.0;Chaque joueur a 5 minutes pour toute la partie. Quelle cadence est-ce ?
+tournoi.items.0.explication;10 minutes ou moins par joueur, c'est du blitz : 5 minutes en fait partie.
+tournoi.items.1;Chaque joueur a 25 minutes pour toute la partie. Quelle cadence est-ce ?
+tournoi.items.1.explication;Plus de 10 minutes et moins de 60 par joueur : c'est une partie rapide.
+tournoi.items.2;Chaque joueur a 90 minutes. Quelle cadence est-ce ?
+tournoi.items.2.explication;Le rapide s'arrête avant 60 minutes : avec 90 minutes, ce n'est ni du rapide ni du blitz.
+tournoi.items.3;Cadence : 3 minutes + 2 secondes par coup. Quelle cadence est-ce ?
+tournoi.items.3.explication;60 fois 2 secondes, c'est 2 minutes. 3 + 2 = 5 minutes : 10 ou moins, c'est du blitz.
+tournoi.items.4;Cadence : 10 minutes + 5 secondes par coup. Quelle cadence est-ce ?
+tournoi.items.4.explication;60 fois 5 secondes, c'est 5 minutes. 10 + 5 = 15 minutes : plus de 10, c'est du rapide.
+tournoi.items.5;En partie rapide, doit-on noter ses coups sur la feuille de partie ?
+tournoi.items.5.explication;En partie rapide, les joueurs n'ont pas besoin de noter les coups.
+tournoi.items.6;Pendant sa partie, Hugo garde son téléphone dans sa poche. Que risque-t-il ?
+tournoi.items.6.explication;Un appareil électronique sur soi pendant la partie fait perdre la partie, sauf règle plus douce du tournoi.
+tournoi.items.7;Pendant la partie, Hugo peut-il lire ses notes d'ouvertures ?
+tournoi.items.7.explication;Pendant la partie, il est interdit d'utiliser des notes, des sources d'information ou des conseils.
+tournoi.items.8;Quand faut-il proposer une partie nulle ?
+tournoi.items.8.explication;On propose la nulle après avoir joué son coup et avant d'appuyer sur la pendule.
 cinquante-coups.consigne;Compte les coups depuis la dernière prise ou le dernier coup de pion.
 cinquante-coups.question;{texte}
 cinquante-coups.indice;Une prise ou un coup de pion remet le compte à zéro. Il faut 50 coups de chaque joueur, pas 50 coups en tout.

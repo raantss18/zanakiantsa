@@ -1,0 +1,143 @@
+id: tournoi
+titre: "En tournoi : cadences et bonne conduite"
+niveau: Terminale
+prerequis: [coups-illegaux]
+# Règles FIDE (1er janvier 2023), lues le 2026-12-11 : annexe A.1, partie rapide = plus de 10 et moins de 60 minutes
+# par joueur, ou temps de base + 60 fois l'incrément dans ces bornes ; A.2, en rapide on n'est pas obligé de noter les
+# coups ; annexe B.1, blitz = 10 minutes ou moins, même calcul avec l'incrément ; 9.1.2.1, proposer nulle après avoir
+# joué et avant d'appuyer sur la pendule ; 11.3.1, ni notes ni conseils ; 11.3.2.2, appareil électronique sur soi :
+# partie perdue (le règlement d'un tournoi peut prévoir moins sévère, dit dans la leçon) ; 11.5, interdit de déranger
+# l'adversaire, y compris par des propositions de nulle déraisonnables. « Partie longue » : mot usuel, non défini par
+# les Lois ; la leçon dit seulement « ni rapide ni blitz ».
+programme: { source: fide, texte: "B.1 : A 'blitz' game is one where all the moves must be completed in a fixed time of 10 minutes or less for each player; or the allotted time plus 60 times any increment is 10 minutes or less for each player." }
+activite: quiz
+parametres: {}
+idee: "Blitz : 10 minutes ou moins par joueur. Rapide : plus de 10 et moins de 60. Avec un incrément, on ajoute 60 fois l'incrément au temps de base. En tournoi : ni téléphone, ni notes, ni conseils."
+phrases:
+  consigne: "Imagine un tournoi officiel. Lis la question, puis touche la réponse."
+  question: "{texte}"
+  indice: "Temps de base + 60 fois l'incrément. 10 minutes ou moins : blitz. Plus de 10 et moins de 60 : rapide."
+  exemple: "Exemple : 3 minutes + 2 secondes par coup. 60 fois 2 secondes, c'est 2 minutes ; 3 + 2 = 5 minutes : c'est du blitz."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "Chaque joueur a 5 minutes pour toute la partie. Quelle cadence est-ce ?"
+    nom: "Du blitz."
+    explication: "10 minutes ou moins par joueur, c'est du blitz : 5 minutes en fait partie."
+    pieges:
+      - { texte: "Du rapide.", pourquoi: "Le rapide commence au-delà de 10 minutes. 5 minutes, c'est du blitz." }
+      - { texte: "Ni l'un ni l'autre.", pourquoi: "Si : 10 minutes ou moins, c'est du blitz." }
+  - texte: "Chaque joueur a 25 minutes pour toute la partie. Quelle cadence est-ce ?"
+    nom: "Du rapide."
+    explication: "Plus de 10 minutes et moins de 60 par joueur : c'est une partie rapide."
+    pieges:
+      - { texte: "Du blitz.", pourquoi: "Le blitz s'arrête à 10 minutes. 25 minutes, c'est du rapide." }
+      - { texte: "Ni l'un ni l'autre.", pourquoi: "25 est entre 10 et 60 : c'est du rapide." }
+  - texte: "Chaque joueur a 90 minutes. Quelle cadence est-ce ?"
+    nom: "Ni rapide ni blitz : une partie plus longue."
+    explication: "Le rapide s'arrête avant 60 minutes : avec 90 minutes, ce n'est ni du rapide ni du blitz."
+    pieges:
+      - { texte: "Du rapide.", pourquoi: "Le rapide, c'est moins de 60 minutes. 90, c'est plus." }
+      - { texte: "Du blitz.", pourquoi: "Le blitz, c'est 10 minutes ou moins." }
+  - texte: "Cadence : 3 minutes + 2 secondes par coup. Quelle cadence est-ce ?"
+    nom: "Du blitz."
+    explication: "60 fois 2 secondes, c'est 2 minutes. 3 + 2 = 5 minutes : 10 ou moins, c'est du blitz."
+    pieges:
+      - { texte: "Du rapide.", pourquoi: "Le calcul donne 5 minutes, pas plus de 10 : c'est du blitz." }
+      - { texte: "On ne peut pas savoir.", pourquoi: "Si : on ajoute 60 fois l'incrément au temps de base, ici 3 + 2 = 5 minutes." }
+  - texte: "Cadence : 10 minutes + 5 secondes par coup. Quelle cadence est-ce ?"
+    nom: "Du rapide."
+    explication: "60 fois 5 secondes, c'est 5 minutes. 10 + 5 = 15 minutes : plus de 10, c'est du rapide."
+    pieges:
+      - { texte: "Du blitz.", pourquoi: "Avec l'incrément, le calcul donne 15 minutes : plus de 10, donc du rapide." }
+      - { texte: "Ni l'un ni l'autre.", pourquoi: "15 minutes est entre 10 et 60 : c'est du rapide." }
+  - texte: "En partie rapide, doit-on noter ses coups sur la feuille de partie ?"
+    nom: "Non, ce n'est pas obligatoire."
+    explication: "En partie rapide, les joueurs n'ont pas besoin de noter les coups."
+    pieges:
+      - { texte: "Oui, tous les coups.", pourquoi: "C'est obligatoire dans les parties longues, pas en rapide." }
+      - { texte: "Seulement les échecs au roi.", pourquoi: "En rapide, on n'est obligé de noter aucun coup." }
+  - texte: "Pendant sa partie, Hugo garde son téléphone dans sa poche. Que risque-t-il ?"
+    nom: "De perdre la partie."
+    explication: "Un appareil électronique sur soi pendant la partie fait perdre la partie, sauf règle plus douce du tournoi."
+    pieges:
+      - { texte: "Rien, s'il ne s'en sert pas.", pourquoi: "Non : l'avoir sur soi suffit pour perdre la partie." }
+      - { texte: "Deux minutes de moins.", pourquoi: "Les deux minutes, c'est pour un coup illégal. Le téléphone sur soi fait perdre la partie." }
+  - texte: "Pendant la partie, Hugo peut-il lire ses notes d'ouvertures ?"
+    nom: "Non, c'est interdit."
+    explication: "Pendant la partie, il est interdit d'utiliser des notes, des sources d'information ou des conseils."
+    pieges:
+      - { texte: "Oui, si elles sont écrites à la main.", pourquoi: "Aucune note n'est permise, même écrite à la main." }
+      - { texte: "Oui, pendant le temps de l'adversaire.", pourquoi: "Non : c'est interdit pendant toute la partie." }
+  - texte: "Quand faut-il proposer une partie nulle ?"
+    nom: "Après avoir joué, avant d'appuyer sur la pendule."
+    explication: "On propose la nulle après avoir joué son coup et avant d'appuyer sur la pendule."
+    pieges:
+      - { texte: "Pendant que l'adversaire réfléchit.", pourquoi: "Cela le dérange : on propose après son propre coup, avant d'appuyer." }
+      - { texte: "Tous les deux coups, pour insister.", pourquoi: "Des propositions de nulle sans raison dérangent l'adversaire : c'est interdit." }
+
+en:
+  titre: "In a tournament: time controls and good conduct"
+  idee: "Blitz: 10 minutes or less per player. Rapid: more than 10 and less than 60. With an increment, add 60 times the increment to the base time. In a tournament: no phone, no notes, no advice."
+  phrases:
+    consigne: "Imagine an official tournament. Read the question, then touch the answer."
+    question: "{texte}"
+    indice: "Base time + 60 times the increment. 10 minutes or less: blitz. More than 10 and less than 60: rapid."
+    exemple: "Example: 3 minutes + 2 seconds per move. 60 times 2 seconds is 2 minutes; 3 + 2 = 5 minutes: it is blitz."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "Each player has 5 minutes for the whole game. What time control is it?"
+      nom: "Blitz."
+      explication: "10 minutes or less per player is blitz: 5 minutes is blitz."
+      pieges:
+        - { texte: "Rapid.", pourquoi: "Rapid starts above 10 minutes. 5 minutes is blitz." }
+        - { texte: "Neither.", pourquoi: "It is: 10 minutes or less is blitz." }
+    - texte: "Each player has 25 minutes for the whole game. What time control is it?"
+      nom: "Rapid."
+      explication: "More than 10 and less than 60 minutes per player: it is a rapid game."
+      pieges:
+        - { texte: "Blitz.", pourquoi: "Blitz stops at 10 minutes. 25 minutes is rapid." }
+        - { texte: "Neither.", pourquoi: "25 is between 10 and 60: it is rapid." }
+    - texte: "Each player has 90 minutes. What time control is it?"
+      nom: "Neither rapid nor blitz: a longer game."
+      explication: "Rapid stops below 60 minutes: with 90 minutes, it is neither rapid nor blitz."
+      pieges:
+        - { texte: "Rapid.", pourquoi: "Rapid is less than 60 minutes. 90 is more." }
+        - { texte: "Blitz.", pourquoi: "Blitz is 10 minutes or less." }
+    - texte: "Time control: 3 minutes + 2 seconds per move. What is it?"
+      nom: "Blitz."
+      explication: "60 times 2 seconds is 2 minutes. 3 + 2 = 5 minutes: 10 or less is blitz."
+      pieges:
+        - { texte: "Rapid.", pourquoi: "The sum is 5 minutes, not more than 10: it is blitz." }
+        - { texte: "You can't tell.", pourquoi: "You can: add 60 times the increment to the base time, here 3 + 2 = 5 minutes." }
+    - texte: "Time control: 10 minutes + 5 seconds per move. What is it?"
+      nom: "Rapid."
+      explication: "60 times 5 seconds is 5 minutes. 10 + 5 = 15 minutes: more than 10 is rapid."
+      pieges:
+        - { texte: "Blitz.", pourquoi: "With the increment, the sum is 15 minutes: more than 10, so rapid." }
+        - { texte: "Neither.", pourquoi: "15 minutes is between 10 and 60: it is rapid." }
+    - texte: "In a rapid game, must you write your moves on the scoresheet?"
+      nom: "No, it is not required."
+      explication: "In rapid chess, players do not need to record the moves."
+      pieges:
+        - { texte: "Yes, every move.", pourquoi: "It is required in long games, not in rapid." }
+        - { texte: "Only the checks.", pourquoi: "In rapid, you don't have to record any move." }
+    - texte: "During his game, Hugo keeps his phone in his pocket. What does he risk?"
+      nom: "Losing the game."
+      explication: "Having an electronic device on you during the game loses the game, unless the tournament has a milder rule."
+      pieges:
+        - { texte: "Nothing, if he doesn't use it.", pourquoi: "No: just having it on you is enough to lose the game." }
+        - { texte: "Two minutes less.", pourquoi: "Two minutes is for an illegal move. A phone on you loses the game." }
+    - texte: "During the game, may Hugo read his opening notes?"
+      nom: "No, it is forbidden."
+      explication: "During the game, using notes, sources of information or advice is forbidden."
+      pieges:
+        - { texte: "Yes, if they are handwritten.", pourquoi: "No notes are allowed, even handwritten ones." }
+        - { texte: "Yes, during the opponent's time.", pourquoi: "No: it is forbidden for the whole game." }
+    - texte: "When should you offer a draw?"
+      nom: "After moving, before pressing the clock."
+      explication: "You offer a draw after making your move and before pressing the clock."
+      pieges:
+        - { texte: "While the opponent is thinking.", pourquoi: "That disturbs them: offer after your own move, before pressing." }
+        - { texte: "Every other move, to insist.", pourquoi: "Unreasonable draw offers disturb the opponent: that is forbidden." }

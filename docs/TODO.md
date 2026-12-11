@@ -30,7 +30,12 @@
 - ❓ Dessin : des quiz sur les couleurs (mélanges, couleurs chaudes et froides, complémentaires) sont possibles, mais le
   domaine s'ouvre directement sur la planche à dessin (ADR 0065) : il faudrait une carte « Les couleurs » dans son
   accueil. À décider par Antsa.
-- ⏳ Suivants possibles : « Échecs » n'a qu'une leçon en 2de, 1re, terminale.
+- ✅ Échecs au lycée (ADR 0125, 2026-12-11) : « La pendule d'échecs » (2de), « Coup illégal : que se passe-t-il ? »
+  (1re), « En tournoi : cadences et bonne conduite » (terminale), d'après les Règles FIDE. 542 tests ; leçon de la
+  pendule vérifiée sur l'émulateur (cours, question, démonstration) ; pas encore publié, ⏳ tablettes, ⏳ relecture par
+  un arbitre de club.
+- ⏳ Suivants possibles : musique en 3e (droit d'auteur, bloqué : Légifrance illisible d'ici) ; d'autres domaines à
+  regarder classe par classe.
 
 ## 🔄 2026-12-06 — Interface : corps humain plus réaliste, modernisation, convivialité pédagogique (demande d'Antsa)
 
