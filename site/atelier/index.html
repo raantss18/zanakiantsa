@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atelier des tracés — Zanak'i Antsa</title>
+<style>
+  :root { --ink: #1b211d; --bg: #fdf8ee; --card: #fff; --line: #c9c2b4; --go: #1e7a34; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 900px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  p { margin: 4px 0 12px; line-height: 1.4; }
+  #feuille { width: 100%; aspect-ratio: 4 / 3; background: var(--card); border: 3px solid var(--ink); border-radius: 16px; touch-action: none; display: block; cursor: crosshair; }
+  .barre { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+  button, input { font: inherit; min-height: 48px; border-radius: 12px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 0 14px; }
+  button { cursor: pointer; font-weight: 600; }
+  button[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset: 2px; }
+  button.couleur { width: 48px; padding: 0; }
+  button.principal { background: var(--go); color: #fff; border-color: var(--go); }
+  button:disabled { opacity: .45; cursor: default; }
+  label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; flex: 1 1 200px; }
+  #poids { font-weight: 600; }
+  #poids.trop { color: #b00020; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Atelier des tracés</h1>
+  <p>Dessine le cours à la main, comme dans une vidéo. L'app Zanak'i Antsa retracera ton dessin trait après trait, dans le même ordre. Un dessin = une idée : un objet de tous les jours, puis la notion en couleur.</p>
+  <canvas id="feuille" width="1600" height="1200" aria-label="Feuille de dessin"></canvas>
+  <div class="barre" id="couleurs" role="group" aria-label="Couleur du crayon"></div>
+  <div class="barre" role="group" aria-label="Outils">
+    <button id="fin" aria-pressed="true">Trait fin</button>
+    <button id="moyen" aria-pressed="false">Trait moyen</button>
+    <button id="gros" aria-pressed="false">Trait épais</button>
+    <button id="annuler" disabled>↶ Annuler le trait</button>
+    <button id="effacer" disabled>Tout effacer</button>
+    <button id="revoir" disabled>▶ Revoir le tracé</button>
+  </div>
+  <div class="barre">
+    <label>Nom de la leçon (donné par Antsa)<input id="lecon" placeholder="par exemple : carres-de-tete" autocomplete="off"></label>
+    <label>Dessiné par<input id="auteur" value="B-Fianarana" autocomplete="off"></label>
+  </div>
+  <div class="barre">
+    <button id="telecharger" class="principal" disabled>⬇ Télécharger le tracé</button>
+    <span id="poids" role="status"></span>
+  </div>
+  <p>Le fichier téléchargé pèse quelques Ko. Envoie-le à Antsa : rien d'autre ne quitte cet appareil.</p>
+</main>
+<script>
+// Même format et même vitesse que l'app (app/lib/core/trace.dart, ADR 0126).
+const L = 1000, RATIO = 0.75, VITESSE = 900, LEVEE = 60, MAX = 60000;
+const COULEURS = [['222222', 'noir'], ['7A7A7A', 'gris'], ['C1121F', 'rouge'], ['1D4FB8', 'bleu'], ['1E7A34', 'vert'], ['E07B00', 'orange']];
+const c = document.getElementById('feuille'), g = c.getContext('2d');
+const $ = (id) => document.getElementById(id);
+let traits = [], couleur = COULEURS[0][0], largeur = 4, enCours = null, rejoue = 0;
+
+for (const [hex, nom] of COULEURS) {
+  const b = document.createElement('button');
+  b.className = 'couleur'; b.style.background = '#' + hex; b.title = nom; b.setAttribute('aria-label', 'Crayon ' + nom);
+  b.setAttribute('aria-pressed', hex === couleur);
+  b.onclick = () => { couleur = hex; for (const o of $('couleurs').children) o.setAttribute('aria-pressed', o === b); };
+  $('couleurs').append(b);
+}
+for (const [id, l] of [['fin', 4], ['moyen', 8], ['gros', 16]]) {
+  $(id).onclick = () => { largeur = l; for (const o of ['fin', 'moyen', 'gros']) $(o).setAttribute('aria-pressed', o === id); };
+}
+
+const point = (e) => {
+  const r = c.getBoundingClientRect();
+  return [Math.min(L, Math.max(0, (e.clientX - r.left) / r.width * L)), Math.min(L * RATIO, Math.max(0, (e.clientY - r.top) / r.height * L * RATIO))];
+};
+const longueur = (p) => { let s = 0; for (let i = 2; i < p.length; i += 2) s += Math.hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1]); return s; };
+
+function dessine(liste) {
+  const k = c.width / L;
+  g.clearRect(0, 0, c.width, c.height);
+  g.lineCap = g.lineJoin = 'round';
+  for (const t of liste) {
+    g.strokeStyle = g.fillStyle = '#' + t.c; g.lineWidth = t.l * k;
+    g.beginPath(); g.moveTo(t.p[0] * k, t.p[1] * k);
+    if (t.p.length === 2) g.lineTo(t.p[0] * k + 0.01, t.p[1] * k);
+    for (let i = 2; i < t.p.length; i += 2) g.lineTo(t.p[i] * k, t.p[i + 1] * k);
+    g.stroke();
+  }
+}
+
+// Ramer-Douglas-Peucker : garde la forme du trait avec bien moins de points.
+function allege(p, tol) {
+  const n = p.length / 2;
+  if (n < 3) return p;
+  const garde = new Uint8Array(n); garde[0] = garde[n - 1] = 1;
+  const pile = [[0, n - 1]];
+  while (pile.length) {
+    const [a, b] = pile.pop();
+    const ax = p[2 * a], ay = p[2 * a + 1], dx = p[2 * b] - ax, dy = p[2 * b + 1] - ay, d2 = dx * dx + dy * dy;
+    let max = 0, im = -1;
+    for (let i = a + 1; i < b; i++) {
+      const px = p[2 * i] - ax, py = p[2 * i + 1] - ay;
+      const u = d2 ? Math.max(0, Math.min(1, (px * dx + py * dy) / d2)) : 0;
+      const d = Math.hypot(px - u * dx, py - u * dy);
+      if (d > max) { max = d; im = i; }
+    }
+    if (max > tol) { garde[im] = 1; pile.push([a, im], [im, b]); }
+  }
+  const out = [];
+  for (let i = 0; i < n; i++) if (garde[i]) out.push(p[2 * i], p[2 * i + 1]);
+  return out;
+}
+
+const fichier = () => JSON.stringify({
+  v: 1, ratio: RATIO, auteur: $('auteur').value.trim() || undefined,
+  traits: traits.map((t) => ({ c: t.c, l: t.l, p: (t.p.length === 2 ? [...t.p, ...t.p] : t.p).map(Math.round) })),
+});
+
+function etat() {
+  const vide = traits.length === 0;
+  for (const id of ['annuler', 'effacer', 'revoir']) $(id).disabled = vide;
+  const n = vide ? 0 : fichier().length;
+  $('poids').textContent = vide ? '' : `${traits.length} traits, ${(n / 1000).toFixed(1)} Ko sur ${MAX / 1000} au plus` + (n > MAX ? ' : trop lourd, simplifie le dessin.' : '');
+  $('poids').className = n > MAX ? 'trop' : '';
+  $('telecharger').disabled = vide || n > MAX || !/^[a-z0-9-]+$/.test($('lecon').value.trim());
+}
+
+c.onpointerdown = (e) => {
+  rejoue++; c.setPointerCapture(e.pointerId);
+  enCours = { c: couleur, l: largeur, p: point(e) };
+  traits.push(enCours); dessine(traits);
+};
+c.onpointermove = (e) => {
+  if (!enCours) return;
+  for (const ev of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) enCours.p.push(...point(ev));
+  dessine(traits);
+};
+c.onpointerup = c.onpointercancel = () => {
+  if (!enCours) return;
+  enCours.p = allege(enCours.p, 1.2); enCours = null; dessine(traits); etat();
+};
+
+$('annuler').onclick = () => { rejoue++; traits.pop(); dessine(traits); etat(); };
+$('effacer').onclick = () => { if (confirm('Effacer tout le dessin ?')) { rejoue++; traits = []; dessine(traits); etat(); } };
+$('lecon').oninput = $('auteur').oninput = etat;
+
+$('revoir').onclick = () => {
+  const moi = ++rejoue, total = traits.reduce((s, t) => s + longueur(t.p) + LEVEE, 0);
+  const duree = Math.min(20000, Math.max(3000, total / VITESSE * 1000)), debut = performance.now();
+  const image = (now) => {
+    if (moi !== rejoue) return;
+    const a = Math.min(1, (now - debut) / duree);
+    let reste = a * total; const vus = [];
+    for (const t of traits) {
+      if (reste <= 0) break;
+      const p = [t.p[0], t.p[1]]; let l = reste;
+      for (let i = 2; i < t.p.length && l > 0; i += 2) {
+        const d = Math.hypot(t.p[i] - t.p[i - 2], t.p[i + 1] - t.p[i - 1]);
+        if (d <= l) { p.push(t.p[i], t.p[i + 1]); l -= d; }
+        else { const f = l / d; p.push(t.p[i - 2] + (t.p[i] - t.p[i - 2]) * f, t.p[i - 1] + (t.p[i + 1] - t.p[i - 1]) * f); l = 0; }
+      }
+      vus.push({ c: t.c, l: t.l, p }); reste -= longueur(t.p) + LEVEE;
+    }
+    dessine(vus);
+    if (a < 1) requestAnimationFrame(image);
+  };
+  requestAnimationFrame(image);
+};
+
+$('telecharger').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([fichier()], { type: 'application/json' }));
+  a.download = $('lecon').value.trim() + '.trace.json';
+  a.click(); URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

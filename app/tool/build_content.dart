@@ -6,6 +6,8 @@ import 'dart:io';
 
 import 'package:yaml/yaml.dart';
 
+import 'package:zanakiantsa/core/trace.dart';
+
 const schemaVersion = 1;
 const activities = {
   'denombrer': {'min', 'max', 'objet'},
@@ -372,6 +374,19 @@ Map<String, dynamic> buildTheme(Directory dir) {
       final idee = s['idee'];
       if (idee is! String || idee.length > 220) fail(where, 'idee : une chaîne de 220 caractères au plus');
       checkPhrase('$where/idee', idee as String? ?? '');
+    }
+    // Tracé rejoué (ADR 0126) : `<id>.trace.json` à côté de la leçon, léger, vérifié ici, puis rangé dans la leçon.
+    final traceFile = File(f.path.replaceAll(RegExp(r'\.yaml$'), '.trace.json'));
+    if (traceFile.existsSync()) {
+      final text = traceFile.readAsStringSync();
+      if (text.length > traceMaxBytes) fail(where, 'tracé : ${text.length} octets, $traceMaxBytes au plus');
+      try {
+        final j = Map<String, dynamic>.from(jsonDecode(text) as Map);
+        Trace.fromJson(j);
+        s['trace'] = j;
+      } on FormatException catch (e) {
+        fail(where, e.message);
+      }
     }
     checkEnglish(where, s);
     skills[s['id'] as String] = s;

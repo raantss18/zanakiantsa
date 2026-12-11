@@ -10,6 +10,7 @@ import '../core/fractions.dart';
 import '../core/piano.dart';
 import '../l10n/l10n.dart';
 import '../core/progress.dart';
+import '../core/trace.dart';
 
 /// Les mots d'univers dont une phrase a besoin : l'objet compté et le contenant.
 class Words {
@@ -69,6 +70,7 @@ class Skill {
         phrases = Map<String, String>.from(j['phrases'] as Map),
         items = [for (final i in j['items'] as List? ?? const []) Item(Map<String, dynamic>.from(i as Map))],
         idea = j['idee'] as String?,
+        trace = j['trace'] == null ? null : Trace.fromJson(Map<String, dynamic>.from(j['trace'] as Map)),
         localWords = j['mots'] as List?,
         studied = j['langue'] as String? ?? (Map<String, dynamic>.from(j['parametres'] as Map))['langue'] as String?,
         variants = [for (final v in j['variantes'] as List? ?? const []) v as String];
@@ -85,6 +87,9 @@ class Skill {
 
   /// L'idée en 2–3 phrases, présentée avant l'exemple résolu à la découverte de la compétence (ADR 0029).
   final String? idea;
+
+  /// Dessin fait à la main, retracé par l'app pendant que l'idée est dite (ADR 0126).
+  final Trace? trace;
 
   final String id, title, level, activity;
   final List<String> prerequisites;

@@ -13,9 +13,14 @@ proposer ce genre de dessin à chaque leçon, dans tous les domaines ; citer B-F
   chimiques, cylindre et calotte sphérique, philosophes, carrés de tête, récurrence, cercle et ellipse.
 - ✅ Poids mesuré : une image clé en WebP 18 à 36 Ko ; une vidéo de 16 s sans son recompressée en AV1 71 Ko (875 Ko
   à l'origine).
-- ❓ À décider par Antsa : la forme dans l'app (images clés, vidéo recompressée, ou tracés rejoués), qui dessine pour
-  les autres leçons, le lien de la page Facebook (introuvable d'ici), la musique.
-- ⏳ Ensuite : ADR, tranche verticale sur une leçon, mention du collaborateur dans l'app et sur le site.
+- ✅ Choix d'Antsa : tracés rejoués (ADR 0126). Fait le 2026-12-11 : format `<id>.trace.json`, lecteur dans le cours
+  (le dessin se trace pendant l'idée, « Dessin : auteur » dessous), page `site/atelier/` pour dessiner et télécharger
+  le tracé. 549 tests (7 nouveaux) ; essai de bout en bout sur l'émulateur avec un tracé d'essai (retiré ensuite) ;
+  pas encore poussé ni publié, ⏳ tablettes, ⏳ paysage.
+- ❓ Encore à décider par Antsa : qui dessine les 518 leçons, lien et nom exact de la page Facebook, musique, sujets
+  sensibles réservés au collège.
+- ⏳ Ensuite : premier vrai dessin de B-Fianarana sur une leçon ; mention du collaborateur dans l'app (page « À
+  propos ») et sur le site ; scénario de dessin proposé pour chaque leçon.
 
 ## 🔄 2026-12-10 — Enrichir d'autres domaines (demande d'Antsa) — 1.3.5 publiée (build 2051) le 2026-12-11
 

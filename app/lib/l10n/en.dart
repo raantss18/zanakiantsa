@@ -342,6 +342,8 @@ const en = <String, String>{
   'Oui, supprimer': 'Yes, delete',
   'Mes programmes': 'My programs',
   'Mes programmes enregistrés': 'My saved programs',
+  'Dessin du cours. Touche pour le revoir.': 'Lesson drawing. Touch to watch it again.',
+  'Dessin : {auteur}': 'Drawing: {auteur}',
   'Pas encore de programme enregistré. Écris-en un, ou ouvre une idée ci-dessous.': 'No saved program yet. Write one, or open an idea below.',
   'Des idées pour commencer': 'Ideas to get started',
   'Ouvre une idée, regarde ce qu\'elle fait, puis change un nombre ou un bloc pour inventer la tienne.': 'Open an idea, watch what it does, then change a number or a block to invent your own.',

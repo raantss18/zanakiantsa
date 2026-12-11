@@ -36,6 +36,7 @@ import 'celebrate.dart';
 import 'adaptive.dart';
 import 'narrator.dart';
 import 'theme.dart';
+import 'trace_view.dart';
 import 'universe.dart';
 
 /// Gère une question : essais, aide qui monte, démonstration ou indice final, retour, journal (ADR 0006–0008), et ce
@@ -156,14 +157,25 @@ class Attempt extends ChangeNotifier {
         challenge: challenge,
       ));
 
+  /// Vrai pendant que le dessin du cours se trace à la place de l'activité (ADR 0126).
+  bool showTrace = false;
+
   /// L'idée (si le contenu en a une), puis la démonstration jouée par l'activité, puis « J'ai compris ».
   Future<void> _runExample() async {
     await Future<void>.delayed(const Duration(milliseconds: 500));
     final idea = skill.idea == null ? null : fill(skill.idea!, question, words, vars: skill.vars(question));
     if (idea != null) {
       helpText = idea;
+      // Le dessin fait à la main se trace pendant que l'idée est dite ; on lui laisse le temps de finir (ADR 0126).
+      showTrace = skill.trace != null;
       notifyListeners();
+      final watch = Stopwatch()..start();
       await _sayAndRead(idea);
+      if (showTrace) {
+        final left = skill.trace!.duration + const Duration(milliseconds: 1500) - watch.elapsed;
+        if (left > Duration.zero) await Future<void>.delayed(left);
+        showTrace = false;
+      }
     }
     demonstrate = true;
     helpText = phrase('demonstration');
@@ -929,7 +941,7 @@ class _SessionPageState extends State<SessionPage> {
                         // « J'ai compris » en bas (pas de chevauchement).
                         top: top,
                         bottom: a.example && !side ? 104 : 0,
-                        child: ScaledActivity(scale: scale, child: ActivityRoom(height: room, child: switch (a.skill.activity) {
+                        child: a.showTrace ? TraceView(trace: a.skill.trace!) : ScaledActivity(scale: scale, child: ActivityRoom(height: room, child: switch (a.skill.activity) {
                           'denombrer' => CountActivity(key: ObjectKey(a), attempt: a),
                           'composer' => ComposeActivity(key: ObjectKey(a), attempt: a),
                           'choisir' => ChooseActivity(key: ObjectKey(a), attempt: a),
