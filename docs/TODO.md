@@ -16,12 +16,12 @@ proposer ce genre de dessin à chaque leçon, dans tous les domaines ; citer B-F
 - ✅ Choix d'Antsa : tracés rejoués (ADR 0126). Fait le 2026-12-11 : format `<id>.trace.json`, lecteur dans le cours
   (le dessin se trace pendant l'idée, « Dessin : auteur » dessous), page `site/atelier/` pour dessiner et télécharger
   le tracé. 549 tests (7 nouveaux) ; essai de bout en bout sur l'émulateur avec un tracé d'essai (retiré ensuite) ;
-  pas encore poussé ni publié, ⏳ tablettes, ⏳ paysage.
+  publié en 1.3.6, page atelier en ligne, ⏳ tablettes, ⏳ paysage.
 - ✅ Choix d'Antsa : l'app anime ses propres dessins sur tous les cours (ADR 0127, 2026-12-11). 499 leçons sur 512 ont
   une à trois images qui se tracent (contour au crayon, puis couleur) pendant l'idée du cours. Sans dessin : 7 leçons
   d'anglais sans « idee » (animals, body, colours, family, feelings, numbers, toys), dessin-libre, et 5 leçons sans
   image qui convienne (madagascar-symboles, organes-corps, regimes-totalitaires, radioactivite, systeme-nerveux).
-  555 tests ; « Les étapes de la vie » vérifiée sur l'émulateur ; pas encore publié, ⏳ tablettes, ⏳ paysage,
+  555 tests ; « Les étapes de la vie » vérifiée sur l'émulateur ; publié en 1.3.6 (build 2052) le 2026-12-11, ⏳ tablettes, ⏳ paysage,
   ⏳ relire les choix d'images (plusieurs leçons abstraites n'ont qu'une image générique : loupe, puzzle, livre).
 - ❓ Encore à décider par Antsa : lien et nom exact de la page Facebook de B-Fianarana, musique, sujets sensibles
   réservés au collège.
