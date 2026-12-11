@@ -35,6 +35,7 @@ import '../l10n/l10n.dart';
 import 'celebrate.dart';
 import 'adaptive.dart';
 import 'narrator.dart';
+import 'sketch_view.dart';
 import 'theme.dart';
 import 'trace_view.dart';
 import 'universe.dart';
@@ -167,12 +168,12 @@ class Attempt extends ChangeNotifier {
     if (idea != null) {
       helpText = idea;
       // Le dessin fait à la main se trace pendant que l'idée est dite ; on lui laisse le temps de finir (ADR 0126).
-      showTrace = skill.trace != null;
+      showTrace = skill.trace != null || skill.sketch.isNotEmpty;
       notifyListeners();
       final watch = Stopwatch()..start();
       await _sayAndRead(idea);
       if (showTrace) {
-        final left = skill.trace!.duration + const Duration(milliseconds: 1500) - watch.elapsed;
+        final left = (skill.trace?.duration ?? sketchDuration(skill.sketch.length)) + const Duration(milliseconds: 1500) - watch.elapsed;
         if (left > Duration.zero) await Future<void>.delayed(left);
         showTrace = false;
       }
@@ -941,7 +942,7 @@ class _SessionPageState extends State<SessionPage> {
                         // « J'ai compris » en bas (pas de chevauchement).
                         top: top,
                         bottom: a.example && !side ? 104 : 0,
-                        child: a.showTrace ? TraceView(trace: a.skill.trace!) : ScaledActivity(scale: scale, child: ActivityRoom(height: room, child: switch (a.skill.activity) {
+                        child: a.showTrace ? (a.skill.trace != null ? TraceView(trace: a.skill.trace!) : SketchView(codes: a.skill.sketch)) : ScaledActivity(scale: scale, child: ActivityRoom(height: room, child: switch (a.skill.activity) {
                           'denombrer' => CountActivity(key: ObjectKey(a), attempt: a),
                           'composer' => ComposeActivity(key: ObjectKey(a), attempt: a),
                           'choisir' => ChooseActivity(key: ObjectKey(a), attempt: a),

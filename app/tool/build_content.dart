@@ -375,6 +375,18 @@ Map<String, dynamic> buildTheme(Directory dir) {
       if (idee is! String || idee.length > 220) fail(where, 'idee : une chaîne de 220 caractères au plus');
       checkPhrase('$where/idee', idee as String? ?? '');
     }
+    // Dessins de l'app tracés pendant le cours (ADR 0127) : une à trois images de assets/art, avec une idée à dire.
+    if (s.containsKey('dessin')) {
+      final d = s['dessin'];
+      if (d is! List || d.isEmpty || d.length > 3 || d.any((c) => c is! String)) {
+        fail(where, 'dessin : une à trois images');
+      } else {
+        for (final c in d) {
+          checkArt(where, c as String);
+        }
+        if (s['idee'] == null) fail(where, 'dessin : il faut une « idee » à dire pendant le tracé');
+      }
+    }
     // Tracé rejoué (ADR 0126) : `<id>.trace.json` à côté de la leçon, léger, vérifié ici, puis rangé dans la leçon.
     final traceFile = File(f.path.replaceAll(RegExp(r'\.yaml$'), '.trace.json'));
     if (traceFile.existsSync()) {

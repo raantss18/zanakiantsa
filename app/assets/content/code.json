@@ -95,6 +95,10 @@
         "max": 5
       },
       "idee": "Chaque flèche fait avancer d'une case dans sa direction. Le programme, c'est la liste des flèches dans l'ordre.",
+      "dessin": [
+        "1f916",
+        "1f9ed"
+      ],
       "phrases": {
         "consigne": "Touche les flèches dans l'ordre du chemin, une flèche par case, puis le bouton vert. C'est réussi quand tu arrives sur l'objet.",
         "question": "Écris le chemin pour aller jusqu'à l'objet.",
@@ -135,6 +139,10 @@
         "max": 5
       },
       "idee": "Avancer va tout droit, là où regarde la flèche. Pivoter fait tourner sur place, sans avancer.",
+      "dessin": [
+        "1f916",
+        "1f501"
+      ],
       "phrases": {
         "consigne": "Avancer : une case tout droit, là où regarde la flèche. Pivoter : tourner sur place. Écris le programme, puis touche le bouton vert.",
         "question": "Programme le robot pour aller jusqu'à l'objet.",
@@ -170,6 +178,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Un code dit quoi faire, dans l'ordre. Avancer : on va là où on regarde. Reculer : on va en arrière, sans se retourner. Tourner : on change de direction, sur place.",
+      "dessin": [
+        "1f916",
+        "1f9ed"
+      ],
       "phrases": {
         "consigne": "Écoute le code et fais-le dans ta tête, une instruction après l'autre. Puis touche la réponse.",
         "question": "{texte}",
@@ -516,6 +528,10 @@
         "virages_max": 2
       },
       "idee": "On cherche d'abord le chemin des yeux, en évitant les rochers. Puis on l'écrit bloc par bloc.",
+      "dessin": [
+        "1f916",
+        "1faa8"
+      ],
       "phrases": {
         "consigne": "Touche les blocs dans l'ordre, puis le bouton vert. C'est réussi quand le robot arrive sur l'objet sans passer sur un rocher.",
         "question": "Programme le robot pour aller jusqu'à l'objet sans toucher les rochers.",
@@ -557,6 +573,10 @@
         "rochers": 8
       },
       "idee": "Avant d'écrire, on trace tout le chemin des yeux, en évitant les rochers. Puis on compte les cases de chaque ligne droite : une flèche par case.",
+      "dessin": [
+        "1f916",
+        "1f5fa"
+      ],
       "phrases": {
         "consigne": "Trouve d'abord le chemin avec ton doigt. Puis touche les flèches dans l'ordre, une par case, et le bouton vert. C'est réussi quand tu arrives sur l'objet sans passer sur un rocher.",
         "question": "Prévois tout le chemin jusqu'à l'objet, puis écris-le avec les flèches.",
@@ -599,6 +619,10 @@
         "virages_max": 4
       },
       "idee": "Un long programme se prépare morceau par morceau : une ligne droite, un virage, une ligne droite… Avant chaque virage, regarde où pointe la flèche du robot.",
+      "dessin": [
+        "1f916",
+        "1f3c1"
+      ],
       "phrases": {
         "consigne": "Touche les blocs dans l'ordre, puis le bouton vert. C'est réussi quand le robot arrive sur l'objet sans passer sur un rocher.",
         "question": "Programme le robot pour un long trajet jusqu'à l'objet, sans toucher les rochers.",
@@ -634,6 +658,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Pour trouver une erreur, on suit le programme pas à pas, à la place du robot. Pivoter à droite, c'est un quart de tour du côté de sa main droite à lui, pas forcément de la tienne.",
+      "dessin": [
+        "1f41b",
+        "1f50d"
+      ],
       "phrases": {
         "consigne": "Suis le programme dans ta tête, une instruction après l'autre. Puis touche la réponse.",
         "question": "{texte}",
@@ -1121,6 +1149,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Dans un long programme, cherche le morceau qui revient. On peut l'écrire une seule fois dans « répéter » : « répéter 3 fois [ avancer, pivoter à droite ] » fait ce morceau 3 fois de suite.",
+      "dessin": [
+        "1f501",
+        "1f9e9"
+      ],
       "phrases": {
         "consigne": "Lis le programme et cherche ce qui revient. Puis touche la réponse.",
         "question": "{texte}",
@@ -1402,6 +1434,10 @@
         "mode": "boucle"
       },
       "idee": "Quand le robot doit refaire plusieurs fois la même chose, on ne l'écrit qu'une fois, dans un bloc « répéter » : il refait tout ce qu'il y a dedans, autant de fois que demandé.",
+      "dessin": [
+        "1f501",
+        "1f916"
+      ],
       "phrases": {
         "consigne": "Il y a peu de place : trouve ce qui se répète dans le chemin. Mets ces blocs dans « répéter », règle le nombre de tours, puis touche le bouton vert.",
         "question": "Conduis le robot jusqu'à l'objet avec une boucle.",
@@ -1437,6 +1473,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Pour lire une boucle, on fait les tours un par un : tout ce qui est entre les crochets, puis on recommence. Après le dernier tour seulement, on passe à la suite.",
+      "dessin": [
+        "1f501",
+        "1f916"
+      ],
       "phrases": {
         "consigne": "Fais tourner la boucle dans ta tête, tour par tour, puis touche la réponse.",
         "question": "{texte}",
@@ -1758,6 +1798,10 @@
         "mode": "condition"
       },
       "idee": "Un bloc « si » regarde d'abord : s'il y a un rocher devant, il fait ce qu'il y a dedans ; sinon, il ne fait rien. Dans « répéter jusqu'à l'objet », le robot regarde à chaque pas.",
+      "dessin": [
+        "1f327",
+        "2602"
+      ],
       "phrases": {
         "consigne": "Mets « répéter jusqu'à l'objet ». Dedans : « si rocher devant » avec un virage, puis « avancer ». Touche le bouton vert.",
         "question": "Le robot doit contourner les rochers tout seul. Écris un programme qui regarde devant lui.",
@@ -1793,6 +1837,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Dans Scratch, une variable est une boîte qui a un nom, ici « nombre ». « mettre nombre à 5 » range 5 dedans ; « ajouter 2 à nombre » augmente ce qu'elle contient. Les blocs s'exécutent de haut en bas.",
+      "dessin": [
+        "1f9e9",
+        "1f522"
+      ],
       "phrases": {
         "consigne": "Fais le calcul bloc par bloc, de haut en bas, puis touche la réponse.",
         "question": "{texte}",
@@ -2074,6 +2122,10 @@
         "mode": "compteur"
       },
       "idee": "Un compteur est une petite boîte qui garde un nombre. Il commence à 0. Le bloc « ajouter 1 au compteur » le fait grimper. On peut demander au robot de s'arrêter quand le compteur atteint un nombre.",
+      "dessin": [
+        "1f522",
+        "1f916"
+      ],
       "phrases": {
         "consigne": "Le robot doit s'arrêter sur la gemme au drapeau : toujours la même gemme en comptant depuis la gauche, mais les gemmes ne sont pas aux mêmes endroits. Fais-le compter, puis touche le bouton vert : ton programme est essayé sur trois parcours.",
         "question": "Programme le robot avec un compteur : il doit s'arrêter sur la gemme au drapeau, sur les trois parcours.",
@@ -2109,6 +2161,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Une suite se fabrique avec une règle qu'on refait encore et encore : c'est une boucle. Le bloc dans « répéter » est la règle ; la variable garde le dernier nombre ; le nombre de tours dit jusqu'où on va.",
+      "dessin": [
+        "1f501",
+        "1f522"
+      ],
       "phrases": {
         "consigne": "Trouve la règle, ou fais tourner la boucle tour par tour, puis touche la réponse.",
         "question": "{texte}",
@@ -2388,6 +2444,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Un programme est une suite d’instructions. L’ordinateur les exécute une par une, dans l’ordre, de haut en bas.",
+      "dessin": [
+        "1f916",
+        "1f4dc"
+      ],
       "phrases": {
         "consigne": "Exécute le programme dans ta tête, ligne par ligne, puis touche la réponse.",
         "question": "{texte}",
@@ -2667,6 +2727,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "« répéter 4 fois » exécute les blocs qu’il contient 4 fois de suite. Ensuite seulement, le programme passe à la ligne suivante.",
+      "dessin": [
+        "1f501",
+        "270b"
+      ],
       "phrases": {
         "consigne": "Fais tourner la boucle à la main, tour par tour, puis touche la réponse.",
         "question": "{texte}",
@@ -2946,6 +3010,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "L’entrée, c’est ce que le programme reçoit (la réponse tapée). La sortie, c’est ce qu’il donne (ce que dit le lutin). Entre les deux, il calcule.",
+      "dessin": [
+        "1f4bb",
+        "1f524"
+      ],
       "phrases": {
         "consigne": "Prévois le résultat avant de l’exécuter, puis touche la réponse.",
         "question": "{texte}",
@@ -3226,6 +3294,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Dans une boucle, une variable peut changer à chaque tour. Pour prévoir le résultat, on suit sa valeur tour après tour.",
+      "dessin": [
+        "1f501",
+        "1f522"
+      ],
       "phrases": {
         "consigne": "Suis chaque variable tour après tour, puis touche la réponse.",
         "question": "{texte}",
@@ -3505,6 +3577,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Une variable est une case avec un nom. « mettre x à … » calcule d’abord la valeur de droite, puis la range dans x : l’ancienne valeur est perdue.",
+      "dessin": [
+        "1f381",
+        "1f522"
+      ],
       "phrases": {
         "consigne": "Suis la valeur de chaque variable, ligne par ligne, puis touche la réponse.",
         "question": "{texte}",
@@ -3784,6 +3860,11 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "« si condition alors [ A ] sinon [ B ] » teste la condition une fois : vraie, le programme fait A ; fausse, il fait B. Jamais les deux.",
+      "dessin": [
+        "1f327",
+        "2602",
+        "2600"
+      ],
       "phrases": {
         "consigne": "Teste la condition avec les valeurs du moment, puis choisis la branche.",
         "question": "{texte}",
@@ -4063,6 +4144,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "« répéter jusqu’à ce que condition » teste la condition avant chaque tour. Fausse : un tour de plus. Vraie : la boucle s’arrête. On ne sait pas d’avance combien de tours il y aura.",
+      "dessin": [
+        "1f501",
+        "1f6a6"
+      ],
       "phrases": {
         "consigne": "Teste la condition avant chaque tour, puis touche la réponse.",
         "question": "{texte}",
@@ -4372,6 +4457,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Un script commence par un bloc « quand … » : il attend un événement (clic sur le drapeau vert, touche pressée, message reçu). À chaque fois que l’événement arrive, le script s’exécute.",
+      "dessin": [
+        "1f446",
+        "1f4a1"
+      ],
       "phrases": {
         "consigne": "Regarde quels événements arrivent, et dans quel ordre, puis touche la réponse.",
         "question": "{texte}",
@@ -4651,6 +4740,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "En Python, x = 3 range 3 dans x. for i in range(4) fait 4 tours, avec i = 0, 1, 2, 3 : range commence à 0 et s’arrête avant 4.",
+      "dessin": [
+        "1f501",
+        "1f40d"
+      ],
       "phrases": {
         "consigne": "Prédis l’affichage avant de l’exécuter, puis touche la réponse.",
         "question": "{texte}",
@@ -4960,6 +5053,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "if teste une condition. Vraie : Python exécute la suite de la ligne. Fausse : il passe à elif ou à else. == compare, = range une valeur.",
+      "dessin": [
+        "1f6a6",
+        "1f40d"
+      ],
       "phrases": {
         "consigne": "Teste chaque condition avec les valeurs du moment, puis prédis l’affichage.",
         "question": "{texte}",
@@ -5299,6 +5396,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "def f(x): return … définit une fonction. f(3) l’appelle : x prend la valeur 3, Python calcule, et return renvoie le résultat à l’endroit de l’appel.",
+      "dessin": [
+        "1f9f0",
+        "1f40d"
+      ],
       "phrases": {
         "consigne": "Remplace l’argument par sa valeur, calcule ce que renvoie la fonction, puis prédis l’affichage.",
         "question": "{texte}",
@@ -5608,6 +5709,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Une liste range plusieurs valeurs dans l’ordre : L = [12, 8, 15]. L[0] est la première, car les positions (indices) commencent à 0. len(L) donne le nombre d’éléments.",
+      "dessin": [
+        "1f9fa",
+        "1f40d"
+      ],
       "phrases": {
         "consigne": "Numérote les éléments à partir de 0, puis prédis l’affichage.",
         "question": "{texte}",
@@ -5887,6 +5992,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "En base 2, chaque chiffre (un bit) a un poids : 1, 2, 4, 8, 16… de droite à gauche. 1101 vaut 8 + 4 + 1 = 13. En base 16, A à F valent 10 à 15, et un chiffre vaut 4 bits.",
+      "dessin": [
+        "1f4a1",
+        "1f4bb"
+      ],
       "phrases": {
         "consigne": "Écris le poids de chaque chiffre au-dessus de lui, puis additionne les poids des chiffres qui comptent.",
         "question": "{texte}",
@@ -6196,6 +6305,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Un booléen vaut True ou False. a and b est vrai si les deux le sont ; a or b, si au moins l’un l’est ; not a inverse a. Une table de vérité essaie toutes les combinaisons.",
+      "dessin": [
+        "1f4a1",
+        "1f50c"
+      ],
       "phrases": {
         "consigne": "Remplace chaque morceau par True ou False, du plus intérieur au plus extérieur, puis conclus.",
         "question": "{texte}",
@@ -6505,6 +6618,9 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Un tuple (3, 5) ne se modifie pas. Une liste [3, 5] se modifie : L[0] = 7. Un dictionnaire range des valeurs par clé : avec d = {'nom': 'Rado'}, d['nom'] donne 'Rado'.",
+      "dessin": [
+        "1f9f0"
+      ],
       "phrases": {
         "consigne": "Repère le type de chaque valeur (tuple, liste ou dictionnaire), puis suis le programme ligne à ligne.",
         "question": "{texte}",
@@ -6814,6 +6930,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Tri par sélection : on cherche le plus petit, on l’échange avec le premier, puis on recommence sur le reste. Tri par insertion : on glisse chaque élément à sa place parmi ceux déjà triés.",
+      "dessin": [
+        "1f4da",
+        "1f50d"
+      ],
       "phrases": {
         "consigne": "Écris la liste après chaque passage, sans sauter d’étape.",
         "question": "{texte}",
@@ -7123,6 +7243,9 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Une fonction récursive s’appelle elle-même sur un problème plus petit. Il lui faut un cas de base, qui répond sans s’appeler : sinon, les appels ne s’arrêtent jamais.",
+      "dessin": [
+        "1fa9e"
+      ],
       "phrases": {
         "consigne": "Déroule les appels un par un jusqu’au cas de base, puis remonte en calculant.",
         "question": "{texte}",
@@ -7432,6 +7555,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Une pile (LIFO) : on retire le dernier élément posé, comme dans une pile d’assiettes. Une file (FIFO) : on retire le premier arrivé, comme dans une file d’attente.",
+      "dessin": [
+        "1f4da",
+        "1f68c"
+      ],
       "phrases": {
         "consigne": "Dessine la pile ou la file, et mets-la à jour à chaque instruction.",
         "question": "{texte}",
@@ -7741,6 +7868,10 @@
       "activite": "quiz",
       "parametres": {},
       "idee": "Une table range des lignes qui ont les mêmes colonnes. Dans une requête, SELECT dit quelles colonnes afficher, FROM quelle table lire, WHERE quelles lignes garder.",
+      "dessin": [
+        "1f4d2",
+        "1f50d"
+      ],
       "phrases": {
         "consigne": "Lis la requête clause par clause : FROM (quelle table), WHERE (quelles lignes), puis SELECT (quelles colonnes).",
         "question": "{texte}",

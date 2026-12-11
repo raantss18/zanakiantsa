@@ -70,6 +70,7 @@ class Skill {
         phrases = Map<String, String>.from(j['phrases'] as Map),
         items = [for (final i in j['items'] as List? ?? const []) Item(Map<String, dynamic>.from(i as Map))],
         idea = j['idee'] as String?,
+        sketch = List<String>.from(j['dessin'] as List? ?? const []),
         trace = j['trace'] == null ? null : Trace.fromJson(Map<String, dynamic>.from(j['trace'] as Map)),
         localWords = j['mots'] as List?,
         studied = j['langue'] as String? ?? (Map<String, dynamic>.from(j['parametres'] as Map))['langue'] as String?,
@@ -90,6 +91,9 @@ class Skill {
 
   /// Dessin fait à la main, retracé par l'app pendant que l'idée est dite (ADR 0126).
   final Trace? trace;
+
+  /// Images de l'app (assets/art) qui se tracent pendant que l'idée est dite (ADR 0127).
+  final List<String> sketch;
 
   final String id, title, level, activity;
   final List<String> prerequisites;
