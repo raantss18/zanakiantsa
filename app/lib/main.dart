@@ -25,7 +25,7 @@ class ZanakiAntsa extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: "Zanak'i Antsa",
+        title: "Zanaka",
         debugShowCheckedModeBanner: false,
         theme: buildTheme(AppScope.of(context).universe),
         // La police du système est suivie, mais plafonnée selon l'écran (ADR 0052) : les écrans d'enfants ont des boutons

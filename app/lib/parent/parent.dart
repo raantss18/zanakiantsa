@@ -232,7 +232,7 @@ class _ParentPageState extends State<ParentPage> {
     _awaitingPermission = !ok;
     setState(() {
       progress = null;
-      updateStatus = ok ? t('Installation lancée.') : t('Installation en attente : autorisez « installer des applis inconnues » pour Zanak’i Antsa, puis revenez ici, elle reprendra seule.');
+      updateStatus = ok ? t('Installation lancée.') : t('Installation en attente : autorisez « installer des applis inconnues » pour Zanaka, puis revenez ici, elle reprendra seule.');
     });
   }
 

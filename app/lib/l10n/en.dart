@@ -14,7 +14,7 @@ const en = <String, String>{
   'Mettre à jour': 'Update',
   'Installation': 'Installation',
   'Installation lancée.': 'Installation started.',
-  'Installation en attente : autorisez « installer des applis inconnues » pour Zanak’i Antsa, puis revenez ici, elle reprendra seule.': 'Installation waiting: allow “install unknown apps” for Zanak’i Antsa, then come back here and it will resume by itself.',
+  'Installation en attente : autorisez « installer des applis inconnues » pour Zanaka, puis revenez ici, elle reprendra seule.': 'Installation waiting: allow “install unknown apps” for Zanaka, then come back here and it will resume by itself.',
   'Prénom': 'First name',
   'Annuler': 'Cancel',
   'Enregistrer': 'Save',
@@ -52,6 +52,7 @@ const en = <String, String>{
   'Rechercher une mise à jour': 'Check for an update',
   'Installer': 'Install',
   'À propos': 'About',
+  'Suivant': 'Next',
   'Leçons dessinées : en collaboration avec B-Fianarana, école qui fait « apprendre autrement » par le dessin (facebook.com/profile.php?id=61583697775959). Les dessins tracés pendant les cours suivent l’esprit de ses vidéos.':
       'Drawn lessons: in collaboration with B-Fianarana, a school that helps people “learn differently” through drawing (facebook.com/profile.php?id=61583697775959). The drawings traced during lessons follow the spirit of its videos.',
   'Crédits': 'Credits',

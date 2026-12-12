@@ -1,4 +1,6 @@
-# CLAUDE.md — Zanak'i Antsa
+# CLAUDE.md — Zanaka (ex-Zanak'i Antsa)
+
+> Nom visible **Zanaka** depuis le 2026-12-12 (ADR 0129) ; identifiants inchangés (`mg.zanakiantsa.app`, dépôt, site).
 
 > Application éducative hors ligne **dès 5 ans, sans âge maximum** (ADR 0057 : même interface, les leçons suivent la classe ; programme français),
 > interface **en français**, avec l'**anglais** comme thème d'apprentissage (ADR 0005). Relire ce fichier au début de chaque étape et après chaque `/compact`.

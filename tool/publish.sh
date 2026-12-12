@@ -16,7 +16,7 @@ git diff --quiet HEAD -- app/pubspec.yaml || { echo "app/pubspec.yaml modifié s
 COMMIT=$(git rev-parse HEAD)
 git push origin HEAD:main
 gh release create "app-v$VERSION" "$APK" release-out/release.json release-out/release.json.sig \
-  --target "$COMMIT" --title "Zanak'i Antsa $VERSION" --notes "$NOTES"
+  --target "$COMMIT" --title "Zanaka $VERSION" --notes "$NOTES"
 echo "Version $VERSION publiée. J'attends le site…"
 for _ in $(seq 1 40); do
   sleep 15

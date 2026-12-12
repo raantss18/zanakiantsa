@@ -1,4 +1,4 @@
-"""Identité visuelle de Zanak'i Antsa (ADR 0027) : logo-texte « autocollant » et icône, générés en SVG.
+"""Identité visuelle de Zanaka (ADR 0027, nom changé le 2026-12-12, ADR 0129) : logo-texte « autocollant » et icône, générés en SVG.
 
 Style inspiré (sans rien reprendre) des logos enfants que nous a montrés Antsa : lettres de couleurs différentes,
 légèrement penchées et décalées, contour blanc épais d'autocollant et ombre, fond en nuage, points et étoiles autour.
@@ -97,12 +97,15 @@ def cloud(circles, fill, grow=0):
 
 
 def wordmark():
-    """Logo-texte : « Zanak'i » au-dessus de « Antsa », sur un nuage violet bordé de blanc, étoiles et points."""
+    """Logo-texte : « Zanaka » sur une ligne, sur un nuage violet bordé de blanc, étoiles et points (ADR 0129)."""
     blob = [(250, 290, 200), (430, 210, 190), (600, 220, 190), (760, 300, 190), (560, 380, 210), (360, 390, 190), (180, 330, 150), (840, 360, 140)]
-    s1, o1, f1, w1 = word("Zanak'i", 0, 0, 190, [TEAL, YELLOW, PINK, YELLOW, TEAL, PINK, YELLOW])
-    s2, o2, f2, w2 = word('Antsa', 0, 0, 250, [PINK, YELLOW, TEAL, PINK, YELLOW], tilt=5)
-    line1 = f'<g transform="translate({500 - w1 / 2:.1f} 255)">{s1}{o1}{f1}</g>'
-    line2 = f'<g transform="translate({500 - w2 / 2:.1f} 480)">{s2}{o2}{f2}</g>'
+    colors = [TEAL, YELLOW, PINK, YELLOW, TEAL, PINK]
+    size = 260
+    _, _, _, w = word('Zanaka', 0, 0, size, colors, tilt=5)
+    size = min(size, size * 780 / w)
+    s1, o1, f1, w1 = word('Zanaka', 0, 0, size, colors, tilt=5)
+    line1 = f'<g transform="translate({500 - w1 / 2:.1f} {300 + size * 0.36:.1f})">{s1}{o1}{f1}</g>'
+    line2 = ''
     deco = (star(120, 150, 26, YELLOW) + star(905, 170, 22, YELLOW) + sparkle(860, 520, 22, WHITE) + sparkle(160, 520, 18, WHITE)
             + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{WHITE}" opacity="0.85"/>'
                       for x, y, r in [(230, 160, 9), (790, 150, 8), (930, 300, 10), (90, 300, 8), (700, 545, 9), (300, 548, 7)]))

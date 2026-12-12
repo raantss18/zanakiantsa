@@ -705,7 +705,7 @@ class _Header extends StatelessWidget {
         Flexible(
           child: Align(
             alignment: Alignment.centerLeft,
-            child: SvgPicture.asset('assets/logo/wordmark.svg', height: 76, semanticsLabel: "Zanak'i Antsa"),
+            child: SvgPicture.asset('assets/logo/wordmark.svg', height: 76, semanticsLabel: "Zanaka"),
           ),
         ),
         // Plusieurs enfants : le prénom de celui qui joue, pour changer (ADR 0034).
@@ -963,7 +963,7 @@ class ProfilePicker extends StatelessWidget {
           child: Column(children: [
             Padding(
               padding: const EdgeInsets.all(16),
-              child: SvgPicture.asset('assets/logo/wordmark.svg', height: 96, semanticsLabel: "Zanak'i Antsa"),
+              child: SvgPicture.asset('assets/logo/wordmark.svg', height: 96, semanticsLabel: "Zanaka"),
             ),
             PlayfulTitle(t('Qui joue ?'), size: 40),
             const SizedBox(height: 16),

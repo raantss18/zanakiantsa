@@ -136,7 +136,7 @@ def atom(vs, notes, maintenant):
             f"<link href=\"{URL}#{e(n['id'])}\"/><content type=\"text\">{e(n['resume'])}</content></entry>")
     return (
         '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fr">'
-        f"<id>{URL}</id><title>Zanak'i Antsa : nouvelles</title><subtitle>Versions de l'application et notes de lecture.</subtitle>"
+        f"<id>{URL}</id><title>Zanaka : nouvelles</title><subtitle>Versions de l'application et notes de lecture.</subtitle>"
         f"<updated>{maintenant}</updated><link href=\"{URL}feed.xml\" rel=\"self\"/><link href=\"{URL}\"/>"
         f"<author><name>Antsa</name></author>{''.join(entrees)}</feed>\n")
 

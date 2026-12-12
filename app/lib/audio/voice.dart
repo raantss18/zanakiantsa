@@ -306,8 +306,8 @@ class Voice {
   /// espacées.
   Future<(bool, Duration, String?)> test() async {
     final text = lang == 'en'
-        ? "Hello! I am the voice of Zanak'i Antsa. Can you hear me well?"
-        : "Bonjour ! Je suis la voix de Zanak'i Antsa. Est-ce que tu m'entends bien ?";
+        ? "Hello! I am the voice of Zanaka. Can you hear me well?"
+        : "Bonjour ! Je suis la voix de Zanaka. Est-ce que tu m'entends bien ?";
     await bounded(_ready, const Duration(seconds: 8));
     await stop();
     lastError = null;

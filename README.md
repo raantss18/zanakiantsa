@@ -1,4 +1,4 @@
-# Zanak'i Antsa
+# Zanaka
 
 Application éducative hors ligne, dès 5 ans et sans limite d'âge (de la GS au collège, et plus à mesure des versions), en français, avec l'anglais parmi les thèmes.
 Sans compte, sans pub, sans achat intégré, sans pistage.
