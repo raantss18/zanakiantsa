@@ -3,6 +3,18 @@
 > Une seule liste, tenue à jour à chaque tâche. Statuts : ✅ fait · 🔄 en cours · ⏳ à faire · ❓ décision d'Antsa.
 > Une tâche n'est ✅ qu'après tests + essai réel sur les tablettes (`CLAUDE.md`).
 
+## 🔄 2026-12-12 — QCM bloqués, nouveau nom Zanaka, poster B-Fianarana (demandes d'Antsa)
+
+- ✅ « Même avec la bonne réponse, ça bloque » : cause trouvée sur l'émulateur. Depuis la 1.3.6, le cours d'une notion
+  nouvelle restait figé (dessin qui remontait l'activité, démonstration effacée, « J'ai compris » jamais affiché).
+  Corrigé à la cause, plus : attente de la voix plafonnée à 3–12 s avec bouton « Suivant », réponses acceptées pendant
+  l'aide, question qui ne se prépare pas sautée (ADR 0128, `test/answer_flow_test.dart`, 561 tests). Vérifié sur
+  l'émulateur (cours, « J'ai compris », bonne réponse pendant l'aide). ⏳ « Suivant » pas vu à l'écran (pas de voix
+  française sur l'émulateur, le bravo finit trop vite) ; ⏳ SM-X135G et Pad 7. Pas encore publié.
+- ✅ Nom visible **Zanaka** (ADR 0129) : icône, titre, logo-texte refait, phrases, site, versions ; identifiants
+  inchangés pour les mises à jour. Logo vu sur l'émulateur. Pas encore publié ni poussé.
+- ✅ Poster Zanaka × B-Fianarana, `design/poster/` (1080 × 1350 et ×2 pour l'impression, `poster.py`), code QR vérifié.
+
 ## 🔄 2026-12-11 — Leçons dessinées à la main, dans l'esprit des vidéos de B-Fianarana (demande d'Antsa)
 
 Demande : analyser les vidéos du dossier `videos/` (hors Git), s'en inspirer pour nos cours, trouver un moyen léger de
