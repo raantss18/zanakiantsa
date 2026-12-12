@@ -40,6 +40,14 @@ import 'theme.dart';
 import 'trace_view.dart';
 import 'universe.dart';
 
+/// Attend [f] au plus [cap], ou jusqu'à [skip] : une suite de phrases qui ne finit jamais (moteur de synthèse muet)
+/// ne retient pas la séance (ADR 0128). Une erreur de [f] compte comme une fin.
+Future<void> waitAtMost(Future<void> f, Duration cap, {Future<void>? skip}) => Future.any([
+      f.catchError((Object e) => debugPrint('attente ignorée : $e')),
+      Future<void>.delayed(cap),
+      ?skip,
+    ]);
+
 /// Gère une question : essais, aide qui monte, démonstration ou indice final, retour, journal (ADR 0006–0008), et ce
 /// que le bandeau narrateur affiche (ADR 0016).
 class Attempt extends ChangeNotifier {
@@ -134,7 +142,12 @@ class Attempt extends ChangeNotifier {
     final spoken = say(key);
     if (example && !_exampleStarted) {
       _exampleStarted = true;
-      spoken.then((_) => _runExample());
+      // Quoi qu'il arrive pendant le cours, « J'ai compris » finit par apparaître : sinon l'enfant reste bloqué (ADR 0128).
+      spoken.then((_) => _runExample()).catchError((Object e) => debugPrint('cours : $e')).whenComplete(() {
+        if (_closed) return;
+        exampleDone = true;
+        notifyListeners();
+      });
     }
     return spoken;
   }
@@ -179,14 +192,14 @@ class Attempt extends ChangeNotifier {
       }
     }
     demonstrate = true;
-    helpText = phrase('demonstration');
+    final shown = helpText = phrase('demonstration');
     notifyListeners();
     final watch = Stopwatch()..start();
     await say('demonstration');
-    await _readingTime(helpText!, watch.elapsed);
+    // Le texte gardé ici plutôt que relu dans la bulle : l'activité qui se remontait après le dessin effaçait la bulle, l'exception
+    // arrêtait le cours et « J'ai compris » n'apparaissait jamais (1.3.6, émulateur, 2026-12-12, ADR 0128).
+    await _readingTime(shown, watch.elapsed);
     await Future<void>.delayed(const Duration(milliseconds: 1200));
-    exampleDone = true;
-    notifyListeners();
   }
 
   /// Le temps de lire le texte affiché avant de passer à la suite, moins ce que la voix a déjà pris ([spoken]). Sans
@@ -203,11 +216,39 @@ class Attempt extends ChangeNotifier {
     await _readingTime(text, watch.elapsed);
   }
 
+  /// Le temps qu'on laisse au plus à « Bravo » ou à la dernière aide avant de passer à la suite, quelle que soit la voix
+  /// (≈ 10 caractères par seconde, entre 3 et 12 s). Avant, la question suivante attendait la fin de chaque phrase : un
+  /// moteur de synthèse qui ne signale pas la fin d'une phrase laissait l'écran figé jusqu'à 30 s après une bonne
+  /// réponse, sans bouton pour avancer (demande d'Antsa du 2026-12-12 : « même avec la bonne réponse, ça bloque »).
+  static Duration answerCap(String text) => Duration(milliseconds: (2500 + 100 * text.length).clamp(3000, 12000));
+
+  /// Écourte l'attente de fin de réponse : le bouton « Suivant » (ADR 0128).
+  Completer<void>? _go;
+
+  /// Vrai pendant la fin d'une réponse (bravo, dernière aide) : « Suivant » permet de ne pas attendre.
+  bool get canSkip => finished && busy && !example;
+
+  /// « Suivant » : passe tout de suite à la question suivante.
+  void skip() {
+    final c = _go;
+    if (c != null && !c.isCompleted) c.complete();
+  }
+
+  /// Attend [f], mais au plus [answerCap] de [text], ou jusqu'à « Suivant ».
+  Future<void> _capped(Future<void> Function() f, String text) {
+    final go = _go = Completer<void>();
+    return waitAtMost(f(), answerCap(text), skip: go.future);
+  }
+
+  /// Numéro de l'aide en cours : une nouvelle réponse rend l'aide précédente muette (elle ne touche plus à la bulle).
+  int _helpTurn = 0;
+
   /// [why] : ce que cette réponse-là montre (« 72, ce serait 7 paquets de dix… »), dit avant l'aide (ADR 0029).
   Future<void> submit(bool ok, {String? why}) async {
     if (busy || finished) return;
     busy = true;
     _helpTimer?.cancel();
+    _helpTurn++;
     notifyListeners();
     // try/finally : quoi qu'il arrive au son ou à l'enregistrement, l'écran redevient utilisable.
     try {
@@ -219,12 +260,14 @@ class Attempt extends ChangeNotifier {
         notifyListeners();
         await _record(correct: true, demonstrated: false);
         onCorrect();
-        if (!speech.quiet) app.voice.success(app.universe.id);
-        await Future<void>.delayed(sfxLength);
-        await say('bravo');
-        final enc = app.common.list('encouragements');
-        final i = _rand.nextInt(enc.length);
-        await speech.say(enc[i], id: 'commun.encouragements.$i');
+        await _capped(() async {
+          if (!speech.quiet) app.voice.success(app.universe.id);
+          await Future<void>.delayed(sfxLength);
+          await say('bravo');
+          final enc = app.common.list('encouragements');
+          final i = _rand.nextInt(enc.length);
+          await speech.say(enc[i], id: 'commun.encouragements.$i');
+        }, phrase('bravo'));
       } else if (diagnostic) {
         // Diagnostic : pas d'aide ni de nouvel essai ; le rappel vient juste après (ADR 0061).
         misses++;
@@ -233,16 +276,16 @@ class Attempt extends ChangeNotifier {
         helpText = t('Pas encore : on revoit ça ensemble, juste après.');
         notifyListeners();
         await _record(correct: false, demonstrated: false);
-        await speech.say(helpText!);
+        await _capped(() => speech.say(helpText!), helpText!);
       } else {
         misses++;
         // Sans explication propre à cette erreur, on garde le conseil de la compétence : c'est ce qu'il y a à revoir.
         errors.add(why ?? phrase('indice'));
         switch (helpAfter(misses)) {
           case Help.hint:
-            await _help('indice', why: why);
+            unawaited(_help('indice', why: why, turn: _helpTurn));
           case Help.example:
-            await _help('exemple', why: why);
+            unawaited(_help('exemple', why: why, turn: _helpTurn));
           default:
             finished = true;
             if (afterLastMiss(app.age) == AfterLastMiss.demonstration) {
@@ -251,20 +294,24 @@ class Attempt extends ChangeNotifier {
               notifyListeners();
               await _record(correct: false, demonstrated: true);
               // Voix coupée, `say` revient tout de suite : on laisse quand même le temps de lire et de voir la démonstration.
-              final w = Stopwatch()..start();
-              await say('demonstration');
-              await _readingTime(helpText!, w.elapsed);
-              await Future<void>.delayed(const Duration(milliseconds: 800));
+              await _capped(() async {
+                final w = Stopwatch()..start();
+                await say('demonstration');
+                await _readingTime(helpText!, w.elapsed);
+                await Future<void>.delayed(const Duration(milliseconds: 800));
+              }, helpText!);
             } else {
               // 6 ans et plus : un indice, jamais la réponse (ADR 0006).
               helpText = phrase('indice');
               notifyListeners();
               await _record(correct: false, demonstrated: false);
-              final w = Stopwatch()..start();
-              await speech.say(app.common.text('apres_indice'), id: 'commun.apres_indice');
-              await say('indice');
-              // Voix coupée : le dernier indice restait 0,7 s à l'écran. Il reste le temps d'être lu.
-              await _readingTime(helpText!, w.elapsed);
+              await _capped(() async {
+                final w = Stopwatch()..start();
+                await speech.say(app.common.text('apres_indice'), id: 'commun.apres_indice');
+                await say('indice');
+                // Voix coupée : le dernier indice restait 0,7 s à l'écran. Il reste le temps d'être lu.
+                await _readingTime(helpText!, w.elapsed);
+              }, helpText!);
             }
         }
       }
@@ -273,12 +320,17 @@ class Attempt extends ChangeNotifier {
       debugPrint('réponse : $e');
     } finally {
       busy = false;
+      _go = null;
       notifyListeners();
     }
     if (finished) onDone();
   }
 
-  Future<void> _help(String key, {String? why}) async {
+  /// L'aide après une erreur (pas la dernière). Elle se dit pendant que l'enfant peut déjà répondre de nouveau : avant,
+  /// les réponses étaient refusées tant que l'aide parlait, et la bonne réponse touchée à ce moment-là ne faisait rien
+  /// (ADR 0128). Une nouvelle réponse coupe la voix ([Voice.say] arrête la phrase en cours) et rend cette aide muette.
+  Future<void> _help(String key, {String? why, required int turn}) async {
+    bool stale() => turn != _helpTurn || _closed;
     // D'abord ce que montre la réponse (si on sait le dire), puis l'aide : une idée à la fois, en grand dans la bulle.
     if (why == null) {
       helpText = phrase(key);
@@ -289,11 +341,14 @@ class Attempt extends ChangeNotifier {
       notifyListeners();
       // On laisse le temps de lire l'explication avant l'aide.
       await _sayAndRead(why);
+      if (stale()) return;
       helpText = phrase(key);
       notifyListeners();
     }
+    if (stale()) return;
     final text = helpText;
     await say(key);
+    if (stale()) return;
     // L'aide reste quelques secondes après la voix, puis l'énoncé revient.
     _helpTimer = Timer(const Duration(seconds: 5), () {
       if (helpText == text && !finished) {
@@ -652,6 +707,18 @@ class _SessionPageState extends State<SessionPage> {
     return a;
   }
 
+  /// [_next], sans exception : null si la question n'a pas pu se préparer (le diagnostic en cours est alors abandonné).
+  Attempt? _safeNext() {
+    try {
+      return _next();
+    } catch (e, st) {
+      debugPrint('question ignorée : $e\n$st');
+      _diagnostic = null;
+      _currentStep = null;
+      return null;
+    }
+  }
+
   Attempt _next() {
     final d = _diagnostic;
     if (d != null) {
@@ -704,8 +771,13 @@ class _SessionPageState extends State<SessionPage> {
 
   /// « J'ai compris » : l'exemple laisse la place à une vraie question de la même compétence.
   void _understood() {
+    final fresh = _safeNext();
+    if (fresh == null) {
+      _moveOn();
+      return;
+    }
     final old = attempt;
-    setState(() => attempt = _next());
+    setState(() => attempt = fresh);
     old?.dispose();
     _music();
     _saveResume();
@@ -717,8 +789,10 @@ class _SessionPageState extends State<SessionPage> {
     final done = attempt;
     if (done != null && done.diagnostic) {
       _diagnostic?.answered(done.skill.id, ok: done.solved);
+      final fresh = _safeNext();
+      if (fresh == null) return _moveOn();
       final old = attempt;
-      setState(() => attempt = _next());
+      setState(() => attempt = fresh);
       old?.dispose();
       _music();
       _saveResume();
@@ -735,7 +809,21 @@ class _SessionPageState extends State<SessionPage> {
       plan = Progress.withRetry(plan, index, done.skill.id);
       _retryAt.add(index + 3 > before ? before : index + 3);
     }
-    if (index + 1 >= plan.length || _stoppedAt != null) {
+    await _moveOn();
+  }
+
+  /// La question suivante du plan, ou la fin de la séance. Une question qui ne peut pas se préparer (contenu abîmé…) est
+  /// sautée : avant, l'exception laissait l'écran sur la question finie, sans rien pour avancer (ADR 0128).
+  Future<void> _moveOn() async {
+    if (!mounted || over) return;
+    Attempt? fresh;
+    var next = index;
+    while (fresh == null && _stoppedAt == null && next + 1 < plan.length) {
+      next++;
+      index = next;
+      fresh = _safeNext();
+    }
+    if (fresh == null) {
       if (devSkill.isEmpty) {
         SessionResume.clearKey(app, SessionResume.keyFor(_kind, widget.topic, widget.lesson));
         // Un test de départ qui a trouvé des compétences sues : la séance gardée du parcours ne convient plus.
@@ -766,10 +854,7 @@ class _SessionPageState extends State<SessionPage> {
       return;
     }
     final old = attempt;
-    setState(() {
-      index++;
-      attempt = _next();
-    });
+    setState(() => attempt = fresh);
     old?.dispose();
     _music();
     _saveResume();
@@ -942,7 +1027,11 @@ class _SessionPageState extends State<SessionPage> {
                         // « J'ai compris » en bas (pas de chevauchement).
                         top: top,
                         bottom: a.example && !side ? 104 : 0,
-                        child: a.showTrace ? (a.skill.trace != null ? TraceView(trace: a.skill.trace!) : SketchView(codes: a.skill.sketch)) : ScaledActivity(scale: scale, child: ActivityRoom(height: room, child: switch (a.skill.activity) {
+                        // Le dessin du cours se pose par-dessus l'activité, qui reste montée (cachée) : remontée après le dessin, elle
+                        // redisait la question et effaçait la démonstration de la bulle (ADR 0128).
+                        child: Stack(fit: StackFit.expand, children: [
+                        Visibility(visible: !a.showTrace, maintainState: true, maintainAnimation: true, maintainSize: true,
+                        child: ScaledActivity(scale: scale, child: ActivityRoom(height: room, child: switch (a.skill.activity) {
                           'denombrer' => CountActivity(key: ObjectKey(a), attempt: a),
                           'composer' => ComposeActivity(key: ObjectKey(a), attempt: a),
                           'choisir' => ChooseActivity(key: ObjectKey(a), attempt: a),
@@ -971,11 +1060,15 @@ class _SessionPageState extends State<SessionPage> {
                           'planetes' => PlanetsActivity(key: ObjectKey(a), attempt: a),
                           'corps' => BodyActivity(key: ObjectKey(a), attempt: a),
                           _ => CalcActivity(key: ObjectKey(a), attempt: a),
-                        })),
+                        }))),
+                        if (a.showTrace) a.skill.trace != null ? TraceView(trace: a.skill.trace!) : SketchView(codes: a.skill.sketch),
+                        ]),
                       ),
                       Positioned.fill(child: Celebration(trigger: stars, scene: u.scene)),
                       // Essais seulement (jamais publié) : passer à la compétence suivante pour regarder chaque écran.
                       if (devSkill.isNotEmpty) Positioned(left: 4, bottom: 4, child: FloatingActionButton.small(heroTag: 'devSkip', onPressed: _advance, child: const Icon(Icons.skip_next))),
+                      // « Suivant » (ADR 0128) : pendant « Bravo » ou la dernière aide, l'enfant n'attend pas la fin de la voix.
+                      Positioned(right: 16, bottom: 16, child: NextButton(attempt: a)),
                       if (a.tagged && !side)
                         Positioned(left: 12, right: 12, top: 4, child: Align(alignment: Alignment.centerLeft, child: badge!)),
                       if (a.example && !side) ...[
@@ -1351,6 +1444,35 @@ class MusicScope extends InheritedWidget {
 }
 
 /// Pastille « Nouveau » au-dessus de l'exemple résolu : on voit qu'on découvre, pas qu'on est évalué.
+/// « Suivant » : visible pendant la fin d'une réponse (bravo, dernière aide) ; il passe tout de suite à la question
+/// suivante. Avant, rien ne permettait d'avancer pendant que la voix parlait (ADR 0128).
+class NextButton extends StatelessWidget {
+  const NextButton({super.key, required this.attempt});
+  final Attempt attempt;
+
+  @override
+  Widget build(BuildContext context) {
+    final on = attempt.canSkip;
+    return AnimatedOpacity(
+      opacity: on ? 1 : 0,
+      duration: const Duration(milliseconds: 250),
+      child: IgnorePointer(
+        ignoring: !on,
+        child: FilledButton.icon(
+          style: FilledButton.styleFrom(
+            backgroundColor: green,
+            minimumSize: const Size(170, 64),
+            textStyle: const TextStyle(fontFamily: 'Fredoka', fontSize: 24, fontWeight: FontWeight.w700),
+          ),
+          onPressed: on ? attempt.skip : null,
+          icon: const Icon(Icons.arrow_forward_rounded, size: 34),
+          label: Text(t('Suivant')),
+        ),
+      ),
+    );
+  }
+}
+
 class _NewBadge extends StatelessWidget {
   const _NewBadge({required this.title, this.label = 'Nouveau', this.icon = Icons.auto_awesome_rounded});
   final String title, label;
