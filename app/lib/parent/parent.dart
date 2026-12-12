@@ -500,6 +500,9 @@ class _ParentPageState extends State<ParentPage> {
               const AboutCard(),
               const Divider(height: 32),
               Text(t('Crédits'), style: notebookTitle),
+              // Collaborateur des leçons dessinées (demande d'Antsa du 2026-12-11, ADR 0126-0127).
+              Text(t('Leçons dessinées : en collaboration avec B-Fianarana, école qui fait « apprendre autrement » par le dessin (facebook.com/profile.php?id=61583697775959). Les dessins tracés pendant les cours suivent l’esprit de ses vidéos.')),
+              const SizedBox(height: 8),
               Text(
                 t('Illustrations : Twemoji v17.0.3 (CC BY 4.0, github.com/jdecked/twemoji). '
                 'Polices : Andika 7.000 et Fredoka (SIL Open Font License). '

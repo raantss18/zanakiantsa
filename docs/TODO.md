@@ -23,10 +23,13 @@ proposer ce genre de dessin à chaque leçon, dans tous les domaines ; citer B-F
   image qui convienne (madagascar-symboles, organes-corps, regimes-totalitaires, radioactivite, systeme-nerveux).
   555 tests ; « Les étapes de la vie » vérifiée sur l'émulateur ; publié en 1.3.6 (build 2052) le 2026-12-11, ⏳ tablettes, ⏳ paysage,
   ⏳ relire les choix d'images (plusieurs leçons abstraites n'ont qu'une image générique : loupe, puzzle, livre).
-- ❓ Encore à décider par Antsa : lien et nom exact de la page Facebook de B-Fianarana, musique, sujets sensibles
-  réservés au collège.
-- ⏳ Ensuite : premier vrai dessin de B-Fianarana sur une leçon ; mention du collaborateur dans l'app (page « À
-  propos ») et sur le site ; dessiner les images qui manquent pour les leçons abstraites.
+- ✅ Réponses d'Antsa (2026-12-12) : page « B-Fianarana » (école, « Apprendre autrement »),
+  https://www.facebook.com/profile.php?id=61583697775959 ; tous les droits sur les vidéos et leurs musiques ; sujets
+  sensibles (ruban du sida, caricatures de proverbes) réservés au collège et au lycée.
+- ✅ 2026-12-12 : B-Fianarana cité comme collaborateur des leçons dessinées dans l'app (Réglages parents, « Crédits »),
+  sur le site (pied de page) et sur la page atelier. Pas encore dans une version publiée de l'app.
+- ⏳ Ensuite : premier vrai dessin de B-Fianarana sur une leçon (sujets sensibles : collège et lycée seulement) ;
+  dessiner les images qui manquent pour les leçons abstraites.
 
 ## 🔄 2026-12-10 — Enrichir d'autres domaines (demande d'Antsa) — 1.3.5 publiée (build 2051) le 2026-12-11
 
