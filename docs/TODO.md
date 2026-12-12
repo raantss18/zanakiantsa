@@ -10,10 +10,12 @@
   Corrigé à la cause, plus : attente de la voix plafonnée à 3–12 s avec bouton « Suivant », réponses acceptées pendant
   l'aide, question qui ne se prépare pas sautée (ADR 0128, `test/answer_flow_test.dart`, 561 tests). Vérifié sur
   l'émulateur (cours, « J'ai compris », bonne réponse pendant l'aide). ⏳ « Suivant » pas vu à l'écran (pas de voix
-  française sur l'émulateur, le bravo finit trop vite) ; ⏳ SM-X135G et Pad 7. Pas encore publié.
+  française sur l'émulateur, le bravo finit trop vite) ; ⏳ SM-X135G et Pad 7. Publié en 1.3.9 (build 2055) le 2026-12-12.
 - ✅ Nom visible **Zanaka** (ADR 0129) : icône, titre, logo-texte refait, phrases, site, versions ; identifiants
-  inchangés pour les mises à jour. Logo vu sur l'émulateur. Pas encore publié ni poussé.
+  inchangés pour les mises à jour. Logo vu sur l'émulateur. Publié en 1.3.9 ; ⏳ nom sous l'icône après mise à jour.
 - ✅ Poster Zanaka × B-Fianarana, `design/poster/` (1080 × 1350 et ×2 pour l'impression, `poster.py`), code QR vérifié.
+  Refait le même jour (demande d'Antsa) : logo de B-Fianarana pris sur sa page Facebook en tête, bandeau « Ce que
+  B-Fianarana apporte à Zanaka » (sa méthode, 501 leçons, apprendre autrement).
 
 ## 🔄 2026-12-11 — Leçons dessinées à la main, dans l'esprit des vidéos de B-Fianarana (demande d'Antsa)
 
