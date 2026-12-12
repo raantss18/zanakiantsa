@@ -59,6 +59,11 @@ proposer ce genre de dessin à chaque leçon, dans tous les domaines ; citer B-F
   (1re), « En tournoi : cadences et bonne conduite » (terminale), d'après les Règles FIDE. 542 tests ; leçon de la
   pendule vérifiée sur l'émulateur (cours, question, démonstration) ; publié en 1.3.5, ⏳ tablettes, ⏳ relecture par
   un arbitre de club.
+- ✅ 2026-12-12 (« continue d'enrichir ») : musique de Madagascar, deux leçons. CM1 « Les instruments de Madagascar »
+  (valiha, marovany, kabosy, sodina) ; 5e « Hiragasy et tsapiky » (Hautes Terres et public qui juge, Tuléar, UNESCO
+  2023 et 2025, origines indonésiennes de la valiha). Sources : Wikipédia (le salegy est écarté : sa page n'a pas de
+  sources). 555 tests ; CM1 vérifiée sur l'émulateur (dessin, question). Pas encore publié, ⏳ relecture par un musicien
+  malgache, ⏳ image : une guitare électrique dessine la kabosy faute de mieux.
 - ⏳ Suivants possibles : musique en 3e (droit d'auteur, bloqué : Légifrance illisible d'ici) ; d'autres domaines à
   regarder classe par classe.
 

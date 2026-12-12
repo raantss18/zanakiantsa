@@ -1,0 +1,119 @@
+id: musiques-madagascar
+titre: "Hiragasy et tsapiky, musiques de Madagascar"
+niveau: 5e
+prerequis: [instruments-madagascar]
+# Vérifié (Wikipédia, lu le 2026-12-12) : hiragasy, spectacle populaire des hauts plateaux (Merina en particulier),
+# discours, musique, chants, danses ; des groupes débattent d'un thème, le public choisit le vainqueur par ses
+# applaudissements ; tambours (amponga) et sodina ; patrimoine culturel immatériel de l'UNESCO en décembre 2023.
+# Tsapiky : né dans la région de Tuléar (sud-ouest) dans les années 1970, plus rapide que les autres rythmes malgaches,
+# guitare inspirée du marovany ; UNESCO le 10 décembre 2025. Origines austronésiennes de la valiha (Indonésie).
+# Écarté : le salegy (page Wikipédia sans sources, bandeau de 2022). Reste à tester : relecture par un musicien malgache.
+programme: { source: c4, texte: "Mobiliser des repères permettant d’identifier les principaux styles musicaux. Adapté : deux musiques de Madagascar." }
+activite: quiz
+parametres: {}
+idee: "Le hiragasy, des Hautes Terres, est un spectacle de discours, chants et danses : le public applaudit le meilleur groupe. Le tsapiky, né vers Tuléar dans les années 1970, est très rapide."
+dessin: ["1f3a4", "1f44f"]
+phrases:
+  consigne: "Lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Hiragasy : Hautes Terres, troupes, discours, public qui juge. Tsapiky : sud-ouest, Tuléar, guitares rapides."
+  exemple: "Exemple : dans un hiragasy, deux troupes s'affrontent sur un thème, avec des discours, des chants et des danses. À la fin, le public applaudit pour choisir la meilleure."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "D'où vient le hiragasy ?"
+    nom: "Des Hautes Terres du centre de Madagascar."
+    explication: "Le hiragasy vient des hauts plateaux du centre, en particulier du pays merina."
+    pieges:
+      - { texte: "De la région de Tuléar, au sud-ouest.", pourquoi: "Tuléar, c'est le pays du tsapiky. Le hiragasy vient des Hautes Terres." }
+      - { texte: "D'Europe.", pourquoi: "Le hiragasy utilise quelques instruments venus d'Europe, mais c'est un spectacle né à Madagascar." }
+  - texte: "Dans un hiragasy, qui choisit le groupe vainqueur ?"
+    nom: "Le public, par ses applaudissements."
+    explication: "Deux groupes ou plus débattent d'un thème ; à la fin, le public choisit le vainqueur en applaudissant."
+    pieges:
+      - { texte: "Un jury de professeurs.", pourquoi: "Il n'y a pas de jury : c'est le public qui décide." }
+      - { texte: "Personne : il n'y a pas de vainqueur.", pourquoi: "Si : les groupes s'affrontent, et le public désigne le meilleur." }
+  - texte: "Quels instruments sont à la base de l'orchestre du hiragasy ?"
+    nom: "Les tambours et la sodina."
+    explication: "Les tambours, appelés amponga, et la flûte sodina sont la base ; on ajoute souvent violons, trompettes et clarinettes."
+    pieges:
+      - { texte: "Le piano et l'orgue.", pourquoi: "Un hiragasy se joue souvent dehors : ses instruments de base sont les tambours et la sodina." }
+      - { texte: "La guitare électrique.", pourquoi: "La guitare électrique, c'est plutôt le tsapiky. Le hiragasy repose sur les tambours et la sodina." }
+  - texte: "Que reconnaît l'UNESCO en inscrivant le hiragasy, en 2023, et le tsapiky, en 2025 ?"
+    nom: "Un patrimoine culturel immatériel à protéger."
+    explication: "Le hiragasy (2023) et le tsapiky (2025) sont inscrits au patrimoine culturel immatériel de l'humanité."
+    pieges:
+      - { texte: "Un monument en pierre.", pourquoi: "Une musique ne se touche pas : on parle de patrimoine immatériel." }
+      - { texte: "Une musique interdite.", pourquoi: "C'est l'inverse : l'inscription montre que cette musique est précieuse." }
+  - texte: "Où est né le tsapiky ?"
+    nom: "Dans la région de Tuléar, au sud-ouest."
+    explication: "Le tsapiky est né dans la région de Tuléar, au sud-ouest de l'île, dans les années 1970."
+    pieges:
+      - { texte: "Sur les Hautes Terres.", pourquoi: "Les Hautes Terres, c'est le pays du hiragasy." }
+      - { texte: "Au Moyen Âge, en Europe.", pourquoi: "Le tsapiky est une musique récente, née à Madagascar dans les années 1970." }
+  - texte: "Quel instrument traditionnel a inspiré la façon de jouer de la guitare dans le tsapiky ?"
+    nom: "Le marovany."
+    explication: "Les guitaristes du tsapiky s'inspirent du marovany, la cithare en forme de valise dont on pince les cordes."
+    pieges:
+      - { texte: "La trompette.", pourquoi: "La trompette n'a pas de cordes : c'est le marovany qui inspire la guitare." }
+      - { texte: "Le tambour.", pourquoi: "Le tambour n'a pas de cordes : c'est le marovany qui inspire la guitare." }
+  - texte: "La valiha a des origines lointaines. Lesquelles ?"
+    nom: "Indonésiennes, en Asie du Sud-Est."
+    explication: "La valiha a des origines indonésiennes : les premiers habitants de Madagascar venaient en partie d'Asie du Sud-Est."
+    pieges:
+      - { texte: "Françaises.", pourquoi: "La France arrive bien plus tard. La valiha vient d'Asie du Sud-Est." }
+      - { texte: "Américaines.", pourquoi: "Non : la valiha a des origines indonésiennes, en Asie du Sud-Est." }
+
+en:
+  titre: "Hiragasy and tsapiky, music of Madagascar"
+  idee: "Hiragasy, from the Highlands, is a show of speeches, songs and dances: the audience applauds the best group. Tsapiky, born around Toliara in the 1970s, is very fast."
+  phrases:
+    consigne: "Read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Hiragasy: Highlands, troupes, speeches, the audience judges. Tsapiky: south-west, Toliara, fast guitars."
+    exemple: "Example: in a hiragasy, two troupes compete on a theme, with speeches, songs and dances. At the end, the audience applauds to choose the best one."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "Where does hiragasy come from?"
+      nom: "The Highlands of central Madagascar."
+      explication: "Hiragasy comes from the central highlands, especially the Merina country."
+      pieges:
+        - { texte: "The Toliara region, in the south-west.", pourquoi: "Toliara is the home of tsapiky. Hiragasy comes from the Highlands." }
+        - { texte: "Europe.", pourquoi: "Hiragasy uses a few instruments from Europe, but it's a show born in Madagascar." }
+    - texte: "In a hiragasy, who chooses the winning group?"
+      nom: "The audience, by applauding."
+      explication: "Two or more groups debate a theme; at the end, the audience chooses the winner by applauding."
+      pieges:
+        - { texte: "A jury of teachers.", pourquoi: "There is no jury: the audience decides." }
+        - { texte: "Nobody: there is no winner.", pourquoi: "There is: the groups compete, and the audience picks the best." }
+    - texte: "Which instruments are the basis of the hiragasy band?"
+      nom: "Drums and the sodina."
+      explication: "Drums, called amponga, and the sodina flute are the basis; violins, trumpets and clarinets are often added."
+      pieges:
+        - { texte: "Piano and organ.", pourquoi: "A hiragasy is often played outdoors: its basic instruments are drums and the sodina." }
+        - { texte: "Electric guitar.", pourquoi: "Electric guitar belongs rather to tsapiky. Hiragasy relies on drums and the sodina." }
+    - texte: "What does UNESCO recognise by listing hiragasy, in 2023, and tsapiky, in 2025?"
+      nom: "An intangible cultural heritage to protect."
+      explication: "Hiragasy (2023) and tsapiky (2025) are listed as intangible cultural heritage of humanity."
+      pieges:
+        - { texte: "A stone monument.", pourquoi: "You can't touch music: we speak of intangible heritage." }
+        - { texte: "A banned music.", pourquoi: "It's the opposite: the listing shows this music is precious." }
+    - texte: "Where was tsapiky born?"
+      nom: "In the Toliara region, in the south-west."
+      explication: "Tsapiky was born in the Toliara region, in the south-west of the island, in the 1970s."
+      pieges:
+        - { texte: "In the Highlands.", pourquoi: "The Highlands are the home of hiragasy." }
+        - { texte: "In the Middle Ages, in Europe.", pourquoi: "Tsapiky is recent music, born in Madagascar in the 1970s." }
+    - texte: "Which traditional instrument inspired the guitar playing in tsapiky?"
+      nom: "The marovany."
+      explication: "Tsapiky guitarists take inspiration from the marovany, the suitcase-shaped zither whose strings are plucked."
+      pieges:
+        - { texte: "The trumpet.", pourquoi: "The trumpet has no strings: it's the marovany that inspires the guitar." }
+        - { texte: "The drum.", pourquoi: "The drum has no strings: it's the marovany that inspires the guitar." }
+    - texte: "The valiha has distant origins. Which ones?"
+      nom: "Indonesian, in South-East Asia."
+      explication: "The valiha has Indonesian origins: Madagascar's first inhabitants came partly from South-East Asia."
+      pieges:
+        - { texte: "French.", pourquoi: "France came much later. The valiha comes from South-East Asia." }
+        - { texte: "American.", pourquoi: "No: the valiha has Indonesian origins, in South-East Asia." }

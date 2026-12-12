@@ -1,0 +1,106 @@
+id: instruments-madagascar
+titre: "Les instruments de Madagascar"
+niveau: CM1
+prerequis: [souffler-frapper]
+# Vérifié (Wikipédia, lu le 2026-12-12) : valiha, cithare tubulaire en bambou, cordes pincées (sources valiha,
+# musique_malgache : « considérée comme l'instrument national ») ; marovany, cithare en bois en forme de valise, cordes
+# pincées à deux mains ; kabosy, cordes pincées, proche d'une petite guitare, accompagne le chant populaire ; sodina,
+# flûte en bambou ou en bois léger, Rakoto Frah l'a fait connaître dans le monde.
+# Supposé : rien. Reste à tester : relecture par un musicien malgache (noms, prononciation de la voix).
+programme: { source: c2, texte: "Diversité des matériaux sonores. Adapté : les instruments de Madagascar." }
+activite: quiz
+parametres: {}
+idee: "À Madagascar, on pince les cordes de la valiha, un tube de bambou, du marovany, une boîte en bois en forme de valise, et de la kabosy, une petite guitare. On souffle dans la sodina, une flûte."
+dessin: ["1f3b8", "1f3b6"]
+phrases:
+  consigne: "Lis la question, puis touche la bonne réponse."
+  question: "{texte}"
+  indice: "Tube de bambou : la valiha. Boîte en forme de valise : le marovany. Petite guitare : la kabosy. Flûte : la sodina."
+  exemple: "Exemple : la sodina. C'est une flûte, souvent en bambou. On souffle dedans : c'est un instrument à vent."
+  demonstration: "{explication}"
+  bravo: "Oui ! {explication}"
+items:
+  - texte: "De quoi est faite la valiha ?"
+    nom: "D'un tube de bambou."
+    explication: "La valiha est un long tube de bambou avec des cordes tout autour."
+    pieges:
+      - { texte: "D'une boîte en bois en forme de valise.", pourquoi: "Ça, c'est le marovany, un autre instrument à cordes de Madagascar." }
+      - { texte: "D'une peau tendue.", pourquoi: "Une peau tendue, c'est un tambour. La valiha a des cordes." }
+  - texte: "Comment joue-t-on de la valiha ?"
+    nom: "On pince ses cordes."
+    explication: "Le musicien tient la valiha et pince ses cordes avec les doigts, parfois avec les ongles."
+    pieges:
+      - { texte: "On souffle dedans.", pourquoi: "On souffle dans une flûte, comme la sodina. La valiha a des cordes." }
+      - { texte: "On la frappe avec des baguettes.", pourquoi: "On frappe un tambour. Les cordes de la valiha se pincent." }
+  - texte: "Quel instrument est considéré comme l'instrument national de Madagascar ?"
+    nom: "La valiha."
+    explication: "La valiha, le tube de bambou à cordes, est considérée comme l'instrument national de Madagascar."
+    pieges:
+      - { texte: "Le violon.", pourquoi: "Le violon vient d'Europe. L'instrument national de Madagascar, c'est la valiha." }
+      - { texte: "La trompette.", pourquoi: "La trompette est un cuivre venu d'Europe. Ici, c'est la valiha." }
+  - texte: "Quel instrument est une boîte en bois en forme de valise, avec des cordes ?"
+    nom: "Le marovany."
+    explication: "Le marovany est une boîte en bois en forme de valise. Le musicien pince ses cordes avec les deux mains."
+    pieges:
+      - { texte: "La sodina.", pourquoi: "La sodina est une flûte : elle n'a pas de cordes." }
+      - { texte: "La valiha.", pourquoi: "La valiha a des cordes aussi, mais c'est un tube de bambou, pas une boîte." }
+  - texte: "Quel instrument ressemble à une petite guitare ?"
+    nom: "La kabosy."
+    explication: "La kabosy ressemble à une petite guitare. On pince ses cordes pour accompagner les chansons."
+    pieges:
+      - { texte: "La sodina.", pourquoi: "La sodina est une flûte, pas une guitare." }
+      - { texte: "Le marovany.", pourquoi: "Le marovany est une boîte en forme de valise, pas une guitare." }
+  - texte: "Lequel de ces instruments est un instrument à vent ?"
+    nom: "La sodina."
+    explication: "La sodina est une flûte en bambou ou en bois léger : on souffle dedans. Rakoto Frah l'a fait connaître dans le monde."
+    pieges:
+      - { texte: "La kabosy.", pourquoi: "La kabosy a des cordes que l'on pince : ce n'est pas un vent." }
+      - { texte: "La valiha.", pourquoi: "La valiha a des cordes que l'on pince : ce n'est pas un vent." }
+
+en:
+  titre: "The instruments of Madagascar"
+  idee: "In Madagascar, you pluck the strings of the valiha, a bamboo tube, of the marovany, a wooden box shaped like a suitcase, and of the kabosy, a small guitar. You blow into the sodina, a flute."
+  phrases:
+    consigne: "Read the question, then touch the right answer."
+    question: "{texte}"
+    indice: "Bamboo tube: the valiha. Suitcase-shaped box: the marovany. Small guitar: the kabosy. Flute: the sodina."
+    exemple: "Example: the sodina. It's a flute, often made of bamboo. You blow into it: it's a wind instrument."
+    demonstration: "{explication}"
+    bravo: "Yes! {explication}"
+  items:
+    - texte: "What is the valiha made of?"
+      nom: "A bamboo tube."
+      explication: "The valiha is a long bamboo tube with strings all around it."
+      pieges:
+        - { texte: "A suitcase-shaped wooden box.", pourquoi: "That's the marovany, another string instrument from Madagascar." }
+        - { texte: "A stretched skin.", pourquoi: "A stretched skin is a drum. The valiha has strings." }
+    - texte: "How do you play the valiha?"
+      nom: "You pluck its strings."
+      explication: "The musician holds the valiha and plucks its strings with the fingers, sometimes with the nails."
+      pieges:
+        - { texte: "You blow into it.", pourquoi: "You blow into a flute, like the sodina. The valiha has strings." }
+        - { texte: "You strike it with sticks.", pourquoi: "You strike a drum. The valiha's strings are plucked." }
+    - texte: "Which instrument is considered the national instrument of Madagascar?"
+      nom: "The valiha."
+      explication: "The valiha, the bamboo tube with strings, is considered the national instrument of Madagascar."
+      pieges:
+        - { texte: "The violin.", pourquoi: "The violin comes from Europe. Madagascar's national instrument is the valiha." }
+        - { texte: "The trumpet.", pourquoi: "The trumpet is a brass instrument from Europe. Here, it's the valiha." }
+    - texte: "Which instrument is a suitcase-shaped wooden box with strings?"
+      nom: "The marovany."
+      explication: "The marovany is a wooden box shaped like a suitcase. The musician plucks its strings with both hands."
+      pieges:
+        - { texte: "The sodina.", pourquoi: "The sodina is a flute: it has no strings." }
+        - { texte: "The valiha.", pourquoi: "The valiha has strings too, but it's a bamboo tube, not a box." }
+    - texte: "Which instrument looks like a small guitar?"
+      nom: "The kabosy."
+      explication: "The kabosy looks like a small guitar. You pluck its strings to accompany songs."
+      pieges:
+        - { texte: "The sodina.", pourquoi: "The sodina is a flute, not a guitar." }
+        - { texte: "The marovany.", pourquoi: "The marovany is a suitcase-shaped box, not a guitar." }
+    - texte: "Which of these instruments is a wind instrument?"
+      nom: "The sodina."
+      explication: "The sodina is a flute made of bamboo or light wood: you blow into it. Rakoto Frah made it known around the world."
+      pieges:
+        - { texte: "The kabosy.", pourquoi: "The kabosy has strings that you pluck: it isn't a wind instrument." }
+        - { texte: "The valiha.", pourquoi: "The valiha has strings that you pluck: it isn't a wind instrument." }

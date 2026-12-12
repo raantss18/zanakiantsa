@@ -4,7 +4,7 @@ nom: "Les sons"
 # Nom selon la tranche d'âge (ADR 0066) : du CM1 au CM2, on parle d'orchestre et de nuances.
 noms: {moyens: "La musique", grands: "Musique"}
 # Pour le site vitrine, une phrase pour les parents (tool/build_site.py).
-resume: "Écouter, comparer, reconnaître ; puis les mots du son, la voix qui chante, les instruments, le refrain, les nuances, les formes ABA et rondo, l'orchestre et Pierre et le Loup ; au collège, le tempo, chanter à plusieurs voix, les grandes périodes de la musique et la protection de l'audition."
+resume: "Écouter, comparer, reconnaître ; puis les mots du son, la voix qui chante, les instruments, le refrain, les nuances, les formes ABA et rondo, l'orchestre, les instruments de Madagascar et Pierre et le Loup ; au collège, le tempo, chanter à plusieurs voix, les grandes périodes de la musique, le hiragasy et le tsapiky, et la protection de l'audition."
 icone: "1f3b5"
 ages: [4, 15]
 # Programme de l'école maternelle, version consolidée, « Les univers sonores », p. 30-33 (sons brefs, tenus, graves,
@@ -55,7 +55,19 @@ sources:
   larousse_refrain: "https://www.larousse.fr/dictionnaires/francais/refrain"
   larousse_couplet: "https://www.larousse.fr/dictionnaires/francais/couplet"
   larousse_timbre: "https://www.larousse.fr/dictionnaires/francais/timbre"
-ordre: [aigu-grave, fort-doux, long-court, lent-rapide, parametres-son, ma-voix, souffler-frapper, refrain-couplet, piano-forte, formes-musique, orchestre, pierre-et-le-loup, tempo-musique, plusieurs-voix, periodes-musique, proteger-audition]
+  # Madagascar (lus le 2026-12-12) : Wikipédia « Valiha » (cithare tubulaire en bambou, cordes pincées, origines
+  # indonésiennes), « Musique malgache » (« considérée comme l'instrument national »), « Marovany » (cithare en bois en
+  # forme de valise), « Kabosy » (proche d'une petite guitare ; page signalée peu sourcée), « Sodina » (flûte, bambou ou
+  # balsa, Rakoto Frah), « Hiragasy » (hauts plateaux, public juge, tambours et sodina, UNESCO 2023), « Tsapiky » (Tuléar,
+  # années 1970, guitare inspirée du marovany, UNESCO 2025).
+  wikipedia_valiha: "https://fr.wikipedia.org/wiki/Valiha"
+  wikipedia_musique_malgache: "https://fr.wikipedia.org/wiki/Musique_malgache"
+  wikipedia_marovany: "https://fr.wikipedia.org/wiki/Marovany"
+  wikipedia_kabosy: "https://fr.wikipedia.org/wiki/Kabosy"
+  wikipedia_sodina: "https://fr.wikipedia.org/wiki/Sodina"
+  wikipedia_hiragasy: "https://fr.wikipedia.org/wiki/Hiragasy"
+  wikipedia_tsapiky: "https://fr.wikipedia.org/wiki/Tsapiky"
+ordre: [aigu-grave, fort-doux, long-court, lent-rapide, parametres-son, ma-voix, souffler-frapper, refrain-couplet, piano-forte, formes-musique, instruments-madagascar, orchestre, pierre-et-le-loup, tempo-musique, plusieurs-voix, periodes-musique, musiques-madagascar, proteger-audition]
 
 # Animation de méthode, jouée à la première ouverture du jour (ADR 0033).
 intro:
@@ -70,7 +82,7 @@ en:
   titre: "The world of sounds"
   nom: "Sounds"
   noms: {moyens: "Music", grands: "Music"}
-  resume: "Listen, compare, recognise; then words for sound, the singing voice, instruments, the chorus, dynamics, ABA and rondo forms, the orchestra and Peter and the Wolf; at secondary school, tempo, singing in several parts, the great periods of music and protecting your hearing."
+  resume: "Listen, compare, recognise; then words for sound, the singing voice, instruments, the chorus, dynamics, ABA and rondo forms, the orchestra, the instruments of Madagascar and Peter and the Wolf; at secondary school, tempo, singing in several parts, the great periods of music, hiragasy and tsapiky, and protecting your hearing."
   intro:
     - texte: "Listen carefully to the two sounds."
       images: ["1f442", "1f3b5"]
