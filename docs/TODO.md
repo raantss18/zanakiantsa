@@ -43,7 +43,12 @@ proposer ce genre de dessin à chaque leçon, dans tous les domaines ; citer B-F
 - ✅ 2026-12-12 : B-Fianarana cité comme collaborateur des leçons dessinées dans l'app (Réglages parents, « Crédits »),
   sur le site (pied de page) et sur la page atelier. Publié dans l'app en 1.3.8 (build 2054) le 2026-12-12.
 - ⏳ Ensuite : premier vrai dessin de B-Fianarana sur une leçon (sujets sensibles : collège et lycée seulement) ;
-  dessiner les images qui manquent pour les leçons abstraites.
+  dessiner les images qui manquent pour les leçons abstraites (suite : loupe, puzzle, livre génériques).
+- ✅ 2026-12-19 (« continue la conception ») : dessins propres à Zanaka (ADR 0130, `tool/dessins_zanaka.py`) :
+  drapeau de Madagascar, valiha, kabosy, trèfle de la radioactivité, cerveau, neurone, urne. Les leçons
+  madagascar-symboles, regimes-totalitaires, radioactivite, systeme-nerveux ont enfin un dessin ; la kabosy n'est plus
+  une guitare électrique. organes-corps garde son schéma interactif (ADR 0101). 562 tests ; système nerveux vérifié sur
+  l'émulateur (crayon puis couleur, cerveau puis neurone). Pas encore publié ; ⏳ tablettes, ⏳ paysage.
 
 ## 🔄 2026-12-10 — Enrichir d'autres domaines (demande d'Antsa) — 1.3.5 publiée (build 2051) le 2026-12-11
 

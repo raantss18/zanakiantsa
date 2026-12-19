@@ -93,7 +93,16 @@ const allowedPlaceholders = {
 
 /// Une image doit exister dans assets/art (Twemoji, licence dans assets/art/LICENCE.txt).
 void checkArt(String where, String code) {
-  if (!File('assets/art/$code.svg').existsSync()) fail(where, 'image absente : assets/art/$code.svg');
+  final file = File('assets/art/$code.svg');
+  if (!file.existsSync()) return fail(where, 'image absente : assets/art/$code.svg');
+  // Dessins propres à Zanaka (ADR 0130) : seulement ce que le crayon de l'app sait retracer (ui/sketch_view.dart).
+  if (code.startsWith('zk-')) {
+    final svg = file.readAsStringSync();
+    final tags = RegExp(r'<([a-z]+)').allMatches(svg).map((m) => m[1]).toSet()
+      ..removeAll({'svg', 'g', 'path', 'circle', 'ellipse'});
+    if (tags.isNotEmpty) fail(where, '$code.svg : formes que l\'app ne retrace pas : ${tags.join(', ')}');
+    if (!svg.contains('viewBox="0 0 36 36"')) fail(where, '$code.svg : feuille de 36 × 36 attendue');
+  }
 }
 
 void checkItems(String where, String act, List items, {String? vue}) {

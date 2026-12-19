@@ -20,6 +20,26 @@ void main() {
       }
     });
 
+    test('dessins propres à Zanaka (ADR 0130) : formes retraçables, dans la feuille de 36 × 36', () {
+      final own = files.where((f) => f.uri.pathSegments.last.startsWith('zk-')).toList();
+      expect(own.length, greaterThanOrEqualTo(7));
+      for (final f in own) {
+        final svg = f.readAsStringSync();
+        final tags = RegExp(r'<([a-z]+)').allMatches(svg).map((m) => m[1]).toSet();
+        expect(tags.difference({'svg', 'g', 'path', 'circle', 'ellipse'}), isEmpty, reason: f.path);
+        for (final s in parseSketch(svg)) {
+          final b = s.path.getBounds();
+          expect(b.left >= -0.01 && b.top >= -0.01 && b.right <= 36.01 && b.bottom <= 36.01, isTrue,
+              reason: '${f.path} : $b');
+        }
+      }
+      // Les leçons qui n'avaient pas d'image qui convienne en ont une (TODO du 2026-12-11).
+      for (final id in ['explorer/madagascar-symboles', 'explorer/regimes-totalitaires', 'nature/radioactivite',
+          'nature/systeme-nerveux']) {
+        expect(File('../content/$id.yaml').readAsStringSync(), contains('dessin: ["zk-'), reason: id);
+      }
+    });
+
     test('couleur du groupe, cercle, rotation', () {
       final shapes = parseSketch('<svg viewBox="0 0 36 36"><g fill="#3E721D"><circle cx="18" cy="18" r="9"/></g>'
           '<ellipse transform="rotate(90 18 18)" fill="#FFF" cx="18" cy="18" rx="10" ry="2"/></svg>');
