@@ -9,8 +9,7 @@ vagues (puzzle, loupe) ; télécharger d'autres images demande l'accord d'Antsa 
 format que le crayon sait retracer (feuille 36 × 36, path, circle, ellipse, rotation par forme ; ADR 0127).
 `build_content.dart` refuse toute autre forme ; `test/sketch_test.dart` vérifie les formes et la feuille. Premiers
 dessins : drapeau de Madagascar, valiha, kabosy, trèfle de la radioactivité, cerveau, neurone, urne de vote ; puis
-fraction, motif qui grandit, nombres premiers, propositions, connecteur, droite graduée (images trop vagues remplacées).
-Sous la licence de l'app (`assets/art/LICENCE.txt`).
+fraction, motif qui grandit, nombres premiers, propositions, connecteur, droite graduée. Licence de l'app (`assets/art/LICENCE.txt`).
 
 **Reste à tester** : tablettes, paysage ; valiha et kabosy à faire relire par un musicien malgache ; teintes du
 drapeau (rouge et vert) reprises de Wikipédia, non vérifiées sur un texte officiel.
