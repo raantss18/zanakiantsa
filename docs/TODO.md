@@ -49,6 +49,12 @@ proposer ce genre de dessin à chaque leçon, dans tous les domaines ; citer B-F
   madagascar-symboles, regimes-totalitaires, radioactivite, systeme-nerveux ont enfin un dessin ; la kabosy n'est plus
   une guitare électrique. organes-corps garde son schéma interactif (ADR 0101). 562 tests ; système nerveux vérifié sur
   l'émulateur (crayon puis couleur, cerveau puis neurone). Pas encore publié ; ⏳ tablettes, ⏳ paysage.
+- ✅ 2026-12-19 (« Vas-y continue la conception ») : six dessins de plus à la place d'images trop vagues (puzzle,
+  loupe, gâteau, thermomètre) : fraction (disque en quarts, 7 leçons), motif qui grandit (partie fixe en bleu, ajouts
+  en orange, 2 leçons), nombres premiers (12 en rectangle, 7 en ligne), propositions (principale et subordonnée,
+  5 leçons), connecteur (deux idées et un pont, 2 leçons), droite graduée (3 leçons). 20 leçons en tout ; 562 tests ;
+  fractions et motif vérifiés sur l'émulateur. Pas encore publié ; ⏳ tablettes, ⏳ paysage ; ⏳ restent sur des images
+  générales : contre-exemple, produit nul, ×10/100/1000, modaux, questions en how (loupe), relatifs (thermomètre, juste).
 
 ## 🔄 2026-12-10 — Enrichir d'autres domaines (demande d'Antsa) — 1.3.5 publiée (build 2051) le 2026-12-11
 

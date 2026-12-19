@@ -22,7 +22,7 @@ void main() {
 
     test('dessins propres à Zanaka (ADR 0130) : formes retraçables, dans la feuille de 36 × 36', () {
       final own = files.where((f) => f.uri.pathSegments.last.startsWith('zk-')).toList();
-      expect(own.length, greaterThanOrEqualTo(7));
+      expect(own.length, greaterThanOrEqualTo(13));
       for (final f in own) {
         final svg = f.readAsStringSync();
         final tags = RegExp(r'<([a-z]+)').allMatches(svg).map((m) => m[1]).toSet();
@@ -35,7 +35,8 @@ void main() {
       }
       // Les leçons qui n'avaient pas d'image qui convienne en ont une (TODO du 2026-12-11).
       for (final id in ['explorer/madagascar-symboles', 'explorer/regimes-totalitaires', 'nature/radioactivite',
-          'nature/systeme-nerveux']) {
+          'nature/systeme-nerveux', 'compter/fractions-lire', 'compter/nombres-premiers', 'lire/subordonnees',
+          'lire/connecteurs-logiques', 'motifs/motif-structure', 'compter/inequations-intervalles']) {
         expect(File('../content/$id.yaml').readAsStringSync(), contains('dessin: ["zk-'), reason: id);
       }
     });

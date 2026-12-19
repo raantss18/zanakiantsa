@@ -125,4 +125,65 @@ svg('urne', [
     rect(9, 26, 18, 2.4, '#55ACEE', r=1.2),
 ])
 
+# Fraction : un disque partagé en 4 parts égales, 3 colorées (trois quarts) ; liseré gris pour la part blanche.
+def part(cx, cy, r, a0, a1):
+    (x0, y0), (x1, y1) = pt(cx, cy, r, a0), pt(cx, cy, r, a1)
+    return f'M{cx:g} {cy:g}L{x0:.2f} {y0:.2f}A{r:g} {r:g} 0 0 1 {x1:.2f} {y1:.2f}z'
+
+
+svg('fraction', [
+    circle(18, 18, 16, '#99AAB5'),
+    circle(18, 18, 15, '#FFFFFF'),
+    *[path(part(18, 18, 15, a, a + 90), '#F4900C') for a in (-90, 0, 90)],
+    rect(17.5, 3, 1, 30, '#66757F'),
+    rect(3, 17.5, 30, 1, '#66757F'),
+])
+
+# Motif qui grandit : 1, 3, puis 5 carrés ; en bleu ce qui était déjà là, en orange ce qui s'ajoute à chaque étape.
+S, B, O = 5.2, '#55ACEE', '#F4900C'
+cell = lambda x, y, c: rect(x + 0.25, y + 0.25, S - 0.5, S - 0.5, c, r=0.7)
+Y = 20.6
+svg('motif-grandit', [
+    cell(1.5, Y, B),
+    cell(8.5, Y, B), cell(8.5 + S, Y, O), cell(8.5, Y - S, O),
+    cell(20.2, Y, B), cell(20.2 + S, Y, B), cell(20.2, Y - S, B),
+    cell(20.2 + 2 * S, Y, O), cell(20.2, Y - 2 * S, O),
+])
+
+# Nombres premiers : 12 points se rangent en rectangle (3 × 4) ; 7 points ne se rangent qu'en une seule ligne.
+svg('premiers', [
+    *[circle(11.7 + c * 4.2, 5 + r * 4.2, 1.6, '#55ACEE') for r in range(3) for c in range(4)],
+    *[circle(5.4 + i * 4.2, 27, 1.6, '#F4900C') for i in range(7)],
+])
+
+# Phrase complexe : une proposition principale (bleue) et une subordonnée (orange) accrochée dessous ; des mots.
+words = lambda x, y, ws: [rect(x + sum(ws[:i]) + i * 1.2, y, w, 1.6, '#FFFFFF', r=0.8) for i, w in enumerate(ws)]
+svg('propositions', [
+    rect(2, 6, 32, 8, '#55ACEE', r=2),
+    *words(4.5, 9.2, [6, 8, 5, 7]),
+    rect(10, 13, 3, 10, '#1C6399'),
+    rect(8, 22, 24, 8, '#F4900C', r=2),
+    *words(10.5, 25.2, [5, 9, 5]),
+])
+
+# Connecteur logique : deux idées (deux blocs) reliées par un mot-pont qui dit le lien (flèche).
+svg('connecteur', [
+    rect(1, 10, 13, 16, '#55ACEE', r=2),
+    *[rect(3, y, w, 1.6, '#FFFFFF', r=0.8) for y, w in ((14, 9), (17.6, 6), (21.2, 8))],
+    rect(22, 10, 13, 16, '#77B255', r=2),
+    *[rect(27, y, w, 1.6, '#FFFFFF', r=0.8) for y, w in ((14, 6), (17.6, 6), (21.2, 4))],
+    rect(11, 16.3, 11, 3.4, '#F4900C', r=1),
+    path('M20 12.5L27 18L20 23.5z', '#F4900C'),
+])
+
+# Droite graduée : graduations, une flèche vers la droite, un intervalle (vert) et un point repéré (rouge).
+svg('droite-graduee', [
+    rect(1.5, 17.4, 30, 1.2, INK),
+    rect(14, 16.6, 10, 2.8, '#5C913B', r=1.4),
+    path('M30 14.5L35 18L30 21.5z', INK),
+    *[rect(x, 13.5, 1, 9, INK) for x in (4, 14, 24)],
+    *[rect(x, 15.8, 0.7, 4.4, INK) for x in (6.15, 8.15, 10.15, 12.15, 16.15, 18.15, 20.15, 22.15, 26.15, 28.15)],
+    circle(19, 18, 2.2, '#DD2E44'),
+])
+
 print('écrit', ', '.join(sorted(p.name for p in OUT.glob('zk-*.svg'))))
